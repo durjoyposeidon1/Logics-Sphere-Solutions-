@@ -1,0 +1,80 @@
+<svg viewBox="0 0 200 240" width="200" height="240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Central Metallic Trunk Column -->
+  <rect x="94" y="82" width="12" height="118" rx="3.5" fill="#CBD5E1" />
+
+  <!-- Circuit Tree Branches -->
+  <g class="circuit-branches">
+    <!-- Upper Left Branch -->
+    <path d="M 94,116 L 78,116 L 78,98" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="78" cy="94" r="5" fill="#FFFFFF" />
+
+    <!-- Lower Left Branch -->
+    <path d="M 94,152 L 70,128" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="66" cy="124" r="5.5" fill="#FFFFFF" />
+
+    <!-- Upper Right Branch -->
+    <path d="M 106,112 L 120,112 L 120,96" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="120" cy="92" r="5" fill="#FFFFFF" />
+
+    <!-- Mid Right Branch -->
+    <path d="M 106,138 L 130,116" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="134" cy="112" r="5.5" fill="#FFFFFF" />
+
+    <!-- Lower Right Branch -->
+    <path d="M 106,168 L 142,168" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="147" cy="168" r="5.5" fill="#FFFFFF" />
+  </g>
+
+  <!-- Canopy Clustered Circular Network Nodes (White, Ice Blue, Electric Blue) -->
+  <g class="canopy-cluster">
+    <!-- Topmost Crown -->
+    <circle cx="93" cy="38" r="9" fill="#FFFFFF" />
+    <circle cx="108" cy="40" r="9" fill="#FFFFFF" />
+    <circle cx="124" cy="46" r="8.5" fill="#93C5FD" />
+
+    <!-- Upper Layer -->
+    <circle cx="78" cy="46" r="8.5" fill="#FFFFFF" />
+    <circle cx="92" cy="55" r="8.5" fill="#93C5FD" />
+    <circle cx="107" cy="56" r="8.5" fill="#FFFFFF" />
+    <circle cx="122" cy="61" r="8.5" fill="#2EA8FF" />
+
+    <!-- Mid-Left Canopy Arc -->
+    <circle cx="64" cy="60" r="8.5" fill="#FFFFFF" />
+    <circle cx="77" cy="69" r="8.5" fill="#93C5FD" />
+    <circle cx="53" cy="76" r="8" fill="#FFFFFF" />
+    <circle cx="66" cy="84" r="8" fill="#93C5FD" />
+
+    <!-- Lower-Left Dangling Nodes -->
+    <circle cx="44" cy="94" r="7.5" fill="#93C5FD" />
+    <circle cx="56" cy="103" r="7.5" fill="#FFFFFF" />
+
+    <!-- Mid & Center Canopy -->
+    <circle cx="91" cy="72" r="8.5" fill="#FFFFFF" />
+    <circle cx="106" cy="73" r="8.5" fill="#93C5FD" />
+    <circle cx="121" cy="77" r="8" fill="#FFFFFF" />
+    <circle cx="135" cy="75" r="8.5" fill="#93C5FD" />
+
+    <!-- Right Canopy Foliage -->
+    <circle cx="147" cy="87" r="7.5" fill="#2EA8FF" />
+    <circle cx="133" cy="92" r="8" fill="#FFFFFF" />
+    <circle cx="122" cy="96" r="7.5" fill="#FFFFFF" />
+    <circle cx="138" cy="107" r="7.5" fill="#93C5FD" />
+    <circle cx="152" cy="102" r="7.5" fill="#2EA8FF" />
+  </g>
+
+  <!-- Base Network Loops -->
+  <g class="base-network">
+    <path d="M 52,200 L 52,187 L 70,187 L 78,195 L 88,195 L 88,200" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linejoin="round" />
+    <circle cx="52" cy="187" r="3.5" fill="#FFFFFF" />
+    <circle cx="70" cy="187" r="3.5" fill="#FFFFFF" />
+    <circle cx="78" cy="195" r="3.5" fill="#FFFFFF" />
+
+    <path d="M 112,200 L 112,195 L 122,195 L 130,187 L 148,187 L 148,200" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linejoin="round" />
+    <circle cx="122" cy="195" r="3.5" fill="#FFFFFF" />
+    <circle cx="130" cy="187" r="3.5" fill="#FFFFFF" />
+    <circle cx="148" cy="187" r="3.5" fill="#FFFFFF" />
+  </g>
+
+  <!-- Grounding Baseline Bar -->
+  <rect x="46" y="199" width="108" height="6" rx="3" fill="#FFFFFF" />
+</svg>

@@ -1,0 +1,286 @@
+import React, { useState } from 'react';
+import { 
+  Search, 
+  Compass, 
+  Rocket, 
+  LineChart, 
+  TrendingUp, 
+  ArrowRight, 
+  CheckCircle2, 
+  ChevronLeft, 
+  ChevronRight,
+  Clock
+} from 'lucide-react';
+
+export const ProcessSection: React.FC = () => {
+  const [activeStep, setActiveStep] = useState<number>(0);
+
+  const steps = [
+    {
+      num: '01',
+      title: 'Discover',
+      tagline: 'Deep Business & Market Immersion',
+      description: 'Understand your business, audience, market and objectives.',
+      icon: Search,
+      duration: 'Week 1',
+      actionItems: [
+        'Stakeholder consultation & business goal alignment',
+        'Target customer persona & intent mapping',
+        'Competitor positioning and landscape audit',
+        'Current digital assets and conversion audit',
+      ],
+      outcome: 'Clear baseline analysis and defined growth metrics',
+    },
+    {
+      num: '02',
+      title: 'Strategy',
+      tagline: 'Custom Blueprint Development',
+      description: 'Develop a customized marketing and technology strategy.',
+      icon: Compass,
+      duration: 'Week 1-2',
+      actionItems: [
+        'Channel prioritization (Google Search, Meta, Web Funnels)',
+        'Budget allocation & return on ad spend (ROAS) forecast',
+        'Message architecture & compelling value proposition',
+        'Conversion funnel flow and lead capture wireframe',
+      ],
+      outcome: 'A step-by-step actionable roadmap tailored to your market',
+    },
+    {
+      num: '03',
+      title: 'Launch',
+      tagline: 'Execution & Deployment',
+      description: 'Launch campaigns, content and digital assets.',
+      icon: Rocket,
+      duration: 'Week 2-3',
+      actionItems: [
+        'Conversion-optimized landing pages or website updates',
+        'Ad copy, visual creative production, and tracking setup',
+        'Pixel & conversion event verification (Google Tag, Meta CAPI)',
+        'Live campaign deployment across selected channels',
+      ],
+      outcome: 'Flawless live execution reaching high-intent prospects',
+    },
+    {
+      num: '04',
+      title: 'Optimize',
+      tagline: 'Performance Tuning & Auditing',
+      description: 'Monitor performance, analyze data and improve what matters.',
+      icon: LineChart,
+      duration: 'Ongoing Weekly',
+      actionItems: [
+        'Real-time conversion tracking and budget reallocation',
+        'A/B testing of headlines, creatives, and form fields',
+        'Elimination of low-converting keywords and audience segments',
+        'Cost-per-acquisition (CPA) minimization reviews',
+      ],
+      outcome: 'Continuous efficiency gains and reduced waste in ad spend',
+    },
+    {
+      num: '05',
+      title: 'Grow',
+      tagline: 'Sustainable Scaling & Compounding',
+      description: 'Scale successful strategies and build long-term digital growth.',
+      icon: TrendingUp,
+      duration: 'Ongoing Monthly',
+      actionItems: [
+        'Scaling ad budgets on proven, profitable campaign funnels',
+        'Expanding into high-performing lookalike and remarketing segments',
+        'Strengthening brand authority with ongoing content',
+        'Long-term client acquisition pipeline compounding',
+      ],
+      outcome: 'Predictable, sustainable revenue and lead growth',
+    },
+  ];
+
+  const current = steps[activeStep];
+  const StepIcon = current.icon;
+
+  return (
+    <section id="process" className="py-24 bg-[#F7FAFC] border-b border-slate-200/80">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Section Header */}
+        <div className="max-w-3xl mx-auto text-center mb-16">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#071A2F]/5 border border-[#071A2F]/10 text-xs font-bold uppercase tracking-wider text-[#071A2F] mb-4">
+            <span>Our Process</span>
+          </div>
+
+          <h2
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#071A2F] tracking-tight mb-4"
+            style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
+          >
+            A Clear Process. A Smarter Way to Grow.
+          </h2>
+
+          <p className="text-base sm:text-lg text-slate-600">
+            Click through our structured 5-step growth framework from initial discovery to measurable scaling.
+          </p>
+        </div>
+
+        {/* Interactive Timeline Navigation Bar */}
+        <div className="relative mb-12">
+          {/* Connecting track line */}
+          <div className="hidden md:block absolute top-1/2 left-0 right-0 h-1 bg-slate-200 -translate-y-1/2 z-0" />
+          <div
+            className="hidden md:block absolute top-1/2 left-0 h-1 bg-[#2EA8FF] -translate-y-1/2 z-0 transition-all duration-300"
+            style={{ width: `${(activeStep / (steps.length - 1)) * 100}%` }}
+          />
+
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 md:gap-4 relative z-10">
+            {steps.map((step, idx) => {
+              const isSelected = activeStep === idx;
+              const isPassed = activeStep > idx;
+              const Icon = step.icon;
+
+              return (
+                <button
+                  key={step.num}
+                  onClick={() => setActiveStep(idx)}
+                  className={`group relative p-4 rounded-xl text-left transition-all duration-200 flex flex-col justify-between cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#071A2F] text-white shadow-xl shadow-[#071A2F]/20 ring-2 ring-[#2EA8FF]'
+                      : isPassed
+                      ? 'bg-white border-2 border-[#2EA8FF]/40 text-[#071A2F] hover:border-[#2EA8FF]'
+                      : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <span
+                      className={`text-xs font-mono font-bold px-2 py-0.5 rounded ${
+                        isSelected
+                          ? 'bg-[#2EA8FF] text-[#071A2F]'
+                          : isPassed
+                          ? 'bg-blue-100 text-[#0070F3]'
+                          : 'bg-slate-100 text-slate-500'
+                      }`}
+                    >
+                      {step.num}
+                    </span>
+
+                    <Icon
+                      className={`w-5 h-5 ${
+                        isSelected ? 'text-[#2EA8FF]' : isPassed ? 'text-[#0070F3]' : 'text-slate-400'
+                      }`}
+                    />
+                  </div>
+
+                  <div>
+                    <div
+                      className={`font-bold text-base md:text-lg tracking-tight ${
+                        isSelected ? 'text-white' : 'text-[#071A2F]'
+                      }`}
+                      style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
+                    >
+                      {step.title}
+                    </div>
+                    <div
+                      className={`text-[11px] truncate mt-0.5 ${
+                        isSelected ? 'text-slate-300' : 'text-slate-500'
+                      }`}
+                    >
+                      {step.duration}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Detailed Interactive Step Card */}
+        <div className="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-12 shadow-xl shadow-slate-200/50">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            {/* Left Col: Step overview */}
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#071A2F]/5 text-[#071A2F] text-xs font-mono font-bold mb-4">
+                <span>PHASE {current.num}</span>
+                <span>•</span>
+                <Clock className="w-3.5 h-3.5 text-[#0070F3]" />
+                <span>{current.duration}</span>
+              </div>
+
+              <h3
+                className="text-2xl sm:text-4xl font-extrabold text-[#071A2F] mb-2"
+                style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
+              >
+                {current.num} — {current.title}
+              </h3>
+
+              <div className="text-sm font-semibold text-[#0070F3] mb-4">
+                {current.tagline}
+              </div>
+
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
+                {current.description}
+              </p>
+
+              <div className="space-y-3">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Key Activities & Execution
+                </h4>
+                {current.actionItems.map((item, idx) => (
+                  <div key={idx} className="flex items-start gap-3 text-slate-700 text-sm sm:text-base">
+                    <CheckCircle2 className="w-5 h-5 text-[#2EA8FF] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right Col: Deliverable Output Card */}
+            <div className="lg:col-span-5">
+              <div className="p-8 rounded-2xl bg-[#071A2F] text-white border border-[#0D2A4A] shadow-xl flex flex-col justify-between">
+                <div>
+                  <div className="w-14 h-14 rounded-xl bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 flex items-center justify-center text-[#2EA8FF] mb-6">
+                    <StepIcon className="w-7 h-7" />
+                  </div>
+
+                  <span className="text-xs font-mono text-[#2EA8FF] uppercase tracking-wider block mb-2">
+                    Phase Outcome
+                  </span>
+
+                  <h4 className="text-xl font-bold text-white mb-3">
+                    Tangible Result
+                  </h4>
+
+                  <p className="text-slate-300 text-sm leading-relaxed mb-6">
+                    {current.outcome}
+                  </p>
+                </div>
+
+                <div className="pt-6 border-t border-slate-700/80 flex items-center justify-between">
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => setActiveStep(Math.max(0, activeStep - 1))}
+                      disabled={activeStep === 0}
+                      className="p-2.5 rounded-lg bg-[#0D2A4A] text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                      aria-label="Previous step"
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </button>
+                    <button
+                      onClick={() => setActiveStep(Math.min(steps.length - 1, activeStep + 1))}
+                      disabled={activeStep === steps.length - 1}
+                      className="p-2.5 rounded-lg bg-[#0D2A4A] text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                      aria-label="Next step"
+                    >
+                      <ChevronRight className="w-5 h-5" />
+                    </button>
+                  </div>
+
+                  <span className="text-xs font-mono text-slate-400">
+                    Step {activeStep + 1} of {steps.length}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  );
+};
