@@ -230,9 +230,9 @@ export const LogicSphereLogo: React.FC<LogoProps> = ({
 
   // Horizontal layout (standard for Navbar, Footer, Headers)
   return (
-    <div className={`inline-flex items-center gap-3.5 group cursor-pointer ${className}`}>
+    <div className={`inline-flex items-center gap-3 sm:gap-3.5 group cursor-pointer shrink-0 select-none ${className}`}>
       {SymbolSVG}
-      <div className="flex flex-col justify-center">
+      <div className="flex flex-col justify-center shrink-0 whitespace-nowrap">
         <span
           className="font-black text-lg sm:text-xl tracking-[0.05em] leading-none transition-colors"
           style={{

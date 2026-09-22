@@ -29,7 +29,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: 'Why Us', href: '#why-us' },
     { label: 'Process', href: '#process' },
     { label: 'Industries', href: '#industries' },
-    { label: 'Our Approach', href: '#approach' },
+    { label: 'Approach', href: '#approach' },
     { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ];
@@ -44,24 +44,24 @@ export const Navbar: React.FC<NavbarProps> = ({
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between gap-4 lg:gap-6 2xl:gap-8 h-20">
           {/* Brand Logo */}
           <a
             id="nav-brand-logo"
             href="#"
-            className="flex items-center group focus:outline-none"
+            className="flex items-center shrink-0 group focus:outline-none mr-2 sm:mr-4 2xl:mr-8"
             aria-label="LogicSphere Solutions Home"
           >
             <LogicSphereLogo variant="light" size="md" />
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden xl:flex items-center gap-7">
+          <nav className="hidden xl:flex items-center gap-4 2xl:gap-6 shrink-0">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="text-sm font-medium text-slate-300 hover:text-[#2EA8FF] transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#2EA8FF] hover:after:w-full after:transition-all after:duration-200"
+                className="text-xs 2xl:text-sm font-medium text-slate-300 hover:text-[#2EA8FF] transition-colors py-1 whitespace-nowrap relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#2EA8FF] hover:after:w-full after:transition-all after:duration-200"
               >
                 {link.label}
               </a>
@@ -69,17 +69,29 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Right Action buttons */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-2.5 2xl:gap-3 shrink-0">
+            {/* Phone quick link: Full badge on 2xl, compact icon on xl */}
             <a
               id="nav-phone-quick-link"
               href="https://wa.me/8801618921651"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:inline-flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-lg bg-[#0D2A4A] border border-slate-700/60 hover:border-[#2EA8FF]/50 transition-all"
+              className="hidden 2xl:inline-flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-lg bg-[#0D2A4A] border border-slate-700/60 hover:border-[#2EA8FF]/50 transition-all whitespace-nowrap"
               title="Chat on WhatsApp / Call"
             >
               <Phone className="w-3.5 h-3.5 text-[#2EA8FF]" />
               <span>+880 1618-921651</span>
+            </a>
+
+            <a
+              href="https://wa.me/8801618921651"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden xl:inline-flex 2xl:hidden p-2 rounded-lg bg-[#0D2A4A] border border-slate-700/60 hover:border-[#2EA8FF]/50 text-[#2EA8FF] hover:text-white transition-all shrink-0"
+              title="WhatsApp / Call: +880 1618-921651"
+              aria-label="Call or WhatsApp LogicSphere"
+            >
+              <Phone className="w-4 h-4" />
             </a>
 
             {/* Google Auth / Client Hub Button */}
@@ -87,30 +99,30 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={onOpenClientPortal}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0D2A4A] border border-[#2EA8FF]/40 hover:border-[#2EA8FF] text-white text-xs font-semibold transition-all hover:bg-[#11355d] cursor-pointer"
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#0D2A4A] border border-[#2EA8FF]/40 hover:border-[#2EA8FF] text-white text-xs font-semibold transition-all hover:bg-[#11355d] cursor-pointer shrink-0 whitespace-nowrap"
                 title="Open Client Hub"
               >
                 {currentUser.photoURL ? (
                   <img
                     src={currentUser.photoURL}
                     alt={currentUser.displayName || 'Client'}
-                    className="w-6 h-6 rounded-full border border-[#2EA8FF]"
+                    className="w-5 h-5 rounded-full border border-[#2EA8FF]"
                     referrerPolicy="no-referrer"
                   />
                 ) : (
-                  <div className="w-6 h-6 rounded-full bg-[#2EA8FF] text-white flex items-center justify-center font-bold text-xs">
+                  <div className="w-5 h-5 rounded-full bg-[#2EA8FF] text-white flex items-center justify-center font-bold text-[10px]">
                     {currentUser.displayName?.charAt(0) || 'U'}
                   </div>
                 )}
-                <span className="max-w-[110px] truncate">{currentUser.displayName?.split(' ')[0] || 'Client Hub'}</span>
+                <span className="max-w-[100px] truncate">{currentUser.displayName?.split(' ')[0] || 'Client Hub'}</span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={onOpenClientPortal}
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#0D2A4A]/80 border border-slate-700 hover:border-[#2EA8FF]/50 text-slate-200 hover:text-white text-xs font-semibold transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#0D2A4A]/80 border border-slate-700 hover:border-[#2EA8FF]/50 text-slate-200 hover:text-white text-xs font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap"
               >
-                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24">
+                <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
                   <path
                     fill="#4285F4"
                     d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -135,10 +147,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               id="nav-consultation-btn"
               onClick={onOpenConsultation}
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#2EA8FF] to-[#0070F3] hover:from-[#2595e8] hover:to-[#0060d0] px-4 sm:px-5 py-2.5 rounded-lg shadow-md shadow-[#2EA8FF]/20 hover:shadow-[#2EA8FF]/40 transition-all active:scale-[0.98] cursor-pointer"
+              className="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#2EA8FF] to-[#0070F3] hover:from-[#2595e8] hover:to-[#0060d0] px-3.5 sm:px-4 2xl:px-5 py-2.5 rounded-xl shadow-md shadow-[#2EA8FF]/20 hover:shadow-[#2EA8FF]/40 transition-all active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap"
             >
               <span>Free Consultation</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 shrink-0" />
             </button>
           </div>
 
