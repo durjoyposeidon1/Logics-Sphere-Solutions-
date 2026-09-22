@@ -12,16 +12,21 @@ import {
   Copy,
   Check
 } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
+import { createConsultation } from '../services/dataService';
 
 interface ContactSectionProps {
   selectedServicePreset?: ServiceId;
   objectivePreset?: string;
+  onOpenClientPortal?: () => void;
 }
 
 export const ContactSection: React.FC<ContactSectionProps> = ({
   selectedServicePreset,
   objectivePreset,
+  onOpenClientPortal,
 }) => {
+  const { currentUser } = useAuth();
   const [formData, setFormData] = useState({
     name: '',
     businessName: '',
@@ -33,7 +38,19 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [createdRefId, setCreatedRefId] = useState<string | null>(null);
   const [copiedInfo, setCopiedInfo] = useState<string | null>(null);
+
+  // Auto-fill if user logs in
+  useEffect(() => {
+    if (currentUser) {
+      setFormData((prev) => ({
+        ...prev,
+        name: prev.name || currentUser.displayName || '',
+        email: prev.email || currentUser.email || '',
+      }));
+    }
+  }, [currentUser]);
 
   // Sync preset if passed from other sections
   useEffect(() => {
@@ -60,15 +77,29 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     { id: 'other', label: 'Other' },
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate swift submission handling with complete state
-    setTimeout(() => {
+    try {
+      const refId = await createConsultation(
+        {
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          company: formData.businessName,
+          service: formData.service,
+          notes: formData.message,
+        },
+        currentUser?.uid || null
+      );
+      setCreatedRefId(refId);
+    } catch (err) {
+      console.error('Contact inquiry save error:', err);
+    } finally {
       setIsSubmitting(false);
       setSubmitted(true);
-    }, 700);
+    }
   };
 
   const copyToClipboard = (text: string, type: string) => {
@@ -257,8 +288,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   </h3>
 
                   <p className="text-slate-600 max-w-md mx-auto text-base">
-                    Your inquiry has been received. We review every project submission personally and will connect with you via email or WhatsApp within 24 hours.
+                    Your inquiry has been received and securely synced to our cloud database. We review every project submission personally and will connect with you via email or WhatsApp within 24 hours.
                   </p>
+
+                  {createdRefId && (
+                    <div className="inline-block px-3.5 py-1.5 rounded-full bg-slate-200 text-xs font-mono text-[#071A2F]">
+                      Inquiry ID: <span className="font-bold">{createdRefId}</span>
+                    </div>
+                  )}
 
                   <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
                     <a

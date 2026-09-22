@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AuthProvider } from './contexts/AuthContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { TrustSection } from './components/TrustSection';
@@ -13,11 +14,13 @@ import { FreeConsultationSection } from './components/FreeConsultationSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ConsultationModal } from './components/ConsultationModal';
+import { ClientPortalModal } from './components/ClientPortalModal';
 import { ServiceId } from './types';
 import { MessageCircle } from 'lucide-react';
 
-export default function App() {
+function AppContent() {
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
+  const [isClientPortalOpen, setIsClientPortalOpen] = useState(false);
   const [selectedServicePreset, setSelectedServicePreset] = useState<ServiceId>('lead-generation');
   const [objectivePreset, setObjectivePreset] = useState<string>('');
 
@@ -54,8 +57,11 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#F7FAFC] text-[#0B1726] flex flex-col font-sans selection:bg-[#2EA8FF]/20 selection:text-[#071A2F]">
       
-      {/* Navigation Header */}
-      <Navbar onOpenConsultation={() => setIsConsultationModalOpen(true)} />
+      {/* Navigation Header with Firebase Auth & Client Hub */}
+      <Navbar
+        onOpenConsultation={() => setIsConsultationModalOpen(true)}
+        onOpenClientPortal={() => setIsClientPortalOpen(true)}
+      />
 
       <main className="flex-grow">
         {/* 1. Hero Section — Strong First Impression */}
@@ -99,21 +105,32 @@ export default function App() {
           }}
         />
 
-        {/* 11. Contact Section */}
+        {/* 11. Contact Section with Real-Time Cloud Persistence */}
         <ContactSection
           selectedServicePreset={selectedServicePreset}
           objectivePreset={objectivePreset}
+          onOpenClientPortal={() => setIsClientPortalOpen(true)}
         />
       </main>
 
       {/* 12. Professional Footer */}
       <Footer onSelectService={handleSelectService} />
 
-      {/* Interactive Consultation Modal */}
+      {/* Interactive Consultation Modal with Firestore Database Storage */}
       <ConsultationModal
         isOpen={isConsultationModalOpen}
         onClose={() => setIsConsultationModalOpen(false)}
         onSuccessSubmit={() => {}}
+      />
+
+      {/* LogicSphere Client Portal / Hub (Google Sign-In & Inquiries Tracking) */}
+      <ClientPortalModal
+        isOpen={isClientPortalOpen}
+        onClose={() => setIsClientPortalOpen(false)}
+        onBookConsultation={() => {
+          setIsClientPortalOpen(false);
+          setIsConsultationModalOpen(true);
+        }}
       />
 
       {/* Floating WhatsApp Action Button */}
@@ -130,5 +147,13 @@ export default function App() {
       </a>
 
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
   );
 }

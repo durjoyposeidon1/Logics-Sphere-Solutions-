@@ -1,80 +1,138 @@
-<svg viewBox="0 0 200 240" width="200" height="240" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Central Metallic Trunk Column -->
-  <rect x="94" y="82" width="12" height="118" rx="3.5" fill="#CBD5E1" />
-
-  <!-- Circuit Tree Branches -->
-  <g class="circuit-branches">
-    <!-- Upper Left Branch -->
-    <path d="M 94,116 L 78,116 L 78,98" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="78" cy="94" r="5" fill="#FFFFFF" />
-
-    <!-- Lower Left Branch -->
-    <path d="M 94,152 L 70,128" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="66" cy="124" r="5.5" fill="#FFFFFF" />
-
-    <!-- Upper Right Branch -->
-    <path d="M 106,112 L 120,112 L 120,96" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="120" cy="92" r="5" fill="#FFFFFF" />
-
-    <!-- Mid Right Branch -->
-    <path d="M 106,138 L 130,116" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="134" cy="112" r="5.5" fill="#FFFFFF" />
-
-    <!-- Lower Right Branch -->
-    <path d="M 106,168 L 142,168" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="147" cy="168" r="5.5" fill="#FFFFFF" />
+<svg viewBox="0 0 500 480" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Geodesic Sphere Dome -->
+  <g class="geodesic-dome">
+    <polygon points="264.3,75.9 250.0,83.8 235.7,75.9 235.7,60.1 250.0,52.2 264.3,60.1" fill="#000000" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="235.9,81.7 222.0,89.4 208.1,81.7 208.1,66.3 222.0,58.6 235.9,66.3" fill="#1E2229" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="291.9,81.7 278.0,89.4 264.1,81.7 264.1,66.3 278.0,58.6 291.9,66.3" fill="#4B5563" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="208.4,94.4 195.0,101.9 181.6,94.4 181.6,79.6 195.0,72.1 208.4,79.6" fill="#1E2229" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="318.4,94.4 305.0,101.9 291.6,94.4 291.6,79.6 305.0,72.1 318.4,79.6" fill="#000000" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="181.0,112.2 168.0,119.4 155.0,112.2 155.0,97.8 168.0,90.6 181.0,97.8" fill="#000000" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="209.9,119.7 196.0,127.4 182.1,119.7 182.1,104.3 196.0,96.6 209.9,104.3" fill="#4B5563" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="238.3,106.9 224.0,114.8 209.7,106.9 209.7,91.1 224.0,83.2 238.3,91.1" fill="#000000" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="264.7,102.2 250.0,110.3 235.3,102.2 235.3,85.8 250.0,77.7 264.7,85.8" fill="#1E2229" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="290.3,106.9 276.0,114.8 261.7,106.9 261.7,91.1 276.0,83.2 290.3,91.1" fill="#000000" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="317.9,119.7 304.0,127.4 290.1,119.7 290.1,104.3 304.0,96.6 317.9,104.3" fill="#1E2229" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="345.0,112.2 332.0,119.4 319.0,112.2 319.0,97.8 332.0,90.6 345.0,97.8" fill="#4B5563" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="156.6,135.0 144.0,141.9 131.4,135.0 131.4,121.0 144.0,114.1 156.6,121.0" fill="#1E2229" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="184.4,140.4 171.0,147.9 157.6,140.4 157.6,125.6 171.0,118.1 184.4,125.6" fill="#000000" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="212.9,144.7 199.0,152.4 185.1,144.7 185.1,129.3 199.0,121.6 212.9,129.3" fill="#1E2229" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="240.3,131.9 226.0,139.8 211.7,131.9 211.7,116.1 226.0,108.2 240.3,116.1" fill="#4B5563" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="264.7,128.2 250.0,136.3 235.3,128.2 235.3,111.8 250.0,103.7 264.7,111.8" fill="#000000" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="288.3,131.9 274.0,139.8 259.7,131.9 259.7,116.1 274.0,108.2 288.3,116.1" fill="#1E2229" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="314.9,144.7 301.0,152.4 287.1,144.7 287.1,129.3 301.0,121.6 314.9,129.3" fill="#000000" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="342.4,140.4 329.0,147.9 315.6,140.4 315.6,125.6 329.0,118.1 342.4,125.6" fill="#1E2229" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="368.1,134.7 356.0,141.4 343.9,134.7 343.9,121.3 356.0,114.6 368.1,121.3" fill="#000000" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="140.1,160.7 128.0,167.4 115.9,160.7 115.9,147.3 128.0,140.6 140.1,147.3" fill="#000000" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="166.0,165.2 153.0,172.4 140.0,165.2 140.0,150.8 153.0,143.6 166.0,150.8" fill="#1E2229" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="193.4,169.4 180.0,176.9 166.6,169.4 166.6,154.6 180.0,147.1 193.4,154.6" fill="#4B5563" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="221.9,171.7 208.0,179.4 194.1,171.7 194.1,156.3 208.0,148.6 221.9,156.3" fill="#000000" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="250.3,158.9 236.0,166.8 221.7,158.9 221.7,143.1 236.0,135.2 250.3,143.1" fill="#1E2229" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="278.3,158.9 264.0,166.8 249.7,158.9 249.7,143.1 264.0,135.2 278.3,143.1" fill="#4B5563" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="305.9,171.7 292.0,179.4 278.1,171.7 278.1,156.3 292.0,148.6 305.9,156.3" fill="#1E2229" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="333.4,169.4 320.0,176.9 306.6,169.4 306.6,154.6 320.0,147.1 333.4,154.6" fill="#000000" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="360.0,165.2 347.0,172.4 334.0,165.2 334.0,150.8 347.0,143.6 360.0,150.8" fill="#1E2229" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="129.7,189.5 118.0,196.0 106.3,189.5 106.3,176.5 118.0,170.0 129.7,176.5" fill="#1E2229" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="154.6,193.0 142.0,199.9 129.4,193.0 129.4,179.0 142.0,172.1 154.6,179.0" fill="#000000" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="180.0,196.2 167.0,203.4 154.0,196.2 154.0,181.8 167.0,174.6 180.0,181.8" fill="#1E2229" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="207.4,198.4 194.0,205.9 180.6,198.4 180.6,183.6 194.0,176.1 207.4,183.6" fill="#000000" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="235.9,185.7 222.0,193.4 208.1,185.7 208.1,170.3 222.0,162.6 235.9,170.3" fill="#4B5563" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="127.3,218.2 116.0,224.5 104.7,218.2 104.7,205.8 116.0,199.5 127.3,205.8" fill="#000000" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="151.1,221.7 139.0,228.4 126.9,221.7 126.9,208.3 139.0,201.6 151.1,208.3" fill="#1E2229" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="175.6,224.0 163.0,230.9 150.4,224.0 150.4,210.0 163.0,203.1 175.6,210.0" fill="#000000" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
   </g>
 
-  <!-- Canopy Clustered Circular Network Nodes (White, Ice Blue, Electric Blue) -->
-  <g class="canopy-cluster">
-    <!-- Topmost Crown -->
-    <circle cx="93" cy="38" r="9" fill="#FFFFFF" />
-    <circle cx="108" cy="40" r="9" fill="#FFFFFF" />
-    <circle cx="124" cy="46" r="8.5" fill="#93C5FD" />
+  <!-- Flanking Molecular Clusters -->
+  <!-- Left Molecular Cluster -->
+  <g class="cluster-left">
+    <!-- Chemical Bond Lines -->
+    <line x1="168" y1="262" x2="182" y2="248" stroke="#000000" stroke-width="2.5" />
+    <line x1="182" y1="248" x2="196" y2="256" stroke="#000000" stroke-width="2.5" />
+    <line x1="196" y1="256" x2="196" y2="272" stroke="#000000" stroke-width="2.5" />
+    <line x1="196" y1="272" x2="182" y2="280" stroke="#000000" stroke-width="2.5" />
+    <line x1="182" y1="280" x2="168" y2="272" stroke="#000000" stroke-width="2.5" />
+    <line x1="168" y1="272" x2="168" y2="262" stroke="#000000" stroke-width="2.5" />
+    <line x1="168" y1="262" x2="154" y2="254" stroke="#000000" stroke-width="2.5" />
+    <line x1="154" y1="254" x2="142" y2="264" stroke="#000000" stroke-width="2.5" />
+    <line x1="182" y1="248" x2="182" y2="234" stroke="#000000" stroke-width="2.5" />
+    
+    <!-- Open Rings with Central Dots -->
+    <circle cx="168" cy="262" r="5" fill="#FFFFFF" stroke="#000000" stroke-width="2.2" />
+    <circle cx="182" cy="248" r="5" fill="#FFFFFF" stroke="#000000" stroke-width="2.2" />
+    <circle cx="196" cy="256" r="5" fill="#FFFFFF" stroke="#000000" stroke-width="2.2" />
+    <circle cx="196" cy="272" r="5" fill="#FFFFFF" stroke="#000000" stroke-width="2.2" />
+    <circle cx="182" cy="280" r="5" fill="#FFFFFF" stroke="#000000" stroke-width="2.2" />
+    <circle cx="168" cy="272" r="5" fill="#FFFFFF" stroke="#000000" stroke-width="2.2" />
+    <circle cx="154" cy="254" r="4.5" fill="#FFFFFF" stroke="#000000" stroke-width="2" />
+    <circle cx="142" cy="264" r="4.5" fill="#FFFFFF" stroke="#000000" stroke-width="2" />
+    <circle cx="182" cy="234" r="4.5" fill="#FFFFFF" stroke="#000000" stroke-width="2" />
 
-    <!-- Upper Layer -->
-    <circle cx="78" cy="46" r="8.5" fill="#FFFFFF" />
-    <circle cx="92" cy="55" r="8.5" fill="#93C5FD" />
-    <circle cx="107" cy="56" r="8.5" fill="#FFFFFF" />
-    <circle cx="122" cy="61" r="8.5" fill="#2EA8FF" />
-
-    <!-- Mid-Left Canopy Arc -->
-    <circle cx="64" cy="60" r="8.5" fill="#FFFFFF" />
-    <circle cx="77" cy="69" r="8.5" fill="#93C5FD" />
-    <circle cx="53" cy="76" r="8" fill="#FFFFFF" />
-    <circle cx="66" cy="84" r="8" fill="#93C5FD" />
-
-    <!-- Lower-Left Dangling Nodes -->
-    <circle cx="44" cy="94" r="7.5" fill="#93C5FD" />
-    <circle cx="56" cy="103" r="7.5" fill="#FFFFFF" />
-
-    <!-- Mid & Center Canopy -->
-    <circle cx="91" cy="72" r="8.5" fill="#FFFFFF" />
-    <circle cx="106" cy="73" r="8.5" fill="#93C5FD" />
-    <circle cx="121" cy="77" r="8" fill="#FFFFFF" />
-    <circle cx="135" cy="75" r="8.5" fill="#93C5FD" />
-
-    <!-- Right Canopy Foliage -->
-    <circle cx="147" cy="87" r="7.5" fill="#2EA8FF" />
-    <circle cx="133" cy="92" r="8" fill="#FFFFFF" />
-    <circle cx="122" cy="96" r="7.5" fill="#FFFFFF" />
-    <circle cx="138" cy="107" r="7.5" fill="#93C5FD" />
-    <circle cx="152" cy="102" r="7.5" fill="#2EA8FF" />
+    <circle cx="168" cy="262" r="1.5" fill="#000000" />
+    <circle cx="182" cy="248" r="1.5" fill="#000000" />
+    <circle cx="196" cy="256" r="1.5" fill="#000000" />
+    <circle cx="196" cy="272" r="1.5" fill="#000000" />
+    <circle cx="182" cy="280" r="1.5" fill="#000000" />
+    <circle cx="168" cy="272" r="1.5" fill="#000000" />
   </g>
 
-  <!-- Base Network Loops -->
-  <g class="base-network">
-    <path d="M 52,200 L 52,187 L 70,187 L 78,195 L 88,195 L 88,200" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linejoin="round" />
-    <circle cx="52" cy="187" r="3.5" fill="#FFFFFF" />
-    <circle cx="70" cy="187" r="3.5" fill="#FFFFFF" />
-    <circle cx="78" cy="195" r="3.5" fill="#FFFFFF" />
+  <!-- Right Molecular Cluster -->
+  <g class="cluster-right">
+    <!-- Chemical Bond Lines -->
+    <line x1="304" y1="256" x2="318" y2="248" stroke="#000000" stroke-width="2.5" />
+    <line x1="318" y1="248" x2="332" y2="262" stroke="#000000" stroke-width="2.5" />
+    <line x1="332" y1="262" x2="332" y2="272" stroke="#000000" stroke-width="2.5" />
+    <line x1="332" y1="272" x2="318" y2="280" stroke="#000000" stroke-width="2.5" />
+    <line x1="318" y1="280" x2="304" y2="272" stroke="#000000" stroke-width="2.5" />
+    <line x1="304" y1="272" x2="304" y2="256" stroke="#000000" stroke-width="2.5" />
+    <line x1="332" y1="262" x2="346" y2="254" stroke="#000000" stroke-width="2.5" />
+    <line x1="346" y1="254" x2="358" y2="264" stroke="#000000" stroke-width="2.5" />
+    <line x1="318" y1="248" x2="318" y2="234" stroke="#000000" stroke-width="2.5" />
 
-    <path d="M 112,200 L 112,195 L 122,195 L 130,187 L 148,187 L 148,200" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linejoin="round" />
-    <circle cx="122" cy="195" r="3.5" fill="#FFFFFF" />
-    <circle cx="130" cy="187" r="3.5" fill="#FFFFFF" />
-    <circle cx="148" cy="187" r="3.5" fill="#FFFFFF" />
+    <!-- Open Rings with Central Dots -->
+    <circle cx="304" cy="256" r="5" fill="#FFFFFF" stroke="#000000" stroke-width="2.2" />
+    <circle cx="318" cy="248" r="5" fill="#FFFFFF" stroke="#000000" stroke-width="2.2" />
+    <circle cx="332" cy="262" r="5" fill="#FFFFFF" stroke="#000000" stroke-width="2.2" />
+    <circle cx="332" cy="272" r="5" fill="#FFFFFF" stroke="#000000" stroke-width="2.2" />
+    <circle cx="318" cy="280" r="5" fill="#FFFFFF" stroke="#000000" stroke-width="2.2" />
+    <circle cx="304" cy="272" r="5" fill="#FFFFFF" stroke="#000000" stroke-width="2.2" />
+    <circle cx="346" cy="254" r="4.5" fill="#FFFFFF" stroke="#000000" stroke-width="2" />
+    <circle cx="358" cy="264" r="4.5" fill="#FFFFFF" stroke="#000000" stroke-width="2" />
+    <circle cx="318" cy="234" r="4.5" fill="#FFFFFF" stroke="#000000" stroke-width="2" />
+
+    <circle cx="304" cy="256" r="1.5" fill="#000000" />
+    <circle cx="318" cy="248" r="1.5" fill="#000000" />
+    <circle cx="332" cy="262" r="1.5" fill="#000000" />
+    <circle cx="332" cy="272" r="1.5" fill="#000000" />
+    <circle cx="318" cy="280" r="1.5" fill="#000000" />
+    <circle cx="304" cy="272" r="1.5" fill="#000000" />
+  </g>
+
+  <!-- Circuit Tree Tracks & Branches -->
+  <g class="circuit-tree">
+    <!-- Branch 1 (Leftmost): Up, 90 deg Left, 90 deg Up -->
+    <path d="M 222,284 L 222,228 L 192,228 L 192,204" stroke="#000000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="192" cy="197" r="9" fill="#000000" />
+
+    <!-- Branch 2: Up, 45 deg Left -->
+    <path d="M 236,284 L 236,212 L 208,184" stroke="#000000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="204" cy="180" r="9.5" fill="#000000" />
+
+    <!-- Branch 3 (Center Track): Straight up to upper dome -->
+    <path d="M 250,284 L 250,110" stroke="#000000" stroke-width="7.5" stroke-linecap="round" />
+    <circle cx="250" cy="102" r="10" fill="#000000" />
+
+    <!-- Branch 4: Up, 45 deg Right, Up into cutout -->
+    <path d="M 264,284 L 264,204 L 286,182 L 286,146" stroke="#000000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="286" cy="138" r="9.5" fill="#000000" />
+
+    <!-- Branch 5 (Rightmost): Up, 90 deg Right, 90 deg Up, 90 deg Right -->
+    <path d="M 278,284 L 278,246 L 314,246 L 314,232 L 340,232" stroke="#000000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="349" cy="232" r="11" fill="#000000" />
   </g>
 
   <!-- Grounding Baseline Bar -->
-  <rect x="46" y="199" width="108" height="6" rx="3" fill="#FFFFFF" />
+  <rect x="202" y="284" width="96" height="7" rx="3.5" fill="#000000" />
+
+  <!-- Typography -->
+  <text x="250" y="375" text-anchor="middle" font-family="'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif" font-weight="900" font-size="52" letter-spacing="4" fill="#000000">LOGICSPHERE</text>
+  <text x="250" y="420" text-anchor="middle" font-family="'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif" font-weight="500" font-size="28" letter-spacing="6" fill="#1F2937">Solutions</text>
 </svg>
