@@ -15,12 +15,10 @@ import { ArrowRight, Sparkles, Award, ShieldCheck, CheckCircle2 } from 'lucide-r
 
 interface HomePageProps {
   onOpenConsultation: () => void;
-  onOpenClientPortal: () => void;
 }
 
 export const HomePage: React.FC<HomePageProps> = ({
   onOpenConsultation,
-  onOpenClientPortal,
 }) => {
   const navigate = useNavigate();
 
@@ -139,7 +137,6 @@ export const HomePage: React.FC<HomePageProps> = ({
       <ContactSection
         selectedServicePreset="lead-generation"
         objectivePreset=""
-        onOpenClientPortal={onOpenClientPortal}
       />
     </div>
   );

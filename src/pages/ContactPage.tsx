@@ -18,12 +18,10 @@ import {
 
 interface ContactPageProps {
   onOpenConsultation: () => void;
-  onOpenClientPortal: () => void;
 }
 
 export const ContactPage: React.FC<ContactPageProps> = ({
   onOpenConsultation,
-  onOpenClientPortal,
 }) => {
   const [searchParams] = useSearchParams();
   const serviceParam = (searchParams.get('service') as ServiceId) || 'lead-generation';
@@ -50,7 +48,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     },
     {
       q: 'What reporting and transparency do you provide?',
-      a: 'You receive weekly video/performance summaries, 24/7 access to your live Looker Studio reporting dashboard, and real-time updates inside your LogicSphere Client Hub.',
+      a: 'You receive weekly video/performance summaries, 24/7 access to your live Looker Studio reporting dashboard, and direct weekly KPI breakdowns via email and WhatsApp.',
     },
     {
       q: 'Can we schedule a 1-on-1 strategy call with Shantono Mitra before deciding?',
@@ -108,7 +106,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       <ContactSection
         selectedServicePreset={serviceParam}
         objectivePreset={objectiveParam}
-        onOpenClientPortal={onOpenClientPortal}
       />
 
       {/* 3. Direct Contact Channels Cards */}

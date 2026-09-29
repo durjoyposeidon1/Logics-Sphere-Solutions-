@@ -1,21 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { LogicSphereLogo } from './LogicSphereLogo';
-import { Phone, Menu, X, ArrowRight, User as UserIcon } from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
+import { Phone, Menu, X, ArrowRight } from 'lucide-react';
 
 interface NavbarProps {
   onOpenConsultation: () => void;
-  onOpenClientPortal: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({
-  onOpenConsultation,
-  onOpenClientPortal,
-}) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { currentUser, signInWithGoogle } = useAuth();
   const location = useLocation();
 
   useEffect(() => {
@@ -78,63 +72,25 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Right Action buttons */}
-          <div className="hidden sm:flex items-center gap-2 2xl:gap-3 shrink-0">
+          <div className="hidden sm:flex items-center gap-2.5 2xl:gap-3 shrink-0">
             {/* Phone quick link */}
             <a
               id="nav-phone-quick-link"
               href="https://wa.me/8801618921651"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden 2xl:inline-flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-lg bg-[#0D2A4A] border border-slate-700/60 hover:border-[#2EA8FF]/50 transition-all whitespace-nowrap"
-              title="Chat on WhatsApp / Call"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-lg bg-[#0D2A4A] border border-slate-700/60 hover:border-[#2EA8FF]/50 transition-all whitespace-nowrap"
+              title="Chat on WhatsApp / Call: +880 1618-921651"
             >
               <Phone className="w-3.5 h-3.5 text-[#2EA8FF]" />
               <span>+880 1618-921651</span>
             </a>
 
-            <a
-              href="https://wa.me/8801618921651"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden xl:inline-flex 2xl:hidden p-2 rounded-lg bg-[#0D2A4A] border border-slate-700/60 hover:border-[#2EA8FF]/50 text-[#2EA8FF] hover:text-white transition-all shrink-0"
-              title="WhatsApp / Call: +880 1618-921651"
-              aria-label="Call or WhatsApp LogicSphere"
-            >
-              <Phone className="w-4 h-4" />
-            </a>
-
-            {/* Google Auth / Client Hub Link */}
-            <NavLink
-              to="/portal"
-              className={({ isActive }) =>
-                `inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition-all shrink-0 whitespace-nowrap ${
-                  isActive
-                    ? 'bg-[#153e6b] border-[#2EA8FF] text-white shadow-sm'
-                    : 'bg-[#0D2A4A] border-[#2EA8FF]/40 hover:border-[#2EA8FF] text-slate-200 hover:text-white hover:bg-[#11355d]'
-                }`
-              }
-              title="Open Client Hub"
-            >
-              {currentUser?.photoURL ? (
-                <img
-                  src={currentUser.photoURL}
-                  alt={currentUser.displayName || 'Client'}
-                  className="w-5 h-5 rounded-full border border-[#2EA8FF]"
-                  referrerPolicy="no-referrer"
-                />
-              ) : (
-                <UserIcon className="w-3.5 h-3.5 text-[#2EA8FF]" />
-              )}
-              <span className="max-w-[100px] truncate">
-                {currentUser?.displayName ? currentUser.displayName.split(' ')[0] : 'Client Hub'}
-              </span>
-            </NavLink>
-
             {/* Book Strategy Call CTA */}
             <button
               id="nav-consultation-btn"
               onClick={onOpenConsultation}
-              className="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#2EA8FF] to-[#0070F3] hover:from-[#2595e8] hover:to-[#0060d0] px-3.5 sm:px-4 2xl:px-5 py-2.5 rounded-xl shadow-md shadow-[#2EA8FF]/20 hover:shadow-[#2EA8FF]/40 transition-all active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#2EA8FF] to-[#0070F3] hover:from-[#2595e8] hover:to-[#0060d0] px-4 2xl:px-5 py-2.5 rounded-xl shadow-md shadow-[#2EA8FF]/20 hover:shadow-[#2EA8FF]/40 transition-all active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap"
             >
               <span>Free Consultation</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
@@ -143,13 +99,6 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Mobile Menu Toggle Button */}
           <div className="flex items-center gap-2 lg:hidden">
-            <Link
-              to="/portal"
-              className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-[#0D2A4A]"
-              aria-label="Client Portal"
-            >
-              <UserIcon className="w-5 h-5 text-[#2EA8FF]" />
-            </Link>
             <button
               id="mobile-menu-toggle-btn"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -186,15 +135,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           <div className="pt-4 border-t border-[#0D2A4A] space-y-2.5">
-            <Link
-              to="/portal"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg bg-[#0D2A4A] border border-[#2EA8FF]/40 text-sm font-semibold text-white"
-            >
-              <UserIcon className="w-4 h-4 text-[#2EA8FF]" />
-              <span>{currentUser ? 'My Client Hub Dashboard' : 'Client Sign In (Google)'}</span>
-            </Link>
-
             <a
               href="https://wa.me/8801618921651"
               target="_blank"

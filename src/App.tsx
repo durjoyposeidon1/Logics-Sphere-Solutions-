@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
 import { ConsultationModal } from './components/ConsultationModal';
-import { ClientPortalModal } from './components/ClientPortalModal';
 import { MessageCircle } from 'lucide-react';
 
 // Multi-Page Views
@@ -16,13 +15,10 @@ import { CaseStudiesPage } from './pages/CaseStudiesPage';
 import { IndustriesPage } from './pages/IndustriesPage';
 import { ProcessPage } from './pages/ProcessPage';
 import { ContactPage } from './pages/ContactPage';
-import { ClientPortalPage } from './pages/ClientPortalPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 function AppLayout() {
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
-  const [isClientPortalOpen, setIsClientPortalOpen] = useState(false);
-  const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-[#F7FAFC] text-[#0B1726] flex flex-col font-sans selection:bg-[#2EA8FF]/20 selection:text-[#071A2F]">
@@ -31,7 +27,6 @@ function AppLayout() {
       {/* Navigation Header */}
       <Navbar
         onOpenConsultation={() => setIsConsultationModalOpen(true)}
-        onOpenClientPortal={() => setIsClientPortalOpen(true)}
       />
 
       {/* Main Multi-Page Routed Content */}
@@ -42,7 +37,6 @@ function AppLayout() {
             element={
               <HomePage
                 onOpenConsultation={() => setIsConsultationModalOpen(true)}
-                onOpenClientPortal={() => setIsClientPortalOpen(true)}
               />
             }
           />
@@ -91,15 +85,6 @@ function AppLayout() {
             element={
               <ContactPage
                 onOpenConsultation={() => setIsConsultationModalOpen(true)}
-                onOpenClientPortal={() => setIsClientPortalOpen(true)}
-              />
-            }
-          />
-          <Route
-            path="/portal"
-            element={
-              <ClientPortalPage
-                onOpenConsultation={() => setIsConsultationModalOpen(true)}
               />
             }
           />
@@ -115,16 +100,6 @@ function AppLayout() {
         isOpen={isConsultationModalOpen}
         onClose={() => setIsConsultationModalOpen(false)}
         onSuccessSubmit={() => {}}
-      />
-
-      {/* Global Client Hub Modal */}
-      <ClientPortalModal
-        isOpen={isClientPortalOpen}
-        onClose={() => setIsClientPortalOpen(false)}
-        onBookConsultation={() => {
-          setIsClientPortalOpen(false);
-          setIsConsultationModalOpen(true);
-        }}
       />
 
       {/* Floating WhatsApp Action Button */}

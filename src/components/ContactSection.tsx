@@ -18,13 +18,11 @@ import { createConsultation } from '../services/dataService';
 interface ContactSectionProps {
   selectedServicePreset?: ServiceId;
   objectivePreset?: string;
-  onOpenClientPortal?: () => void;
 }
 
 export const ContactSection: React.FC<ContactSectionProps> = ({
   selectedServicePreset,
   objectivePreset,
-  onOpenClientPortal,
 }) => {
   const { currentUser } = useAuth();
   const [formData, setFormData] = useState({

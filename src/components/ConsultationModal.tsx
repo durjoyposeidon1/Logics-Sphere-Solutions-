@@ -120,7 +120,6 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
             <p className="text-slate-600 text-sm max-w-sm mx-auto leading-relaxed">
               Your inquiry has been securely stored in our cloud database. We will reach out via{' '}
               <span className="font-semibold text-[#071A2F]">{formData.preferredChannel}</span> to confirm your session.
-              {currentUser && ' You can monitor the review status anytime in your Client Hub.'}
             </p>
 
             <div className="pt-4 flex flex-col gap-2.5">
