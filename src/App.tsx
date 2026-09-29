@@ -1,129 +1,123 @@
 import React, { useState } from 'react';
+import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
-import { TrustSection } from './components/TrustSection';
-import { ServicesSection } from './components/ServicesSection';
-import { WhyUsSection } from './components/WhyUsSection';
-import { ProcessSection } from './components/ProcessSection';
-import { IndustriesSection } from './components/IndustriesSection';
-import { WhatWeAchieveSection } from './components/WhatWeAchieveSection';
-import { PerformanceSection } from './components/PerformanceSection';
-import { AboutSection } from './components/AboutSection';
-import { FreeConsultationSection } from './components/FreeConsultationSection';
-import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { ScrollToTop } from './components/ScrollToTop';
 import { ConsultationModal } from './components/ConsultationModal';
 import { ClientPortalModal } from './components/ClientPortalModal';
-import { ServiceId } from './types';
 import { MessageCircle } from 'lucide-react';
 
-function AppContent() {
+// Multi-Page Views
+import { HomePage } from './pages/HomePage';
+import { ServicesPage } from './pages/ServicesPage';
+import { AboutPage } from './pages/AboutPage';
+import { CaseStudiesPage } from './pages/CaseStudiesPage';
+import { IndustriesPage } from './pages/IndustriesPage';
+import { ProcessPage } from './pages/ProcessPage';
+import { ContactPage } from './pages/ContactPage';
+import { ClientPortalPage } from './pages/ClientPortalPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+
+function AppLayout() {
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
   const [isClientPortalOpen, setIsClientPortalOpen] = useState(false);
-  const [selectedServicePreset, setSelectedServicePreset] = useState<ServiceId>('lead-generation');
-  const [objectivePreset, setObjectivePreset] = useState<string>('');
-
-  const scrollToContact = () => {
-    const contactElem = document.getElementById('contact');
-    if (contactElem) {
-      contactElem.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const scrollToServices = () => {
-    const servicesElem = document.getElementById('services');
-    if (servicesElem) {
-      servicesElem.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleSelectService = (serviceId: ServiceId) => {
-    setSelectedServicePreset(serviceId);
-    scrollToContact();
-  };
-
-  const handleSelectObjective = (objectiveTitle: string, defaultService: ServiceId) => {
-    setObjectivePreset(objectiveTitle);
-    setSelectedServicePreset(defaultService);
-    scrollToContact();
-  };
-
-  const handleConsultIndustry = (industryName: string) => {
-    setObjectivePreset(`Digital growth strategy for ${industryName}`);
-    scrollToContact();
-  };
+  const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-[#F7FAFC] text-[#0B1726] flex flex-col font-sans selection:bg-[#2EA8FF]/20 selection:text-[#071A2F]">
-      
-      {/* Navigation Header with Firebase Auth & Client Hub */}
+      <ScrollToTop />
+
+      {/* Navigation Header */}
       <Navbar
         onOpenConsultation={() => setIsConsultationModalOpen(true)}
         onOpenClientPortal={() => setIsClientPortalOpen(true)}
       />
 
+      {/* Main Multi-Page Routed Content */}
       <main className="flex-grow">
-        {/* 1. Hero Section — Strong First Impression */}
-        <HeroSection
-          onOpenConsultation={() => setIsConsultationModalOpen(true)}
-          onExploreServices={scrollToServices}
-        />
-
-        {/* 2. Trusted Growth Partner Section */}
-        <TrustSection />
-
-        {/* 3. Our Core Services */}
-        <ServicesSection onSelectService={handleSelectService} />
-
-        {/* 4. Why LogicSphere Solutions */}
-        <WhyUsSection />
-
-        {/* 5. Our Process — Interactive Timeline */}
-        <ProcessSection />
-
-        {/* 6. Industries We Serve */}
-        <IndustriesSection onConsultIndustry={handleConsultIndustry} />
-
-        {/* 7. Featured Solutions / What We Can Help You Achieve */}
-        <WhatWeAchieveSection onSelectObjective={handleSelectObjective} />
-
-        {/* 8. Results / Performance Section — Focused on Meaningful Growth */}
-        <PerformanceSection />
-
-        {/* 9. About LogicSphere Solutions */}
-        <AboutSection onLearnMoreClick={() => setIsConsultationModalOpen(true)} />
-
-        {/* 10. Free Consultation Section */}
-        <FreeConsultationSection
-          onBookConsultation={() => setIsConsultationModalOpen(true)}
-          onMessageUs={() => {
-            window.open(
-              'https://wa.me/8801618921651?text=Hi%20LogicSphere%20Solutions,%20I%20would%20like%20to%20discuss%20a%20digital%20growth%20strategy.',
-              '_blank'
-            );
-          }}
-        />
-
-        {/* 11. Contact Section with Real-Time Cloud Persistence */}
-        <ContactSection
-          selectedServicePreset={selectedServicePreset}
-          objectivePreset={objectivePreset}
-          onOpenClientPortal={() => setIsClientPortalOpen(true)}
-        />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <HomePage
+                onOpenConsultation={() => setIsConsultationModalOpen(true)}
+                onOpenClientPortal={() => setIsClientPortalOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/services"
+            element={
+              <ServicesPage
+                onOpenConsultation={() => setIsConsultationModalOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/about"
+            element={
+              <AboutPage
+                onOpenConsultation={() => setIsConsultationModalOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/case-studies"
+            element={
+              <CaseStudiesPage
+                onOpenConsultation={() => setIsConsultationModalOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/industries"
+            element={
+              <IndustriesPage
+                onOpenConsultation={() => setIsConsultationModalOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/process"
+            element={
+              <ProcessPage
+                onOpenConsultation={() => setIsConsultationModalOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/contact"
+            element={
+              <ContactPage
+                onOpenConsultation={() => setIsConsultationModalOpen(true)}
+                onOpenClientPortal={() => setIsClientPortalOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/portal"
+            element={
+              <ClientPortalPage
+                onOpenConsultation={() => setIsConsultationModalOpen(true)}
+              />
+            }
+          />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
       </main>
 
-      {/* 12. Professional Footer */}
-      <Footer onSelectService={handleSelectService} />
+      {/* Professional Footer */}
+      <Footer />
 
-      {/* Interactive Consultation Modal with Firestore Database Storage */}
+      {/* Global Interactive Consultation Modal with Firestore Database Storage */}
       <ConsultationModal
         isOpen={isConsultationModalOpen}
         onClose={() => setIsConsultationModalOpen(false)}
         onSuccessSubmit={() => {}}
       />
 
-      {/* LogicSphere Client Portal / Hub (Google Sign-In & Inquiries Tracking) */}
+      {/* Global Client Hub Modal */}
       <ClientPortalModal
         isOpen={isClientPortalOpen}
         onClose={() => setIsClientPortalOpen(false)}
@@ -145,7 +139,6 @@ function AppContent() {
         <MessageCircle className="w-5 h-5 fill-white text-[#25D366]" />
         <span className="hidden sm:inline text-sm font-semibold">WhatsApp Us</span>
       </a>
-
     </div>
   );
 }
@@ -153,7 +146,9 @@ function AppContent() {
 export default function App() {
   return (
     <AuthProvider>
-      <AppContent />
+      <BrowserRouter>
+        <AppLayout />
+      </BrowserRouter>
     </AuthProvider>
   );
 }

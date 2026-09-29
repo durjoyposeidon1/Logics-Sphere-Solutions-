@@ -1,10 +1,11 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { LogicSphereLogo } from './LogicSphereLogo';
-import { Phone, Mail, ArrowUp, MessageCircle, ExternalLink } from 'lucide-react';
+import { Phone, Mail, ArrowUp, MessageCircle, ExternalLink, ShieldCheck } from 'lucide-react';
 import { ServiceId } from '../types';
 
 interface FooterProps {
-  onSelectService: (serviceId: ServiceId) => void;
+  onSelectService?: (serviceId: ServiceId) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
@@ -13,18 +14,20 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
   };
 
   const servicesList: { label: string; id: ServiceId }[] = [
-    { label: 'Google Ads', id: 'google-ads' },
-    { label: 'Meta Ads', id: 'meta-ads' },
-    { label: 'Lead Generation', id: 'lead-generation' },
-    { label: 'Social Media Marketing', id: 'social-media' },
-    { label: 'Web Development', id: 'web-development' },
+    { label: 'High-Converting Lead Generation', id: 'lead-generation' },
+    { label: 'Google Search Ads & PMax', id: 'google-ads' },
+    { label: 'Meta & Instagram Ads', id: 'meta-ads' },
+    { label: 'Conversion Web Engineering', id: 'web-development' },
+    { label: 'Social Media & Brand Growth', id: 'social-media' },
   ];
 
   const companyLinks = [
-    { label: 'About Us', href: '#about' },
-    { label: 'Our Process', href: '#process' },
-    { label: 'Industries', href: '#industries' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'About & Leadership', to: '/about' },
+    { label: 'Case Studies & Results', to: '/case-studies' },
+    { label: 'Industries We Serve', to: '/industries' },
+    { label: 'Our 5-Stage Process', to: '/process' },
+    { label: 'Contact & Consultation', to: '/contact' },
+    { label: 'Client Hub Portal', to: '/portal' },
   ];
 
   return (
@@ -36,9 +39,9 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
           
           {/* Brand Info (2 Columns on large screens) */}
           <div className="lg:col-span-2 space-y-4">
-            <a href="#" className="inline-block">
+            <Link to="/" className="inline-block" aria-label="LogicSphere Home">
               <LogicSphereLogo variant="light" size="md" />
-            </a>
+            </Link>
 
             <p
               className="text-sm font-semibold text-[#2EA8FF] tracking-wide"
@@ -48,12 +51,17 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
             </p>
 
             <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
-              Data-driven digital marketing and technology solutions engineered to help businesses attract the right audience, generate qualified leads, and scale with confidence.
+              Data-driven digital marketing and technology solutions engineered to help businesses attract high-intent buyers, generate qualified leads, and scale with confidence.
             </p>
 
             <div className="pt-2 flex items-center gap-3 text-xs text-slate-400">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span>Accepting New Client Engagements</span>
+              <span>Accepting New Client Engagements Globally</span>
+            </div>
+
+            <div className="text-xs text-slate-400 pt-1">
+              <span>Executive Leadership: </span>
+              <strong className="text-white">Shantono Mitra, Founder & CEO</strong>
             </div>
           </div>
 
@@ -63,20 +71,17 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
               className="text-sm font-bold uppercase tracking-wider text-slate-200 mb-4"
               style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
             >
-              Services
+              Services & Funnels
             </h4>
             <ul className="space-y-2.5">
               {servicesList.map((service) => (
                 <li key={service.id}>
-                  <button
-                    onClick={() => {
-                      onSelectService(service.id);
-                      document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                    className="text-sm text-slate-400 hover:text-[#2EA8FF] transition-colors text-left"
+                  <Link
+                    to={`/services?service=${service.id}`}
+                    className="text-sm text-slate-400 hover:text-[#2EA8FF] transition-colors text-left block"
                   >
                     {service.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -88,84 +93,85 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
               className="text-sm font-bold uppercase tracking-wider text-slate-200 mb-4"
               style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
             >
-              Company
+              Company & Agency
             </h4>
             <ul className="space-y-2.5">
               {companyLinks.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-slate-400 hover:text-[#2EA8FF] transition-colors"
+                  <Link
+                    to={link.to}
+                    className="text-sm text-slate-400 hover:text-[#2EA8FF] transition-colors block"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Connect Column */}
+          {/* Direct Communication Column */}
           <div>
             <h4
               className="text-sm font-bold uppercase tracking-wider text-slate-200 mb-4"
               style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
             >
-              Connect
+              Direct Connect
             </h4>
-            <ul className="space-y-3">
-              <li>
-                <a
-                  href="https://facebook.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-slate-400 hover:text-[#2EA8FF] transition-colors group"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500 group-hover:scale-125 transition-transform" />
-                  <span>Facebook</span>
-                  <ExternalLink className="w-3 h-3 text-slate-500" />
-                </a>
-              </li>
+            <div className="space-y-3">
+              <a
+                href="mailto:Shantonu.mitra9@gmail.com"
+                className="flex items-center gap-2.5 text-sm text-slate-300 hover:text-[#2EA8FF] transition-colors"
+              >
+                <Mail className="w-4 h-4 text-[#2EA8FF] shrink-0" />
+                <span className="truncate">Shantonu.mitra9@gmail.com</span>
+              </a>
 
-              <li>
-                <a
-                  href="https://wa.me/8801618921651"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-slate-400 hover:text-emerald-400 transition-colors group"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#25D366] group-hover:scale-125 transition-transform" />
-                  <span>WhatsApp</span>
-                  <ExternalLink className="w-3 h-3 text-slate-500" />
-                </a>
-              </li>
+              <a
+                href="https://wa.me/8801618921651"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 text-sm text-slate-300 hover:text-emerald-400 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4 text-[#25D366] shrink-0" />
+                <span>+880 1618-921651</span>
+              </a>
 
-              <li>
-                <a
-                  href="mailto:shantonomitra@gmail.com"
-                  className="flex items-center gap-2 text-sm text-slate-400 hover:text-[#2EA8FF] transition-colors group"
+              <div className="pt-3">
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center justify-center w-full px-4 py-2.5 rounded-xl bg-[#0D2A4A] hover:bg-[#153e6b] text-white text-xs font-bold border border-slate-700/60 transition-colors text-center"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 group-hover:scale-125 transition-transform" />
-                  <span>Email</span>
-                  <ExternalLink className="w-3 h-3 text-slate-500" />
-                </a>
-              </li>
-            </ul>
+                  Schedule Strategy Call
+                </Link>
+              </div>
+            </div>
           </div>
 
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        {/* Bottom Bar: Copyright & Back to Top */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            © 2026 LogicSphere Solutions. All Rights Reserved.
+            © {new Date().getFullYear()} <strong>LogicSphere Solutions</strong>. All rights reserved.
           </div>
 
           <div className="flex items-center gap-6">
-            <span>Strategy • Creativity • Technology</span>
+            <Link to="/about" className="hover:text-slate-200 transition-colors">
+              Leadership
+            </Link>
+            <Link to="/services" className="hover:text-slate-200 transition-colors">
+              Services
+            </Link>
+            <Link to="/case-studies" className="hover:text-slate-200 transition-colors">
+              Results
+            </Link>
+            <Link to="/contact" className="hover:text-slate-200 transition-colors">
+              Contact
+            </Link>
             <button
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors"
-              title="Back to Top"
+              className="inline-flex items-center gap-1.5 text-slate-400 hover:text-[#2EA8FF] transition-colors cursor-pointer ml-2"
+              title="Scroll to Top"
             >
               <span>Back to Top</span>
               <ArrowUp className="w-3.5 h-3.5" />
