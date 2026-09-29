@@ -1,25 +1,24 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { LogicSphereLogo } from './LogicSphereLogo';
 import {
-  ArrowRight,
-  CheckCircle2,
-  Lightbulb,
   Compass,
+  Lightbulb,
   Zap,
   BarChart2,
   TrendingUp,
+  ShieldCheck,
+  CheckCircle2,
+  Maximize2,
   Mail,
   Phone,
-  Linkedin,
-  ShieldCheck,
-  Maximize2,
   X,
   Download,
   Building2,
   Award,
   Upload,
   RotateCcw,
-  Camera
+  Camera,
+  Check
 } from 'lucide-react';
 
 interface AboutSectionProps {
@@ -30,7 +29,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
   const [showDetailedStory, setShowDetailedStory] = useState(false);
   const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
   const [currentPhoto, setCurrentPhoto] = useState<string>('/images/shantono_mitra_ceo.jpg');
-  const [hasCustomPhoto, setHasCustomPhoto] = useState(false);
+  const [hasCustomPhoto, setHasCustomPhoto] = useState<boolean>(false);
+  const [saveNotice, setSaveNotice] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -40,25 +40,39 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
         setCurrentPhoto(saved);
         setHasCustomPhoto(true);
       }
-    } catch (e) {
-      // localStorage might fail in restricted environments
+    } catch {
+      // Ignore if localStorage unavailable
     }
   }, []);
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePhotoSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     const reader = new FileReader();
-    reader.onload = (event) => {
+    reader.onload = async (event) => {
       const dataUrl = event.target?.result as string;
       if (dataUrl) {
         setCurrentPhoto(dataUrl);
         setHasCustomPhoto(true);
+        setSaveNotice('Exact original photo applied!');
+        setTimeout(() => setSaveNotice(null), 4000);
+
         try {
           localStorage.setItem('founder_ceo_custom_photo', dataUrl);
         } catch (err) {
-          console.warn('Could not persist to localStorage', err);
+          console.warn('LocalStorage save failed:', err);
+        }
+
+        // Also sync to server public directory via endpoint
+        try {
+          await fetch('/api/save-ceo-photo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ imageBase64: dataUrl }),
+          });
+        } catch (err) {
+          console.warn('Server save-ceo-photo failed:', err);
         }
       }
     };
@@ -71,9 +85,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
     setHasCustomPhoto(false);
     try {
       localStorage.removeItem('founder_ceo_custom_photo');
-    } catch (err) {
-      console.warn('Could not remove from localStorage', err);
+    } catch {
+      // ignore
     }
+    setSaveNotice('Reset to default portrait.');
+    setTimeout(() => setSaveNotice(null), 3000);
   };
 
   const approachPillars = [
@@ -86,6 +102,15 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
 
   return (
     <section id="about" className="py-24 bg-[#F7FAFC] border-b border-slate-200/80 relative">
+      {/* Hidden file input for uploading the exact photo file */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={handlePhotoSelect}
+      />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -115,21 +140,15 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
               <div className="absolute top-0 right-0 w-64 h-64 bg-[#2EA8FF]/15 rounded-full blur-3xl pointer-events-none" />
 
               {/* Portrait Container */}
-              <div className="relative aspect-[4/5] sm:aspect-[3/4] w-full overflow-hidden bg-slate-900 cursor-pointer" onClick={() => setIsPhotoModalOpen(true)}>
+              <div
+                className="relative aspect-[4/5] sm:aspect-[3/4] w-full overflow-hidden bg-slate-900 cursor-pointer"
+                onClick={() => setIsPhotoModalOpen(true)}
+              >
                 <img
                   src={currentPhoto}
                   alt="Shantono Mitra - Founder & CEO of LogicSphere Solutions"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                />
-
-                {/* Hidden input for local file selection */}
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={handleFileUpload}
+                  className="w-full h-full object-cover object-[center_18%] transition-transform duration-500 group-hover:scale-105"
                 />
 
                 {/* Subtle gradient overlay at bottom of image for readability */}
@@ -141,44 +160,59 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
                     <ShieldCheck className="w-3.5 h-3.5 text-[#2EA8FF]" />
                     <span>Executive Leadership</span>
                   </div>
+
                   <div className="flex items-center gap-1.5">
-                    {hasCustomPhoto && (
-                      <button
-                        type="button"
-                        onClick={handleResetPhoto}
-                        className="p-2 rounded-full bg-red-500/80 hover:bg-red-500 text-white backdrop-blur-md border border-white/10 transition-all"
-                        title="Reset to default official portrait"
-                        aria-label="Reset photo"
-                      >
-                        <RotateCcw className="w-3.5 h-3.5" />
-                      </button>
-                    )}
+                    {/* Exact Photo Upload Button */}
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         fileInputRef.current?.click();
                       }}
-                      className="p-2 rounded-full bg-[#071A2F]/80 hover:bg-[#071A2F] text-white/90 hover:text-white backdrop-blur-md border border-white/10 transition-all"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#071A2F]/85 hover:bg-[#0070F3] text-white/90 hover:text-white backdrop-blur-md border border-white/15 text-xs font-medium transition-all shadow-md cursor-pointer"
                       title="Upload exact original photo from your device"
                       aria-label="Upload photo"
                     >
                       <Camera className="w-3.5 h-3.5 text-[#2EA8FF]" />
+                      <span className="hidden sm:inline text-[11px]">Upload Photo</span>
                     </button>
+
+                    {hasCustomPhoto && (
+                      <button
+                        type="button"
+                        onClick={handleResetPhoto}
+                        className="p-1.5 rounded-full bg-red-500/80 hover:bg-red-500 text-white backdrop-blur-md border border-white/10 transition-all cursor-pointer"
+                        title="Reset to default portrait"
+                        aria-label="Reset photo"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         setIsPhotoModalOpen(true);
                       }}
-                      className="p-2 rounded-full bg-[#071A2F]/80 backdrop-blur-md border border-white/10 text-white/80 hover:text-white hover:bg-[#071A2F] transition-all"
-                      title="View Full Portrait"
+                      className="p-2 rounded-full bg-[#071A2F]/80 backdrop-blur-md border border-white/10 text-white/80 hover:text-white hover:bg-[#071A2F] transition-all cursor-pointer shadow-sm"
+                      title="View Full High-Resolution Portrait"
                       aria-label="View Full Portrait"
                     >
                       <Maximize2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
+
+                {/* Overlaid Notification Badge */}
+                {saveNotice && (
+                  <div className="absolute top-16 left-4 right-4 z-20 flex justify-center animate-in fade-in duration-200">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500 text-white text-xs font-semibold shadow-lg">
+                      <Check className="w-3.5 h-3.5" />
+                      <span>{saveNotice}</span>
+                    </div>
+                  </div>
+                )}
 
                 {/* Overlaid Title Badge at base of photo */}
                 <div className="absolute bottom-4 left-4 right-4 z-10">
@@ -248,11 +282,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
                   </a>
                   <button
                     type="button"
-                    onClick={() => setIsPhotoModalOpen(true)}
+                    onClick={() => fileInputRef.current?.click()}
                     className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-300 hover:text-white border border-white/10 transition-colors ml-auto cursor-pointer"
+                    title="Upload exact original photo directly"
                   >
-                    <Maximize2 className="w-3.5 h-3.5 text-[#2EA8FF]" />
-                    <span>Press Portrait</span>
+                    <Upload className="w-3.5 h-3.5 text-[#2EA8FF]" />
+                    <span>Upload Photo</span>
                   </button>
                 </div>
               </div>
@@ -300,9 +335,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
                         <span className="text-xs font-bold text-[#071A2F] block">
                           {pillar.label}
                         </span>
-                        <span className="text-[10px] text-slate-500 leading-tight block mt-0.5">
+                        <p className="text-[11px] text-slate-500 mt-1 leading-snug">
                           {pillar.desc}
-                        </span>
+                        </p>
                       </div>
                     </div>
                   );
@@ -310,57 +345,40 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
               </div>
             </div>
 
-            {/* Key Agency Standards / Value Prop Checklist */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 text-xs text-slate-700">
-                <CheckCircle2 className="w-4 h-4 text-[#0070F3] shrink-0 mt-0.5" />
-                <span><strong>No Black-Box Retainers:</strong> 100% transparent ad account ownership and live dashboards.</span>
+            {/* Toggle for In-Depth Background Story */}
+            <div className="bg-blue-50/50 rounded-2xl p-6 border border-blue-100">
+              <div className="flex items-start justify-between">
+                <div>
+                  <h4 className="text-base font-bold text-[#071A2F]">
+                    Our Origin & Core Methodology
+                  </h4>
+                  <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                    Discover how Shantono Mitra structured LogicSphere Solutions into an agile growth partner.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowDetailedStory(!showDetailedStory)}
+                  className="px-3.5 py-1.5 rounded-xl bg-white border border-blue-200 text-xs font-semibold text-[#0070F3] hover:bg-blue-50 transition-colors cursor-pointer shrink-0 ml-4"
+                >
+                  {showDetailedStory ? 'Hide Narrative' : 'Read Full Story'}
+                </button>
               </div>
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 text-xs text-slate-700">
-                <CheckCircle2 className="w-4 h-4 text-[#0070F3] shrink-0 mt-0.5" />
-                <span><strong>Full-Stack Mastery:</strong> Seamless blend of paid acquisition, funnels, and tracking tags.</span>
-              </div>
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 text-xs text-slate-700">
-                <CheckCircle2 className="w-4 h-4 text-[#0070F3] shrink-0 mt-0.5" />
-                <span><strong>Conversion Engineered:</strong> Fast-loading landing pages optimized for maximum lead capture.</span>
-              </div>
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200/80 text-xs text-slate-700">
-                <CheckCircle2 className="w-4 h-4 text-[#0070F3] shrink-0 mt-0.5" />
-                <span><strong>Founder Oversight:</strong> Direct strategic involvement in client roadmaps and campaigns.</span>
-              </div>
+
+              {showDetailedStory && (
+                <div className="mt-5 pt-5 border-t border-blue-100 text-sm text-slate-700 leading-relaxed space-y-3 animate-in fade-in duration-300">
+                  <p>
+                    Having audited dozens of client ad accounts, our leadership team recognized an alarming pattern: businesses were consistently losing 40% to 60% of their ad spend due to leaky funnels, poorly configured conversion pixels, and untracked offline conversions.
+                  </p>
+                  <p>
+                    LogicSphere Solutions was founded on a strict <strong>Revenue-First</strong> protocol. Every engagement begins with end-to-end data telemetry, followed by custom-designed landing experiences that speak directly to the target buyer's highest-priority friction points.
+                  </p>
+                  <p>
+                    Today, we collaborate directly with founders and marketing directors across healthcare, real estate, professional services, and high-growth B2B brands to build sustainable, scalable growth infrastructure.
+                  </p>
+                </div>
+              )}
             </div>
-
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={onLearnMoreClick}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-white bg-[#071A2F] hover:bg-[#0D2A4A] transition-all shadow-md active:scale-98 cursor-pointer"
-              >
-                <span>Book a Founder Consultation</span>
-                <ArrowRight className="w-4 h-4 text-[#2EA8FF]" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setShowDetailedStory(!showDetailedStory)}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer text-sm"
-              >
-                <span>{showDetailedStory ? 'Hide Detailed Background' : 'Read Agency Story'}</span>
-              </button>
-            </div>
-
-            {/* Expandable Story Detail */}
-            {showDetailedStory && (
-              <div className="mt-6 p-6 rounded-2xl bg-white border border-slate-200 shadow-sm text-sm text-slate-600 space-y-3 animate-in fade-in duration-200">
-                <p>
-                  <strong>Why we exist:</strong> Many business owners spend money on fragmented ad campaigns that generate clicks without paying clients, or build expensive websites that don't convert traffic. LogicSphere bridges the gap between marketing science and technical execution.
-                </p>
-                <p>
-                  <strong>Our standard:</strong> Whether setting up hyper-targeted Google search ads for emergency medical or real estate inquiries, running Meta retargeting campaigns, or engineering responsive landing pages, we treat your ad budget with the discipline of an investment portfolio.
-                </p>
-              </div>
-            )}
 
           </div>
 
@@ -368,14 +386,14 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
 
       </div>
 
-      {/* High-Resolution Portrait Modal with Professional Text Area */}
+      {/* High-Resolution Press Headshot Lightbox Modal */}
       {isPhotoModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
           onClick={() => setIsPhotoModalOpen(false)}
         >
           <div
-            className="bg-[#071A2F] text-white border border-[#0D2A4A] rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl relative"
+            className="bg-[#071A2F] border border-slate-800 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -439,19 +457,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
                   title="Upload exact original photo directly from your device"
                 >
                   <Upload className="w-3.5 h-3.5 text-[#2EA8FF]" />
-                  <span>Upload from Device</span>
+                  <span>Upload Exact Photo</span>
                 </button>
-                {hasCustomPhoto && (
-                  <button
-                    type="button"
-                    onClick={handleResetPhoto}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-900/40 hover:bg-red-900/60 text-xs font-medium text-red-300 hover:text-white transition-all cursor-pointer"
-                    title="Reset to default official portrait"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    <span>Reset</span>
-                  </button>
-                )}
                 <a
                   href={currentPhoto}
                   download="Shantono_Mitra_CEO_LogicSphere_Solutions.jpg"
@@ -479,4 +486,3 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
     </section>
   );
 };
-
