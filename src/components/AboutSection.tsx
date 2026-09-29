@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import { LogicSphereLogo } from './LogicSphereLogo';
 import {
   Compass,
@@ -8,17 +8,13 @@ import {
   TrendingUp,
   ShieldCheck,
   CheckCircle2,
-  Maximize2,
   Mail,
   Phone,
-  X,
-  Download,
   Building2,
   Award,
-  Upload,
-  RotateCcw,
-  Camera,
-  Check
+  Sparkles,
+  ArrowRight,
+  Target
 } from 'lucide-react';
 
 interface AboutSectionProps {
@@ -27,70 +23,15 @@ interface AboutSectionProps {
 
 export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) => {
   const [showDetailedStory, setShowDetailedStory] = useState(false);
-  const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
-  const [currentPhoto, setCurrentPhoto] = useState<string>('/images/shantono_mitra_ceo.jpg');
-  const [hasCustomPhoto, setHasCustomPhoto] = useState<boolean>(false);
-  const [saveNotice, setSaveNotice] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('founder_ceo_custom_photo');
-      if (saved) {
-        setCurrentPhoto(saved);
-        setHasCustomPhoto(true);
-      }
-    } catch {
-      // Ignore if localStorage unavailable
-    }
-  }, []);
-
-  const handlePhotoSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = async (event) => {
-      const dataUrl = event.target?.result as string;
-      if (dataUrl) {
-        setCurrentPhoto(dataUrl);
-        setHasCustomPhoto(true);
-        setSaveNotice('Exact original photo applied!');
-        setTimeout(() => setSaveNotice(null), 4000);
-
-        try {
-          localStorage.setItem('founder_ceo_custom_photo', dataUrl);
-        } catch (err) {
-          console.warn('LocalStorage save failed:', err);
-        }
-
-        // Also sync to server public directory via endpoint
-        try {
-          await fetch('/api/save-ceo-photo', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ imageBase64: dataUrl }),
-          });
-        } catch (err) {
-          console.warn('Server save-ceo-photo failed:', err);
-        }
-      }
-    };
-    reader.readAsDataURL(file);
-  };
-
-  const handleResetPhoto = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setCurrentPhoto('/images/shantono_mitra_ceo.jpg');
-    setHasCustomPhoto(false);
+  // Clear any previously saved photo in localStorage to ensure full deletion
+  React.useEffect(() => {
     try {
       localStorage.removeItem('founder_ceo_custom_photo');
     } catch {
       // ignore
     }
-    setSaveNotice('Reset to default portrait.');
-    setTimeout(() => setSaveNotice(null), 3000);
-  };
+  }, []);
 
   const approachPillars = [
     { label: 'Think', icon: Lightbulb, desc: 'Analyze market dynamics and root customer motivations' },
@@ -102,15 +43,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
 
   return (
     <section id="about" className="py-24 bg-[#F7FAFC] border-b border-slate-200/80 relative">
-      {/* Hidden file input for uploading the exact photo file */}
-      <input
-        ref={fileInputRef}
-        type="file"
-        accept="image/*"
-        className="hidden"
-        onChange={handlePhotoSelect}
-      />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -130,166 +62,119 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
           </p>
         </div>
 
-        {/* 2-Column Grid: Left = Founder & CEO Executive Card, Right = Agency Narrative & Strategy */}
+        {/* 2-Column Grid: Left = Founder & CEO Executive Leadership Card, Right = Agency Narrative & Strategy */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-16">
           
-          {/* Left Column: Founder & CEO Corporate Portrait Card */}
+          {/* Left Column: Founder & CEO Corporate Executive Card (No Photo) */}
           <div className="lg:col-span-5">
-            <div className="rounded-3xl bg-[#071A2F] text-white border border-[#0D2A4A] shadow-2xl overflow-hidden relative group">
+            <div className="rounded-3xl bg-[#071A2F] text-white border border-[#0D2A4A] shadow-2xl overflow-hidden relative">
               {/* Top ambient glow */}
               <div className="absolute top-0 right-0 w-64 h-64 bg-[#2EA8FF]/15 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#0070F3]/10 rounded-full blur-2xl pointer-events-none" />
 
-              {/* Portrait Container */}
-              <div
-                className="relative aspect-[4/5] sm:aspect-[3/4] w-full overflow-hidden bg-slate-900 cursor-pointer"
-                onClick={() => setIsPhotoModalOpen(true)}
-              >
-                <img
-                  src={currentPhoto}
-                  alt="Shantono Mitra - Founder & CEO of LogicSphere Solutions"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-[center_18%] transition-transform duration-500 group-hover:scale-105"
-                />
-
-                {/* Subtle gradient overlay at bottom of image for readability */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#071A2F] via-[#071A2F]/20 to-transparent pointer-events-none" />
-
-                {/* Top badges */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#071A2F]/80 backdrop-blur-md border border-white/10 text-[11px] font-semibold text-white shadow-sm">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#2EA8FF]" />
+              {/* Executive Header Banner */}
+              <div className="p-7 sm:p-8 border-b border-slate-800/80 relative z-10">
+                <div className="flex items-center justify-between gap-4 mb-6">
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#2EA8FF]/10 border border-[#2EA8FF]/20 text-xs font-semibold text-[#2EA8FF]">
+                    <ShieldCheck className="w-4 h-4 text-[#2EA8FF]" />
                     <span>Executive Leadership</span>
                   </div>
-
-                  <div className="flex items-center gap-1.5">
-                    {/* Exact Photo Upload Button */}
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        fileInputRef.current?.click();
-                      }}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#071A2F]/85 hover:bg-[#0070F3] text-white/90 hover:text-white backdrop-blur-md border border-white/15 text-xs font-medium transition-all shadow-md cursor-pointer"
-                      title="Upload exact original photo from your device"
-                      aria-label="Upload photo"
-                    >
-                      <Camera className="w-3.5 h-3.5 text-[#2EA8FF]" />
-                      <span className="hidden sm:inline text-[11px]">Upload Photo</span>
-                    </button>
-
-                    {hasCustomPhoto && (
-                      <button
-                        type="button"
-                        onClick={handleResetPhoto}
-                        className="p-1.5 rounded-full bg-red-500/80 hover:bg-red-500 text-white backdrop-blur-md border border-white/10 transition-all cursor-pointer"
-                        title="Reset to default portrait"
-                        aria-label="Reset photo"
-                      >
-                        <RotateCcw className="w-3.5 h-3.5" />
-                      </button>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setIsPhotoModalOpen(true);
-                      }}
-                      className="p-2 rounded-full bg-[#071A2F]/80 backdrop-blur-md border border-white/10 text-white/80 hover:text-white hover:bg-[#071A2F] transition-all cursor-pointer shadow-sm"
-                      title="View Full High-Resolution Portrait"
-                      aria-label="View Full Portrait"
-                    >
-                      <Maximize2 className="w-3.5 h-3.5" />
-                    </button>
+                  <div className="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shadow-inner">
+                    <LogicSphereLogo variant="light" size="sm" showText={false} />
                   </div>
                 </div>
 
-                {/* Overlaid Notification Badge */}
-                {saveNotice && (
-                  <div className="absolute top-16 left-4 right-4 z-20 flex justify-center animate-in fade-in duration-200">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500 text-white text-xs font-semibold shadow-lg">
-                      <Check className="w-3.5 h-3.5" />
-                      <span>{saveNotice}</span>
-                    </div>
+                {/* Identity Block */}
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <h3
+                      className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight"
+                      style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
+                    >
+                      Shantono Mitra
+                    </h3>
+                    <CheckCircle2 className="w-5 h-5 text-[#2EA8FF] shrink-0" />
                   </div>
-                )}
-
-                {/* Overlaid Title Badge at base of photo */}
-                <div className="absolute bottom-4 left-4 right-4 z-10">
-                  <div className="bg-[#071A2F]/90 backdrop-blur-md rounded-2xl p-4 border border-[#0D2A4A] shadow-xl">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h3 className="text-xl font-bold text-white tracking-tight flex items-center gap-1.5">
-                          <span>Shantono Mitra</span>
-                          <CheckCircle2 className="w-4 h-4 text-[#2EA8FF]" />
-                        </h3>
-                        <div className="text-xs font-semibold text-[#2EA8FF] tracking-wide mt-0.5">
-                          Founder & CEO
-                        </div>
-                        <div className="text-[11px] text-slate-400 font-mono mt-0.5">
-                          LogicSphere Solutions
-                        </div>
-                      </div>
-                      <div className="shrink-0 pl-2">
-                        <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
-                          <LogicSphereLogo variant="light" size="sm" showText={false} />
-                        </div>
-                      </div>
-                    </div>
+                  
+                  <div className="text-sm font-semibold text-[#2EA8FF] tracking-wide mb-1">
+                    Founder & Chief Executive Officer
+                  </div>
+                  <div className="text-xs text-slate-400 font-medium">
+                    LogicSphere Solutions &bull; Est. Dhaka, Bangladesh
                   </div>
                 </div>
               </div>
 
-              {/* Lower Card Details: Founder Message & Direct Contact */}
-              <div className="p-6 sm:p-7 relative z-10 border-t border-slate-800">
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-2">
-                  <Award className="w-3.5 h-3.5 text-[#2EA8FF]" />
-                  <span>Founder's Commitment</span>
-                </div>
-                <blockquote className="text-sm text-slate-300 leading-relaxed italic mb-5 pl-3 border-l-2 border-[#2EA8FF]">
-                  &ldquo;We don't sell generic traffic or vanity metrics. At LogicSphere Solutions, we engineer scalable client acquisition systems where every marketing dollar is tied directly to verified revenue and measurable business growth.&rdquo;
-                </blockquote>
-
-                {/* Founder Info Quick Tags */}
-                <div className="grid grid-cols-2 gap-2 text-xs mb-5">
-                  <div className="p-2.5 rounded-xl bg-white/5 border border-white/10">
-                    <span className="text-[10px] text-slate-400 block uppercase">Focus</span>
-                    <span className="font-semibold text-white">Full-Funnel Growth</span>
+              {/* Executive Commitment & Vision */}
+              <div className="p-7 sm:p-8 relative z-10 space-y-6">
+                <div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-2">
+                    <Award className="w-3.5 h-3.5 text-[#2EA8FF]" />
+                    <span>Founder's Mandate</span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-white/5 border border-white/10">
-                    <span className="text-[10px] text-slate-400 block uppercase">Philosophy</span>
-                    <span className="font-semibold text-emerald-400">ROI-First Execution</span>
-                  </div>
+                  <blockquote className="text-sm sm:text-base text-slate-200 leading-relaxed italic pl-3.5 border-l-2 border-[#2EA8FF] bg-white/[0.02] py-2 rounded-r-xl">
+                    &ldquo;We don't sell generic traffic or vanity metrics. At LogicSphere Solutions, we engineer scalable client acquisition systems where every marketing dollar is tied directly to verified revenue and measurable business growth.&rdquo;
+                  </blockquote>
                 </div>
 
-                {/* Contact and Social Links */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-3 border-t border-slate-800/80">
-                  <a
-                    href="mailto:Shantonu.mitra9@gmail.com"
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0D2A4A] hover:bg-[#13375e] text-xs font-medium text-slate-200 hover:text-white border border-slate-700/60 transition-colors"
-                  >
-                    <Mail className="w-3.5 h-3.5 text-[#2EA8FF]" />
-                    <span>Email Shantono</span>
-                  </a>
-                  <a
-                    href="https://wa.me/8801618921651"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0D2A4A] hover:bg-[#13375e] text-xs font-medium text-slate-200 hover:text-white border border-slate-700/60 transition-colors"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>Direct WhatsApp</span>
-                  </a>
+                {/* Core Executive Focus & Philosophy Grid */}
+                <div className="grid grid-cols-2 gap-3 text-xs">
+                  <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-[#2EA8FF]/40 transition-colors">
+                    <div className="flex items-center gap-2 text-slate-400 mb-1">
+                      <Target className="w-3.5 h-3.5 text-[#2EA8FF]" />
+                      <span className="text-[10px] font-bold uppercase tracking-wider">Focus</span>
+                    </div>
+                    <span className="font-bold text-white text-sm">Full-Funnel Growth</span>
+                    <p className="text-[11px] text-slate-400 mt-0.5">Media buying & web conversion</p>
+                  </div>
+
+                  <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-[#2EA8FF]/40 transition-colors">
+                    <div className="flex items-center gap-2 text-slate-400 mb-1">
+                      <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+                      <span className="text-[10px] font-bold uppercase tracking-wider">Standard</span>
+                    </div>
+                    <span className="font-bold text-emerald-400 text-sm">ROI-First Protocol</span>
+                    <p className="text-[11px] text-slate-400 mt-0.5">Strict profit attribution</p>
+                  </div>
+                </div>
+
+                {/* Direct Executive Contact Channels */}
+                <div className="pt-4 border-t border-slate-800/80">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">
+                    Direct Leadership Inquiries
+                  </div>
+                  <div className="flex flex-col sm:flex-row gap-2.5">
+                    <a
+                      href="mailto:Shantonu.mitra9@gmail.com"
+                      className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#0D2A4A] hover:bg-[#13375e] text-xs font-semibold text-slate-100 hover:text-white border border-slate-700/60 transition-colors flex-1"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-[#2EA8FF]" />
+                      <span>Shantonu.mitra9@gmail.com</span>
+                    </a>
+                    <a
+                      href="https://wa.me/8801618921651"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-950/40 hover:bg-emerald-900/60 text-xs font-semibold text-emerald-300 hover:text-white border border-emerald-800/50 transition-colors"
+                    >
+                      <Phone className="w-3.5 h-3.5 text-emerald-400" />
+                      <span>WhatsApp Direct</span>
+                    </a>
+                  </div>
+                </div>
+
+                {/* Action CTA */}
+                <div>
                   <button
                     type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-300 hover:text-white border border-white/10 transition-colors ml-auto cursor-pointer"
-                    title="Upload exact original photo directly"
+                    onClick={onLearnMoreClick}
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#2EA8FF] hover:bg-[#2595e6] text-[#071A2F] text-xs font-bold transition-all shadow-md cursor-pointer"
                   >
-                    <Upload className="w-3.5 h-3.5 text-[#2EA8FF]" />
-                    <span>Upload Photo</span>
+                    <span>Request Executive Strategy Call</span>
+                    <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
+
               </div>
             </div>
           </div>
@@ -385,104 +270,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
         </div>
 
       </div>
-
-      {/* High-Resolution Press Headshot Lightbox Modal */}
-      {isPhotoModalOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
-          onClick={() => setIsPhotoModalOpen(false)}
-        >
-          <div
-            className="bg-[#071A2F] border border-slate-800 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header */}
-            <div className="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center">
-                  <LogicSphereLogo variant="light" size="sm" showText={false} />
-                </div>
-                <div>
-                  <h4 className="text-base font-bold text-white">Executive Portrait</h4>
-                  <p className="text-xs text-slate-400">Official Company Profile & Press Headshot</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsPhotoModalOpen(false)}
-                className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors cursor-pointer"
-                aria-label="Close portrait view"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* High-Resolution Image Container */}
-            <div className="relative aspect-[3/4] bg-slate-950 overflow-hidden">
-              <img
-                src={currentPhoto}
-                alt="Shantono Mitra - Founder & CEO of LogicSphere Solutions"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-top"
-              />
-
-              {/* Professional Text Area Overlay (Bottom) */}
-              <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-[#071A2F] via-[#071A2F]/90 to-transparent">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2EA8FF]/20 border border-[#2EA8FF]/30 text-xs font-semibold text-[#2EA8FF] mb-2">
-                  <span>Founder & CEO</span>
-                </div>
-                <h3 className="text-2xl font-bold text-white tracking-tight">
-                  Shantono Mitra
-                </h3>
-                <div className="text-sm font-semibold text-slate-300 mt-0.5">
-                  LogicSphere Solutions
-                </div>
-                <div className="text-xs text-slate-400 font-mono mt-1">
-                  Digital Marketing & Technology Solutions
-                </div>
-              </div>
-            </div>
-
-            {/* Modal Footer with Actions */}
-            <div className="p-4 sm:p-5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-[#051425]">
-              <div className="flex items-center gap-2 text-xs text-slate-400">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>Verified Corporate Identity</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium text-slate-200 hover:text-white transition-all cursor-pointer"
-                  title="Upload exact original photo directly from your device"
-                >
-                  <Upload className="w-3.5 h-3.5 text-[#2EA8FF]" />
-                  <span>Upload Exact Photo</span>
-                </button>
-                <a
-                  href={currentPhoto}
-                  download="Shantono_Mitra_CEO_LogicSphere_Solutions.jpg"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0D2A4A] hover:bg-[#153c69] text-xs font-bold text-white border border-slate-700/80 transition-all cursor-pointer"
-                >
-                  <Download className="w-3.5 h-3.5 text-[#2EA8FF]" />
-                  <span>Download</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsPhotoModalOpen(false);
-                    onLearnMoreClick();
-                  }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2EA8FF] hover:bg-[#2595e6] text-xs font-bold text-[#071A2F] transition-all cursor-pointer"
-                >
-                  <span>Book Consultation</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
     </section>
   );
 };
