@@ -10,7 +10,6 @@ import {
   ArrowRight,
   CheckCircle2,
   Sparkles,
-  Calculator,
   ShieldCheck,
   TrendingUp,
   Zap,
@@ -44,11 +43,6 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
   const [searchParams] = useSearchParams();
   const initialService = (searchParams.get('service') as ServiceId) || 'all';
   const [activeTab, setActiveTab] = useState<string>(initialService);
-
-  // ROI Calculator state
-  const [adSpend, setAdSpend] = useState<number>(3000);
-  const [industryMultiplier, setIndustryMultiplier] = useState<number>(1.2);
-  const [industryName, setIndustryName] = useState<string>('Real Estate');
 
   useEffect(() => {
     const serviceParam = searchParams.get('service');
@@ -187,11 +181,6 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
   const filteredServices = activeTab === 'all'
     ? allServices
     : allServices.filter(s => s.id === activeTab);
-
-  // ROI estimation calculations
-  const estimatedLeads = Math.round((adSpend / (45 / industryMultiplier)));
-  const estimatedAppointments = Math.round(estimatedLeads * 0.28);
-  const estimatedPipeline = Math.round(estimatedAppointments * 1250 * industryMultiplier);
 
   return (
     <div className="pt-24 pb-20 bg-[#F7FAFC] text-[#0B1726]">
@@ -400,125 +389,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
         </div>
       </section>
 
-      {/* 4. Interactive ROI & Lead Volume Estimator */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="rounded-3xl bg-[#071A2F] text-white p-8 sm:p-12 border border-[#0D2A4A] shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-[#2EA8FF]/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-            {/* Left Column: Calculator Controls */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-[#2EA8FF]">
-                <Calculator className="w-3.5 h-3.5" />
-                <span>ROI & Inbound Volume Estimator</span>
-              </div>
-
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Forecast Your Inbound Pipeline Potential
-              </h3>
-
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Estimate how many qualified leads and appointments your monthly ad investment can generate with an engineered LogicSphere acquisition funnel.
-              </p>
-
-              {/* Slider: Monthly Ad Spend */}
-              <div className="space-y-2 pt-2">
-                <div className="flex items-center justify-between text-sm font-semibold">
-                  <span className="text-slate-300">Monthly Ad Budget:</span>
-                  <span className="text-2xl font-bold text-[#2EA8FF]">${adSpend.toLocaleString()} / mo</span>
-                </div>
-                <input
-                  type="range"
-                  min="1000"
-                  max="15000"
-                  step="500"
-                  value={adSpend}
-                  onChange={(e) => setAdSpend(Number(e.target.value))}
-                  className="w-full h-2.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-[#2EA8FF]"
-                />
-                <div className="flex justify-between text-[11px] text-slate-500 font-mono">
-                  <span>$1,000 / mo</span>
-                  <span>$7,500 / mo</span>
-                  <span>$15,000 / mo</span>
-                </div>
-              </div>
-
-              {/* Industry Select Buttons */}
-              <div className="space-y-2 pt-2">
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">Select Industry:</span>
-                <div className="flex flex-wrap gap-2">
-                  {[
-                    { name: 'Real Estate', multiplier: 1.2 },
-                    { name: 'Healthcare / Dental', multiplier: 1.1 },
-                    { name: 'B2B Professional', multiplier: 1.4 },
-                    { name: 'E-Commerce / D2C', multiplier: 0.9 },
-                    { name: 'Local Services', multiplier: 0.8 },
-                  ].map((ind) => (
-                    <button
-                      key={ind.name}
-                      type="button"
-                      onClick={() => {
-                        setIndustryName(ind.name);
-                        setIndustryMultiplier(ind.multiplier);
-                      }}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                        industryName === ind.name
-                          ? 'bg-[#2EA8FF] text-[#071A2F] font-bold shadow-sm'
-                          : 'bg-white/5 text-slate-300 hover:bg-white/10'
-                      }`}
-                    >
-                      {ind.name}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Output Metrics Cards */}
-            <div className="lg:col-span-5 bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-7 backdrop-blur-md space-y-5">
-              <div className="text-xs uppercase tracking-wider text-slate-400 font-bold flex items-center justify-between pb-3 border-b border-white/10">
-                <span>Estimated Monthly Growth</span>
-                <span className="text-[#2EA8FF]">{industryName}</span>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-                  <span className="text-[11px] text-slate-400 block mb-0.5">Qualified Leads</span>
-                  <span className="text-3xl font-extrabold text-white">~{estimatedLeads}</span>
-                  <span className="text-[10px] text-emerald-400 block mt-1">Direct inquiries</span>
-                </div>
-
-                <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-                  <span className="text-[11px] text-slate-400 block mb-0.5">Booked Calls / Visits</span>
-                  <span className="text-3xl font-extrabold text-[#2EA8FF]">~{estimatedAppointments}</span>
-                  <span className="text-[10px] text-slate-400 block mt-1">Calendar bookings</span>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#0070F3]/20 border border-[#0070F3]/40">
-                <span className="text-xs text-slate-300 block mb-1">Estimated Inbound Pipeline Value:</span>
-                <span className="text-3xl sm:text-4xl font-black text-white">
-                  ${estimatedPipeline.toLocaleString()}+
-                </span>
-                <span className="text-[11px] text-slate-300 block mt-1">
-                  Based on realistic conversion rates and average order/deal size benchmarks.
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={onOpenConsultation}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-[#2EA8FF] hover:bg-[#2595e6] text-[#071A2F] font-bold text-sm transition-all shadow-md cursor-pointer"
-              >
-                <span>Unlock This Pipeline For Your Brand</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Agency Comparison Matrix */}
+      {/* 4. Agency Comparison Matrix */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#071A2F]/5 border border-[#071A2F]/10 text-xs font-bold uppercase tracking-wider text-[#071A2F] mb-3">

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { LogicSphereLogo } from './LogicSphereLogo';
-import { Phone, Menu, X, ArrowRight } from 'lucide-react';
+import { Phone, Menu, X, ArrowRight, MessageCircle } from 'lucide-react';
 
 interface NavbarProps {
   onOpenConsultation: () => void;
@@ -86,14 +86,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation }) => {
               <span>+880 1618-921651</span>
             </a>
 
-            {/* Book Strategy Call CTA */}
+            {/* WhatsApp Inquiry Direct CTA */}
             <button
               id="nav-consultation-btn"
               onClick={onOpenConsultation}
-              className="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-[#2EA8FF] to-[#0070F3] hover:from-[#2595e8] hover:to-[#0060d0] px-4 2xl:px-5 py-2.5 rounded-xl shadow-md shadow-[#2EA8FF]/20 hover:shadow-[#2EA8FF]/40 transition-all active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white bg-[#25D366] hover:bg-[#20ba59] px-4 2xl:px-5 py-2.5 rounded-xl shadow-md shadow-emerald-600/25 hover:shadow-emerald-600/40 transition-all active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap"
             >
-              <span>Free Consultation</span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
+              <MessageCircle className="w-4 h-4 fill-white text-[#25D366]" />
+              <span>WhatsApp Inquiry</span>
             </button>
           </div>
 
@@ -150,10 +150,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation }) => {
                 setMobileMenuOpen(false);
                 onOpenConsultation();
               }}
-              className="w-full flex items-center justify-center gap-2 text-sm font-semibold text-white bg-[#2EA8FF] hover:bg-[#2595e8] py-3 rounded-lg shadow-lg shadow-[#2EA8FF]/20 cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 text-sm font-bold text-white bg-[#25D366] hover:bg-[#20ba59] py-3 rounded-xl shadow-lg shadow-emerald-600/30 cursor-pointer"
             >
-              <span>Book a Free Consultation</span>
-              <ArrowRight className="w-4 h-4" />
+              <MessageCircle className="w-4 h-4 fill-white text-[#25D366]" />
+              <span>WhatsApp Inquiry Form</span>
             </button>
           </div>
         </div>

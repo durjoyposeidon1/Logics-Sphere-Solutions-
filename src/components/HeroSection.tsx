@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { LogicSphereLogo } from './LogicSphereLogo';
-import { ArrowRight, Sparkles, TrendingUp, Users, Target, ShieldCheck, CheckCircle2, ChevronRight, Activity } from 'lucide-react';
+import { ArrowRight, Sparkles, TrendingUp, Users, Target, ShieldCheck, CheckCircle2, ChevronRight, Activity, MessageCircle } from 'lucide-react';
 
 interface HeroSectionProps {
   onOpenConsultation: () => void;
@@ -119,9 +119,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <button
                 id="hero-book-consultation-btn"
                 onClick={onOpenConsultation}
-                className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-[#2EA8FF] to-[#0070F3] hover:from-[#2595e8] hover:to-[#0060d0] shadow-lg shadow-[#2EA8FF]/25 hover:shadow-[#2EA8FF]/40 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0"
+                className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-xl font-bold text-white bg-[#25D366] hover:bg-[#20ba59] shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
               >
-                <span>Book a Free Consultation</span>
+                <MessageCircle className="w-5 h-5 fill-white text-[#25D366]" />
+                <span>Send Inquiry via WhatsApp</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 

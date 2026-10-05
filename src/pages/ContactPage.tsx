@@ -35,8 +35,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       a: 'Typically, campaigns go live within 5 to 7 business days. This gives us adequate time to conduct a thorough competitor intelligence audit, write conversion-engineered ad copy, build dedicated landing pages, and set up server-side conversion tracking telemetry.',
     },
     {
-      q: 'What is the recommended minimum monthly ad spend to see results?',
-      a: 'We usually recommend a minimum ad spend of $1,000 to $1,500/month for local businesses or clinics, and $3,000+/month for regional real estate, e-commerce, or B2B campaigns. This ensures enough conversion data for algorithmic optimization in the first 14 days.',
+      q: 'Do I need a large or fixed budget to get started?',
+      a: 'Not at all. Every growth strategy is customized around your specific goals and capacity. We engineer lean, high-ROI acquisition systems designed to turn initial test campaigns into profitable scaling with zero wasted spend.',
     },
     {
       q: 'Do I own my ad accounts and landing pages, or does the agency?',

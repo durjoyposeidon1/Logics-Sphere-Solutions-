@@ -92,36 +92,40 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     return `https://wa.me/8801618921651?text=${text}`;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     const waUrl = getWhatsAppDirectUrl();
 
+    // 1. Immediately synchronously trigger window.open on click (bypasses browser pop-up blocker)
     try {
-      const refId = await createConsultation(
-        {
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          company: formData.businessName,
-          service: formData.service,
-          notes: formData.message,
-        },
-        currentUser?.uid || null
-      );
-      setCreatedRefId(refId);
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
     } catch (err) {
-      console.error('Contact inquiry save error:', err);
-    } finally {
-      setIsSubmitting(false);
-      setSubmitted(true);
-      // Immediately open WhatsApp with the formatted inquiry
-      try {
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
-      } catch (err) {
-        console.warn('Pop-up blocked:', err);
-      }
+      console.warn('Sync open error:', err);
     }
+
+    // 2. Persist to Firestore database in background
+    createConsultation(
+      {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        company: formData.businessName,
+        service: formData.service,
+        notes: formData.message,
+      },
+      currentUser?.uid || null
+    )
+      .then((refId) => {
+        if (refId) setCreatedRefId(refId);
+      })
+      .catch((err) => {
+        console.error('Contact inquiry save error:', err);
+      })
+      .finally(() => {
+        setIsSubmitting(false);
+        setSubmitted(true);
+      });
   };
 
   const copyToClipboard = (text: string, type: string) => {
