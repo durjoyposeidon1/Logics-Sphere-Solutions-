@@ -120,7 +120,15 @@ function RouteSEOManager() {
 
     // 5. Canonical Link
     updateOrCreateLinkTag('canonical', currentUrl);
-  }, [location.pathname]);
+
+    // 6. Dispatch SPA Pageview to Google Analytics (gtag.js)
+    if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
+      (window as any).gtag('config', 'G-ZGBB4LVD4J', {
+        page_path: location.pathname + location.search,
+        page_title: meta.title,
+      });
+    }
+  }, [location.pathname, location.search]);
 
   return null;
 }
