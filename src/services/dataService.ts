@@ -143,3 +143,51 @@ export async function deleteUserAudit(userId: string, auditId: string): Promise<
     handleFirestoreError(error, OperationType.DELETE, path);
   }
 }
+
+export function subscribeAllConsultations(
+  onData: (consultations: ConsultationRecord[]) => void,
+  onError?: (err: unknown) => void
+): Unsubscribe {
+  const collectionPath = 'consultations';
+  const colRef = collection(db, collectionPath);
+
+  return onSnapshot(
+    colRef,
+    (snapshot) => {
+      const records: ConsultationRecord[] = [];
+      snapshot.forEach((docSnap) => {
+        records.push(docSnap.data() as ConsultationRecord);
+      });
+      records.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+      onData(records);
+    },
+    (error) => {
+      if (onError) onError(error);
+      handleFirestoreError(error, OperationType.LIST, collectionPath);
+    }
+  );
+}
+
+export async function updateConsultationStatus(
+  consultationId: string,
+  status: ConsultationRecord['status']
+): Promise<void> {
+  const path = `consultations/${consultationId}`;
+  try {
+    const docRef = doc(db, 'consultations', consultationId);
+    await setDoc(docRef, { status }, { merge: true });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
+export async function deleteConsultation(consultationId: string): Promise<void> {
+  const path = `consultations/${consultationId}`;
+  try {
+    const docRef = doc(db, 'consultations', consultationId);
+    await deleteDoc(docRef);
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
+  }
+}
+

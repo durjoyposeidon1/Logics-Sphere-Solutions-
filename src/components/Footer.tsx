@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { LogicSphereLogo } from './LogicSphereLogo';
-import { Phone, Mail, ArrowUp, MessageCircle, ExternalLink, ShieldCheck } from 'lucide-react';
+import { Phone, Mail, ArrowUp, MessageCircle, ExternalLink, ShieldCheck, Database } from 'lucide-react';
 import { ServiceId } from '../types';
 
 interface FooterProps {
@@ -166,6 +166,10 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
             </Link>
             <Link to="/contact" className="hover:text-slate-200 transition-colors">
               Contact
+            </Link>
+            <Link to="/admin" className="text-slate-500 hover:text-[#2EA8FF] transition-colors flex items-center gap-1 font-medium">
+              <Database className="w-3 h-3 text-[#2EA8FF]" />
+              <span>Admin Database</span>
             </Link>
             <button
               onClick={scrollToTop}

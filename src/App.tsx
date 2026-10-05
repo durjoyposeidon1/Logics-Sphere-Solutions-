@@ -15,6 +15,7 @@ import { CaseStudiesPage } from './pages/CaseStudiesPage';
 import { IndustriesPage } from './pages/IndustriesPage';
 import { ProcessPage } from './pages/ProcessPage';
 import { ContactPage } from './pages/ContactPage';
+import { AdminPage } from './pages/AdminPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 // Distinct SEO Metadata Definitions for Each Route
@@ -51,6 +52,14 @@ const ROUTE_METADATA: Record<string, RouteSEO> = {
   '/contact': {
     title: 'Contact LogicSphere Solutions | Request a Free Strategic Audit',
     description: 'Connect with our digital marketing and engineering strategists. Schedule a 1-on-1 discovery call or request a comprehensive ad account audit.',
+  },
+  '/admin': {
+    title: 'Admin Leads & Inquiries Database | LogicSphere Solutions',
+    description: 'Administrative portal for viewing, filtering, and managing incoming client inquiries and consultation bookings.',
+  },
+  '/dashboard': {
+    title: 'Leads & Inquiries Dashboard | LogicSphere Solutions',
+    description: 'Administrative portal for viewing, filtering, and managing incoming client inquiries and consultation bookings.',
   },
 };
 
@@ -207,6 +216,8 @@ function AppLayout() {
               />
             }
           />
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="/dashboard" element={<AdminPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

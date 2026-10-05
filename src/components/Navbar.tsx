@@ -28,6 +28,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation }) => {
     { label: 'Process', to: '/process' },
     { label: 'About', to: '/about' },
     { label: 'Contact', to: '/contact' },
+    { label: 'Dashboard', to: '/dashboard' },
   ];
 
   return (
@@ -52,23 +53,32 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation }) => {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5 2xl:gap-6 shrink-0">
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.label}
-                to={link.to}
-                end={link.to === '/'}
-                className={({ isActive }) =>
-                  `text-xs 2xl:text-sm py-1 whitespace-nowrap relative transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:transition-all after:duration-200 ${
-                    isActive
-                      ? 'text-[#2EA8FF] font-bold after:w-full after:bg-[#2EA8FF]'
-                      : 'text-slate-300 hover:text-[#2EA8FF] font-medium after:w-0 after:bg-[#2EA8FF] hover:after:w-full'
-                  }`
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
+          <nav className="hidden lg:flex items-center gap-3 xl:gap-4 2xl:gap-5 shrink-0">
+            {navLinks.map((link) => {
+              const isDashboard = link.label === 'Dashboard';
+              return (
+                <NavLink
+                  key={link.label}
+                  to={link.to}
+                  end={link.to === '/'}
+                  className={({ isActive }) =>
+                    isDashboard
+                      ? `text-xs 2xl:text-sm py-1 px-2.5 rounded-lg border transition-all whitespace-nowrap ${
+                          isActive
+                            ? 'bg-[#2EA8FF]/20 border-[#2EA8FF] text-[#2EA8FF] font-bold'
+                            : 'border-slate-700 text-slate-300 hover:text-[#2EA8FF] hover:border-[#2EA8FF]/50 bg-[#0D2A4A]/60 font-semibold'
+                        }`
+                      : `text-xs 2xl:text-sm py-1 whitespace-nowrap relative transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:transition-all after:duration-200 ${
+                          isActive
+                            ? 'text-[#2EA8FF] font-bold after:w-full after:bg-[#2EA8FF]'
+                            : 'text-slate-300 hover:text-[#2EA8FF] font-medium after:w-0 after:bg-[#2EA8FF] hover:after:w-full'
+                        }`
+                  }
+                >
+                  {link.label}
+                </NavLink>
+              );
+            })}
           </nav>
 
           {/* Right Action buttons */}
