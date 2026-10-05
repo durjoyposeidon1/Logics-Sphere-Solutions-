@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -17,11 +17,122 @@ import { ProcessPage } from './pages/ProcessPage';
 import { ContactPage } from './pages/ContactPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
+// Distinct SEO Metadata Definitions for Each Route
+interface RouteSEO {
+  title: string;
+  description: string;
+}
+
+const ROUTE_METADATA: Record<string, RouteSEO> = {
+  '/': {
+    title: 'LogicSphere Solutions — Performance Digital Marketing & Technology Agency',
+    description: 'Scale your business with data-driven performance media buying (Google Ads & Meta Ads), custom web development, and conversion-engineered acquisition systems.',
+  },
+  '/services': {
+    title: 'Digital Marketing & Web Development Services | LogicSphere Solutions',
+    description: 'Explore comprehensive growth services: Google Ads management, Meta Ads campaigns, custom full-stack web engineering, SEO optimization, and analytics auditing.',
+  },
+  '/about': {
+    title: 'About Us & Executive Leadership | Shantono Mitra — LogicSphere Solutions',
+    description: 'Discover the story behind LogicSphere Solutions, founded by Shantono Mitra. Learn about our ROI-first execution protocol, values, and client acquisition philosophy.',
+  },
+  '/case-studies': {
+    title: 'Proven Case Studies & Performance Benchmarks | LogicSphere Solutions',
+    description: 'Examine verifiable client results, including 2.8x ROAS improvements, reduced cost-per-lead, and scalable digital infrastructure across competitive industries.',
+  },
+  '/industries': {
+    title: 'Tailored Industry Growth Solutions | LogicSphere Solutions',
+    description: 'Specialized performance marketing and technology implementations for Healthcare, Real Estate, E-Commerce, B2B SaaS, and Professional Services.',
+  },
+  '/process': {
+    title: 'Our 5-Stage Growth Methodology (Think to Grow) | LogicSphere Solutions',
+    description: 'Learn how our systematic 5-stage framework—Think, Strategize, Execute, Optimize, and Grow—transforms ad spend into compounding enterprise revenue.',
+  },
+  '/contact': {
+    title: 'Contact LogicSphere Solutions | Request a Free Strategic Audit',
+    description: 'Connect with our digital marketing and engineering strategists. Schedule a 1-on-1 discovery call or request a comprehensive ad account audit.',
+  },
+};
+
+const DEFAULT_METADATA: RouteSEO = {
+  title: 'Page Not Found (404) | LogicSphere Solutions',
+  description: 'The requested page could not be found. Explore LogicSphere Solutions for full-funnel digital marketing, ad management, and modern web engineering.',
+};
+
+// Component to dynamically update document title and meta tags on every route change
+function RouteSEOManager() {
+  const location = useLocation();
+
+  useEffect(() => {
+    const meta = ROUTE_METADATA[location.pathname] || DEFAULT_METADATA;
+
+    // 1. Update Document Title
+    document.title = meta.title;
+
+    // Helper to safely create or update meta tags
+    const updateOrCreateMetaTag = (
+      attributeKey: 'name' | 'property',
+      attributeValue: string,
+      content: string
+    ) => {
+      let element = document.querySelector(
+        `meta[${attributeKey}="${attributeValue}"]`
+      ) as HTMLMetaElement | null;
+
+      if (!element) {
+        element = document.createElement('meta');
+        element.setAttribute(attributeKey, attributeValue);
+        document.head.appendChild(element);
+      }
+      element.setAttribute('content', content);
+    };
+
+    // Helper to safely create or update link tags (e.g., canonical)
+    const updateOrCreateLinkTag = (rel: string, href: string) => {
+      let element = document.querySelector(
+        `link[rel="${rel}"]`
+      ) as HTMLLinkElement | null;
+
+      if (!element) {
+        element = document.createElement('link');
+        element.setAttribute('rel', rel);
+        document.head.appendChild(element);
+      }
+      element.setAttribute('href', href);
+    };
+
+    const currentUrl = window.location.origin + location.pathname;
+
+    // 2. Standard Search Engine Meta Description
+    updateOrCreateMetaTag('name', 'description', meta.description);
+
+    // 3. OpenGraph Social Share Tags
+    updateOrCreateMetaTag('property', 'og:title', meta.title);
+    updateOrCreateMetaTag('property', 'og:description', meta.description);
+    updateOrCreateMetaTag('property', 'og:url', currentUrl);
+    updateOrCreateMetaTag('property', 'og:type', 'website');
+    updateOrCreateMetaTag('property', 'og:site_name', 'LogicSphere Solutions');
+
+    // 4. Twitter / X Card Meta Tags
+    updateOrCreateMetaTag('name', 'twitter:card', 'summary_large_image');
+    updateOrCreateMetaTag('name', 'twitter:title', meta.title);
+    updateOrCreateMetaTag('name', 'twitter:description', meta.description);
+
+    // 5. Canonical Link
+    updateOrCreateLinkTag('canonical', currentUrl);
+  }, [location.pathname]);
+
+  return null;
+}
+
 function AppLayout() {
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-[#F7FAFC] text-[#0B1726] flex flex-col font-sans selection:bg-[#2EA8FF]/20 selection:text-[#071A2F]">
+      {/* Route-Specific SEO Metadata Manager */}
+      <RouteSEOManager />
+
       <ScrollToTop />
 
       {/* Navigation Header */}

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Calendar, ArrowRight, CheckCircle2, MessageSquare, Phone, Sparkles } from 'lucide-react';
+import { X, Calendar, ArrowRight, CheckCircle2, MessageSquare, MessageCircle, Phone, Sparkles } from 'lucide-react';
 import { ServiceId } from '../types';
 import { useAuth } from '../contexts/AuthContext';
 import { createConsultation } from '../services/dataService';
@@ -44,9 +44,25 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
   if (!isOpen) return null;
 
+  const getDirectWhatsAppUrl = () => {
+    const text = encodeURIComponent(
+      `*Free Consultation Request | LogicSphere Solutions*\n\n` +
+      `👤 *Name:* ${formData.name || 'Business Leader'}\n` +
+      `🏢 *Company:* ${formData.businessName || 'Business'}\n` +
+      `📧 *Email:* ${formData.email || 'N/A'}\n` +
+      `📞 *Phone:* ${formData.phone || 'N/A'}\n` +
+      `🎯 *Focus / Goal:* ${formData.primaryGoal || 'Digital Marketing Strategy'}\n` +
+      `📅 *Preferred Meeting:* ${formData.preferredChannel}\n\n` +
+      `_Sent directly from LogicSphere Consultation Modal_`
+    );
+    return `https://wa.me/8801618921651?text=${text}`;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    const waUrl = getDirectWhatsAppUrl();
+
     try {
       const consultationId = await createConsultation(
         {
@@ -61,28 +77,19 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         currentUser?.uid || null
       );
       setCreatedId(consultationId);
-      setIsSubmitting(false);
-      setSubmitted(true);
-      onSuccessSubmit();
     } catch (err) {
       console.error('Failed to save consultation to Firestore:', err);
-      // Fallback: still show submitted so user experience isn't blocked
+    } finally {
       setIsSubmitting(false);
       setSubmitted(true);
       onSuccessSubmit();
+      // Automatically open WhatsApp chat with prefilled details
+      try {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } catch (err) {
+        console.warn('Pop-up blocked:', err);
+      }
     }
-  };
-
-  const getDirectWhatsAppUrl = () => {
-    const text = encodeURIComponent(
-      `Hello LogicSphere Solutions! I'd like to book a free consultation.\n\n` +
-      `• Ref ID: ${createdId || 'New Inquiry'}\n` +
-      `• Name: ${formData.name || 'Business Leader'}\n` +
-      `• Company: ${formData.businessName || 'Business'}\n` +
-      `• Focus: ${formData.primaryGoal || 'Digital Marketing Strategy'}\n` +
-      `• Preferred Meeting: ${formData.preferredChannel}`
-    );
-    return `https://wa.me/8801618921651?text=${text}`;
   };
 
   return (
@@ -101,14 +108,14 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         {submitted ? (
           <div className="py-8 text-center space-y-4">
             <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-              <CheckCircle2 className="w-8 h-8" />
+              <MessageCircle className="w-8 h-8 text-[#25D366] fill-[#25D366]" />
             </div>
 
             <h3
               className="text-2xl font-bold text-[#071A2F]"
               style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
             >
-              Consultation Requested!
+              Consultation Sent to WhatsApp!
             </h3>
 
             {createdId && (
@@ -118,8 +125,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
             )}
 
             <p className="text-slate-600 text-sm max-w-sm mx-auto leading-relaxed">
-              Your inquiry has been securely stored in our cloud database. We will reach out via{' '}
-              <span className="font-semibold text-[#071A2F]">{formData.preferredChannel}</span> to confirm your session.
+              Your inquiry has been compiled and redirected to Shantono Mitra's WhatsApp (<strong>+8801618921651</strong>).
             </p>
 
             <div className="pt-4 flex flex-col gap-2.5">
@@ -127,17 +133,17 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 href={getDirectWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl font-bold text-white bg-[#25D366] hover:bg-[#20ba59] transition-colors"
+                className="inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl font-bold text-white bg-[#25D366] hover:bg-[#20ba59] shadow-lg shadow-emerald-500/20 transition-colors"
               >
-                <Phone className="w-4 h-4" />
-                <span>Confirm Instantly via WhatsApp</span>
+                <MessageCircle className="w-4 h-4 fill-white text-[#25D366]" />
+                <span>Open WhatsApp Chat Now</span>
               </a>
 
               <button
                 onClick={onClose}
                 className="py-2.5 px-4 rounded-xl font-semibold text-slate-600 hover:bg-slate-100 transition-colors text-sm"
               >
-                Done
+                Close
               </button>
             </div>
           </div>
@@ -287,13 +293,14 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-bold text-white bg-gradient-to-r from-[#2EA8FF] to-[#0070F3] hover:from-[#2595e8] hover:to-[#0060d0] shadow-lg shadow-[#2EA8FF]/20 transition-all text-sm disabled:opacity-70 cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-bold text-white bg-[#25D366] hover:bg-[#20ba59] shadow-lg shadow-emerald-500/25 transition-all text-sm disabled:opacity-70 cursor-pointer"
                 >
                   {isSubmitting ? (
-                    <span>Saving Consultation to Cloud...</span>
+                    <span>Opening WhatsApp...</span>
                   ) : (
                     <>
-                      <span>Confirm Free Consultation</span>
+                      <MessageCircle className="w-4 h-4 fill-white text-[#25D366]" />
+                      <span>Send Request to WhatsApp (+8801618921651)</span>
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}
@@ -301,15 +308,9 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
               </div>
 
               <div className="text-center pt-1">
-                <a
-                  href="https://wa.me/8801618921651"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-semibold text-emerald-600 hover:underline inline-flex items-center gap-1"
-                >
-                  <MessageSquare className="w-3.5 h-3.5" />
-                  <span>Prefer fast WhatsApp chat? Click here</span>
-                </a>
+                <span className="text-xs text-slate-500 font-medium">
+                  Instant direct message to Shantono Mitra
+                </span>
               </div>
             </form>
           </div>

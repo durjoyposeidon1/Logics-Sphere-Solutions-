@@ -4,6 +4,7 @@ import {
   Phone, 
   Mail, 
   MessageSquare, 
+  MessageCircle,
   Send, 
   CheckCircle2, 
   ArrowRight, 
@@ -75,9 +76,26 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     { id: 'other', label: 'Other' },
   ];
 
+  // Pre-formatted WhatsApp Message generator
+  const getWhatsAppDirectUrl = () => {
+    const serviceLabel = serviceOptions.find((s) => s.id === formData.service)?.label || 'Digital Strategy';
+    const text = encodeURIComponent(
+      `*New Inquiry | LogicSphere Solutions*\n\n` +
+      `👤 *Name:* ${formData.name || 'N/A'}\n` +
+      `🏢 *Company:* ${formData.businessName || 'N/A'}\n` +
+      `📧 *Email:* ${formData.email || 'N/A'}\n` +
+      `📞 *Phone:* ${formData.phone || 'N/A'}\n` +
+      `🎯 *Service:* ${serviceLabel}\n` +
+      `💬 *Message:* ${formData.message || 'I would like to discuss a digital strategy.'}\n\n` +
+      `_Sent directly from LogicSphere Website Form_`
+    );
+    return `https://wa.me/8801618921651?text=${text}`;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    const waUrl = getWhatsAppDirectUrl();
 
     try {
       const refId = await createConsultation(
@@ -97,6 +115,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     } finally {
       setIsSubmitting(false);
       setSubmitted(true);
+      // Immediately open WhatsApp with the formatted inquiry
+      try {
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } catch (err) {
+        console.warn('Pop-up blocked:', err);
+      }
     }
   };
 
@@ -104,19 +128,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     navigator.clipboard.writeText(text);
     setCopiedInfo(type);
     setTimeout(() => setCopiedInfo(null), 2000);
-  };
-
-  // Pre-formatted WhatsApp Message generator
-  const getWhatsAppDirectUrl = () => {
-    const serviceLabel = serviceOptions.find((s) => s.id === formData.service)?.label || 'Digital Strategy';
-    const text = encodeURIComponent(
-      `Hello LogicSphere Solutions! I'm interested in discussing a strategy.\n\n` +
-      `• Name: ${formData.name || 'Prospect'}\n` +
-      `• Business: ${formData.businessName || 'Business Owner'}\n` +
-      `• Service: ${serviceLabel}\n` +
-      `• Message: ${formData.message || 'I would like to schedule a free consultation.'}`
-    );
-    return `https://wa.me/8801618921651?text=${text}`;
   };
 
   return (
@@ -275,35 +286,29 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               {submitted ? (
                 <div className="py-12 text-center space-y-5 animate-in zoom-in-95 duration-300">
                   <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-                    <CheckCircle2 className="w-8 h-8" />
+                    <MessageCircle className="w-8 h-8 text-[#25D366] fill-[#25D366]" />
                   </div>
 
                   <h3
                     className="text-2xl sm:text-3xl font-bold text-[#071A2F]"
                     style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
                   >
-                    Thank You, {formData.name || 'Partner'}!
+                    Inquiry Directed to WhatsApp!
                   </h3>
 
                   <p className="text-slate-600 max-w-md mx-auto text-base">
-                    Your inquiry has been received and securely synced to our cloud database. We review every project submission personally and will connect with you via email or WhatsApp within 24 hours.
+                    Thank you, <strong>{formData.name || 'Partner'}</strong>! Your inquiry details have been formatted and directed straight to Shantono Mitra's WhatsApp (<strong>+8801618921651</strong>).
                   </p>
 
-                  {createdRefId && (
-                    <div className="inline-block px-3.5 py-1.5 rounded-full bg-slate-200 text-xs font-mono text-[#071A2F]">
-                      Inquiry ID: <span className="font-bold">{createdRefId}</span>
-                    </div>
-                  )}
-
-                  <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                     <a
                       href={getWhatsAppDirectUrl()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-white bg-[#25D366] hover:bg-[#20ba59] shadow-md shadow-emerald-500/20 transition-colors"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-white bg-[#25D366] hover:bg-[#20ba59] shadow-lg shadow-emerald-500/30 transition-all text-sm"
                     >
-                      <Phone className="w-4 h-4" />
-                      <span>Continue on WhatsApp Directly</span>
+                      <MessageCircle className="w-5 h-5 fill-white text-[#25D366]" />
+                      <span>Open WhatsApp Chat Now</span>
                     </a>
 
                     <button
@@ -318,9 +323,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                           message: '',
                         });
                       }}
-                      className="w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 transition-colors"
+                      className="w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 transition-colors text-sm"
                     >
-                      Submit Another Inquiry
+                      Send Another Inquiry
                     </button>
                   </div>
                 </div>
@@ -448,22 +453,23 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       id="submit-inquiry-btn"
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-xl font-bold text-white bg-gradient-to-r from-[#071A2F] via-[#0A223E] to-[#0D2A4A] hover:from-[#051322] hover:to-[#091b30] shadow-lg shadow-black/15 transition-all text-base disabled:opacity-70 cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-xl font-bold text-white bg-[#25D366] hover:bg-[#20ba59] shadow-lg shadow-emerald-600/25 hover:shadow-emerald-600/40 transition-all text-base disabled:opacity-70 cursor-pointer"
                     >
                       {isSubmitting ? (
-                        <span>Processing your inquiry...</span>
+                        <span>Redirecting to WhatsApp...</span>
                       ) : (
                         <>
-                          <span>Send Inquiry</span>
-                          <ArrowRight className="w-5 h-5 text-[#2EA8FF]" />
+                          <MessageCircle className="w-5 h-5 fill-white text-[#25D366]" />
+                          <span>Send Inquiry to WhatsApp (+8801618921651)</span>
+                          <ArrowRight className="w-5 h-5" />
                         </>
                       )}
                     </button>
                   </div>
 
                   <div className="text-center">
-                    <span className="text-xs text-slate-400">
-                      Or send directly via WhatsApp using our quick action button on the left.
+                    <span className="text-xs text-slate-500 font-medium">
+                      Instant response &bull; Direct conversation with Shantono Mitra
                     </span>
                   </div>
 

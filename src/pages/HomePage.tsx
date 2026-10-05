@@ -6,6 +6,7 @@ import { ServicesSection } from '../components/ServicesSection';
 import { WhyUsSection } from '../components/WhyUsSection';
 import { IndustriesSection } from '../components/IndustriesSection';
 import { WhatWeAchieveSection } from '../components/WhatWeAchieveSection';
+import { ProcessSection } from '../components/ProcessSection';
 import { PerformanceSection } from '../components/PerformanceSection';
 import { AboutSection } from '../components/AboutSection';
 import { FreeConsultationSection } from '../components/FreeConsultationSection';
@@ -80,7 +81,21 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 5. What We Can Help You Achieve */}
       <WhatWeAchieveSection onSelectObjective={handleSelectObjective} />
 
-      {/* 6. Industries We Serve (with link to dedicated page) */}
+      {/* 6. Structured Growth Process Timeline with Framer Motion Reveal */}
+      <div className="relative">
+        <ProcessSection />
+        <div className="bg-[#F7FAFC] pb-12 -mt-8 text-center">
+          <Link
+            to="/process"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white border border-slate-200 text-sm font-bold text-[#071A2F] hover:bg-slate-50 transition-all shadow-sm"
+          >
+            <span>Explore Complete 5-Phase Methodology & Milestones</span>
+            <ArrowRight className="w-4 h-4 text-[#0070F3]" />
+          </Link>
+        </div>
+      </div>
+
+      {/* 7. Industries We Serve (with link to dedicated page) */}
       <div className="relative">
         <IndustriesSection onConsultIndustry={handleConsultIndustry} />
         <div className="bg-white pb-12 -mt-4 text-center">

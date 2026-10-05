@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { ServiceId } from '../types';
 import { 
   Search, 
@@ -99,14 +100,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
     {
       id: 'web-development',
       title: 'Web Development',
-      tagline: 'Fast, Conversion-Focused Sites',
+      tagline: 'High-Converting Digital Assets',
       icon: Code2,
-      badge: 'Digital Foundation',
-      description: 'Create fast, modern and conversion-focused websites designed to support your digital growth.',
-      idealFor: 'Businesses requiring high-speed, mobile-optimized sites that convert visitors into inquiries.',
+      badge: 'Modern Stack',
+      description: 'Custom, fast, and responsive websites engineered to build trust and turn visitors into paying clients.',
+      idealFor: 'Businesses needing a fast, mobile-optimized site built to convert visitors into inquiries.',
       keyDeliverables: [
-        'Clean, modern responsive UI designed for high conversion',
-        'Lightning-fast loading speeds optimized for mobile devices',
+        'Custom responsive design optimized for mobile and desktop',
+        'Sub-second load speeds and Core Web Vitals optimization',
         'Direct WhatsApp, call, and contact form integration',
         'SEO-ready architecture and metadata optimization',
         'Secure, reliable hosting and domain setup support',
@@ -119,12 +120,42 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
     onSelectService(serviceId);
   };
 
+  // Framer Motion Animation Variants for Scroll-based Reveal
+  const gridContainerVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.15,
+      },
+    },
+  };
+
+  const cardVariants: Variants = {
+    hidden: { opacity: 0, y: 35 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.55,
+        ease: [0.21, 0.47, 0.32, 0.98] as const,
+      },
+    },
+  };
+
   return (
-    <section id="services" className="py-24 bg-[#F7FAFC] border-b border-slate-200/80">
+    <section id="services" className="py-24 bg-[#F7FAFC] border-b border-slate-200/80 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
+        {/* Section Header with Scroll Reveal */}
+        <motion.div 
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const }}
+          className="max-w-3xl mx-auto text-center mb-16"
+        >
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#071A2F]/5 border border-[#071A2F]/10 text-xs font-bold uppercase tracking-wider text-[#071A2F] mb-4">
             <span>Our Core Services</span>
           </div>
@@ -139,17 +170,25 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
           <p className="text-base sm:text-lg text-slate-600">
             Tailored digital marketing and technology capabilities designed to generate measurable business results.
           </p>
-        </div>
+        </motion.div>
 
-        {/* 5 Service Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => {
+        {/* 5 Service Cards Grid with Scroll-Based Staggered Reveal */}
+        <motion.div 
+          variants={gridContainerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        >
+          {services.map((service) => {
             const Icon = service.icon;
             const isFeatured = service.id === 'lead-generation';
 
             return (
-              <div
+              <motion.div
                 key={service.id}
+                variants={cardVariants}
+                whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
                 className={`relative rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 ${
                   isFeatured
                     ? 'bg-gradient-to-b from-white to-blue-50/40 border-2 border-[#2EA8FF]/50 shadow-xl shadow-blue-500/5 lg:-translate-y-2'
@@ -160,7 +199,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   {/* Card Header & Badge */}
                   <div className="flex items-center justify-between mb-6">
                     <div
-                      className={`w-14 h-14 rounded-xl flex items-center justify-center ${
+                      className={`w-14 h-14 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105 ${
                         isFeatured
                           ? 'bg-[#071A2F] text-[#2EA8FF]'
                           : 'bg-[#F7FAFC] border border-slate-200 text-[#071A2F]'
@@ -210,17 +249,21 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
 
                   <button
                     onClick={() => handleInquire(service.id)}
-                    className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#071A2F] text-slate-700 hover:text-white transition-colors"
+                    className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#071A2F] text-slate-700 hover:text-white transition-colors cursor-pointer"
                   >
                     Select
                   </button>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
 
-          {/* 6th Card: Custom Solution Box */}
-          <div className="rounded-2xl p-8 bg-gradient-to-br from-[#071A2F] to-[#0D2A4A] text-white flex flex-col justify-between border border-[#0D2A4A] shadow-xl">
+          {/* 6th Card: Custom Solution Box with Scroll Reveal & Hover */}
+          <motion.div 
+            variants={cardVariants}
+            whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
+            className="rounded-2xl p-8 bg-gradient-to-br from-[#071A2F] to-[#0D2A4A] text-white flex flex-col justify-between border border-[#0D2A4A] shadow-xl"
+          >
             <div>
               <div className="w-14 h-14 rounded-xl bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 flex items-center justify-center text-[#2EA8FF] mb-6">
                 <Sparkles className="w-7 h-7" />
@@ -244,95 +287,108 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
 
             <button
               onClick={() => handleInquire('other')}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-[#071A2F] bg-white hover:bg-slate-100 transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-[#071A2F] bg-white hover:bg-slate-100 transition-colors cursor-pointer"
             >
               <span>Discuss Custom Package</span>
               <ArrowRight className="w-4 h-4 text-[#0070F3]" />
             </button>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
       </div>
 
-      {/* Service Details Modal */}
-      {selectedServiceModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
-            {/* Close Button */}
-            <button
-              onClick={() => setSelectedServiceModal(null)}
-              className="absolute top-5 right-5 p-2 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
-              aria-label="Close details"
+      {/* Service Details Modal with Framer Motion AnimatePresence */}
+      <AnimatePresence>
+        {selectedServiceModal && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          >
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.93, y: 15 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.93, y: 15 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] as const }}
+              className="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 sm:p-8 max-h-[90vh] overflow-y-auto"
             >
-              <X className="w-5 h-5" />
-            </button>
-
-            {/* Modal Content */}
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-xl bg-[#071A2F] text-[#2EA8FF] flex items-center justify-center">
-                <selectedServiceModal.icon className="w-6 h-6" />
-              </div>
-              <div>
-                <span className="text-xs font-bold text-[#0070F3] uppercase tracking-wider">
-                  {selectedServiceModal.badge}
-                </span>
-                <h3 className="text-2xl font-bold text-[#071A2F]">
-                  {selectedServiceModal.title}
-                </h3>
-              </div>
-            </div>
-
-            <p className="text-slate-600 text-base mb-6">
-              {selectedServiceModal.description}
-            </p>
-
-            {/* Ideal For */}
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 mb-6">
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
-                Ideal For
-              </div>
-              <div className="text-sm font-medium text-[#071A2F]">
-                {selectedServiceModal.idealFor}
-              </div>
-            </div>
-
-            {/* Deliverables */}
-            <div className="mb-8">
-              <h4 className="text-sm font-bold text-[#071A2F] uppercase tracking-wider mb-3">
-                Key Deliverables & Scope
-              </h4>
-              <div className="space-y-2.5">
-                {selectedServiceModal.keyDeliverables.map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-2.5 text-sm text-slate-700">
-                    <div className="w-5 h-5 rounded-full bg-[#2EA8FF]/15 text-[#0070F3] flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="w-3 h-3 stroke-[3]" />
-                    </div>
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-200">
-              <button
-                onClick={() => handleInquire(selectedServiceModal.id)}
-                className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl font-semibold text-white bg-[#071A2F] hover:bg-[#0D2A4A] transition-colors"
-              >
-                <span>Request {selectedServiceModal.title}</span>
-                <ArrowRight className="w-4 h-4 text-[#2EA8FF]" />
-              </button>
-
+              {/* Close Button */}
               <button
                 onClick={() => setSelectedServiceModal(null)}
-                className="py-3 px-5 rounded-xl font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
+                className="absolute top-5 right-5 p-2 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                aria-label="Close details"
               >
-                Close
+                <X className="w-5 h-5" />
               </button>
-            </div>
-          </div>
-        </div>
-      )}
+
+              {/* Modal Content */}
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-12 h-12 rounded-xl bg-[#071A2F] text-[#2EA8FF] flex items-center justify-center">
+                  <selectedServiceModal.icon className="w-6 h-6" />
+                </div>
+                <div>
+                  <span className="text-xs font-bold text-[#0070F3] uppercase tracking-wider">
+                    {selectedServiceModal.badge}
+                  </span>
+                  <h3 className="text-2xl font-bold text-[#071A2F]">
+                    {selectedServiceModal.title}
+                  </h3>
+                </div>
+              </div>
+
+              <p className="text-slate-600 text-base mb-6">
+                {selectedServiceModal.description}
+              </p>
+
+              {/* Ideal For */}
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 mb-6">
+                <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
+                  Ideal For
+                </div>
+                <div className="text-sm font-medium text-[#071A2F]">
+                  {selectedServiceModal.idealFor}
+                </div>
+              </div>
+
+              {/* Deliverables */}
+              <div className="mb-8">
+                <h4 className="text-sm font-bold text-[#071A2F] uppercase tracking-wider mb-3">
+                  Key Deliverables & Scope
+                </h4>
+                <div className="space-y-2.5">
+                  {selectedServiceModal.keyDeliverables.map((item, idx) => (
+                    <div key={idx} className="flex items-start gap-2.5 text-sm text-slate-700">
+                      <div className="w-5 h-5 rounded-full bg-[#2EA8FF]/15 text-[#0070F3] flex items-center justify-center shrink-0 mt-0.5">
+                        <Check className="w-3 h-3 stroke-[3]" />
+                      </div>
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-200">
+                <button
+                  onClick={() => handleInquire(selectedServiceModal.id)}
+                  className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl font-semibold text-white bg-[#071A2F] hover:bg-[#0D2A4A] transition-colors cursor-pointer"
+                >
+                  <span>Request {selectedServiceModal.title}</span>
+                  <ArrowRight className="w-4 h-4 text-[#2EA8FF]" />
+                </button>
+
+                <button
+                  onClick={() => setSelectedServiceModal(null)}
+                  className="py-3 px-5 rounded-xl font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };
