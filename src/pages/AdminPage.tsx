@@ -364,6 +364,19 @@ export const AdminPage: React.FC = () => {
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
+              <div className="flex justify-end mt-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setInputEmail(ADMIN_EMAIL);
+                    setInputPassword(ADMIN_PASS);
+                  }}
+                  className="text-[11px] font-semibold text-[#0070F3] hover:underline cursor-pointer flex items-center gap-1"
+                >
+                  <Sparkles className="w-3 h-3 text-[#2EA8FF]" />
+                  <span>1-Tap Fill Admin Credentials</span>
+                </button>
+              </div>
             </div>
 
             <button

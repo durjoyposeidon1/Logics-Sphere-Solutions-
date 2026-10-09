@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { LogicSphereLogo } from './LogicSphereLogo';
-import { Phone, Menu, X, ArrowRight, MessageCircle } from 'lucide-react';
+import { Phone, Menu, X, ArrowRight, MessageCircle, LayoutDashboard } from 'lucide-react';
 
 interface NavbarProps {
   onOpenConsultation: () => void;
@@ -107,12 +107,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation }) => {
             </button>
           </div>
 
-          {/* Mobile Menu Toggle Button */}
+          {/* Mobile Right Controls: Direct Dashboard Button + Hamburger Toggle */}
           <div className="flex items-center gap-2 lg:hidden">
+            <Link
+              to="/dashboard"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2EA8FF]/15 border border-[#2EA8FF]/40 text-[#2EA8FF] text-xs font-bold transition-all active:scale-95"
+              aria-label="Admin Dashboard"
+            >
+              <LayoutDashboard className="w-3.5 h-3.5" />
+              <span>Dashboard</span>
+            </Link>
+
             <button
               id="mobile-menu-toggle-btn"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-[#0D2A4A] focus:outline-none"
+              className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-[#0D2A4A] focus:outline-none cursor-pointer"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

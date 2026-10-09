@@ -35,17 +35,32 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const videoSettings = settings.videoBackground;
 
   useEffect(() => {
-    if (videoRef.current) {
-      if (isPlaying) {
-        videoRef.current.play().catch(() => {
-          // Auto-play was prevented by browser policy
-          setIsPlaying(false);
+    const playAttempt = () => {
+      if (videoRef.current) {
+        videoRef.current.play().then(() => {
+          setIsPlaying(true);
+        }).catch(() => {
+          // Mobile browser will allow playback on first touch/interaction
         });
-      } else {
-        videoRef.current.pause();
       }
-    }
-  }, [isPlaying, videoSettings.videoUrl]);
+    };
+
+    playAttempt();
+
+    const onUserInteraction = () => {
+      playAttempt();
+    };
+
+    window.addEventListener('touchstart', onUserInteraction, { once: true, passive: true });
+    window.addEventListener('scroll', onUserInteraction, { once: true, passive: true });
+    window.addEventListener('click', onUserInteraction, { once: true, passive: true });
+
+    return () => {
+      window.removeEventListener('touchstart', onUserInteraction);
+      window.removeEventListener('scroll', onUserInteraction);
+      window.removeEventListener('click', onUserInteraction);
+    };
+  }, [videoSettings.videoUrl]);
 
   const togglePlay = () => {
     if (videoRef.current) {
