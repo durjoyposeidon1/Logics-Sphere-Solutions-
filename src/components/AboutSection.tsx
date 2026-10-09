@@ -17,21 +17,16 @@ import {
   Target
 } from 'lucide-react';
 
+import { useMedia } from '../contexts/MediaContext';
+
 interface AboutSectionProps {
   onLearnMoreClick: () => void;
 }
 
 export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) => {
   const [showDetailedStory, setShowDetailedStory] = useState(false);
-
-  // Clear any previously saved photo in localStorage to ensure full deletion
-  React.useEffect(() => {
-    try {
-      localStorage.removeItem('founder_ceo_custom_photo');
-    } catch {
-      // ignore
-    }
-  }, []);
+  const { settings } = useMedia();
+  const founderPhoto = settings.customImages.founderPhoto;
 
   const approachPillars = [
     { label: 'Think', icon: Lightbulb, desc: 'Analyze market dynamics and root customer motivations' },
@@ -86,6 +81,21 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
 
                 {/* Identity Block */}
                 <div>
+                  {founderPhoto && (
+                    <div className="mb-5 relative rounded-2xl overflow-hidden border border-[#2EA8FF]/40 shadow-xl max-h-64 group bg-black/40">
+                      <img
+                        src={founderPhoto}
+                        alt="Shantono Mitra - Founder & CEO"
+                        className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#071A2F]/90 via-transparent to-transparent opacity-70" />
+                      <div className="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-lg bg-[#071A2F]/90 backdrop-blur-md border border-white/10 text-[11px] font-semibold text-white flex items-center gap-1.5 shadow">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#2EA8FF]" />
+                        <span>Official Leadership Portrait</span>
+                      </div>
+                    </div>
+                  )}
+
                   <div className="flex items-center gap-2 mb-1">
                     <h3
                       className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight"

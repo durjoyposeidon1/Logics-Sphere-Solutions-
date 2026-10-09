@@ -1,6 +1,21 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { LogicSphereLogo } from './LogicSphereLogo';
-import { ArrowRight, Sparkles, TrendingUp, Users, Target, ShieldCheck, CheckCircle2, ChevronRight, Activity, MessageCircle } from 'lucide-react';
+import {
+  ArrowRight,
+  TrendingUp,
+  Users,
+  Target,
+  CheckCircle2,
+  ChevronRight,
+  Activity,
+  MessageCircle,
+  Play,
+  Pause,
+  Volume2,
+  VolumeX,
+  Sparkles
+} from 'lucide-react';
+import { useMedia } from '../contexts/MediaContext';
 
 interface HeroSectionProps {
   onOpenConsultation: () => void;
@@ -12,6 +27,43 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onExploreServices,
 }) => {
   const [activeStage, setActiveStage] = useState<number>(0);
+  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [isMuted, setIsMuted] = useState<boolean>(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const { settings } = useMedia();
+  const videoSettings = settings.videoBackground;
+
+  useEffect(() => {
+    if (videoRef.current) {
+      if (isPlaying) {
+        videoRef.current.play().catch(() => {
+          // Auto-play was prevented by browser policy
+          setIsPlaying(false);
+        });
+      } else {
+        videoRef.current.pause();
+      }
+    }
+  }, [isPlaying, videoSettings.videoUrl]);
+
+  const togglePlay = () => {
+    if (videoRef.current) {
+      if (isPlaying) {
+        videoRef.current.pause();
+        setIsPlaying(false);
+      } else {
+        videoRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
+      }
+    }
+  };
+
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !isMuted;
+      setIsMuted(!isMuted);
+    }
+  };
 
   const stages = [
     {
@@ -59,32 +111,70 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="hero"
-      className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-gradient-to-b from-[#071A2F] via-[#0A223E] to-[#071A2F] text-white"
+      className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-[#071A2F] text-white"
     >
-      {/* Background Ambience & Grid Pattern */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Subtle geometric grid */}
+      {/* 1. Cinematic Background Video Layer */}
+      {videoSettings.enabled && videoSettings.videoUrl && (
+        <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+          <video
+            ref={videoRef}
+            key={videoSettings.videoUrl}
+            autoPlay
+            loop
+            muted={isMuted}
+            playsInline
+            preload="auto"
+            poster={videoSettings.posterUrl}
+            className="w-full h-full object-cover object-center transform scale-105 filter brightness-[0.75] contrast-[1.12]"
+            style={{
+              filter: videoSettings.blur ? `blur(${videoSettings.blur}px)` : undefined,
+            }}
+          >
+            <source src={videoSettings.videoUrl} type="video/mp4" />
+          </video>
+
+          {/* Cinematic Dark Navy & Electric Blue Tint Overlay */}
+          <div
+            className="absolute inset-0 transition-opacity duration-300"
+            style={{
+              backgroundColor: `rgba(7, 26, 47, ${videoSettings.overlayOpacity ?? 0.82})`,
+            }}
+          />
+
+          {/* Radial vignette to highlight center and preserve bottom contrast */}
+          <div className="absolute inset-0 bg-radial-gradient from-transparent via-[#071A2F]/50 to-[#071A2F]" />
+        </div>
+      )}
+
+      {/* 2. Ambient Lighting, Glass Reflections & Geometric Grid */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden z-[1]">
+        {/* Subtle geometric digital grid */}
         <div
-          className="absolute inset-0 opacity-[0.07]"
+          className="absolute inset-0 opacity-[0.06]"
           style={{
             backgroundImage: `radial-gradient(circle at 1px 1px, #2EA8FF 1px, transparent 0)`,
             backgroundSize: '36px 36px',
           }}
         />
-        {/* Soft Radial Ambient Glows */}
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#2EA8FF]/15 rounded-full blur-3xl" />
-        <div className="absolute top-1/3 -right-32 w-[30rem] h-[30rem] bg-[#0070F3]/20 rounded-full blur-3xl" />
-        <div className="absolute -bottom-32 left-1/3 w-80 h-80 bg-[#0D2A4A]/60 rounded-full blur-2xl" />
+
+        {/* Soft Radial Ambient Glows - Electric Blue Screen Glow Effect */}
+        <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#2EA8FF]/20 rounded-full blur-3xl pointer-events-none animate-pulse duration-1000" />
+        <div className="absolute top-1/3 -right-32 w-[32rem] h-[32rem] bg-[#0070F3]/25 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-32 left-1/3 w-80 h-80 bg-[#0D2A4A]/70 rounded-full blur-2xl pointer-events-none" />
+
+        {/* Diagonal Subtle Glass Glare */}
+        <div className="absolute top-0 right-1/4 w-72 h-full bg-gradient-to-r from-transparent via-white/[0.02] to-transparent skew-x-12 pointer-events-none" />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 3. Hero Content Container */}
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
           {/* Left Column: Messaging & CTAs */}
           <div className="lg:col-span-7 flex flex-col justify-center text-left">
             
             {/* Small Trust Line Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D2A4A]/80 border border-[#2EA8FF]/30 text-xs sm:text-sm font-medium text-slate-200 w-fit mb-6 shadow-sm">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D2A4A]/80 border border-[#2EA8FF]/30 text-xs sm:text-sm font-medium text-slate-200 w-fit mb-6 shadow-sm backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-[#2EA8FF] animate-pulse" />
               <span>Digital Marketing • Lead Generation • Web Development</span>
             </div>
@@ -99,7 +189,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             {/* Main Tagline */}
             <h1
-              className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-white leading-[1.15] mb-6"
+              className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-white leading-[1.15] mb-6 drop-shadow-md"
               style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
             >
               Where Strategy Meets{' '}
@@ -108,8 +198,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </span>
             </h1>
 
-            {/* Exact Paragraph copy */}
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-8 font-normal">
+            {/* Paragraph copy */}
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-8 font-normal drop-shadow-sm">
               Data-driven digital marketing and technology solutions designed to help businesses
               attract the right audience, generate quality leads, and grow with confidence.
             </p>
@@ -129,7 +219,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <button
                 id="hero-explore-services-btn"
                 onClick={onExploreServices}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-slate-200 bg-[#0D2A4A]/70 hover:bg-[#0D2A4A] border border-slate-700/80 hover:border-slate-500 hover:text-white transition-all duration-200"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-slate-200 bg-[#0D2A4A]/80 hover:bg-[#0D2A4A] border border-slate-700/80 hover:border-slate-500 hover:text-white transition-all duration-200 backdrop-blur-md cursor-pointer"
               >
                 <span>Explore Our Services</span>
                 <ChevronRight className="w-4 h-4 text-slate-400" />
@@ -139,94 +229,106 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* Key Trust Signals */}
             <div className="pt-6 border-t border-slate-800/80 grid grid-cols-3 gap-4 max-w-lg">
               <div>
-                <div className="text-xl sm:text-2xl font-bold text-white font-mono">100%</div>
-                <div className="text-xs text-slate-400 mt-0.5">Custom Strategy</div>
+                <span className="block text-xl sm:text-2xl font-black text-[#2EA8FF]">100%</span>
+                <span className="text-xs text-slate-400">Ad Transparency</span>
               </div>
               <div>
-                <div className="text-xl sm:text-2xl font-bold text-[#2EA8FF] font-mono">0%</div>
-                <div className="text-xs text-slate-400 mt-0.5">Vanity Metrics</div>
+                <span className="block text-xl sm:text-2xl font-black text-white">Direct</span>
+                <span className="text-xs text-slate-400">WhatsApp Inquiries</span>
               </div>
               <div>
-                <div className="text-xl sm:text-2xl font-bold text-emerald-400 font-mono">ROI</div>
-                <div className="text-xs text-slate-400 mt-0.5">Business-Driven</div>
+                <span className="block text-xl sm:text-2xl font-black text-emerald-400">ROI-First</span>
+                <span className="text-xs text-slate-400">Acquisition Pipeline</span>
               </div>
             </div>
 
           </div>
 
-          {/* Right Column: Hero Visual Graphic */}
-          {/* User Request: 
-              "Existing LogicSphere logo"
-              "Abstract digital growth graphic"
-              "Subtle animated data/connection elements"
-              "Clean dashboard/marketing visualization"
-              "Audience → Campaign → Leads → Growth এর মধ্যে animated blue connection lines/data particles থাকবে।"
-          */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-md lg:max-w-none bg-[#0D2A4A]/50 border border-[#2EA8FF]/20 rounded-2xl p-6 sm:p-7 shadow-2xl backdrop-blur-md">
+          {/* Right Column: Interactive 4-Stage Acquisition Engine Visualizer */}
+          <div className="lg:col-span-5">
+            <div className="rounded-3xl bg-[#0B1E36]/90 border border-[#1A3D66] p-6 sm:p-7 shadow-2xl backdrop-blur-xl relative overflow-hidden">
               
-              {/* Top Bar of the Graphic Display */}
-              <div className="flex items-center justify-between pb-4 border-b border-slate-700/60 mb-6">
+              {/* Subtle visual accent */}
+              <div className="absolute top-0 right-0 w-40 h-40 bg-[#2EA8FF]/10 rounded-full blur-2xl pointer-events-none" />
+
+              <div className="flex items-center justify-between mb-5 pb-4 border-b border-slate-800">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-3 h-3 rounded-full bg-rose-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
-                  <span className="text-xs font-mono text-slate-400 ml-2">Digital Growth Architecture</span>
+                  <div className="w-8 h-8 rounded-lg bg-[#2EA8FF]/10 flex items-center justify-center text-[#2EA8FF]">
+                    <TrendingUp className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-white tracking-wide">
+                      Lead Acquisition Engine
+                    </h3>
+                    <p className="text-[11px] text-slate-400">
+                      Predictable 4-Phase Funnel
+                    </p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#2EA8FF]/10 text-[11px] font-medium text-[#2EA8FF]">
-                  <Activity className="w-3 h-3 animate-spin" style={{ animationDuration: '4s' }} />
-                  <span>Live Pipeline</span>
-                </div>
+
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-semibold text-emerald-400">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  Live Funnel
+                </span>
               </div>
 
-              {/* Logo Emblem Centerpiece with Digital Circuit Accents */}
-              <div className="relative flex flex-col items-center justify-center p-5 mb-6 rounded-xl bg-gradient-to-b from-[#071A2F]/90 to-[#0A223E]/90 border border-slate-700/60">
-                {/* Circuit Grid Rings in background */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-30 pointer-events-none">
-                  <div className="w-48 h-48 rounded-full border border-dashed border-[#2EA8FF] animate-spin" style={{ animationDuration: '40s' }} />
-                  <div className="absolute w-36 h-36 rounded-full border border-[#2EA8FF]/40" />
-                </div>
+              {/* 4 Interactive Stages Navigation */}
+              <div className="space-y-3">
+                {stages.map((stage, idx) => {
+                  const Icon = stage.icon;
+                  const isActive = activeStage === idx;
 
-                {/* Exact LogicSphere Logo */}
-                <div className="relative z-10 flex flex-col items-center">
-                  <LogicSphereLogo variant="light" size="lg" align="vertical" />
-                </div>
-              </div>
+                  return (
+                    <div
+                      key={stage.id}
+                      onClick={() => setActiveStage(idx)}
+                      className={`p-3 rounded-2xl border transition-all duration-200 cursor-pointer ${
+                        isActive
+                          ? 'bg-[#0D2A4A] border-[#2EA8FF]/60 shadow-lg shadow-[#0070F3]/10 translate-x-1'
+                          : 'bg-white/5 border-white/5 hover:bg-white/10 text-slate-400'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div
+                            className={`w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs transition-colors ${
+                              isActive
+                                ? 'bg-[#2EA8FF] text-[#071A2F]'
+                                : 'bg-slate-800 text-slate-400'
+                            }`}
+                          >
+                            <Icon className="w-4 h-4" />
+                          </div>
 
-              {/* Abstract Digital Growth Flow: Audience → Campaign → Leads → Growth */}
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between text-xs text-slate-400 font-mono px-1">
-                  <span>SYSTEM PROGRESSION</span>
-                  <span className="text-[#2EA8FF]">Step {activeStage + 1} of 4</span>
-                </div>
+                          <div>
+                            <div className="flex items-center gap-2">
+                              <span className="text-xs font-mono text-slate-400">
+                                {stage.step}
+                              </span>
+                              <span
+                                className={`text-sm font-bold transition-colors ${
+                                  isActive ? 'text-white' : 'text-slate-300'
+                                }`}
+                              >
+                                {stage.title}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
 
-                <div className="grid grid-cols-4 gap-2">
-                  {stages.map((stage, idx) => {
-                    const isSelected = activeStage === idx;
-                    const Icon = stage.icon;
-                    return (
-                      <button
-                        key={stage.id}
-                        onClick={() => setActiveStage(idx)}
-                        className={`relative p-2.5 rounded-lg text-left transition-all flex flex-col items-center text-center cursor-pointer ${
-                          isSelected
-                            ? 'bg-[#2EA8FF]/20 border border-[#2EA8FF] text-white shadow-md shadow-[#2EA8FF]/20'
-                            : 'bg-[#071A2F]/80 border border-slate-700/60 text-slate-400 hover:text-slate-200 hover:border-slate-600'
-                        }`}
-                      >
-                        <Icon
-                          className={`w-4 h-4 mb-1 ${
-                            isSelected ? 'text-[#2EA8FF]' : 'text-slate-400'
+                        <span
+                          className={`text-xs font-semibold px-2 py-0.5 rounded-md ${
+                            isActive
+                              ? 'bg-[#2EA8FF]/20 text-[#2EA8FF]'
+                              : 'text-slate-500'
                           }`}
-                        />
-                        <span className="text-[11px] font-bold tracking-tight">{stage.title}</span>
-                        {isSelected && (
-                          <span className="absolute -bottom-1 w-2 h-2 bg-[#2EA8FF] rounded-full" />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
+                        >
+                          {stage.metric}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
 
                 {/* Dynamic Stage Details Card */}
                 <div className="mt-3 p-3.5 rounded-xl bg-[#071A2F]/90 border border-slate-700/70">
@@ -260,6 +362,37 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
         </div>
+
+        {/* 4. Ambient Video Controls (Play/Pause & Mute indicator) */}
+        {videoSettings.enabled && videoSettings.videoUrl && (
+          <div className="mt-8 pt-4 flex items-center justify-between text-xs text-slate-400 border-t border-white/5">
+            <div className="flex items-center gap-2 text-[11px]">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span>Background Atmosphere: <strong>{videoSettings.title || 'Cinematic Agency Office'}</strong></span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={togglePlay}
+                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer"
+                title={isPlaying ? 'Pause Background Video' : 'Play Background Video'}
+              >
+                {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+              </button>
+
+              <button
+                type="button"
+                onClick={toggleMute}
+                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer"
+                title={isMuted ? 'Unmute Video' : 'Mute Video'}
+              >
+                {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+              </button>
+            </div>
+          </div>
+        )}
+
       </div>
     </section>
   );
