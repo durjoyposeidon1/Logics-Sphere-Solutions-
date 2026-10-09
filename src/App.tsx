@@ -16,6 +16,7 @@ import { CaseStudiesPage } from './pages/CaseStudiesPage';
 import { IndustriesPage } from './pages/IndustriesPage';
 import { ProcessPage } from './pages/ProcessPage';
 import { ContactPage } from './pages/ContactPage';
+import { BlogPage } from './pages/BlogPage';
 import { AdminPage } from './pages/AdminPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
@@ -53,6 +54,10 @@ const ROUTE_METADATA: Record<string, RouteSEO> = {
   '/contact': {
     title: 'Contact LogicSphere Solutions | Request a Free Strategic Audit',
     description: 'Connect with our digital marketing and engineering strategists. Schedule a 1-on-1 discovery call or request a comprehensive ad account audit.',
+  },
+  '/blog': {
+    title: 'Growth Insights, Media Buying & Strategy Blog | LogicSphere Solutions',
+    description: 'Explore actionable guides, Google Ads & Meta Ads benchmarks, conversion web engineering techniques, and scaling frameworks from Shantono Mitra.',
   },
   '/admin': {
     title: 'Admin Leads & Inquiries Database | LogicSphere Solutions',
@@ -213,6 +218,14 @@ function AppLayout() {
             path="/contact"
             element={
               <ContactPage
+                onOpenConsultation={() => setIsConsultationModalOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/blog"
+            element={
+              <BlogPage
                 onOpenConsultation={() => setIsConsultationModalOpen(true)}
               />
             }

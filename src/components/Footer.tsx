@@ -26,6 +26,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
     { label: 'Case Studies & Results', to: '/case-studies' },
     { label: 'Industries We Serve', to: '/industries' },
     { label: 'Our 5-Stage Process', to: '/process' },
+    { label: 'Growth & Strategy Blog', to: '/blog' },
     { label: 'Contact & Consultation', to: '/contact' },
   ];
 

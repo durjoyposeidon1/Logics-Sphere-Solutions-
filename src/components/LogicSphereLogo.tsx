@@ -1,4 +1,5 @@
 import React from 'react';
+import { useMedia } from '../contexts/MediaContext';
 
 interface LogoProps {
   className?: string;
@@ -15,6 +16,30 @@ export const LogicSphereLogo: React.FC<LogoProps> = ({
   showText = true,
   align = 'horizontal',
 }) => {
+  const { settings } = useMedia();
+  const customLogo = settings.customImages?.customLogo;
+
+  if (customLogo) {
+    const heightMap: Record<string, string> = {
+      sm: 'h-8 sm:h-9',
+      md: 'h-10 sm:h-11',
+      lg: 'h-14 sm:h-16',
+      xl: 'h-20 sm:h-24',
+      custom: 'h-auto',
+    };
+    const hClass = heightMap[size] || 'h-10 sm:h-11';
+
+    return (
+      <div className={`inline-flex items-center gap-2.5 shrink-0 ${className}`}>
+        <img
+          src={customLogo}
+          alt="LogicSphere Solutions Logo"
+          className={`${hClass} w-auto max-w-[240px] sm:max-w-[280px] object-contain transition-transform duration-200 group-hover:scale-105 select-none`}
+        />
+      </div>
+    );
+  }
+
   // Color configuration
   const isLight = variant === 'light';
 

@@ -7,7 +7,23 @@ import {
   ConsultationRecord
 } from '../services/dataService';
 import { useMedia } from '../contexts/MediaContext';
-import { PRESET_BACKGROUND_VIDEOS } from '../services/mediaSettingsService';
+import {
+  PRESET_BACKGROUND_VIDEOS,
+  normalizeVideoUrl,
+  uploadVideoFileToCloud,
+  loadCloudVideoBlobUrl
+} from '../services/mediaSettingsService';
+import { LogicSphereLogo } from '../components/LogicSphereLogo';
+import { saveLocalVideoBlob } from '../utils/videoStorage';
+import { compressImage } from '../utils/imageCompressor';
+import {
+  subscribeAllBlogs,
+  createBlogPost,
+  updateBlogPost,
+  deleteBlogPost,
+  BlogPost,
+  BLOG_CATEGORIES,
+} from '../services/blogService';
 import {
   Database,
   ShieldCheck,
@@ -41,7 +57,15 @@ import {
   Sliders,
   Sparkles,
   Layers,
-  Save
+  Save,
+  BookOpen,
+  Plus,
+  Edit3,
+  FileText,
+  Tag,
+  Share2,
+  PenTool,
+  RotateCcw
 } from 'lucide-react';
 
 const ADMIN_EMAIL = 'shantonu.mitra9@gmail.com';
@@ -49,9 +73,15 @@ const ADMIN_PASS = '@SabitaSukhendu';
 
 export const AdminPage: React.FC = () => {
   const { currentUser, signInWithGoogle, logout } = useAuth();
-  const { settings: mediaSettings, updateVideoSettings, setFounderPhoto, setAgencyOfficePhoto } = useMedia();
+  const {
+    settings: mediaSettings,
+    updateVideoSettings,
+    setCustomLogo,
+    setFounderPhoto,
+    setAgencyOfficePhoto
+  } = useMedia();
 
-  const [activeTab, setActiveTab] = useState<'leads' | 'media'>('leads');
+  const [activeTab, setActiveTab] = useState<'leads' | 'media' | 'blogs'>('leads');
   const [inquiries, setInquiries] = useState<ConsultationRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -78,9 +108,40 @@ export const AdminPage: React.FC = () => {
   const [mediaSaveSuccess, setMediaSaveSuccess] = useState<string | null>(null);
   const [isSavingMedia, setIsSavingMedia] = useState(false);
 
+  // Video Upload & File handling states
+  const [selectedVideoFile, setSelectedVideoFile] = useState<File | null>(null);
+  const [videoUploadProgress, setVideoUploadProgress] = useState<number | null>(null);
+  const [videoPreviewSrc, setVideoPreviewSrc] = useState<string>(
+    mediaSettings.videoBackground.videoUrl || PRESET_BACKGROUND_VIDEOS[0].url
+  );
+
+  // Logo Manager States
+  const [selectedLogoFile, setSelectedLogoFile] = useState<File | null>(null);
+  const [logoPreview, setLogoPreview] = useState<string | null>(mediaSettings.customImages.customLogo);
+  const [isSavingLogo, setIsSavingLogo] = useState(false);
+
+  const logoFileInputRef = useRef<HTMLInputElement>(null);
   const founderFileInputRef = useRef<HTMLInputElement>(null);
   const officeFileInputRef = useRef<HTMLInputElement>(null);
   const videoFileInputRef = useRef<HTMLInputElement>(null);
+  const blogCoverFileInputRef = useRef<HTMLInputElement>(null);
+
+  // Blog Manager States
+  const [blogsList, setBlogsList] = useState<BlogPost[]>([]);
+  const [editingBlogId, setEditingBlogId] = useState<string | null>(null);
+  const [blogTitle, setBlogTitle] = useState('');
+  const [blogCategory, setBlogCategory] = useState<string>('Google Ads');
+  const [blogExcerpt, setBlogExcerpt] = useState('');
+  const [blogContent, setBlogContent] = useState('');
+  const [blogCoverImage, setBlogCoverImage] = useState('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80');
+  const [blogTags, setBlogTags] = useState('ROAS, Performance Marketing, Lead Gen');
+  const [blogReadingTime, setBlogReadingTime] = useState('5 min read');
+  const [blogAuthorName, setBlogAuthorName] = useState('Shantono Mitra');
+  const [blogAuthorTitle, setBlogAuthorTitle] = useState('Founder & CEO, LogicSphere Solutions');
+  const [blogPublished, setBlogPublished] = useState(true);
+  const [isSubmittingBlog, setIsSubmittingBlog] = useState(false);
+  const [blogMessage, setBlogMessage] = useState<string | null>(null);
+  const [confirmDeleteBlogId, setConfirmDeleteBlogId] = useState<string | null>(null);
 
   useEffect(() => {
     setVideoUrlInput(mediaSettings.videoBackground.videoUrl);
@@ -98,6 +159,7 @@ export const AdminPage: React.FC = () => {
 
   const isAuthorized = isPasswordAuthed || isGoogleAuthed;
 
+  // Real-time Inquiries listener
   useEffect(() => {
     if (!isAuthorized) {
       setLoading(false);
@@ -107,7 +169,7 @@ export const AdminPage: React.FC = () => {
     setLoading(true);
     setError(null);
 
-    const unsubscribe = subscribeAllConsultations(
+    const unsubscribeInquiries = subscribeAllConsultations(
       (data) => {
         setInquiries(data);
         setLoading(false);
@@ -119,7 +181,14 @@ export const AdminPage: React.FC = () => {
       }
     );
 
-    return () => unsubscribe();
+    const unsubscribeBlogs = subscribeAllBlogs((data) => {
+      setBlogsList(data);
+    });
+
+    return () => {
+      unsubscribeInquiries();
+      unsubscribeBlogs();
+    };
   }, [isAuthorized]);
 
   const handlePasswordLogin = (e: React.FormEvent) => {
@@ -160,7 +229,6 @@ export const AdminPage: React.FC = () => {
   };
 
   const handleConfirmDelete = async (id: string) => {
-    // Optimistically remove from state immediately
     setInquiries((prev) => prev.filter((i) => i.id !== id));
     setConfirmDeleteId(null);
 
@@ -203,80 +271,306 @@ export const AdminPage: React.FC = () => {
     document.body.removeChild(link);
   };
 
-  // Video Settings Save
+  // Synchronize local states with mediaSettings from Firestore
+  useEffect(() => {
+    setVideoUrlInput(mediaSettings.videoBackground.videoUrl);
+    setVideoTitleInput(mediaSettings.videoBackground.title || '');
+    setVideoEnabled(mediaSettings.videoBackground.enabled);
+    setOverlayOpacity(mediaSettings.videoBackground.overlayOpacity ?? 0.82);
+    setVideoBlur(mediaSettings.videoBackground.blur ?? 0);
+    setLogoPreview(mediaSettings.customImages.customLogo);
+
+    if (
+      mediaSettings.videoBackground.videoUrl === 'cloud_chunked_video' &&
+      mediaSettings.videoBackground.chunkCount
+    ) {
+      loadCloudVideoBlobUrl(
+        mediaSettings.videoBackground.chunkCount,
+        mediaSettings.videoBackground.updatedAt || 0,
+        mediaSettings.videoBackground.mimeType || 'video/mp4'
+      ).then((blobUrl) => {
+        if (blobUrl) setVideoPreviewSrc(blobUrl);
+      });
+    } else {
+      setVideoPreviewSrc(
+        mediaSettings.videoBackground.videoUrl || PRESET_BACKGROUND_VIDEOS[0].url
+      );
+    }
+  }, [mediaSettings]);
+
+  // Video Settings Save with Cloud Chunking & Normalization
   const handleSaveVideoSettings = async () => {
     setIsSavingMedia(true);
     setMediaSaveSuccess(null);
     try {
-      await updateVideoSettings({
-        enabled: videoEnabled,
-        videoUrl: videoUrlInput.trim(),
-        title: videoTitleInput.trim() || 'Custom Agency Video',
-        overlayOpacity,
-        blur: videoBlur,
-      });
-      setMediaSaveSuccess('Background video settings updated and live on website!');
-      setTimeout(() => setMediaSaveSuccess(null), 3500);
+      if (selectedVideoFile) {
+        // 1. Upload chunks to Google Firebase Firestore
+        const result = await uploadVideoFileToCloud(selectedVideoFile, (pct) => {
+          setVideoUploadProgress(pct);
+        });
+
+        // 2. Persist media settings in Firestore
+        await updateVideoSettings({
+          enabled: videoEnabled,
+          videoUrl: result.videoUrl,
+          title: videoTitleInput.trim() || selectedVideoFile.name,
+          overlayOpacity,
+          blur: videoBlur,
+          chunkCount: result.chunkCount,
+          updatedAt: result.updatedAt,
+          mimeType: selectedVideoFile.type || 'video/mp4',
+        });
+
+        setSelectedVideoFile(null);
+        setVideoUploadProgress(null);
+      } else {
+        // 2. Normalize and save URL or preset
+        const normalized = normalizeVideoUrl(videoUrlInput);
+        await updateVideoSettings({
+          enabled: videoEnabled,
+          videoUrl: normalized || PRESET_BACKGROUND_VIDEOS[0].url,
+          title: videoTitleInput.trim() || 'Custom Agency Video',
+          overlayOpacity,
+          blur: videoBlur,
+          updatedAt: Date.now(),
+        });
+      }
+
+      setMediaSaveSuccess('ব্যাকগ্রাউন্ড ভিডিও সফলভাবে Google Firebase-এ সেভ হয়েছে এবং সকল মোবাইল ও ব্রাউজারে লাইভ হয়েছে!');
+      setTimeout(() => setMediaSaveSuccess(null), 5000);
     } catch (err) {
-      console.error(err);
+      console.error('Error saving video settings:', err);
+      alert('ভিডিও সেভ করার সময় ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।');
     } finally {
       setIsSavingMedia(false);
+      setVideoUploadProgress(null);
     }
   };
 
   // Preset Video Choice
   const handleSelectPresetVideo = (preset: typeof PRESET_BACKGROUND_VIDEOS[0]) => {
+    setSelectedVideoFile(null);
+    setVideoUploadProgress(null);
     setVideoUrlInput(preset.url);
+    setVideoPreviewSrc(preset.url);
     setVideoTitleInput(preset.label);
     setVideoEnabled(true);
   };
 
-  // Local Video Upload File handler
+  // Local Video Upload File handler with instant local preview
   const handleLocalVideoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setVideoUrlInput(reader.result);
-        setVideoTitleInput(file.name.replace(/\.[^/.]+$/, ''));
-        setVideoEnabled(true);
-      }
-    };
-    reader.readAsDataURL(file);
+    // Check size limit: up to 25MB for web video
+    if (file.size > 25 * 1024 * 1024) {
+      alert('ভিডিও ফাইলটি ২৫MB এর চেয়ে ছোট হতে হবে। অনুগ্রহ করে একটি ছোট সাইজের ভিডিও নির্বাচন করুন।');
+      return;
+    }
+
+    setSelectedVideoFile(file);
+    setVideoTitleInput(file.name.replace(/\.[^/.]+$/, ''));
+    setVideoEnabled(true);
+    setVideoUrlInput('cloud_chunked_video');
+
+    // Instant local preview
+    const previewUrl = URL.createObjectURL(file);
+    setVideoPreviewSrc(previewUrl);
   };
 
-  // Founder Photo Upload
-  const handleFounderPhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Logo File Change (PNG/SVG/WebP with transparency support)
+  const handleLogoFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const reader = new FileReader();
-    reader.onload = async () => {
-      if (typeof reader.result === 'string') {
-        await setFounderPhoto(reader.result);
-        setMediaSaveSuccess("Shantono Mitra's photo updated successfully!");
-        setTimeout(() => setMediaSaveSuccess(null), 3500);
-      }
-    };
-    reader.readAsDataURL(file);
+    try {
+      setSelectedLogoFile(file);
+      // If PNG or SVG, preserve transparency!
+      const mime = file.type === 'image/svg+xml' ? undefined : (file.type === 'image/png' ? 'image/png' : 'image/jpeg');
+      const compressed = await compressImage(file, 800, 300, 0.95, mime as any);
+      setLogoPreview(compressed);
+    } catch (err) {
+      console.error('Logo process error:', err);
+      alert('লোগো প্রক্রিয়াকরণে সমস্যা হয়েছে। অনুগ্রহ করে একটি বৈধ PNG বা SVG ফাইল ব্যবহার করুন।');
+    }
   };
 
-  // Agency Workspace Photo Upload
-  const handleOfficePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Save Logo across whole website
+  const handleSaveLogo = async () => {
+    if (!logoPreview) return;
+    setIsSavingLogo(true);
+    setMediaSaveSuccess(null);
+    try {
+      await setCustomLogo(logoPreview);
+      setMediaSaveSuccess('অফিসিয়াল লোগো সফলভাবে Google Firebase Cloud Firestore-এ সেভ হয়েছে এবং ওয়েবসাইটের সকল স্থানে (Navbar, Footer, Modal, ইত্যাদি) সাথে সাথে পরিবর্তিত হয়েছে!');
+      setSelectedLogoFile(null);
+      setTimeout(() => setMediaSaveSuccess(null), 5000);
+    } catch (err) {
+      console.error('Save logo error:', err);
+      alert('লোগো সেভ করা সম্ভব হয়নি। অনুগ্রহ করে ইন্টারনেট সংযোগ পরীক্ষা করুন।');
+    } finally {
+      setIsSavingLogo(false);
+    }
+  };
+
+  // Reset to default vector emblem
+  const handleResetLogo = async () => {
+    if (!confirm('আপনি কি নিশ্চিত যে আপনি মূল ভেক্টর লোগোতে ফেরত যেতে চান?')) return;
+    setIsSavingLogo(true);
+    try {
+      await setCustomLogo(null);
+      setLogoPreview(null);
+      setSelectedLogoFile(null);
+      setMediaSaveSuccess('লোগো সফলভাবে ডিফল্ট অফিসিয়াল ভেক্টর মডেলে রিসেট করা হয়েছে!');
+      setTimeout(() => setMediaSaveSuccess(null), 4000);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setIsSavingLogo(false);
+    }
+  };
+
+  // Compressed Founder Photo Upload
+  const handleFounderPhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const reader = new FileReader();
-    reader.onload = async () => {
-      if (typeof reader.result === 'string') {
-        await setAgencyOfficePhoto(reader.result);
-        setMediaSaveSuccess('Agency workspace photo updated successfully!');
-        setTimeout(() => setMediaSaveSuccess(null), 3500);
+    try {
+      const compressed = await compressImage(file, 1200, 1200, 0.82);
+      await setFounderPhoto(compressed);
+      setMediaSaveSuccess("Shantono Mitra's photo saved to Google Firebase Cloud Firestore & synced across all browsers and devices!");
+      setTimeout(() => setMediaSaveSuccess(null), 4000);
+    } catch (err) {
+      console.error('Image upload error:', err);
+    }
+  };
+
+  // Compressed Agency Workspace Photo Upload
+  const handleOfficePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    try {
+      const compressed = await compressImage(file, 1200, 1200, 0.82);
+      await setAgencyOfficePhoto(compressed);
+      setMediaSaveSuccess('Agency workspace photo saved to Google Firebase Cloud Firestore & synced!');
+      setTimeout(() => setMediaSaveSuccess(null), 4000);
+    } catch (err) {
+      console.error('Office photo upload error:', err);
+    }
+  };
+
+  // Blog Cover Photo Upload
+  const handleBlogCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    try {
+      const compressed = await compressImage(file, 1200, 800, 0.80);
+      setBlogCoverImage(compressed);
+    } catch (err) {
+      console.error('Blog cover image error:', err);
+    }
+  };
+
+  // Blog Form Submit (Create or Update)
+  const handleSaveBlogPost = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!blogTitle.trim() || !blogContent.trim()) {
+      alert('Please provide a title and article content.');
+      return;
+    }
+
+    setIsSubmittingBlog(true);
+    setBlogMessage(null);
+
+    const tagsArray = blogTags
+      .split(',')
+      .map((t) => t.trim())
+      .filter((t) => t.length > 0);
+
+    const slug = blogTitle
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)+/g, '');
+
+    try {
+      if (editingBlogId) {
+        // Update existing post in Firestore
+        await updateBlogPost(editingBlogId, {
+          title: blogTitle.trim(),
+          slug,
+          category: blogCategory,
+          excerpt: blogExcerpt.trim() || blogContent.slice(0, 160) + '...',
+          content: blogContent,
+          coverImage: blogCoverImage,
+          tags: tagsArray,
+          readingTime: blogReadingTime || '5 min read',
+          published: blogPublished,
+          author: {
+            name: blogAuthorName || 'Shantono Mitra',
+            title: blogAuthorTitle || 'Founder & CEO, LogicSphere Solutions',
+          },
+        });
+        setBlogMessage('Blog post updated in Google Firebase Firestore!');
+      } else {
+        // Create new post in Firestore
+        await createBlogPost({
+          title: blogTitle.trim(),
+          slug,
+          category: blogCategory,
+          excerpt: blogExcerpt.trim() || blogContent.slice(0, 160) + '...',
+          content: blogContent,
+          coverImage: blogCoverImage,
+          tags: tagsArray,
+          readingTime: blogReadingTime || '5 min read',
+          published: blogPublished,
+          author: {
+            name: blogAuthorName || 'Shantono Mitra',
+            title: blogAuthorTitle || 'Founder & CEO, LogicSphere Solutions',
+          },
+        });
+        setBlogMessage('New blog post published to Google Firebase Firestore!');
       }
-    };
-    reader.readAsDataURL(file);
+
+      // Reset form
+      setEditingBlogId(null);
+      setBlogTitle('');
+      setBlogExcerpt('');
+      setBlogContent('');
+      setBlogTags('ROAS, Growth Strategy');
+      setTimeout(() => setBlogMessage(null), 4000);
+    } catch (err) {
+      console.error('Error saving blog post:', err);
+      setBlogMessage('Failed to save blog post to Firebase. Please check connection.');
+    } finally {
+      setIsSubmittingBlog(false);
+    }
+  };
+
+  const handleEditBlog = (post: BlogPost) => {
+    setEditingBlogId(post.id);
+    setBlogTitle(post.title);
+    setBlogCategory(post.category);
+    setBlogExcerpt(post.excerpt);
+    setBlogContent(post.content);
+    setBlogCoverImage(post.coverImage);
+    setBlogTags(post.tags.join(', '));
+    setBlogReadingTime(post.readingTime);
+    setBlogAuthorName(post.author.name);
+    setBlogAuthorTitle(post.author.title);
+    setBlogPublished(post.published);
+    window.scrollTo({ top: 350, behavior: 'smooth' });
+  };
+
+  const handleDeleteBlog = async (id: string) => {
+    setBlogsList((prev) => prev.filter((b) => b.id !== id));
+    setConfirmDeleteBlogId(null);
+    try {
+      await deleteBlogPost(id);
+    } catch (err) {
+      console.error('Error deleting blog post from Firestore:', err);
+    }
   };
 
   // Filtered inquiries
@@ -311,7 +605,7 @@ export const AdminPage: React.FC = () => {
               Leads Dashboard Login
             </h1>
             <p className="text-xs sm:text-sm text-slate-500">
-              Access inquiries, leads CRM & background media manager.
+              Access inquiries, blog editor & cloud media manager.
             </p>
           </div>
 
@@ -428,9 +722,12 @@ export const AdminPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 text-xs font-bold text-[#2EA8FF] uppercase tracking-wider mb-2">
-                <Database className="w-3.5 h-3.5" />
-                <span>Google Cloud Firestore Live System</span>
+              <div className="flex items-center gap-3 mb-2.5 flex-wrap">
+                <LogicSphereLogo variant="light" size="sm" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 text-xs font-bold text-[#2EA8FF] uppercase tracking-wider">
+                  <Database className="w-3.5 h-3.5" />
+                  <span>Google Cloud Firebase Firestore Sync</span>
+                </div>
               </div>
               <h1
                 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight"
@@ -439,7 +736,7 @@ export const AdminPage: React.FC = () => {
                 Executive Command Center & Dashboard
               </h1>
               <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                Admin: <strong className="text-[#2EA8FF]">{ADMIN_EMAIL}</strong> &bull; Full control over leads CRM, background video & media.
+                Admin: <strong className="text-[#2EA8FF]">{ADMIN_EMAIL}</strong> &bull; Changes instantly sync to Cloud Firebase across all mobile phones & browsers.
               </p>
             </div>
 
@@ -465,11 +762,11 @@ export const AdminPage: React.FC = () => {
           </div>
 
           {/* Navigation Tabs (Mobile Scrollable) */}
-          <div className="flex items-center gap-3 mt-8 border-b border-slate-800 overflow-x-auto pb-0.5">
+          <div className="flex items-center gap-3 mt-8 border-b border-slate-800 overflow-x-auto pb-0.5 no-scrollbar">
             <button
               type="button"
               onClick={() => setActiveTab('leads')}
-              className={`pb-3.5 px-3 text-xs sm:text-sm font-bold flex items-center gap-2 border-b-2 transition-all cursor-pointer ${
+              className={`pb-3.5 px-3 text-xs sm:text-sm font-bold flex items-center gap-2 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
                 activeTab === 'leads'
                   ? 'border-[#2EA8FF] text-[#2EA8FF]'
                   : 'border-transparent text-slate-400 hover:text-white'
@@ -484,17 +781,33 @@ export const AdminPage: React.FC = () => {
 
             <button
               type="button"
+              onClick={() => setActiveTab('blogs')}
+              className={`pb-3.5 px-3 text-xs sm:text-sm font-bold flex items-center gap-2 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+                activeTab === 'blogs'
+                  ? 'border-[#2EA8FF] text-[#2EA8FF]'
+                  : 'border-transparent text-slate-400 hover:text-white'
+              }`}
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>Blog Manager (পোস্ট লিখুন)</span>
+              <span className="px-2 py-0.5 rounded-full text-[11px] bg-[#2EA8FF]/20 text-[#2EA8FF] font-mono">
+                {blogsList.length} Posts
+              </span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setActiveTab('media')}
-              className={`pb-3.5 px-3 text-xs sm:text-sm font-bold flex items-center gap-2 border-b-2 transition-all cursor-pointer ${
+              className={`pb-3.5 px-3 text-xs sm:text-sm font-bold flex items-center gap-2 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
                 activeTab === 'media'
                   ? 'border-[#2EA8FF] text-[#2EA8FF]'
                   : 'border-transparent text-slate-400 hover:text-white'
               }`}
             >
               <Video className="w-4 h-4" />
-              <span>Background Video & Media Manager</span>
+              <span>Logo & Video Media (লোগো ও ব্যাকগ্রাউন্ড ভিডিও)</span>
               <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-300 font-bold">
-                Live Customizer
+                Cloud Synced
               </span>
             </button>
           </div>
@@ -655,497 +968,956 @@ export const AdminPage: React.FC = () => {
                               <div className="flex items-center gap-1.5">
                                 <Mail className="w-3.5 h-3.5 text-slate-400" />
                                 <a href={`mailto:${inq.email}`} className="text-[#0070F3] hover:underline">
-                                  {inq.email}
-                                </a>
-                              </div>
-                            )}
-
-                            <div className="flex items-center gap-1.5 text-slate-400">
-                              <Clock className="w-3.5 h-3.5" />
-                              <span>{formattedDate}</span>
-                            </div>
+                              {inq.email}
+                            </a>
                           </div>
+                        )}
 
-                          {/* Message / Requirements */}
-                          {(inq.businessGoal || inq.notes) && (
-                            <div className="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                              <strong className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">
-                                Inquiry Message / Business Goals:
-                              </strong>
-                              {inq.businessGoal || inq.notes}
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Right: Status and Quick Actions */}
-                        <div className="flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100">
-                          {/* ID Copy Pill */}
-                          <button
-                            type="button"
-                            onClick={() => handleCopyId(inq.id)}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-mono text-slate-600 transition-colors cursor-pointer"
-                            title="Click to copy Inquiry ID"
-                          >
-                            {copiedId === inq.id ? (
-                              <>
-                                <Check className="w-3 h-3 text-emerald-600" />
-                                <span className="text-emerald-700 font-bold">Copied!</span>
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="w-3 h-3 text-slate-400" />
-                                <span>{inq.id}</span>
-                              </>
-                            )}
-                          </button>
-
-                          {/* Status Selector */}
-                          <div className="flex items-center gap-2">
-                            <select
-                              value={inq.status}
-                              onChange={(e) => handleStatusChange(inq.id, e.target.value as ConsultationRecord['status'])}
-                              className={`text-xs font-bold rounded-xl px-3 py-1.5 border focus:outline-none cursor-pointer ${
-                                inq.status === 'completed'
-                                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                                  : inq.status === 'contacted'
-                                  ? 'bg-blue-50 text-blue-700 border-blue-200'
-                                  : 'bg-amber-50 text-amber-700 border-amber-200'
-                              }`}
-                            >
-                              <option value="pending">🟡 Pending</option>
-                              <option value="contacted">🔵 Contacted</option>
-                              <option value="completed">🟢 Completed</option>
-                            </select>
-
-                            {confirmDeleteId === inq.id ? (
-                              <div className="flex items-center gap-1.5 bg-rose-50 border border-rose-200 px-2 py-1 rounded-xl animate-in fade-in duration-150">
-                                <span className="text-[11px] font-bold text-rose-700">Delete?</span>
-                                <button
-                                  type="button"
-                                  onClick={() => handleConfirmDelete(inq.id)}
-                                  className="px-2 py-0.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold transition-colors cursor-pointer"
-                                >
-                                  Yes
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => setConfirmDeleteId(null)}
-                                  className="px-2 py-0.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-[11px] font-semibold transition-colors cursor-pointer"
-                                >
-                                  Cancel
-                                </button>
-                              </div>
-                            ) : (
-                              <button
-                                type="button"
-                                onClick={() => setConfirmDeleteId(inq.id)}
-                                className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
-                                title="Delete inquiry"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            )}
-                          </div>
+                        <div className="flex items-center gap-1.5 text-slate-400">
+                          <Clock className="w-3.5 h-3.5" />
+                          <span>{formattedDate}</span>
                         </div>
                       </div>
+
+                      {/* Message / Requirements */}
+                      {(inq.businessGoal || inq.notes) && (
+                        <div className="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                          <strong className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+                            Inquiry Message / Business Goals:
+                          </strong>
+                          {inq.businessGoal || inq.notes}
+                        </div>
+                      )}
                     </div>
-                  );
-                })}
+
+                    {/* Right: Status and Quick Actions */}
+                    <div className="flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+                      <button
+                        type="button"
+                        onClick={() => handleCopyId(inq.id)}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-mono text-slate-600 transition-colors cursor-pointer"
+                        title="Click to copy Inquiry ID"
+                      >
+                        {copiedId === inq.id ? (
+                          <>
+                            <Check className="w-3 h-3 text-emerald-600" />
+                            <span className="text-emerald-700 font-bold">Copied!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3 h-3 text-slate-400" />
+                            <span>{inq.id}</span>
+                          </>
+                        )}
+                      </button>
+
+                      <div className="flex items-center gap-2">
+                        <select
+                          value={inq.status}
+                          onChange={(e) => handleStatusChange(inq.id, e.target.value as ConsultationRecord['status'])}
+                          className={`text-xs font-bold rounded-xl px-3 py-1.5 border focus:outline-none cursor-pointer ${
+                            inq.status === 'completed'
+                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                              : inq.status === 'contacted'
+                              ? 'bg-blue-50 text-blue-700 border-blue-200'
+                              : 'bg-amber-50 text-amber-700 border-amber-200'
+                          }`}
+                        >
+                          <option value="pending">🟡 Pending</option>
+                          <option value="contacted">🔵 Contacted</option>
+                          <option value="completed">🟢 Completed</option>
+                        </select>
+
+                        {confirmDeleteId === inq.id ? (
+                          <div className="flex items-center gap-1.5 bg-rose-50 border border-rose-200 px-2 py-1 rounded-xl animate-in fade-in duration-150">
+                            <span className="text-[11px] font-bold text-rose-700">Delete?</span>
+                            <button
+                              type="button"
+                              onClick={() => handleConfirmDelete(inq.id)}
+                              className="px-2 py-0.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold transition-colors cursor-pointer"
+                            >
+                              Yes
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteId(null)}
+                              className="px-2 py-0.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-[11px] font-semibold transition-colors cursor-pointer"
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId(inq.id)}
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                            title="Delete inquiry"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    )}
+
+    {/* TAB 2: BLOG MANAGER */}
+    {activeTab === 'blogs' && (
+      <div className="space-y-8 pb-12">
+        {blogMessage && (
+          <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm flex items-center gap-3">
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <span className="font-semibold">{blogMessage}</span>
+          </div>
+        )}
+
+        {/* Blog Post Editor Form */}
+        <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div className="flex items-center justify-between pb-6 border-b border-slate-100">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-xs font-bold text-[#0070F3] uppercase tracking-wider mb-2">
+                <PenTool className="w-3.5 h-3.5" />
+                <span>Google Firebase Live Blog Publisher</span>
               </div>
+              <h2 className="text-xl sm:text-2xl font-bold text-[#071A2F]">
+                {editingBlogId ? 'Edit Blog Post (পোস্ট সম্পাদনা করুন)' : 'নতুন ব্লগ পোস্ট লিখুন (Write New Article)'}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                এখানে লিখলেই সরাসরি ক্লাউড ফায়ারবেসে সেভ হবে এবং ওয়েবসাইট ও সকল মোবাইলে লাইভ দেখা যাবে।
+              </p>
+            </div>
+
+            {editingBlogId && (
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingBlogId(null);
+                  setBlogTitle('');
+                  setBlogContent('');
+                  setBlogExcerpt('');
+                }}
+                className="px-3.5 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50"
+              >
+                Cancel Edit
+              </button>
             )}
           </div>
-        )}
 
-        {/* TAB 2: BACKGROUND VIDEO & MEDIA BRANDING MANAGER */}
-        {activeTab === 'media' && (
-          <div className="space-y-8 pb-12">
-            
-            {/* Section 1: Hero Background Video Customizer */}
-            <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
-                <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-xs font-bold text-[#0070F3] uppercase tracking-wider mb-2">
-                    <Video className="w-3.5 h-3.5" />
-                    <span>Hero Background Video Engine</span>
-                  </div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#071A2F]">
-                    ওয়েবসাইটের ব্যাকগ্রাউন্ড ভিডিও কাস্টমাইজেশন
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                    প্রিমিয়াম মডার্ন ডিজিটাল এজেন্সি অফিস, ডার্ক নেভি ব্লু ও ইলেকট্রিক ব্লু অ্যাম্বিয়েন্স ভিডিও লাইভ পরিবর্তন করুন।
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-700">
-                    <span>Background Video:</span>
-                    <input
-                      type="checkbox"
-                      checked={videoEnabled}
-                      onChange={(e) => setVideoEnabled(e.target.checked)}
-                      className="w-5 h-5 rounded accent-[#0070F3] cursor-pointer"
-                    />
-                    <span className={videoEnabled ? 'text-emerald-600' : 'text-slate-400'}>
-                      {videoEnabled ? 'Active (চালু)' : 'Disabled (বন্ধ)'}
-                    </span>
-                  </label>
-                </div>
+          <form onSubmit={handleSaveBlogPost} className="mt-6 space-y-5">
+            {/* Title & Category */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+              <div className="md:col-span-8">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  Article Title (ব্লগের শিরোনাম) *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={blogTitle}
+                  onChange={(e) => setBlogTitle(e.target.value)}
+                  placeholder="e.g. How Google Search Ads Scale B2B Client Acquisition"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-[#071A2F] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0070F3]"
+                />
               </div>
 
-              {/* Video Live Preview Box */}
-              <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                
-                {/* Left: Video Player Preview */}
-                <div className="lg:col-span-6 space-y-3">
-                  <span className="text-xs font-bold text-slate-700 uppercase tracking-wider block">
-                    Live Video Preview (সাইটে কেমন দেখাবে):
-                  </span>
-                  <div className="relative rounded-2xl overflow-hidden aspect-video bg-black border border-slate-300 shadow-md">
-                    {videoUrlInput ? (
-                      <video
-                        key={videoUrlInput}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="w-full h-full object-cover"
-                        style={{
-                          filter: videoBlur ? `blur(${videoBlur}px)` : undefined,
-                        }}
-                      >
-                        <source src={videoUrlInput} type="video/mp4" />
-                      </video>
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-xs text-slate-400">
-                        No Video Selected
-                      </div>
-                    )}
-
-                    {/* Overlay Darkness Simulator */}
-                    <div
-                      className="absolute inset-0 pointer-events-none transition-opacity"
-                      style={{
-                        backgroundColor: `rgba(7, 26, 47, ${overlayOpacity})`,
-                      }}
-                    />
-
-                    {/* Sample Hero Text to test contrast */}
-                    <div className="absolute inset-0 p-5 flex flex-col justify-center pointer-events-none text-white z-10">
-                      <span className="text-[10px] font-mono text-[#2EA8FF] uppercase tracking-wider">
-                        LOGICSPHERE SOLUTIONS
-                      </span>
-                      <h4 className="text-base font-extrabold text-white mt-0.5">
-                        Where Strategy Meets Digital Growth.
-                      </h4>
-                      <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#25D366] text-white text-[10px] font-bold w-fit shadow">
-                        <MessageCircle className="w-3 h-3 fill-white" />
-                        <span>Send Inquiry via WhatsApp</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <p className="text-[11px] text-slate-500 italic">
-                    ভিডিওর ওপর ডার্ক নেভি ও ব্লু কালার গ্রেডিং থাকায় ওয়েবসাইটের টেক্সট ও বাটনগুলো স্পষ্ট দেখা যায়।
-                  </p>
-                </div>
-
-                {/* Right: Controls & Presets */}
-                <div className="lg:col-span-6 space-y-5">
-                  {/* Preset 1-Click Choices */}
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
-                      ১. রেডিমেড প্রিমিয়াম এজেন্সি ভিডিও নির্বাচন করুন (Presets):
-                    </label>
-                    <div className="space-y-2">
-                      {PRESET_BACKGROUND_VIDEOS.map((preset) => {
-                        const isSelected = videoUrlInput === preset.url;
-                        return (
-                          <button
-                            key={preset.id}
-                            type="button"
-                            onClick={() => handleSelectPresetVideo(preset)}
-                            className={`w-full p-3 rounded-xl border text-left transition-all cursor-pointer flex items-start gap-3 ${
-                              isSelected
-                                ? 'bg-blue-50/80 border-[#0070F3] ring-1 ring-[#0070F3]'
-                                : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700'
-                            }`}
-                          >
-                            <div className="w-8 h-8 rounded-lg bg-[#071A2F] text-[#2EA8FF] flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">
-                              <Play className="w-3.5 h-3.5" />
-                            </div>
-                            <div className="flex-grow">
-                              <div className="text-xs font-bold text-[#071A2F] flex items-center justify-between">
-                                <span>{preset.label}</span>
-                                {isSelected && (
-                                  <span className="text-[10px] font-bold text-[#0070F3] bg-blue-100 px-2 py-0.5 rounded-full">
-                                    Selected
-                                  </span>
-                                )}
-                              </div>
-                              <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
-                                {preset.description}
-                              </p>
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Custom Video URL or Upload File */}
-                  <div className="pt-2 border-t border-slate-100 space-y-3">
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                        ২. অথবা আপনার নিজের ভিডিওর সরাসরি লিংক (Direct MP4 URL) দিন:
-                      </label>
-                      <input
-                        type="url"
-                        value={videoUrlInput}
-                        onChange={(e) => setVideoUrlInput(e.target.value)}
-                        placeholder="https://example.com/agency-video.mp4"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-mono text-[#071A2F] focus:outline-none focus:ring-2 focus:ring-[#0070F3]"
-                      />
-                    </div>
-
-                    {/* Local File Upload Button */}
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                        ৩. অথবা কম্পিউটার/মোবাইল থেকে সরাসরি ভিডিও আপলোড দিন:
-                      </label>
-                      <input
-                        type="file"
-                        ref={videoFileInputRef}
-                        accept="video/mp4,video/webm"
-                        onChange={handleLocalVideoUpload}
-                        className="hidden"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => videoFileInputRef.current?.click()}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
-                      >
-                        <Upload className="w-4 h-4 text-[#0070F3]" />
-                        <span>Choose Video File (MP4/WebM)</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Sliders */}
-                  <div className="pt-2 border-t border-slate-100 space-y-3">
-                    <div>
-                      <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
-                        <span>ব্যাকগ্রাউন্ড ডার্কনেস (Overlay Darkness):</span>
-                        <span className="font-mono text-[#0070F3]">{Math.round(overlayOpacity * 100)}%</span>
-                      </div>
-                      <input
-                        type="range"
-                        min="0.4"
-                        max="0.95"
-                        step="0.02"
-                        value={overlayOpacity}
-                        onChange={(e) => setOverlayOpacity(parseFloat(e.target.value))}
-                        className="w-full accent-[#0070F3] cursor-pointer"
-                      />
-                      <span className="text-[10px] text-slate-400 block">
-                        (৮০%-৮৫% রাখলে ভিডিও সুন্দরভাবে ফুটে উঠবে এবং লেখাগুলো পড়তে একদম সহজ হবে)
-                      </span>
-                    </div>
-
-                    <div>
-                      <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
-                        <span>ভিডিও ব্লার ইফেক্ট (Subtle Blur):</span>
-                        <span className="font-mono text-[#0070F3]">{videoBlur}px</span>
-                      </div>
-                      <input
-                        type="range"
-                        min="0"
-                        max="4"
-                        step="1"
-                        value={videoBlur}
-                        onChange={(e) => setVideoBlur(parseInt(e.target.value, 10))}
-                        className="w-full accent-[#0070F3] cursor-pointer"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Save Button */}
-                  <div className="pt-2">
-                    <button
-                      type="button"
-                      disabled={isSavingMedia}
-                      onClick={handleSaveVideoSettings}
-                      className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-bold text-white bg-[#0070F3] hover:bg-blue-600 shadow-lg shadow-blue-500/25 transition-all cursor-pointer text-sm disabled:opacity-60"
-                    >
-                      <Save className="w-4 h-4" />
-                      <span>{isSavingMedia ? 'Saving Settings...' : 'Save & Apply to Website (সাইটে প্রয়োগ করুন)'}</span>
-                    </button>
-                  </div>
-                </div>
-
+              <div className="md:col-span-4">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                  Category (ক্যাটাগরি) *
+                </label>
+                <select
+                  value={blogCategory}
+                  onChange={(e) => setBlogCategory(e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-[#071A2F] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#0070F3] cursor-pointer"
+                >
+                  {BLOG_CATEGORIES.filter((c) => c !== 'All').map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
 
-            {/* Section 2: Custom Real Photographs Manager (No AI dependency) */}
-            <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-              <div className="pb-6 border-b border-slate-100">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2">
-                  <ImageIcon className="w-3.5 h-3.5" />
-                  <span>Custom Photographs & Branding (নিজস্ব ছবি আপলোড)</span>
+            {/* Excerpt */}
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Summary / Excerpt (সংক্ষিপ্ত বিবরণী - কার্ডে দেখানোর জন্য)
+              </label>
+              <textarea
+                rows={2}
+                value={blogExcerpt}
+                onChange={(e) => setBlogExcerpt(e.target.value)}
+                placeholder="Brief summary of the article that appears on the blog cards and preview..."
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[#071A2F] text-sm focus:outline-none focus:ring-2 focus:ring-[#0070F3]"
+              />
+            </div>
+
+            {/* Full Content */}
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                  Full Article Content (সম্পূর্ণ লেখার বিবরণ) *
+                </label>
+                <span className="text-[11px] text-slate-400">
+                  Tip: Subheaders can start with <code>### Subheading</code>
+                </span>
+              </div>
+              <textarea
+                rows={10}
+                required
+                value={blogContent}
+                onChange={(e) => setBlogContent(e.target.value)}
+                placeholder="Write your article here. You can write paragraphs, bullet points, and headers..."
+                className="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 text-[#071A2F] text-sm font-normal focus:outline-none focus:ring-2 focus:ring-[#0070F3] leading-relaxed font-sans"
+              />
+            </div>
+
+            {/* Cover Image & Metadata */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-5 pt-2 border-t border-slate-100">
+              <div className="md:col-span-6 space-y-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                  Cover Image (কভার ছবি - URL অথবা আপলোড)
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="url"
+                    value={blogCoverImage}
+                    onChange={(e) => setBlogCoverImage(e.target.value)}
+                    placeholder="https://example.com/cover.jpg"
+                    className="flex-grow px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-[#071A2F]"
+                  />
+                  <input
+                    type="file"
+                    ref={blogCoverFileInputRef}
+                    accept="image/*"
+                    onChange={handleBlogCoverUpload}
+                    className="hidden"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => blogCoverFileInputRef.current?.click()}
+                    className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap cursor-pointer flex items-center gap-1.5"
+                  >
+                    <Upload className="w-3.5 h-3.5 text-[#0070F3]" />
+                    <span>Upload</span>
+                  </button>
                 </div>
-                <h2 className="text-xl sm:text-2xl font-bold text-[#071A2F]">
-                  AI ছাড়া আপনার নিজস্ব ছবি যুক্ত করুন
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                  এখানে আপনি নিজে Shantono Mitra-এর অফিসিয়াল ছবি এবং এজেন্সির ছবি আপলোড করে সাইটে লাইভ প্রদর্শন করতে পারবেন।
-                </p>
               </div>
 
-              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-8">
-                
-                {/* 1. Founder & CEO Photo Card */}
-                <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="text-sm font-bold text-[#071A2F]">
-                        Shantono Mitra (Founder & CEO Photo)
-                      </h3>
-                      <span className="text-[11px] text-slate-500 block">
-                        Displays on About Page & Leadership Section
-                      </span>
-                    </div>
-
-                    <span className="text-xs font-bold text-[#0070F3] bg-blue-100 px-2.5 py-1 rounded-full">
-                      Executive Portrait
-                    </span>
-                  </div>
-
-                  {/* Photo Preview Box */}
-                  <div className="relative rounded-2xl overflow-hidden aspect-square max-w-[240px] mx-auto bg-slate-200 border-2 border-dashed border-slate-300 flex items-center justify-center">
-                    {mediaSettings.customImages.founderPhoto ? (
-                      <img
-                        src={mediaSettings.customImages.founderPhoto}
-                        alt="Shantono Mitra"
-                        className="w-full h-full object-cover object-top"
-                      />
-                    ) : (
-                      <div className="text-center p-4 text-slate-400">
-                        <ImageIcon className="w-10 h-10 mx-auto mb-2 text-slate-300" />
-                        <span className="text-xs font-medium block">No custom photo uploaded yet</span>
-                        <span className="text-[10px] text-slate-400 block mt-1">(Using clean corporate badge)</span>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-                    <input
-                      type="file"
-                      ref={founderFileInputRef}
-                      accept="image/*"
-                      onChange={handleFounderPhotoUpload}
-                      className="hidden"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => founderFileInputRef.current?.click()}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#071A2F] hover:bg-[#0D2A4A] text-white text-xs font-bold transition-colors cursor-pointer"
-                    >
-                      <Upload className="w-3.5 h-3.5 text-[#2EA8FF]" />
-                      <span>{mediaSettings.customImages.founderPhoto ? 'Change Photo (ছবি বদলান)' : 'Upload Your Photo (ছবি আপলোড)'}</span>
-                    </button>
-
-                    {mediaSettings.customImages.founderPhoto && (
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          await setFounderPhoto(null);
-                          setMediaSaveSuccess('Custom photo removed.');
-                          setTimeout(() => setMediaSaveSuccess(null), 3000);
-                        }}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold transition-colors cursor-pointer"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                        <span>Remove</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                {/* 2. Agency Workspace / Setup Photo Card */}
-                <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="text-sm font-bold text-[#071A2F]">
-                        Agency Workspace / Desk Photo
-                      </h3>
-                      <span className="text-[11px] text-slate-500 block">
-                        Displays for real office transparency
-                      </span>
-                    </div>
-
-                    <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">
-                      Office Setup
-                    </span>
-                  </div>
-
-                  {/* Photo Preview Box */}
-                  <div className="relative rounded-2xl overflow-hidden aspect-video max-w-sm mx-auto bg-slate-200 border-2 border-dashed border-slate-300 flex items-center justify-center">
-                    {mediaSettings.customImages.agencyOfficePhoto ? (
-                      <img
-                        src={mediaSettings.customImages.agencyOfficePhoto}
-                        alt="Agency Office"
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="text-center p-4 text-slate-400">
-                        <Building className="w-10 h-10 mx-auto mb-2 text-slate-300" />
-                        <span className="text-xs font-medium block">No custom workspace photo</span>
-                        <span className="text-[10px] text-slate-400 block mt-1">Upload a photo of your office desk or monitor setup</span>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-                    <input
-                      type="file"
-                      ref={officeFileInputRef}
-                      accept="image/*"
-                      onChange={handleOfficePhotoUpload}
-                      className="hidden"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => officeFileInputRef.current?.click()}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#071A2F] hover:bg-[#0D2A4A] text-white text-xs font-bold transition-colors cursor-pointer"
-                    >
-                      <Upload className="w-3.5 h-3.5 text-[#2EA8FF]" />
-                      <span>{mediaSettings.customImages.agencyOfficePhoto ? 'Change Office Photo' : 'Upload Office Photo'}</span>
-                    </button>
-
-                    {mediaSettings.customImages.agencyOfficePhoto && (
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          await setAgencyOfficePhoto(null);
-                          setMediaSaveSuccess('Workspace photo removed.');
-                          setTimeout(() => setMediaSaveSuccess(null), 3000);
-                        }}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold transition-colors cursor-pointer"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                        <span>Remove</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-
+              <div className="md:col-span-3">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                  Tags (ট্যাগস)
+                </label>
+                <input
+                  type="text"
+                  value={blogTags}
+                  onChange={(e) => setBlogTags(e.target.value)}
+                  placeholder="e.g. ROAS, Google Ads, B2B"
+                  className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-[#071A2F]"
+                />
               </div>
 
+              <div className="md:col-span-3">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                  Reading Time
+                </label>
+                <input
+                  type="text"
+                  value={blogReadingTime}
+                  onChange={(e) => setBlogReadingTime(e.target.value)}
+                  placeholder="e.g. 5 min read"
+                  className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-[#071A2F]"
+                />
+              </div>
+            </div>
+
+            {/* Author & Publish Status */}
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100">
+              <div className="flex items-center gap-4 text-xs">
+                <label className="flex items-center gap-2 cursor-pointer font-bold text-slate-700">
+                  <input
+                    type="checkbox"
+                    checked={blogPublished}
+                    onChange={(e) => setBlogPublished(e.target.checked)}
+                    className="w-4 h-4 rounded accent-[#0070F3]"
+                  />
+                  <span>Published (সাইটে এখনই লাইভ থাকবে)</span>
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSubmittingBlog}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-white bg-[#0070F3] hover:bg-blue-600 shadow-md shadow-blue-500/25 transition-all cursor-pointer text-xs sm:text-sm disabled:opacity-60"
+              >
+                <Save className="w-4 h-4" />
+                <span>
+                  {isSubmittingBlog
+                    ? 'Saving to Firebase...'
+                    : editingBlogId
+                    ? 'Update Post (পোস্ট আপডেট করুন)'
+                    : 'Publish Post to Website (সাইটে প্রকাশ করুন)'}
+                </span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        {/* Existing Articles Table / List */}
+        <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div className="flex items-center justify-between pb-6 border-b border-slate-100">
+            <div>
+              <h3 className="text-lg font-bold text-[#071A2F]">
+                All Published Blogs in Firebase ({blogsList.length})
+              </h3>
+              <p className="text-xs text-slate-500">
+                সকল ব্লগ ক্লাউড ফায়ারবেস ডেটাবেসে সংরক্ষিত আছে।
+              </p>
+            </div>
+
+            <a
+              href="/blog"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0070F3] hover:underline"
+            >
+              <span>View Public Blog Page</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <div className="divide-y divide-slate-100 mt-4">
+            {blogsList.map((post) => (
+              <div key={post.id} className="py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="flex items-start gap-4">
+                  <img
+                    src={post.coverImage}
+                    alt={post.title}
+                    className="w-16 h-12 object-cover rounded-xl bg-slate-100 shrink-0"
+                  />
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#0070F3] bg-blue-50 px-2 py-0.5 rounded-full">
+                      {post.category}
+                    </span>
+                    <h4 className="text-sm font-bold text-[#071A2F] mt-1 leading-snug">
+                      {post.title}
+                    </h4>
+                    <span className="text-[11px] text-slate-400">
+                      {new Date(post.createdAt).toLocaleDateString()} &bull; {post.readingTime}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 self-end sm:self-auto">
+                  <button
+                    type="button"
+                    onClick={() => handleEditBlog(post)}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition-colors cursor-pointer"
+                  >
+                    <Edit3 className="w-3.5 h-3.5" />
+                    <span>Edit</span>
+                  </button>
+
+                  {confirmDeleteBlogId === post.id ? (
+                    <div className="flex items-center gap-1.5 bg-rose-50 border border-rose-200 px-2 py-1 rounded-xl">
+                      <span className="text-[11px] font-bold text-rose-700">Delete?</span>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteBlog(post.id)}
+                        className="px-2 py-0.5 rounded-lg bg-rose-600 text-white text-[11px] font-bold cursor-pointer"
+                      >
+                        Yes
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDeleteBlogId(null)}
+                        className="px-2 py-0.5 rounded-lg bg-slate-200 text-slate-700 text-[11px] cursor-pointer"
+                      >
+                        No
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteBlogId(post.id)}
+                      className="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                      title="Delete Post"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </div>
+    )}
+
+    {/* TAB 3: LOGO BRANDING & BACKGROUND VIDEO MEDIA MANAGER */}
+    {activeTab === 'media' && (
+      <div className="space-y-8 pb-12">
+        {/* SECTION 1: WEBSITE BRAND LOGO MANAGER */}
+        <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-xs font-bold text-[#0070F3] uppercase tracking-wider mb-2">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Global Site Logo & Identity</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold text-[#071A2F]">
+                ওয়েবসাইটের অফিসিয়াল লোগো পরিবর্তন ও ব্যবস্থাপনা
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                এখানে আপনার লোগো আপলোড করে সেভ করলে ওয়েবসাইটের <strong>সকল স্থানে (Navbar, Footer, ইত্যাদি)</strong> সাথে সাথে পরিবর্তিত হবে এবং সকল মোবাইল ও ব্রাউজারে রিয়েল-টাইমে লাইভ থাকবে।
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span
+                className={`px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 ${
+                  mediaSettings.customImages.customLogo
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                    : 'bg-blue-50 text-blue-700 border border-blue-200'
+                }`}
+              >
+                {mediaSettings.customImages.customLogo ? (
+                  <>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Custom Logo Active</span>
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                    <span>Master Vector Logo Active</span>
+                  </>
+                )}
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Live Dual Preview Cards */}
+            <div className="lg:col-span-6 space-y-4">
+              <span className="text-xs font-bold text-slate-700 uppercase tracking-wider block">
+                Live Logo Preview (হেডার ও ফুটারে কেমন দেখাবে):
+              </span>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Dark Navy Preview (Navbar & Footer theme) */}
+                <div className="bg-[#071A2F] p-5 rounded-2xl border border-slate-700 flex flex-col items-center justify-center min-h-[130px] shadow-inner text-center">
+                  <span className="text-[10px] text-slate-400 font-mono uppercase tracking-wider mb-2 block">
+                    Dark Navy View (Navbar & Footer)
+                  </span>
+                  {logoPreview ? (
+                    <img
+                      src={logoPreview}
+                      alt="Custom Logo Dark View"
+                      className="h-10 sm:h-12 w-auto max-w-[200px] object-contain transition-transform"
+                    />
+                  ) : (
+                    <LogicSphereLogo variant="light" size="md" />
+                  )}
+                </div>
+
+                {/* White Preview (Document / Card theme) */}
+                <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col items-center justify-center min-h-[130px] text-center">
+                  <span className="text-[10px] text-slate-500 font-mono uppercase tracking-wider mb-2 block">
+                    Light Background View
+                  </span>
+                  {logoPreview ? (
+                    <img
+                      src={logoPreview}
+                      alt="Custom Logo Light View"
+                      className="h-10 sm:h-12 w-auto max-w-[200px] object-contain transition-transform"
+                    />
+                  ) : (
+                    <LogicSphereLogo variant="dark" size="md" />
+                  )}
+                </div>
+              </div>
+
+              {selectedLogoFile && (
+                <div className="p-3 rounded-xl bg-blue-50/80 border border-blue-200 text-xs text-blue-800 flex items-center justify-between">
+                  <span className="font-semibold truncate">
+                    Selected: {selectedLogoFile.name} ({(selectedLogoFile.size / 1024).toFixed(1)} KB)
+                  </span>
+                  <span className="text-[10px] font-bold bg-blue-200/80 px-2 py-0.5 rounded-full text-blue-900 shrink-0 ml-2">
+                    Ready to Save
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {/* Logo Upload & Save Actions */}
+            <div className="lg:col-span-6 space-y-4">
+              <input
+                type="file"
+                ref={logoFileInputRef}
+                accept="image/png,image/svg+xml,image/webp,image/jpeg"
+                onChange={handleLogoFileChange}
+                className="hidden"
+              />
+
+              <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                <div>
+                  <h4 className="text-sm font-bold text-[#071A2F]">
+                    ১. নতুন লোগো ফাইল নির্বাচন করুন (Choose Logo File):
+                  </h4>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    স্বচ্ছ ব্যাকগ্রাউন্ডের জন্য PNG বা SVG ফাইল ব্যবহার করা বাঞ্ছনীয় (Max width: 1200px)।
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => logoFileInputRef.current?.click()}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#071A2F] hover:bg-[#0D2A4A] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+                  >
+                    <Upload className="w-4 h-4 text-[#2EA8FF]" />
+                    <span>{logoPreview ? 'Choose Another Logo' : 'Upload Logo (PNG/SVG)'}</span>
+                  </button>
+
+                  {mediaSettings.customImages.customLogo && (
+                    <button
+                      type="button"
+                      disabled={isSavingLogo}
+                      onClick={handleResetLogo}
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors cursor-pointer disabled:opacity-60"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5 text-slate-500" />
+                      <span>Reset to Original Logo</span>
+                    </button>
+                  )}
+                </div>
+
+                <div className="pt-3 border-t border-slate-200">
+                  <button
+                    type="button"
+                    disabled={isSavingLogo || (!selectedLogoFile && logoPreview === mediaSettings.customImages.customLogo)}
+                    onClick={handleSaveLogo}
+                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-bold text-white bg-[#0070F3] hover:bg-blue-600 shadow-md shadow-blue-500/25 transition-all cursor-pointer text-xs sm:text-sm disabled:opacity-50"
+                  >
+                    <Save className="w-4 h-4" />
+                    <span>
+                      {isSavingLogo
+                        ? 'Saving to Firebase...'
+                        : 'Save & Apply Logo (সাইটের সব জায়গায় লোগো পরিবর্তন করুন)'}
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* SECTION 2: HERO BACKGROUND VIDEO MANAGER */}
+        <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-xs font-bold text-[#0070F3] uppercase tracking-wider mb-2">
+                <Video className="w-3.5 h-3.5" />
+                <span>Hero Background Video Engine</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold text-[#071A2F]">
+                ওয়েবসাইটের ব্যাকগ্রাউন্ড ভিডিও কাস্টমাইজেশন
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                সব পরিবর্তন Google Cloud Firebase Firestore-এ সেভ হয় এবং সকল মোবাইল ও ব্রাউজারে অবিলম্বে দেখা যায়।
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-700">
+                <span>Background Video:</span>
+                <input
+                  type="checkbox"
+                  checked={videoEnabled}
+                  onChange={(e) => setVideoEnabled(e.target.checked)}
+                  className="w-5 h-5 rounded accent-[#0070F3] cursor-pointer"
+                />
+                <span className={videoEnabled ? 'text-emerald-600' : 'text-slate-400'}>
+                  {videoEnabled ? 'Active (চালু)' : 'Disabled (বন্ধ)'}
+                </span>
+              </label>
+            </div>
+          </div>
+
+          {/* Video Live Preview Box */}
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-6 space-y-3">
+              <span className="text-xs font-bold text-slate-700 uppercase tracking-wider block">
+                Live Video Preview (সাইটে কেমন দেখাবে):
+              </span>
+              <div className="relative rounded-2xl overflow-hidden aspect-video bg-black border border-slate-300 shadow-md">
+                {videoPreviewSrc ? (
+                  <video
+                    key={videoPreviewSrc}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-full object-cover"
+                    style={{
+                      filter: videoBlur ? `blur(${videoBlur}px)` : undefined,
+                    }}
+                  >
+                    <source src={videoPreviewSrc} type="video/mp4" />
+                  </video>
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-xs text-slate-400">
+                    No Video Selected
+                  </div>
+                )}
+
+                <div
+                  className="absolute inset-0 pointer-events-none transition-opacity"
+                  style={{
+                    backgroundColor: `rgba(7, 26, 47, ${overlayOpacity})`,
+                  }}
+                />
+
+                <div className="absolute inset-0 p-5 flex flex-col justify-center pointer-events-none text-white z-10">
+                  <span className="text-[10px] font-mono text-[#2EA8FF] uppercase tracking-wider">
+                    LOGICSPHERE SOLUTIONS
+                  </span>
+                  <h4 className="text-base font-extrabold text-white mt-0.5">
+                    Where Strategy Meets Digital Growth.
+                  </h4>
+                  <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#25D366] text-white text-[10px] font-bold w-fit shadow">
+                    <MessageCircle className="w-3 h-3 fill-white" />
+                    <span>Send Inquiry via WhatsApp</span>
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-[11px] text-slate-500 italic">
+                ভিডিওর ওপর ডার্ক নেভি ও ব্লু কালার গ্রেডিং থাকায় টেক্সট ও বাটনগুলো পরিষ্কার ফুটে ওঠে।
+              </p>
+            </div>
+
+            <div className="lg:col-span-6 space-y-5">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  ১. রেডিমেড প্রিমিয়াম এজেন্সি ভিডিও নির্বাচন করুন (Presets):
+                </label>
+                <div className="space-y-2">
+                  {PRESET_BACKGROUND_VIDEOS.map((preset) => {
+                    const isSelected = videoUrlInput === preset.url && !selectedVideoFile;
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        onClick={() => handleSelectPresetVideo(preset)}
+                        className={`w-full p-3 rounded-xl border text-left transition-all cursor-pointer flex items-start gap-3 ${
+                          isSelected
+                            ? 'bg-blue-50/80 border-[#0070F3] ring-1 ring-[#0070F3]'
+                            : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700'
+                        }`}
+                      >
+                        <div className="w-8 h-8 rounded-lg bg-[#071A2F] text-[#2EA8FF] flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">
+                          <Play className="w-3.5 h-3.5" />
+                        </div>
+                        <div className="flex-grow">
+                          <div className="text-xs font-bold text-[#071A2F] flex items-center justify-between">
+                            <span>{preset.label}</span>
+                            {isSelected && (
+                              <span className="text-[10px] font-bold text-[#0070F3] bg-blue-100 px-2 py-0.5 rounded-full">
+                                Selected
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                            {preset.description}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="pt-2 border-t border-slate-100 space-y-3">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                    ২. অথবা আপনার নিজের ভিডিওর সরাসরি লিংক (Direct MP4 URL) দিন:
+                  </label>
+                  <input
+                    type="url"
+                    value={videoUrlInput.startsWith('data:') || videoUrlInput === 'cloud_chunked_video' ? '' : videoUrlInput}
+                    onChange={(e) => {
+                      setSelectedVideoFile(null);
+                      setVideoUrlInput(e.target.value);
+                      setVideoPreviewSrc(e.target.value);
+                    }}
+                    placeholder="https://example.com/agency-video.mp4"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-mono text-[#071A2F] focus:outline-none focus:ring-2 focus:ring-[#0070F3]"
+                  />
+                  <span className="text-[11px] text-slate-400 block mt-1">
+                    গুগল ড্রাইভ বা ড্রপবক্সের শেয়ার লিংক দিলেও স্বয়ংক্রিয়ভাবে সরাসরি ভিডিও স্ট্রিমে রূপান্তরিত হবে।
+                  </span>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                    ৩. অথবা ডিভাইস থেকে সরাসরি ভিডিও ফাইল আপলোড করুন:
+                  </label>
+                  <input
+                    type="file"
+                    ref={videoFileInputRef}
+                    accept="video/mp4,video/webm"
+                    onChange={handleLocalVideoUpload}
+                    className="hidden"
+                  />
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => videoFileInputRef.current?.click()}
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+                    >
+                      <Upload className="w-4 h-4 text-[#0070F3]" />
+                      <span>{selectedVideoFile ? 'Change Video File' : 'Choose Video File (MP4/WebM)'}</span>
+                    </button>
+
+                    {selectedVideoFile && (
+                      <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                        <Check className="w-3.5 h-3.5" />
+                        <span>{selectedVideoFile.name} ({(selectedVideoFile.size / (1024 * 1024)).toFixed(1)} MB)</span>
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {videoUploadProgress !== null && (
+                  <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 space-y-1.5">
+                    <div className="flex justify-between text-xs font-bold text-[#0070F3]">
+                      <span>Uploading Video to Google Firebase Cloud...</span>
+                      <span>{videoUploadProgress}%</span>
+                    </div>
+                    <div className="w-full bg-blue-200/60 rounded-full h-2">
+                      <div
+                        className="bg-[#0070F3] h-2 rounded-full transition-all duration-300"
+                        style={{ width: `${videoUploadProgress}%` }}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="pt-2 border-t border-slate-100 space-y-3">
+                <div>
+                  <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
+                    <span>ব্যাকগ্রাউন্ড ডার্কনেস (Overlay Darkness):</span>
+                    <span className="font-mono text-[#0070F3]">{Math.round(overlayOpacity * 100)}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0.4"
+                    max="0.95"
+                    step="0.02"
+                    value={overlayOpacity}
+                    onChange={(e) => setOverlayOpacity(parseFloat(e.target.value))}
+                    className="w-full accent-[#0070F3] cursor-pointer"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
+                    <span>ভিডিও ব্লার ইফেক্ট (Subtle Blur):</span>
+                    <span className="font-mono text-[#0070F3]">{videoBlur}px</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="4"
+                    step="1"
+                    value={videoBlur}
+                    onChange={(e) => setVideoBlur(parseInt(e.target.value, 10))}
+                    className="w-full accent-[#0070F3] cursor-pointer"
+                  />
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <button
+                  type="button"
+                  disabled={isSavingMedia}
+                  onClick={handleSaveVideoSettings}
+                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-bold text-white bg-[#0070F3] hover:bg-blue-600 shadow-lg shadow-blue-500/25 transition-all cursor-pointer text-sm disabled:opacity-60"
+                >
+                  <Save className="w-4 h-4" />
+                  <span>
+                    {isSavingMedia
+                      ? videoUploadProgress !== null
+                        ? `Uploading to Firebase (${videoUploadProgress}%)...`
+                        : 'Saving to Firebase...'
+                      : 'Save & Sync Video to Firebase (সকল ডিভাইসের জন্য সেভ করুন)'}
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Section 2: Custom Real Photographs Manager */}
+        <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div className="pb-6 border-b border-slate-100">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2">
+              <ImageIcon className="w-3.5 h-3.5" />
+              <span>Cloud Firebase Persistent Photos</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-bold text-[#071A2F]">
+              AI ছাড়া নিজস্ব ছবি ক্লাউড ফায়ারবেসে আপলোড করুন
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500 mt-1">
+              স্বয়ংক্রিয় কম্প্রেশন সুবিধার কারণে ছবিগুলো ফায়ারবেস ক্লাউড ডেটাবেসে স্থায়ীভাবে জমা হয় এবং যেকোনো মোবাইল ও ব্রাউজার থেকে সাথে সাথে দেখা যায়।
+            </p>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-sm font-bold text-[#071A2F]">
+                    Shantono Mitra (Founder & CEO Photo)
+                  </h3>
+                  <span className="text-[11px] text-slate-500 block">
+                    Displays on About Page & Leadership Section
+                  </span>
+                </div>
+
+                <span className="text-xs font-bold text-[#0070F3] bg-blue-100 px-2.5 py-1 rounded-full">
+                  Executive Portrait
+                </span>
+              </div>
+
+              <div className="relative rounded-2xl overflow-hidden aspect-square max-w-[240px] mx-auto bg-slate-200 border-2 border-dashed border-slate-300 flex items-center justify-center">
+                {mediaSettings.customImages.founderPhoto ? (
+                  <img
+                    src={mediaSettings.customImages.founderPhoto}
+                    alt="Shantono Mitra"
+                    className="w-full h-full object-cover object-top"
+                  />
+                ) : (
+                  <div className="text-center p-4 text-slate-400">
+                    <ImageIcon className="w-10 h-10 mx-auto mb-2 text-slate-300" />
+                    <span className="text-xs font-medium block">No custom photo uploaded yet</span>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                <input
+                  type="file"
+                  ref={founderFileInputRef}
+                  accept="image/*"
+                  onChange={handleFounderPhotoUpload}
+                  className="hidden"
+                />
+                <button
+                  type="button"
+                  onClick={() => founderFileInputRef.current?.click()}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#071A2F] hover:bg-[#0D2A4A] text-white text-xs font-bold transition-colors cursor-pointer"
+                >
+                  <Upload className="w-3.5 h-3.5 text-[#2EA8FF]" />
+                  <span>{mediaSettings.customImages.founderPhoto ? 'Change Photo' : 'Upload Your Photo'}</span>
+                </button>
+
+                {mediaSettings.customImages.founderPhoto && (
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      await setFounderPhoto(null);
+                      setMediaSaveSuccess('Custom photo removed.');
+                      setTimeout(() => setMediaSaveSuccess(null), 3000);
+                    }}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>Remove</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-sm font-bold text-[#071A2F]">
+                    Agency Workspace / Desk Photo
+                  </h3>
+                  <span className="text-[11px] text-slate-500 block">
+                    Displays for real office transparency
+                  </span>
+                </div>
+
+                <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">
+                  Office Setup
+                </span>
+              </div>
+
+              <div className="relative rounded-2xl overflow-hidden aspect-video max-w-sm mx-auto bg-slate-200 border-2 border-dashed border-slate-300 flex items-center justify-center">
+                {mediaSettings.customImages.agencyOfficePhoto ? (
+                  <img
+                    src={mediaSettings.customImages.agencyOfficePhoto}
+                    alt="Agency Office"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="text-center p-4 text-slate-400">
+                    <Building className="w-10 h-10 mx-auto mb-2 text-slate-300" />
+                    <span className="text-xs font-medium block">No custom workspace photo</span>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                <input
+                  type="file"
+                  ref={officeFileInputRef}
+                  accept="image/*"
+                  onChange={handleOfficePhotoUpload}
+                  className="hidden"
+                />
+                <button
+                  type="button"
+                  onClick={() => officeFileInputRef.current?.click()}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#071A2F] hover:bg-[#0D2A4A] text-white text-xs font-bold transition-colors cursor-pointer"
+                >
+                  <Upload className="w-3.5 h-3.5 text-[#2EA8FF]" />
+                  <span>{mediaSettings.customImages.agencyOfficePhoto ? 'Change Office Photo' : 'Upload Office Photo'}</span>
+                </button>
+
+                {mediaSettings.customImages.agencyOfficePhoto && (
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      await setAgencyOfficePhoto(null);
+                      setMediaSaveSuccess('Workspace photo removed.');
+                      setTimeout(() => setMediaSaveSuccess(null), 3000);
+                    }}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>Remove</span>
+                  </button>
+                )}
+              </div>
             </div>
 
           </div>
-        )}
+        </div>
+
+      </div>
+    )}
 
       </div>
     </div>

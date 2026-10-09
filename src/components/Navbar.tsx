@@ -27,6 +27,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation }) => {
     { label: 'Industries', to: '/industries' },
     { label: 'Process', to: '/process' },
     { label: 'About', to: '/about' },
+    { label: 'Blog', to: '/blog' },
     { label: 'Contact', to: '/contact' },
     { label: 'Dashboard', to: '/dashboard' },
   ];

@@ -16,6 +16,8 @@ import {
   Sparkles
 } from 'lucide-react';
 import { useMedia } from '../contexts/MediaContext';
+import { getLocalVideoBlob } from '../utils/videoStorage';
+import { loadCloudVideoBlobUrl, PRESET_BACKGROUND_VIDEOS } from '../services/mediaSettingsService';
 
 interface HeroSectionProps {
   onOpenConsultation: () => void;
@@ -33,6 +35,46 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   const { settings } = useMedia();
   const videoSettings = settings.videoBackground;
+  const [activeVideoSrc, setActiveVideoSrc] = useState<string>(
+    videoSettings.videoUrl || PRESET_BACKGROUND_VIDEOS[0].url
+  );
+
+  useEffect(() => {
+    let isCancelled = false;
+
+    if (videoSettings.videoUrl === 'cloud_chunked_video' && videoSettings.chunkCount) {
+      loadCloudVideoBlobUrl(
+        videoSettings.chunkCount,
+        videoSettings.updatedAt || 0,
+        videoSettings.mimeType || 'video/mp4'
+      ).then((blobUrl) => {
+        if (!isCancelled) {
+          if (blobUrl) {
+            setActiveVideoSrc(blobUrl);
+          } else {
+            setActiveVideoSrc(PRESET_BACKGROUND_VIDEOS[0].url);
+          }
+        }
+      });
+    } else if (videoSettings.videoUrl === 'local_indexeddb_video' || !videoSettings.videoUrl) {
+      getLocalVideoBlob('custom_hero_video').then((blob) => {
+        if (!isCancelled) {
+          if (blob) {
+            const blobUrl = URL.createObjectURL(blob);
+            setActiveVideoSrc(blobUrl);
+          } else {
+            setActiveVideoSrc(PRESET_BACKGROUND_VIDEOS[0].url);
+          }
+        }
+      });
+    } else {
+      setActiveVideoSrc(videoSettings.videoUrl || PRESET_BACKGROUND_VIDEOS[0].url);
+    }
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [videoSettings.videoUrl, videoSettings.chunkCount, videoSettings.updatedAt, videoSettings.mimeType]);
 
   useEffect(() => {
     const playAttempt = () => {
@@ -129,11 +171,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-[#071A2F] text-white"
     >
       {/* 1. Cinematic Background Video Layer */}
-      {videoSettings.enabled && videoSettings.videoUrl && (
+      {videoSettings.enabled && activeVideoSrc && (
         <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
           <video
             ref={videoRef}
-            key={videoSettings.videoUrl}
+            key={activeVideoSrc}
             autoPlay
             loop
             muted={isMuted}
@@ -145,7 +187,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               filter: videoSettings.blur ? `blur(${videoSettings.blur}px)` : undefined,
             }}
           >
-            <source src={videoSettings.videoUrl} type="video/mp4" />
+            <source src={activeVideoSrc} type="video/mp4" />
           </video>
 
           {/* Cinematic Dark Navy & Electric Blue Tint Overlay */}

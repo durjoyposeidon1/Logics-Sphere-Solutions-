@@ -11,6 +11,7 @@ interface MediaContextType {
   settings: MediaSettings;
   updateSettings: (newSettings: Partial<MediaSettings>) => Promise<void>;
   updateVideoSettings: (videoSettings: Partial<MediaSettings['videoBackground']>) => Promise<void>;
+  setCustomLogo: (logoBase64OrUrl: string | null) => Promise<void>;
   setFounderPhoto: (photoBase64OrUrl: string | null) => Promise<void>;
   setAgencyOfficePhoto: (photoBase64OrUrl: string | null) => Promise<void>;
 }
@@ -56,6 +57,18 @@ export const MediaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     await persistMediaSettings(updated);
   };
 
+  const setCustomLogo = async (logo: string | null) => {
+    const updated: MediaSettings = {
+      ...settings,
+      customImages: {
+        ...settings.customImages,
+        customLogo: logo,
+      },
+    };
+    setSettings(updated);
+    await persistMediaSettings(updated);
+  };
+
   const setFounderPhoto = async (photo: string | null) => {
     const updated: MediaSettings = {
       ...settings,
@@ -86,6 +99,7 @@ export const MediaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         settings,
         updateSettings,
         updateVideoSettings,
+        setCustomLogo,
         setFounderPhoto,
         setAgencyOfficePhoto,
       }}
@@ -102,6 +116,7 @@ export const useMedia = () => {
       settings: DEFAULT_MEDIA_SETTINGS,
       updateSettings: async () => {},
       updateVideoSettings: async () => {},
+      setCustomLogo: async () => {},
       setFounderPhoto: async () => {},
       setAgencyOfficePhoto: async () => {},
     };
