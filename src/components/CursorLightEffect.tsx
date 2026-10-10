@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { useTheme } from '../contexts/ThemeContext';
 
 export const CursorLightEffect: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isMouseDown, setIsMouseDown] = useState(false);
-  const [isTouchDevice, setIsTouchDevice] = useState(true);
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
+
+  // Retrieve current theme mode for dynamic aura coloration
+  const themeContext = useTheme();
+  const isDark = themeContext?.theme !== 'light';
 
   // Exact mouse coordinates
   const mouseX = useMotionValue(-500);
@@ -20,17 +25,16 @@ export const CursorLightEffect: React.FC = () => {
   const smoothRingY = useSpring(mouseY, { damping: 22, stiffness: 320, mass: 0.2 });
 
   useEffect(() => {
-    // Only enable on devices that have a precise pointing cursor (desktop / laptop mice)
-    const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+    // Check if user prefers reduced motion
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (!hasFinePointer || prefersReducedMotion) {
+    if (prefersReducedMotion) {
       setIsTouchDevice(true);
       return;
     }
-    setIsTouchDevice(false);
 
     const handleMouseMove = (e: MouseEvent) => {
+      // Whenever mouse moves, we know it's a mouse pointer
+      setIsTouchDevice(false);
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
       if (!isVisible) setIsVisible(true);
@@ -45,12 +49,19 @@ export const CursorLightEffect: React.FC = () => {
       }
     };
 
+    const handleTouchStart = () => {
+      // Pure touch event: hide cursor aura so it doesn't stay stuck on screen
+      setIsVisible(false);
+      setIsTouchDevice(true);
+    };
+
     const handleMouseEnter = () => setIsVisible(true);
     const handleMouseLeave = () => setIsVisible(false);
     const handleMouseDown = () => setIsMouseDown(true);
     const handleMouseUp = () => setIsMouseDown(false);
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
     window.addEventListener('mouseenter', handleMouseEnter);
     window.addEventListener('mouseleave', handleMouseLeave);
     window.addEventListener('mousedown', handleMouseDown);
@@ -58,6 +69,7 @@ export const CursorLightEffect: React.FC = () => {
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('touchstart', handleTouchStart);
       window.removeEventListener('mouseenter', handleMouseEnter);
       window.removeEventListener('mouseleave', handleMouseLeave);
       window.removeEventListener('mousedown', handleMouseDown);
@@ -65,7 +77,7 @@ export const CursorLightEffect: React.FC = () => {
     };
   }, [isVisible, mouseX, mouseY]);
 
-  // Do not render on mobile touch screens or if reduced motion is requested
+  // Do not render on pure touch devices without mouse
   if (isTouchDevice) {
     return null;
   }
@@ -79,7 +91,7 @@ export const CursorLightEffect: React.FC = () => {
     >
       {/* 
         1. AMBIENT FLASHLIGHT / SPOTLIGHT AURA
-        Illuminates the dark background and content smoothly as the user sweeps across the page.
+        Illuminates the background and content smoothly as the user sweeps across the page.
       */}
       <motion.div
         className="absolute rounded-full"
@@ -90,9 +102,13 @@ export const CursorLightEffect: React.FC = () => {
           translateY: '-50%',
           width: isHovered ? 420 : 340,
           height: isHovered ? 420 : 340,
-          background: isHovered
-            ? 'radial-gradient(circle, rgba(46, 168, 255, 0.18) 0%, rgba(0, 112, 243, 0.08) 40%, rgba(7, 26, 47, 0) 70%)'
-            : 'radial-gradient(circle, rgba(46, 168, 255, 0.12) 0%, rgba(0, 112, 243, 0.05) 45%, rgba(7, 26, 47, 0) 70%)',
+          background: isDark
+            ? isHovered
+              ? 'radial-gradient(circle, rgba(46, 168, 255, 0.20) 0%, rgba(0, 112, 243, 0.08) 40%, rgba(7, 26, 47, 0) 70%)'
+              : 'radial-gradient(circle, rgba(46, 168, 255, 0.12) 0%, rgba(0, 112, 243, 0.05) 45%, rgba(7, 26, 47, 0) 70%)'
+            : isHovered
+              ? 'radial-gradient(circle, rgba(0, 112, 243, 0.14) 0%, rgba(46, 168, 255, 0.07) 40%, rgba(248, 250, 252, 0) 70%)'
+              : 'radial-gradient(circle, rgba(0, 112, 243, 0.08) 0%, rgba(46, 168, 255, 0.04) 45%, rgba(248, 250, 252, 0) 70%)',
           transition: 'width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       />
@@ -102,7 +118,7 @@ export const CursorLightEffect: React.FC = () => {
         Smoothly enlarges when hovering over buttons, links, or inputs.
       */}
       <motion.div
-        className="absolute rounded-full border border-[#2EA8FF]/60"
+        className="absolute rounded-full"
         style={{
           x: smoothRingX,
           y: smoothRingY,
@@ -110,21 +126,35 @@ export const CursorLightEffect: React.FC = () => {
           translateY: '-50%',
           width: isMouseDown ? 28 : isHovered ? 48 : 34,
           height: isMouseDown ? 28 : isHovered ? 48 : 34,
-          backgroundColor: isHovered ? 'rgba(46, 168, 255, 0.12)' : 'rgba(46, 168, 255, 0.03)',
-          borderColor: isHovered ? 'rgba(46, 168, 255, 0.85)' : 'rgba(46, 168, 255, 0.45)',
-          boxShadow: isHovered
-            ? '0 0 20px rgba(46, 168, 255, 0.4), inset 0 0 10px rgba(46, 168, 255, 0.2)'
-            : '0 0 10px rgba(46, 168, 255, 0.2)',
+          backgroundColor: isDark
+            ? isHovered ? 'rgba(46, 168, 255, 0.12)' : 'rgba(46, 168, 255, 0.03)'
+            : isHovered ? 'rgba(0, 112, 243, 0.10)' : 'rgba(0, 112, 243, 0.02)',
+          borderColor: isDark
+            ? isHovered ? 'rgba(46, 168, 255, 0.85)' : 'rgba(46, 168, 255, 0.45)'
+            : isHovered ? 'rgba(0, 112, 243, 0.85)' : 'rgba(0, 112, 243, 0.40)',
+          borderWidth: 1,
+          borderStyle: 'solid',
+          boxShadow: isDark
+            ? isHovered
+              ? '0 0 20px rgba(46, 168, 255, 0.4), inset 0 0 10px rgba(46, 168, 255, 0.2)'
+              : '0 0 10px rgba(46, 168, 255, 0.2)'
+            : isHovered
+              ? '0 0 18px rgba(0, 112, 243, 0.3), inset 0 0 8px rgba(0, 112, 243, 0.15)'
+              : '0 0 8px rgba(0, 112, 243, 0.15)',
           transition: 'width 0.22s cubic-bezier(0.16, 1, 0.3, 1), height 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease',
         }}
       />
 
       {/* 
-        3. HIGH-PRECISION ELECTRIC BLUE MICRO CORE
+        3. HIGH-PRECISION MICRO CORE
         Pinned directly to cursor position with zero spring lag for instant visual tracking.
       */}
       <motion.div
-        className="absolute rounded-full bg-[#2EA8FF] shadow-[0_0_8px_#2EA8FF]"
+        className={`absolute rounded-full ${
+          isDark
+            ? 'bg-[#2EA8FF] shadow-[0_0_8px_#2EA8FF]'
+            : 'bg-[#0070F3] shadow-[0_0_8px_#0070F3]'
+        }`}
         style={{
           x: mouseX,
           y: mouseY,

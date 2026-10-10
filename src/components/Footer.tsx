@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { LogicSphereLogo } from './LogicSphereLogo';
+import { ThemeToggleButton } from './ThemeToggleButton';
 import { Phone, Mail, ArrowUp, MessageCircle, ExternalLink, ShieldCheck, Database } from 'lucide-react';
 import { ServiceId } from '../types';
 
@@ -155,7 +156,8 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
             © {new Date().getFullYear()} <strong>LogicSphere Solutions</strong>. All rights reserved.
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+            <ThemeToggleButton showLabel className="py-1 px-2.5 text-xs" />
             <Link to="/about" className="hover:text-slate-200 transition-colors">
               Leadership
             </Link>

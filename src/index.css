@@ -25,3 +25,150 @@
   background: #2EA8FF;
 }
 
+/* Light mode scrollbar adjustments */
+html.light ::-webkit-scrollbar-track,
+[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+html.light ::-webkit-scrollbar-thumb,
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+}
+html.light ::-webkit-scrollbar-thumb:hover,
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* ==========================================================================
+   LIGHT MODE SYSTEM OVERRIDES
+   Ensures seamless high-contrast and readable light mode across all sections
+   ========================================================================== */
+
+html.light,
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+html.light body,
+[data-theme="light"] body {
+  background-color: #F8FAFC;
+  color: #0F172A;
+}
+
+/* Transparent glass sections on HomePage in light mode */
+html.light section#partner,
+html.light section#services,
+html.light section#why-us,
+html.light section#what-we-achieve,
+html.light section#process,
+html.light section#industries,
+html.light section#performance,
+html.light section#about,
+html.light section#consultation,
+html.light section#contact,
+[data-theme="light"] section#partner,
+[data-theme="light"] section#services,
+[data-theme="light"] section#why-us,
+[data-theme="light"] section#what-we-achieve,
+[data-theme="light"] section#process,
+[data-theme="light"] section#industries,
+[data-theme="light"] section#performance,
+[data-theme="light"] section#about,
+[data-theme="light"] section#consultation,
+[data-theme="light"] section#contact {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(226, 232, 240, 0.9) !important;
+  color: #0F172A !important;
+}
+
+/* Text adjustments in light mode */
+html.light #hero h1,
+[data-theme="light"] #hero h1 {
+  color: #0F172A !important;
+}
+
+html.light #hero p,
+[data-theme="light"] #hero p {
+  color: #334155 !important;
+}
+
+html.light section h2,
+html.light section h3,
+html.light section h4,
+[data-theme="light"] section h2,
+[data-theme="light"] section h3,
+[data-theme="light"] section h4 {
+  color: #0F172A !important;
+}
+
+html.light section p.text-slate-300,
+html.light section p.text-slate-400,
+[data-theme="light"] section p.text-slate-300,
+[data-theme="light"] section p.text-slate-400 {
+  color: #475569 !important;
+}
+
+/* Card and container backgrounds in light mode */
+html.light .bg-\[\#0D2A4A\]\/80,
+html.light .bg-\[\#0D2A4A\]\/70,
+html.light .bg-\[\#0D2A4A\]\/60,
+[data-theme="light"] .bg-\[\#0D2A4A\]\/80,
+[data-theme="light"] .bg-\[\#0D2A4A\]\/70,
+[data-theme="light"] .bg-\[\#0D2A4A\]\/60 {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(226, 232, 240, 0.9) !important;
+  color: #0F172A !important;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05) !important;
+}
+
+html.light .bg-\[\#071A2F\]\/65,
+html.light .bg-\[\#071A2F\]\/70,
+html.light .bg-\[\#071A2F\]\/80,
+html.light .bg-\[\#071A2F\]\/60,
+[data-theme="light"] .bg-\[\#071A2F\]\/65,
+[data-theme="light"] .bg-\[\#071A2F\]\/70,
+[data-theme="light"] .bg-\[\#071A2F\]\/80,
+[data-theme="light"] .bg-\[\#071A2F\]\/60 {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(226, 232, 240, 0.9) !important;
+}
+
+html.light .border-white\/10,
+html.light .border-white\/15,
+[data-theme="light"] .border-white\/10,
+[data-theme="light"] .border-white\/15 {
+  border-color: rgba(226, 232, 240, 0.8) !important;
+}
+
+/* Preserve deliberate brand elements & dark footer contrast */
+html.light #main-footer,
+[data-theme="light"] #main-footer {
+  background-color: #071A2F !important;
+  color: #FFFFFF !important;
+}
+
+html.light #main-footer *[class*="text-white"],
+[data-theme="light"] #main-footer *[class*="text-white"] {
+  color: #FFFFFF !important;
+}
+
+html.light #main-footer .text-slate-300,
+html.light #main-footer .text-slate-400,
+[data-theme="light"] #main-footer .text-slate-300,
+[data-theme="light"] #main-footer .text-slate-400 {
+  color: #94A3B8 !important;
+}
+
+/* Ensure CTA buttons keep high-contrast text */
+html.light button.bg-\[\#25D366\],
+html.light a.bg-\[\#25D366\],
+[data-theme="light"] button.bg-\[\#25D366\],
+[data-theme="light"] a.bg-\[\#25D366\] {
+  color: #FFFFFF !important;
+}
+
+/* Gradient brand text clips remain gradient */
+html.light .bg-clip-text,
+[data-theme="light"] .bg-clip-text {
+  color: transparent !important;
+}

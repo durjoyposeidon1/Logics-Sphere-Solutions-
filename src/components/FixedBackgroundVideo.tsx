@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useMedia } from '../contexts/MediaContext';
+import { useTheme } from '../contexts/ThemeContext';
 import { getLocalVideoBlob } from '../utils/videoStorage';
 import { loadCloudVideoBlobUrl, PRESET_BACKGROUND_VIDEOS } from '../services/mediaSettingsService';
 import { Play, Pause, Volume2, VolumeX, Video } from 'lucide-react';
@@ -14,6 +15,9 @@ const FALLBACK_VIDEOS = [
 export const FixedBackgroundVideo: React.FC = () => {
   const { settings } = useMedia();
   const videoSettings = settings.videoBackground;
+
+  const themeContext = useTheme();
+  const isDark = themeContext?.theme !== 'light';
 
   const [activeVideoSrc, setActiveVideoSrc] = useState<string>(
     videoSettings.videoUrl || FALLBACK_VIDEOS[0]
@@ -82,6 +86,7 @@ export const FixedBackgroundVideo: React.FC = () => {
 
     // Force muted on the native DOM element to bypass autoplay restrictions
     video.muted = isMuted;
+    video.defaultMuted = true;
 
     const attemptPlay = () => {
       if (videoRef.current) {
@@ -91,7 +96,7 @@ export const FixedBackgroundVideo: React.FC = () => {
           playPromise
             .then(() => setIsPlaying(true))
             .catch(() => {
-              // Browser may restrict until first interaction
+              // Browser may restrict until first user interaction
             });
         }
       }
@@ -174,55 +179,87 @@ export const FixedBackgroundVideo: React.FC = () => {
               videoRef.current.play().catch(() => {});
             }
           }}
-          className="w-full h-full object-cover object-center transform scale-105 filter brightness-[0.8] contrast-[1.1]"
+          className={`w-full h-full object-cover object-center transform scale-105 filter ${
+            isDark
+              ? 'brightness-[0.8] contrast-[1.1]'
+              : 'brightness-[0.95] contrast-[1.05]'
+          }`}
           style={{
             filter: videoSettings.blur ? `blur(${videoSettings.blur}px)` : undefined,
           }}
         />
 
-        {/* Cinematic Translucent Dark Navy Tint Overlay */}
+        {/* Ambient Tint Overlay (Dark Navy in dark mode, Clean Crisp Glass in light mode) */}
         <div
-          className="absolute inset-0 transition-opacity duration-500 pointer-events-none"
+          className="absolute inset-0 transition-all duration-500 pointer-events-none"
           style={{
-            backgroundColor: `rgba(7, 26, 47, ${overlayOpacity})`,
+            backgroundColor: isDark
+              ? `rgba(7, 26, 47, ${overlayOpacity})`
+              : `rgba(248, 250, 252, ${Math.max(overlayOpacity, 0.86)})`,
           }}
         />
 
-        {/* Ambient Top & Bottom Radial Vignette */}
+        {/* Ambient Radial Vignette */}
         <div 
-          className="absolute inset-0 pointer-events-none"
+          className="absolute inset-0 pointer-events-none transition-all duration-500"
           style={{
-            background: 'radial-gradient(circle at 50% 35%, transparent 30%, rgba(7, 26, 47, 0.6) 80%, rgba(4, 14, 27, 0.95) 100%)',
+            background: isDark
+              ? 'radial-gradient(circle at 50% 35%, transparent 30%, rgba(7, 26, 47, 0.6) 80%, rgba(4, 14, 27, 0.95) 100%)'
+              : 'radial-gradient(circle at 50% 35%, transparent 30%, rgba(248, 250, 252, 0.65) 80%, rgba(241, 245, 249, 0.95) 100%)',
           }}
         />
 
-        {/* Subtle Electric Blue Ambient Grid */}
+        {/* Subtle Ambient Grid */}
         <div
-          className="absolute inset-0 opacity-[0.06] pointer-events-none"
+          className={`absolute inset-0 pointer-events-none transition-opacity duration-300 ${
+            isDark ? 'opacity-[0.06]' : 'opacity-[0.03]'
+          }`}
           style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, #2EA8FF 1px, transparent 0)`,
+            backgroundImage: `radial-gradient(circle at 1px 1px, ${isDark ? '#2EA8FF' : '#0070F3'} 1px, transparent 0)`,
             backgroundSize: '40px 40px',
           }}
         />
 
         {/* Soft Ambient Corner Glows */}
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#2EA8FF]/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute top-1/2 -right-32 w-[32rem] h-[32rem] bg-[#0070F3]/20 rounded-full blur-3xl pointer-events-none" />
+        <div
+          className={`absolute -top-32 -left-32 w-96 h-96 rounded-full blur-3xl pointer-events-none transition-colors duration-500 ${
+            isDark ? 'bg-[#2EA8FF]/15' : 'bg-[#2EA8FF]/10'
+          }`}
+        />
+        <div
+          className={`absolute top-1/2 -right-32 w-[32rem] h-[32rem] rounded-full blur-3xl pointer-events-none transition-colors duration-500 ${
+            isDark ? 'bg-[#0070F3]/20' : 'bg-[#0070F3]/10'
+          }`}
+        />
       </div>
 
       {/* FLOATING SUBTLE VIDEO CONTROLS (Bottom Left for user convenience) */}
-      <div className="fixed bottom-6 left-6 z-40 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#071A2F]/80 backdrop-blur-md border border-white/10 text-white shadow-xl shadow-black/30 pointer-events-auto">
+      <div
+        className={`fixed bottom-6 left-6 z-40 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full backdrop-blur-md transition-colors duration-300 shadow-xl pointer-events-auto ${
+          isDark
+            ? 'bg-[#071A2F]/85 border border-white/10 text-white shadow-black/30'
+            : 'bg-white/90 border border-slate-200 text-slate-800 shadow-slate-300/40'
+        }`}
+      >
         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-        <span className="text-[11px] font-medium text-slate-300 max-w-[130px] truncate">
+        <span
+          className={`text-[11px] font-medium max-w-[130px] truncate ${
+            isDark ? 'text-slate-300' : 'text-slate-600'
+          }`}
+        >
           {videoSettings.title || 'Fixed Background Video'}
         </span>
 
-        <div className="h-3 w-px bg-white/15 mx-0.5" />
+        <div className={`h-3 w-px mx-0.5 ${isDark ? 'bg-white/15' : 'bg-slate-300'}`} />
 
         <button
           type="button"
           onClick={togglePlay}
-          className="p-1 rounded-md text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          className={`p-1 rounded-md transition-colors cursor-pointer ${
+            isDark
+              ? 'text-slate-300 hover:text-white hover:bg-white/10'
+              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+          }`}
           aria-label={isPlaying ? 'Pause background video' : 'Play background video'}
           title={isPlaying ? 'Pause background video' : 'Play background video'}
         >
@@ -232,7 +269,11 @@ export const FixedBackgroundVideo: React.FC = () => {
         <button
           type="button"
           onClick={toggleMute}
-          className="p-1 rounded-md text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          className={`p-1 rounded-md transition-colors cursor-pointer ${
+            isDark
+              ? 'text-slate-300 hover:text-white hover:bg-white/10'
+              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+          }`}
           aria-label={isMuted ? 'Unmute video audio' : 'Mute video audio'}
           title={isMuted ? 'Unmute audio' : 'Mute audio'}
         >

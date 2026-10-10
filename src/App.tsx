@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { ThemeProvider, useTheme } from './contexts/ThemeContext';
 import { AuthProvider } from './contexts/AuthContext';
 import { MediaProvider } from './contexts/MediaContext';
 import { Navbar } from './components/Navbar';
@@ -151,9 +152,17 @@ function RouteSEOManager() {
 
 function AppLayout() {
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
+  const themeContext = useTheme();
+  const isDark = themeContext?.theme !== 'light';
 
   return (
-    <div className="min-h-screen bg-[#071A2F] text-slate-100 flex flex-col font-sans selection:bg-[#2EA8FF]/20 selection:text-white relative">
+    <div
+      className={`min-h-screen flex flex-col font-sans transition-colors duration-300 relative ${
+        isDark
+          ? 'bg-[#071A2F] text-slate-100 selection:bg-[#2EA8FF]/20 selection:text-white'
+          : 'bg-[#F8FAFC] text-slate-900 selection:bg-[#0070F3]/20 selection:text-slate-900'
+      }`}
+    >
       {/* Route-Specific SEO Metadata Manager */}
       <RouteSEOManager />
 
@@ -268,12 +277,14 @@ function AppLayout() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <MediaProvider>
-        <BrowserRouter>
-          <AppLayout />
-        </BrowserRouter>
-      </MediaProvider>
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <MediaProvider>
+          <BrowserRouter>
+            <AppLayout />
+          </BrowserRouter>
+        </MediaProvider>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
