@@ -145,7 +145,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
   };
 
   return (
-    <section id="services" className="py-24 bg-[#F7FAFC] border-b border-slate-200/80 overflow-hidden">
+    <section id="services" className="relative z-10 py-24 bg-[#071A2F]/70 backdrop-blur-md border-b border-white/10 text-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header with Scroll Reveal */}
@@ -156,18 +156,18 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const }}
           className="max-w-3xl mx-auto text-center mb-16"
         >
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#071A2F]/5 border border-[#071A2F]/10 text-xs font-bold uppercase tracking-wider text-[#071A2F] mb-4">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 text-xs font-bold uppercase tracking-wider text-[#2EA8FF] mb-4">
             <span>Our Core Services</span>
           </div>
 
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#071A2F] tracking-tight mb-4"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4"
             style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
           >
             Solutions Built Around Your Business Goals
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-600">
+          <p className="text-base sm:text-lg text-slate-300">
             Tailored digital marketing and technology capabilities designed to generate measurable business results.
           </p>
         </motion.div>
@@ -191,8 +191,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                 whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
                 className={`relative rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 ${
                   isFeatured
-                    ? 'bg-gradient-to-b from-white to-blue-50/40 border-2 border-[#2EA8FF]/50 shadow-xl shadow-blue-500/5 lg:-translate-y-2'
-                    : 'bg-white border border-slate-200/80 hover:border-slate-300 shadow-sm hover:shadow-md'
+                    ? 'bg-gradient-to-b from-[#0D2A4A]/80 to-[#071A2F]/80 backdrop-blur-md border-2 border-[#2EA8FF]/60 shadow-xl shadow-[#2EA8FF]/10 lg:-translate-y-2'
+                    : 'bg-[#0D2A4A]/50 backdrop-blur-md border border-white/10 hover:border-[#2EA8FF]/50 shadow-xl shadow-black/20'
                 }`}
               >
                 <div>
@@ -201,8 +201,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                     <div
                       className={`w-14 h-14 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105 ${
                         isFeatured
-                          ? 'bg-[#071A2F] text-[#2EA8FF]'
-                          : 'bg-[#F7FAFC] border border-slate-200 text-[#071A2F]'
+                          ? 'bg-[#071A2F] text-[#2EA8FF] border border-[#2EA8FF]/40'
+                          : 'bg-[#071A2F]/80 border border-white/10 text-[#2EA8FF]'
                       }`}
                     >
                       <Icon className="w-7 h-7" />
@@ -211,8 +211,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                     <span
                       className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
                         isFeatured
-                          ? 'bg-[#2EA8FF]/15 text-[#0070F3] border border-[#2EA8FF]/30'
-                          : 'bg-slate-100 text-slate-600'
+                          ? 'bg-[#2EA8FF]/20 text-[#2EA8FF] border border-[#2EA8FF]/40'
+                          : 'bg-white/10 text-slate-300 border border-white/10'
                       }`}
                     >
                       {service.badge}
@@ -221,27 +221,27 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
 
                   {/* Title & Tagline */}
                   <h3
-                    className="text-2xl font-bold text-[#071A2F] mb-2"
+                    className="text-2xl font-bold text-white mb-2"
                     style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
                   >
                     {service.title}
                   </h3>
 
-                  <div className="text-xs font-semibold text-[#0070F3] mb-4 uppercase tracking-wider">
+                  <div className="text-xs font-semibold text-[#2EA8FF] mb-4 uppercase tracking-wider">
                     {service.tagline}
                   </div>
 
                   {/* Description */}
-                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                  <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
                     {service.description}
                   </p>
                 </div>
 
                 {/* Card Footer Actions */}
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                   <button
                     onClick={() => setSelectedServiceModal(service)}
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#071A2F] hover:text-[#0070F3] group cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-200 hover:text-white group cursor-pointer transition-colors"
                   >
                     <span>Learn More</span>
                     <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform text-[#2EA8FF]" />
@@ -249,7 +249,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
 
                   <button
                     onClick={() => handleInquire(service.id)}
-                    className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#071A2F] text-slate-700 hover:text-white transition-colors cursor-pointer"
+                    className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/10 hover:bg-[#2EA8FF] text-white hover:text-[#071A2F] transition-colors cursor-pointer"
                   >
                     Select
                   </button>

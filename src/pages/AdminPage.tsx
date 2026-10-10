@@ -1561,6 +1561,7 @@ export const AdminPage: React.FC = () => {
                 {videoPreviewSrc ? (
                   <video
                     key={videoPreviewSrc}
+                    src={videoPreviewSrc}
                     autoPlay
                     loop
                     muted
@@ -1569,9 +1570,7 @@ export const AdminPage: React.FC = () => {
                     style={{
                       filter: videoBlur ? `blur(${videoBlur}px)` : undefined,
                     }}
-                  >
-                    <source src={videoPreviewSrc} type="video/mp4" />
-                  </video>
+                  />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-xs text-slate-400">
                     No Video Selected

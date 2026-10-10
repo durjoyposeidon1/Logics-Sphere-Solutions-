@@ -119,7 +119,7 @@ export const ProcessSection: React.FC = () => {
   };
 
   return (
-    <section id="process" className="py-24 bg-[#F7FAFC] border-b border-slate-200/80 overflow-hidden">
+    <section id="process" className="py-24 bg-[#071A2F]/70 backdrop-blur-md border-b border-white/10 text-white overflow-hidden relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header with Scroll Reveal */}
@@ -130,18 +130,18 @@ export const ProcessSection: React.FC = () => {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const }}
           className="max-w-3xl mx-auto text-center mb-16"
         >
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#071A2F]/5 border border-[#071A2F]/10 text-xs font-bold uppercase tracking-wider text-[#071A2F] mb-4">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 text-xs font-bold uppercase tracking-wider text-[#2EA8FF] mb-4">
             <span>Our Process</span>
           </div>
 
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#071A2F] tracking-tight mb-4"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4"
             style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
           >
             A Clear Process. A Smarter Way to Grow.
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-600">
+          <p className="text-base sm:text-lg text-slate-300">
             Click through our structured 5-step growth framework from initial discovery to measurable scaling.
           </p>
         </motion.div>
@@ -149,7 +149,7 @@ export const ProcessSection: React.FC = () => {
         {/* Interactive Timeline Navigation Bar with Scroll Reveal */}
         <div className="relative mb-12">
           {/* Connecting track line */}
-          <div className="hidden md:block absolute top-1/2 left-0 right-0 h-1 bg-slate-200 -translate-y-1/2 z-0" />
+          <div className="hidden md:block absolute top-1/2 left-0 right-0 h-1 bg-white/10 -translate-y-1/2 z-0" />
           <motion.div
             className="hidden md:block absolute top-1/2 left-0 h-1 bg-[#2EA8FF] -translate-y-1/2 z-0"
             initial={{ width: 0 }}
@@ -178,20 +178,20 @@ export const ProcessSection: React.FC = () => {
                   onClick={() => setActiveStep(idx)}
                   className={`group relative p-4 rounded-xl text-left transition-all duration-200 flex flex-col justify-between cursor-pointer ${
                     isSelected
-                      ? 'bg-[#071A2F] text-white shadow-xl shadow-[#071A2F]/20 ring-2 ring-[#2EA8FF]'
+                      ? 'bg-[#2EA8FF] text-[#071A2F] shadow-xl shadow-[#2EA8FF]/20 ring-2 ring-white'
                       : isPassed
-                      ? 'bg-white border-2 border-[#2EA8FF]/40 text-[#071A2F] hover:border-[#2EA8FF]'
-                      : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50'
+                      ? 'bg-[#0D2A4A]/80 backdrop-blur-md border border-[#2EA8FF]/50 text-white'
+                      : 'bg-[#0D2A4A]/50 backdrop-blur-md border border-white/10 text-slate-300 hover:border-[#2EA8FF]/40'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-3">
                     <span
                       className={`text-xs font-mono font-bold px-2 py-0.5 rounded transition-colors ${
                         isSelected
-                          ? 'bg-[#2EA8FF] text-[#071A2F]'
+                          ? 'bg-[#071A2F] text-white'
                           : isPassed
-                          ? 'bg-blue-100 text-[#0070F3]'
-                          : 'bg-slate-100 text-slate-500'
+                          ? 'bg-[#2EA8FF]/20 text-[#2EA8FF]'
+                          : 'bg-white/10 text-slate-300'
                       }`}
                     >
                       {step.num}
@@ -199,7 +199,7 @@ export const ProcessSection: React.FC = () => {
 
                     <Icon
                       className={`w-5 h-5 transition-colors ${
-                        isSelected ? 'text-[#2EA8FF]' : isPassed ? 'text-[#0070F3]' : 'text-slate-400'
+                        isSelected ? 'text-[#071A2F]' : isPassed ? 'text-[#2EA8FF]' : 'text-slate-400'
                       }`}
                     />
                   </div>
@@ -207,7 +207,7 @@ export const ProcessSection: React.FC = () => {
                   <div>
                     <div
                       className={`font-bold text-base md:text-lg tracking-tight transition-colors ${
-                        isSelected ? 'text-white' : 'text-[#071A2F]'
+                        isSelected ? 'text-[#071A2F]' : 'text-white'
                       }`}
                       style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
                     >
@@ -215,7 +215,7 @@ export const ProcessSection: React.FC = () => {
                     </div>
                     <div
                       className={`text-[11px] truncate mt-0.5 transition-colors ${
-                        isSelected ? 'text-slate-300' : 'text-slate-500'
+                        isSelected ? 'text-[#071A2F]/80' : 'text-slate-400'
                       }`}
                     >
                       {step.duration}
@@ -233,7 +233,7 @@ export const ProcessSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] as const }}
-          className="bg-white rounded-3xl border border-slate-200/90 p-8 sm:p-12 shadow-xl shadow-slate-200/50 relative overflow-hidden"
+          className="bg-[#0D2A4A]/60 backdrop-blur-md rounded-3xl border border-white/10 p-8 sm:p-12 shadow-2xl shadow-black/25 relative overflow-hidden text-white"
         >
           <AnimatePresence mode="wait">
             <motion.div
@@ -246,30 +246,30 @@ export const ProcessSection: React.FC = () => {
             >
               {/* Left Col: Step overview */}
               <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#071A2F]/5 text-[#071A2F] text-xs font-mono font-bold mb-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#2EA8FF] text-xs font-mono font-bold mb-4">
                   <span>PHASE {current.num}</span>
                   <span>•</span>
-                  <Clock className="w-3.5 h-3.5 text-[#0070F3]" />
+                  <Clock className="w-3.5 h-3.5 text-[#2EA8FF]" />
                   <span>{current.duration}</span>
                 </div>
 
                 <h3
-                  className="text-2xl sm:text-4xl font-extrabold text-[#071A2F] mb-2"
+                  className="text-2xl sm:text-4xl font-extrabold text-white mb-2"
                   style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
                 >
                   {current.num} — {current.title}
                 </h3>
 
-                <div className="text-sm font-semibold text-[#0070F3] mb-4">
+                <div className="text-sm font-semibold text-[#2EA8FF] mb-4">
                   {current.tagline}
                 </div>
 
-                <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
+                <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
                   {current.description}
                 </p>
 
                 <div className="space-y-3">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
                     Key Activities & Execution
                   </h4>
                   {current.actionItems.map((item, idx) => (
@@ -278,7 +278,7 @@ export const ProcessSection: React.FC = () => {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3, delay: idx * 0.05 }}
-                      className="flex items-start gap-3 text-slate-700 text-sm sm:text-base"
+                      className="flex items-start gap-3 text-slate-200 text-sm sm:text-base"
                     >
                       <CheckCircle2 className="w-5 h-5 text-[#2EA8FF] shrink-0 mt-0.5" />
                       <span>{item}</span>

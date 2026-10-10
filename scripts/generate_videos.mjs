@@ -2,7 +2,7 @@ import { writeFileSync, mkdirSync, rmSync } from 'fs';
 import { spawnSync } from 'child_process';
 import { join } from 'path';
 
-mkdirSync('/public/videos', { recursive: true });
+mkdirSync('./public/videos', { recursive: true });
 
 function renderAgencyOfficeFrame(t, width = 1280, height = 720) {
   const cycle = Math.sin(t * Math.PI * 2);
@@ -207,8 +207,8 @@ async function generateVideo(renderFn, outPath, totalFrames = 60, fps = 24) {
 }
 
 async function main() {
-  await generateVideo(renderAgencyOfficeFrame, '/public/videos/agency-dark-office.mp4', 60, 24);
-  await generateVideo(renderAnalyticsStreamFrame, '/public/videos/agency-analytics-screens.mp4', 60, 24);
+  await generateVideo(renderAgencyOfficeFrame, './public/videos/agency-dark-office.mp4', 60, 24);
+  await generateVideo(renderAnalyticsStreamFrame, './public/videos/agency-analytics-screens.mp4', 60, 24);
   console.log('Video generation complete!');
 }
 

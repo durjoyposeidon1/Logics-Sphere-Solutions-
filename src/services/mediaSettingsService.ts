@@ -46,11 +46,11 @@ export const PRESET_BACKGROUND_VIDEOS = [
     description: 'High-focus ad management, code deployment, and dark aesthetic MacBook workspace.',
   },
   {
-    id: 'cdn-global-network',
-    label: 'Global Network Growth & Fast CDN Stream',
-    url: 'https://cdn.jsdelivr.net/gh/bower-media-samples/big-buck-bunny-480p-30s@master/video.mp4',
-    poster: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80',
-    description: 'Reliable fast CDN global streaming video tested with 200 OK delivery across all international mobile networks.',
+    id: 'agency-mac-preview',
+    label: 'MacBook Pro High-Tech Workstation & Analytics',
+    url: '/videos/agency-mac-preview.mp4',
+    poster: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1920&q=80',
+    description: 'High-definition developer workstation with screen analytics, Google & Meta dashboards.',
   },
 ];
 
@@ -59,7 +59,7 @@ export const DEFAULT_MEDIA_SETTINGS: MediaSettings = {
     enabled: true,
     videoUrl: PRESET_BACKGROUND_VIDEOS[0].url,
     posterUrl: PRESET_BACKGROUND_VIDEOS[0].poster,
-    overlayOpacity: 0.82,
+    overlayOpacity: 0.72,
     blur: 0,
     title: PRESET_BACKGROUND_VIDEOS[0].label,
     videoType: 'preset',

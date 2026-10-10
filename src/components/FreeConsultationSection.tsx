@@ -11,7 +11,7 @@ export const FreeConsultationSection: React.FC<FreeConsultationSectionProps> = (
   onMessageUs,
 }) => {
   return (
-    <section id="consultation" className="py-24 bg-gradient-to-br from-[#071A2F] via-[#0A223E] to-[#0D2A4A] text-white relative overflow-hidden">
+    <section id="consultation" className="py-24 bg-[#071A2F]/75 backdrop-blur-md border-b border-white/10 text-white relative overflow-hidden z-10">
       {/* Decorative Light Rays & Subtle Grid */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 right-1/4 w-[32rem] h-[32rem] bg-[#2EA8FF]/15 rounded-full blur-[100px]" />

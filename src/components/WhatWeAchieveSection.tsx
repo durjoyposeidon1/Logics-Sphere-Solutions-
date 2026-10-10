@@ -54,7 +54,7 @@ export const WhatWeAchieveSection: React.FC<WhatWeAchieveSectionProps> = ({ onSe
   };
 
   return (
-    <section id="achieve" className="py-24 bg-[#071A2F] text-white border-b border-[#0D2A4A] relative overflow-hidden">
+    <section id="achieve" className="py-24 bg-[#071A2F]/70 backdrop-blur-md text-white border-b border-white/10 relative overflow-hidden z-10">
       {/* Background Subtle Ambience */}
       <div className="absolute inset-0 pointer-events-none opacity-20">
         <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-[#2EA8FF] rounded-full blur-[120px]" />

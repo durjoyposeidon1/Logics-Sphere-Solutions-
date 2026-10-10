@@ -55,23 +55,23 @@ export const IndustriesSection: React.FC<IndustriesSectionProps> = ({ onConsultI
   ];
 
   return (
-    <section id="industries" className="py-24 bg-white border-b border-slate-200/80">
+    <section id="industries" className="py-24 bg-[#071A2F]/65 backdrop-blur-md border-b border-white/10 text-white relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#071A2F]/5 border border-[#071A2F]/10 text-xs font-bold uppercase tracking-wider text-[#071A2F] mb-4">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 text-xs font-bold uppercase tracking-wider text-[#2EA8FF] mb-4">
             <span>Industries We Serve</span>
           </div>
 
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#071A2F] tracking-tight mb-4"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4"
             style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
           >
             Digital Solutions for Different Business Needs
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-600">
+          <p className="text-base sm:text-lg text-slate-300">
             Tailored acquisition architectures adapted to the exact buying cycle and decision points of your industry.
           </p>
         </div>
@@ -83,36 +83,36 @@ export const IndustriesSection: React.FC<IndustriesSectionProps> = ({ onConsultI
             return (
               <div
                 key={ind.id}
-                className="group relative p-8 rounded-2xl bg-[#F7FAFC] border border-slate-200/90 hover:border-[#2EA8FF]/60 hover:bg-white transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-slate-200/60 flex flex-col justify-between"
+                className="group relative p-8 rounded-2xl bg-[#0D2A4A]/50 backdrop-blur-md border border-white/10 hover:border-[#2EA8FF]/50 transition-all duration-300 shadow-xl shadow-black/20 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className="w-14 h-14 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-2xl shadow-sm group-hover:scale-105 transition-transform">
+                    <div className="w-14 h-14 rounded-xl bg-[#071A2F]/80 border border-white/10 flex items-center justify-center text-2xl shadow-sm group-hover:scale-105 transition-transform">
                       <span>{ind.emoji}</span>
                     </div>
-                    <span className="text-xs font-medium text-slate-500 bg-white px-3 py-1 rounded-full border border-slate-200">
+                    <span className="text-xs font-medium text-slate-300 bg-white/10 px-3 py-1 rounded-full border border-white/10">
                       Sector Focus
                     </span>
                   </div>
 
                   <h3
-                    className="text-2xl font-bold text-[#071A2F] mb-1.5 group-hover:text-[#0070F3] transition-colors"
+                    className="text-2xl font-bold text-white mb-1.5 group-hover:text-[#2EA8FF] transition-colors"
                     style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
                   >
                     {ind.title}
                   </h3>
 
-                  <div className="text-xs font-semibold text-[#0070F3] uppercase tracking-wider mb-4">
+                  <div className="text-xs font-semibold text-[#2EA8FF] uppercase tracking-wider mb-4">
                     {ind.tagline}
                   </div>
 
-                  <p className="text-slate-600 text-sm leading-relaxed mb-6">
+                  <p className="text-slate-300 text-sm leading-relaxed mb-6">
                     {ind.description}
                   </p>
 
                   <div className="space-y-2 mb-6">
                     {ind.focus.map((item, idx) => (
-                      <div key={idx} className="flex items-center gap-2 text-xs font-medium text-slate-700">
+                      <div key={idx} className="flex items-center gap-2 text-xs font-medium text-slate-300">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#2EA8FF]" />
                         <span>{item}</span>
                       </div>
@@ -120,13 +120,13 @@ export const IndustriesSection: React.FC<IndustriesSectionProps> = ({ onConsultI
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-slate-200/80">
+                <div className="pt-4 border-t border-white/10">
                   <button
                     onClick={() => onConsultIndustry(ind.title)}
-                    className="w-full inline-flex items-center justify-between text-xs font-bold text-[#071A2F] group-hover:text-[#0070F3] bg-white group-hover:bg-[#071A2F]/5 px-3.5 py-2.5 rounded-lg border border-slate-200 transition-colors"
+                    className="w-full inline-flex items-center justify-between text-xs font-bold text-white group-hover:text-[#071A2F] bg-white/10 group-hover:bg-[#2EA8FF] px-3.5 py-2.5 rounded-lg border border-white/10 transition-colors"
                   >
                     <span>Discuss {ind.title} Strategy</span>
-                    <ArrowRight className="w-4 h-4 text-[#2EA8FF]" />
+                    <ArrowRight className="w-4 h-4 text-[#2EA8FF] group-hover:text-[#071A2F]" />
                   </button>
                 </div>
               </div>

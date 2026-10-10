@@ -168,63 +168,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="hero"
-      className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-[#071A2F] text-white"
+      className="relative pt-28 pb-20 md:pt-36 md:pb-28 bg-transparent text-white z-10"
     >
-      {/* 1. Cinematic Background Video Layer */}
-      {videoSettings.enabled && activeVideoSrc && (
-        <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-          <video
-            ref={videoRef}
-            key={activeVideoSrc}
-            autoPlay
-            loop
-            muted={isMuted}
-            playsInline
-            preload="auto"
-            poster={videoSettings.posterUrl}
-            className="w-full h-full object-cover object-center transform scale-105 filter brightness-[0.75] contrast-[1.12]"
-            style={{
-              filter: videoSettings.blur ? `blur(${videoSettings.blur}px)` : undefined,
-            }}
-          >
-            <source src={activeVideoSrc} type="video/mp4" />
-          </video>
-
-          {/* Cinematic Dark Navy & Electric Blue Tint Overlay */}
-          <div
-            className="absolute inset-0 transition-opacity duration-300"
-            style={{
-              backgroundColor: `rgba(7, 26, 47, ${videoSettings.overlayOpacity ?? 0.82})`,
-            }}
-          />
-
-          {/* Radial vignette to highlight center and preserve bottom contrast */}
-          <div className="absolute inset-0 bg-radial-gradient from-transparent via-[#071A2F]/50 to-[#071A2F]" />
-        </div>
-      )}
-
-      {/* 2. Ambient Lighting, Glass Reflections & Geometric Grid */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-[1]">
-        {/* Subtle geometric digital grid */}
-        <div
-          className="absolute inset-0 opacity-[0.06]"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, #2EA8FF 1px, transparent 0)`,
-            backgroundSize: '36px 36px',
-          }}
-        />
-
-        {/* Soft Radial Ambient Glows - Electric Blue Screen Glow Effect */}
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#2EA8FF]/20 rounded-full blur-3xl pointer-events-none animate-pulse duration-1000" />
-        <div className="absolute top-1/3 -right-32 w-[32rem] h-[32rem] bg-[#0070F3]/25 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-32 left-1/3 w-80 h-80 bg-[#0D2A4A]/70 rounded-full blur-2xl pointer-events-none" />
-
-        {/* Diagonal Subtle Glass Glare */}
-        <div className="absolute top-0 right-1/4 w-72 h-full bg-gradient-to-r from-transparent via-white/[0.02] to-transparent skew-x-12 pointer-events-none" />
-      </div>
-
-      {/* 3. Hero Content Container */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
+      {/* Hero Content Container */}
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
           {/* Left Column: Messaging & CTAs */}

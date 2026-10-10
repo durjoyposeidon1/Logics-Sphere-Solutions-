@@ -37,22 +37,22 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
   ];
 
   return (
-    <section id="about" className="py-24 bg-[#F7FAFC] border-b border-slate-200/80 relative">
+    <section id="about" className="py-24 bg-[#071A2F]/70 backdrop-blur-md border-b border-white/10 relative text-white z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#071A2F]/5 border border-[#071A2F]/10 text-xs font-bold uppercase tracking-wider text-[#071A2F] mb-4">
-            <Building2 className="w-3.5 h-3.5 text-[#0070F3]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 text-xs font-bold uppercase tracking-wider text-[#2EA8FF] mb-4">
+            <Building2 className="w-3.5 h-3.5 text-[#2EA8FF]" />
             <span>Leadership & Agency Profile</span>
           </div>
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#071A2F] tracking-tight mb-4"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4"
             style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
           >
             Built Around Strategy. Driven by Growth.
           </h2>
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
             LogicSphere Solutions is a premier digital marketing and technology solutions agency engineered to help ambitious businesses capture high-intent leads and build scalable revenue engines.
           </p>
         </div>
@@ -193,24 +193,24 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
           <div className="lg:col-span-7 flex flex-col justify-center">
             
             <div className="mb-6">
-              <h3 className="text-2xl sm:text-3xl font-bold text-[#071A2F] tracking-tight mb-3">
+              <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
                 Where Analytical Marketing Meets Modern Engineering
               </h3>
-              <p className="text-base text-slate-600 leading-relaxed mb-4">
+              <p className="text-base text-slate-300 leading-relaxed mb-4">
                 Founded by Shantono Mitra, <strong>LogicSphere Solutions</strong> was established to eliminate disconnected marketing tactics and replace them with conversion-engineered digital ecosystems.
               </p>
-              <p className="text-base text-slate-600 leading-relaxed">
+              <p className="text-base text-slate-300 leading-relaxed">
                 Too many companies invest heavily in websites that don't convert or run ad campaigns that drive unqualified clicks. We bridge that gap by aligning performance media buying (Google Ads & Meta Ads) with bespoke web engineering, CRM integration, and rigorous conversion rate optimization.
               </p>
             </div>
 
             {/* Approach Progression: Think → Strategize → Execute → Optimize → Grow */}
-            <div className="mb-8 bg-white p-6 rounded-2xl border border-slate-200/90 shadow-sm">
+            <div className="mb-8 bg-[#0D2A4A]/50 backdrop-blur-md p-6 rounded-2xl border border-white/10 shadow-xl">
               <div className="flex items-center justify-between mb-4">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
                   Our 5-Stage Growth Framework
                 </h4>
-                <span className="text-[11px] font-semibold text-[#0070F3] bg-blue-50 px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-semibold text-[#2EA8FF] bg-[#2EA8FF]/15 px-2 py-0.5 rounded-full border border-[#2EA8FF]/30">
                   Systematic Execution
                 </span>
               </div>
@@ -221,16 +221,16 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
                   return (
                     <div
                       key={pillar.label}
-                      className="p-3.5 rounded-xl bg-[#F7FAFC] border border-slate-200/80 flex flex-col justify-between hover:border-[#2EA8FF]/50 transition-colors"
+                      className="p-3.5 rounded-xl bg-[#071A2F]/70 border border-white/10 flex flex-col justify-between hover:border-[#2EA8FF]/50 transition-colors"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-[#071A2F]/5 flex items-center justify-center text-[#071A2F] mb-2">
-                        <Icon className="w-4 h-4 text-[#0070F3]" />
+                      <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-[#2EA8FF] mb-2">
+                        <Icon className="w-4 h-4 text-[#2EA8FF]" />
                       </div>
                       <div>
-                        <span className="text-xs font-bold text-[#071A2F] block">
+                        <span className="text-xs font-bold text-white block">
                           {pillar.label}
                         </span>
-                        <p className="text-[11px] text-slate-500 mt-1 leading-snug">
+                        <p className="text-[11px] text-slate-400 mt-1 leading-snug">
                           {pillar.desc}
                         </p>
                       </div>

@@ -152,7 +152,7 @@ function AppLayout() {
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#F7FAFC] text-[#0B1726] flex flex-col font-sans selection:bg-[#2EA8FF]/20 selection:text-[#071A2F]">
+    <div className="min-h-screen bg-[#071A2F] text-slate-100 flex flex-col font-sans selection:bg-[#2EA8FF]/20 selection:text-white relative">
       {/* Route-Specific SEO Metadata Manager */}
       <RouteSEOManager />
 
