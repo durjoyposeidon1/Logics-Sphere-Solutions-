@@ -8,6 +8,8 @@ import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
 import { ConsultationModal } from './components/ConsultationModal';
 import { CursorLightEffect } from './components/CursorLightEffect';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
+import { JsonLdSchema } from './components/JsonLdSchema';
 import { MessageCircle } from 'lucide-react';
 
 // Multi-Page Views
@@ -163,8 +165,12 @@ function AppLayout() {
           : 'bg-[#F8FAFC] text-slate-900 selection:bg-[#0070F3]/20 selection:text-slate-900'
       }`}
     >
-      {/* Route-Specific SEO Metadata Manager */}
+      {/* Route-Specific SEO Metadata & Structured Data Managers */}
       <RouteSEOManager />
+      <JsonLdSchema />
+
+      {/* Slim Fixed Scroll Progress Bar at very top of screen */}
+      <ScrollProgressBar />
 
       <ScrollToTop />
 
