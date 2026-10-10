@@ -6,6 +6,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
 import { ConsultationModal } from './components/ConsultationModal';
+import { CursorLightEffect } from './components/CursorLightEffect';
 import { MessageCircle } from 'lucide-react';
 
 // Multi-Page Views
@@ -157,6 +158,9 @@ function AppLayout() {
       <RouteSEOManager />
 
       <ScrollToTop />
+
+      {/* Custom Interactive Framer-Motion Cursor Light Follow Effect */}
+      <CursorLightEffect />
 
       {/* Navigation Header */}
       <Navbar

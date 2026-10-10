@@ -1,0 +1,140 @@
+import React, { useEffect, useState } from 'react';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
+
+export const CursorLightEffect: React.FC = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isMouseDown, setIsMouseDown] = useState(false);
+  const [isTouchDevice, setIsTouchDevice] = useState(true);
+
+  // Exact mouse coordinates
+  const mouseX = useMotionValue(-500);
+  const mouseY = useMotionValue(-500);
+
+  // Smooth trailing spring physics for ambient illumination aura
+  const smoothAuraX = useSpring(mouseX, { damping: 28, stiffness: 180, mass: 0.6 });
+  const smoothAuraY = useSpring(mouseY, { damping: 28, stiffness: 180, mass: 0.6 });
+
+  // Faster responsive spring physics for the cursor ring
+  const smoothRingX = useSpring(mouseX, { damping: 22, stiffness: 320, mass: 0.2 });
+  const smoothRingY = useSpring(mouseY, { damping: 22, stiffness: 320, mass: 0.2 });
+
+  useEffect(() => {
+    // Only enable on devices that have a precise pointing cursor (desktop / laptop mice)
+    const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!hasFinePointer || prefersReducedMotion) {
+      setIsTouchDevice(true);
+      return;
+    }
+    setIsTouchDevice(false);
+
+    const handleMouseMove = (e: MouseEvent) => {
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
+      if (!isVisible) setIsVisible(true);
+
+      // Inspect target to determine if hovering over interactive elements
+      const target = e.target as HTMLElement | null;
+      if (target) {
+        const isInteractive = Boolean(
+          target.closest('a, button, input, textarea, select, [role="button"], label, [data-interactive="true"]')
+        );
+        setIsHovered(isInteractive);
+      }
+    };
+
+    const handleMouseEnter = () => setIsVisible(true);
+    const handleMouseLeave = () => setIsVisible(false);
+    const handleMouseDown = () => setIsMouseDown(true);
+    const handleMouseUp = () => setIsMouseDown(false);
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('mouseenter', handleMouseEnter);
+    window.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('mousedown', handleMouseDown);
+    window.addEventListener('mouseup', handleMouseUp);
+
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseenter', handleMouseEnter);
+      window.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('mousedown', handleMouseDown);
+      window.removeEventListener('mouseup', handleMouseUp);
+    };
+  }, [isVisible, mouseX, mouseY]);
+
+  // Do not render on mobile touch screens or if reduced motion is requested
+  if (isTouchDevice) {
+    return null;
+  }
+
+  return (
+    <div
+      id="custom-cursor-light-container"
+      className="fixed inset-0 pointer-events-none z-50 overflow-hidden select-none transition-opacity duration-300"
+      style={{ opacity: isVisible ? 1 : 0 }}
+      aria-hidden="true"
+    >
+      {/* 
+        1. AMBIENT FLASHLIGHT / SPOTLIGHT AURA
+        Illuminates the dark background and content smoothly as the user sweeps across the page.
+      */}
+      <motion.div
+        className="absolute rounded-full"
+        style={{
+          x: smoothAuraX,
+          y: smoothAuraY,
+          translateX: '-50%',
+          translateY: '-50%',
+          width: isHovered ? 420 : 340,
+          height: isHovered ? 420 : 340,
+          background: isHovered
+            ? 'radial-gradient(circle, rgba(46, 168, 255, 0.18) 0%, rgba(0, 112, 243, 0.08) 40%, rgba(7, 26, 47, 0) 70%)'
+            : 'radial-gradient(circle, rgba(46, 168, 255, 0.12) 0%, rgba(0, 112, 243, 0.05) 45%, rgba(7, 26, 47, 0) 70%)',
+          transition: 'width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+        }}
+      />
+
+      {/* 
+        2. TACTILE INTERACTIVE CURSOR RING
+        Smoothly enlarges when hovering over buttons, links, or inputs.
+      */}
+      <motion.div
+        className="absolute rounded-full border border-[#2EA8FF]/60"
+        style={{
+          x: smoothRingX,
+          y: smoothRingY,
+          translateX: '-50%',
+          translateY: '-50%',
+          width: isMouseDown ? 28 : isHovered ? 48 : 34,
+          height: isMouseDown ? 28 : isHovered ? 48 : 34,
+          backgroundColor: isHovered ? 'rgba(46, 168, 255, 0.12)' : 'rgba(46, 168, 255, 0.03)',
+          borderColor: isHovered ? 'rgba(46, 168, 255, 0.85)' : 'rgba(46, 168, 255, 0.45)',
+          boxShadow: isHovered
+            ? '0 0 20px rgba(46, 168, 255, 0.4), inset 0 0 10px rgba(46, 168, 255, 0.2)'
+            : '0 0 10px rgba(46, 168, 255, 0.2)',
+          transition: 'width 0.22s cubic-bezier(0.16, 1, 0.3, 1), height 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease',
+        }}
+      />
+
+      {/* 
+        3. HIGH-PRECISION ELECTRIC BLUE MICRO CORE
+        Pinned directly to cursor position with zero spring lag for instant visual tracking.
+      */}
+      <motion.div
+        className="absolute rounded-full bg-[#2EA8FF] shadow-[0_0_8px_#2EA8FF]"
+        style={{
+          x: mouseX,
+          y: mouseY,
+          translateX: '-50%',
+          translateY: '-50%',
+          width: isHovered ? 6 : 4,
+          height: isHovered ? 6 : 4,
+          transition: 'width 0.18s ease, height 0.18s ease',
+        }}
+      />
+    </div>
+  );
+};
