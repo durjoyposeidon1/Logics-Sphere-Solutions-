@@ -18,6 +18,8 @@ import {
 } from 'lucide-react';
 
 import { useMedia } from '../contexts/MediaContext';
+import { motion } from 'framer-motion';
+import { AnimatedWordReveal, AnimatedFadeUp } from './AnimatedText';
 
 interface AboutSectionProps {
   onLearnMoreClick: () => void;
@@ -42,19 +44,32 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 text-xs font-bold uppercase tracking-wider text-[#2EA8FF] mb-4">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 text-xs font-bold uppercase tracking-wider text-[#2EA8FF] mb-4"
+          >
             <Building2 className="w-3.5 h-3.5 text-[#2EA8FF]" />
             <span>Leadership & Agency Profile</span>
-          </div>
+          </motion.div>
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4 justify-center"
             style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
           >
-            Built Around Strategy. Driven by Growth.
+            <AnimatedWordReveal
+              text="Built Around Strategy. Driven by Growth."
+              className="justify-center text-center"
+              highlightWords={['Strategy.', 'Growth.']}
+              highlightClass="text-transparent bg-clip-text bg-gradient-to-r from-[#2EA8FF] via-[#70C5FF] to-white"
+            />
           </h2>
-          <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-            LogicSphere Solutions is a premier digital marketing and technology solutions agency engineered to help ambitious businesses capture high-intent leads and build scalable revenue engines.
-          </p>
+          <AnimatedFadeUp delay={0.2}>
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+              LogicSphere Solutions is a premier digital marketing and technology solutions agency engineered to help ambitious businesses capture high-intent leads and build scalable revenue engines.
+            </p>
+          </AnimatedFadeUp>
         </div>
 
         {/* 2-Column Grid: Left = Founder & CEO Executive Leadership Card, Right = Agency Narrative & Strategy */}

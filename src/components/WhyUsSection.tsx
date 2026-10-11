@@ -1,5 +1,8 @@
 import React from 'react';
 import { Target, BarChart2, MessageSquare, Laptop, RefreshCw, Handshake } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { AnimatedWordReveal, AnimatedFadeUp } from './AnimatedText';
+import { StaggerContainer, StaggerCard } from './animations';
 
 export const WhyUsSection: React.FC = () => {
   const features = [
@@ -59,30 +62,49 @@ export const WhyUsSection: React.FC = () => {
         
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 text-xs font-bold uppercase tracking-wider text-[#2EA8FF] mb-4">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 text-xs font-bold uppercase tracking-wider text-[#2EA8FF] mb-4"
+          >
             <span>Why LogicSphere Solutions</span>
-          </div>
+          </motion.div>
 
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4 justify-center"
             style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
           >
-            More Than Marketing. A Complete Digital Growth Approach.
+            <AnimatedWordReveal
+              text="More Than Marketing. A Complete Digital Growth Approach."
+              className="justify-center text-center"
+              highlightWords={['Digital', 'Growth', 'Approach.']}
+              highlightClass="text-transparent bg-clip-text bg-gradient-to-r from-[#2EA8FF] via-[#70C5FF] to-white"
+            />
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
-            We bring together strategy, creativity, technology and data to create digital solutions
-            that support real business objectives.
-          </p>
+          <AnimatedFadeUp delay={0.2}>
+            <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
+              We bring together strategy, creativity, technology and data to create digital solutions
+              that support real business objectives.
+            </p>
+          </AnimatedFadeUp>
         </div>
 
-        {/* Feature Grid: 6 Items */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* 4. Staggered Card Animation: 6 Feature Items */}
+        <StaggerContainer
+          stagger={0.09}
+          delay={0.1}
+          viewportAmount={0.15}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        >
           {features.map((feature) => {
             const Icon = feature.icon;
             return (
-              <div
+              <StaggerCard
                 key={feature.id}
+                hoverLift={true}
                 className="group relative p-8 rounded-2xl bg-[#0D2A4A]/50 backdrop-blur-md border border-white/10 hover:border-[#2EA8FF]/50 transition-all duration-300 shadow-xl shadow-black/20 flex flex-col justify-between"
               >
                 <div>
@@ -111,10 +133,11 @@ export const WhyUsSection: React.FC = () => {
                   <Icon className="w-3.5 h-3.5 text-[#2EA8FF]" />
                   <span>LogicSphere Growth Standard</span>
                 </div>
-              </div>
+              </StaggerCard>
             );
           })}
-        </div>
+        </StaggerContainer>
+
 
       </div>
     </section>

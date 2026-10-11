@@ -1,5 +1,7 @@
 import React from 'react';
 import { Compass, BarChart3, TrendingUp, CheckCircle } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { AnimatedWordReveal, AnimatedFadeUp } from './AnimatedText';
 
 export const TrustSection: React.FC = () => {
   const highlights = [
@@ -32,22 +34,34 @@ export const TrustSection: React.FC = () => {
         
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 text-xs font-bold uppercase tracking-wider text-[#2EA8FF] mb-4">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 text-xs font-bold uppercase tracking-wider text-[#2EA8FF] mb-4"
+          >
             <span>Trusted Growth Partner</span>
-          </div>
+          </motion.div>
           
           <h2
-            className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-5"
+            className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-5 justify-center"
             style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
           >
-            Your Business Has Potential.{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2EA8FF] to-[#70C5FF]">We Build the Strategy to Unlock It.</span>
+            <AnimatedWordReveal
+              text="Your Business Has Potential. We Build the Strategy to Unlock It."
+              className="justify-center text-center"
+              highlightWords={['Strategy', 'to', 'Unlock', 'It.']}
+              highlightClass="text-transparent bg-clip-text bg-gradient-to-r from-[#2EA8FF] to-[#70C5FF]"
+            />
           </h2>
           
-          <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-            LogicSphere Solutions helps businesses build a stronger digital presence through
-            strategic marketing, creative communication, lead generation and technology solutions.
-          </p>
+          <AnimatedFadeUp delay={0.2}>
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+              LogicSphere Solutions helps businesses build a stronger digital presence through
+              strategic marketing, creative communication, lead generation and technology solutions.
+            </p>
+          </AnimatedFadeUp>
         </div>
 
         {/* 3 Pillars / Highlights */}

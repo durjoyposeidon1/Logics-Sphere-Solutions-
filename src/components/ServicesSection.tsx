@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
+import { AnimatedWordReveal } from './AnimatedText';
+import { FloatingGradientOrbs } from './animations';
 import { ServiceId } from '../types';
 import { 
   Search, 
@@ -146,7 +148,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
 
   return (
     <section id="services" className="relative z-10 py-24 bg-[#071A2F]/70 backdrop-blur-md border-b border-white/10 text-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Ambient Floating Gradient Orbs */}
+      <FloatingGradientOrbs count={2} opacity={0.25} blurAmount={85} />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header with Scroll Reveal */}
         <motion.div 
@@ -161,10 +166,15 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
           </div>
 
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4 justify-center"
             style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
           >
-            Solutions Built Around Your Business Goals
+            <AnimatedWordReveal
+              text="Solutions Built Around Your Business Goals"
+              className="justify-center text-center"
+              highlightWords={['Business', 'Goals']}
+              highlightClass="text-transparent bg-clip-text bg-gradient-to-r from-[#2EA8FF] via-[#70C5FF] to-white"
+            />
           </h2>
 
           <p className="text-base sm:text-lg text-slate-300">

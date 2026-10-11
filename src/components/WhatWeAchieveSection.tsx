@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { Target, Eye, Globe2, BarChart3, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { AnimatedWordReveal, AnimatedFadeUp } from './AnimatedText';
 import { ServiceId } from '../types';
+import { StaggerContainer, StaggerCard } from './animations';
 
 interface WhatWeAchieveSectionProps {
   onSelectObjective: (objectiveTitle: string, defaultService: ServiceId) => void;
@@ -64,31 +67,50 @@ export const WhatWeAchieveSection: React.FC<WhatWeAchieveSectionProps> = ({ onSe
         
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#0D2A4A] border border-[#2EA8FF]/30 text-xs font-bold uppercase tracking-wider text-[#2EA8FF] mb-4">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#0D2A4A] border border-[#2EA8FF]/30 text-xs font-bold uppercase tracking-wider text-[#2EA8FF] mb-4"
+          >
             <span>Featured Solutions</span>
-          </div>
+          </motion.div>
 
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4 justify-center"
             style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
           >
-            What Are You Looking to Achieve?
+            <AnimatedWordReveal
+              text="What Are You Looking to Achieve?"
+              className="justify-center text-center"
+              highlightWords={['Looking', 'to', 'Achieve?']}
+              highlightClass="text-transparent bg-clip-text bg-gradient-to-r from-[#2EA8FF] via-[#70C5FF] to-white"
+            />
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-300">
-            Select your primary objective below to map out the most direct strategy for your business.
-          </p>
+          <AnimatedFadeUp delay={0.2}>
+            <p className="text-base sm:text-lg text-slate-300">
+              Select your primary objective below to map out the most direct strategy for your business.
+            </p>
+          </AnimatedFadeUp>
         </div>
 
-        {/* 4 Interactive Objective Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        {/* 4. Staggered Card Animation: 4 Interactive Objective Cards */}
+        <StaggerContainer
+          stagger={0.08}
+          delay={0.1}
+          viewportAmount={0.15}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12"
+        >
           {goals.map((goal, index) => {
             const isSelected = selectedGoal === index;
             const Icon = goal.icon;
 
             return (
-              <div
+              <StaggerCard
                 key={goal.id}
+                hoverLift={false}
                 onClick={() => setSelectedGoal(index)}
                 className={`relative p-7 rounded-2xl cursor-pointer transition-all duration-300 flex flex-col justify-between ${
                   isSelected
@@ -145,10 +167,10 @@ export const WhatWeAchieveSection: React.FC<WhatWeAchieveSectionProps> = ({ onSe
                     ✓
                   </div>
                 </div>
-              </div>
+              </StaggerCard>
             );
           })}
-        </div>
+        </StaggerContainer>
 
         {/* Selected Focus Detail & Primary CTA */}
         <div className="p-8 rounded-2xl bg-[#0D2A4A]/70 border border-[#2EA8FF]/30 max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">

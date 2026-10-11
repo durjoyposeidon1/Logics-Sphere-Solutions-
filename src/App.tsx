@@ -10,6 +10,7 @@ import { ConsultationModal } from './components/ConsultationModal';
 import { CursorLightEffect } from './components/CursorLightEffect';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { JsonLdSchema } from './components/JsonLdSchema';
+import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 
 // Multi-Page Views
@@ -154,6 +155,7 @@ function RouteSEOManager() {
 
 function AppLayout() {
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
+  const location = useLocation();
   const themeContext = useTheme();
   const isDark = themeContext?.theme !== 'light';
 
@@ -182,77 +184,91 @@ function AppLayout() {
         onOpenConsultation={() => setIsConsultationModalOpen(true)}
       />
 
-      {/* Main Multi-Page Routed Content */}
-      <main className="flex-grow">
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <HomePage
-                onOpenConsultation={() => setIsConsultationModalOpen(true)}
+      {/* Main Multi-Page Routed Content with Framer Motion Page Transition Animations */}
+      <main className="flex-grow relative overflow-hidden flex flex-col">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={{
+              duration: 0.28,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="flex-grow flex flex-col w-full"
+          >
+            <Routes location={location}>
+              <Route
+                path="/"
+                element={
+                  <HomePage
+                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
+                  />
+                }
               />
-            }
-          />
-          <Route
-            path="/services"
-            element={
-              <ServicesPage
-                onOpenConsultation={() => setIsConsultationModalOpen(true)}
+              <Route
+                path="/services"
+                element={
+                  <ServicesPage
+                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
+                  />
+                }
               />
-            }
-          />
-          <Route
-            path="/about"
-            element={
-              <AboutPage
-                onOpenConsultation={() => setIsConsultationModalOpen(true)}
+              <Route
+                path="/about"
+                element={
+                  <AboutPage
+                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
+                  />
+                }
               />
-            }
-          />
-          <Route
-            path="/case-studies"
-            element={
-              <CaseStudiesPage
-                onOpenConsultation={() => setIsConsultationModalOpen(true)}
+              <Route
+                path="/case-studies"
+                element={
+                  <CaseStudiesPage
+                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
+                  />
+                }
               />
-            }
-          />
-          <Route
-            path="/industries"
-            element={
-              <IndustriesPage
-                onOpenConsultation={() => setIsConsultationModalOpen(true)}
+              <Route
+                path="/industries"
+                element={
+                  <IndustriesPage
+                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
+                  />
+                }
               />
-            }
-          />
-          <Route
-            path="/process"
-            element={
-              <ProcessPage
-                onOpenConsultation={() => setIsConsultationModalOpen(true)}
+              <Route
+                path="/process"
+                element={
+                  <ProcessPage
+                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
+                  />
+                }
               />
-            }
-          />
-          <Route
-            path="/contact"
-            element={
-              <ContactPage
-                onOpenConsultation={() => setIsConsultationModalOpen(true)}
+              <Route
+                path="/contact"
+                element={
+                  <ContactPage
+                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
+                  />
+                }
               />
-            }
-          />
-          <Route
-            path="/blog"
-            element={
-              <BlogPage
-                onOpenConsultation={() => setIsConsultationModalOpen(true)}
+              <Route
+                path="/blog"
+                element={
+                  <BlogPage
+                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
+                  />
+                }
               />
-            }
-          />
-          <Route path="/admin" element={<AdminPage />} />
-          <Route path="/dashboard" element={<AdminPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+              <Route path="/admin" element={<AdminPage />} />
+              <Route path="/dashboard" element={<AdminPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       {/* Professional Footer */}

@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PerformanceSection } from '../components/PerformanceSection';
+import { TestimonialSlider } from '../components/TestimonialSlider';
+import {
+  TextRevealAnimation,
+  FloatingGradientOrbs,
+  StaggerContainer,
+  StaggerCard,
+} from '../components/animations';
 import {
   ChevronRight,
   TrendingUp,
@@ -99,7 +106,9 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({ onOpenConsulta
       
       {/* 1. Header Banner & Breadcrumbs */}
       <section className="bg-[#071A2F] text-white py-16 lg:py-20 border-b border-[#0D2A4A] relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#2EA8FF]/10 rounded-full blur-3xl pointer-events-none" />
+        {/* Floating Gradient Orbs in Banner */}
+        <FloatingGradientOrbs count={2} opacity={0.3} blurAmount={80} />
+        
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
           <nav className="flex items-center gap-2 text-xs text-slate-400 mb-6 font-medium">
@@ -114,12 +123,13 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({ onOpenConsulta
               <span>Verifiable Case Studies</span>
             </div>
 
-            <h1
+            <TextRevealAnimation
+              as="h1"
+              text="Measurable Client Growth. Real Pipelines Generated."
               className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-5"
-              style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
-            >
-              Measurable Client Growth. Real Pipelines Generated.
-            </h1>
+              highlightWords={['Real', 'Pipelines', 'Generated.']}
+              highlightClass="text-transparent bg-clip-text bg-gradient-to-r from-[#2EA8FF] via-[#70C5FF] to-white"
+            />
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-6">
               Review documented client case studies showing how our data-driven ad funnels, conversion web engineering, and audience targeting generate sustainable revenue.
@@ -187,12 +197,13 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({ onOpenConsulta
           </div>
         </div>
 
-        <div className="space-y-12">
+        <StaggerContainer stagger={0.12} delay={0.05} className="space-y-12">
           {filtered.map((study) => {
             const Icon = study.icon;
             return (
-              <div
+              <StaggerCard
                 key={study.id}
+                hoverLift={false}
                 className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden hover:shadow-md transition-all duration-300"
               >
                 <div className="p-6 sm:p-8 bg-gradient-to-r from-slate-50 to-white border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -256,13 +267,20 @@ export const CaseStudiesPage: React.FC<CaseStudiesPageProps> = ({ onOpenConsulta
                   </div>
                 </div>
 
-              </div>
+              </StaggerCard>
             );
           })}
-        </div>
+        </StaggerContainer>
       </section>
 
-      {/* 4. Bottom Strategy CTA */}
+      {/* 4. Client Testimonials & Social Proof Slider */}
+      <TestimonialSlider
+        onOpenConsultation={onOpenConsultation}
+        title="Direct Perspectives from Partner Executives"
+        subtitle="Hear directly from the business owners, clinical directors, and tech founders whose campaigns and results are detailed above."
+      />
+
+      {/* 5. Bottom Strategy CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="bg-[#071A2F] rounded-3xl p-8 sm:p-12 text-white text-center border border-[#0D2A4A] shadow-xl">
           <h3 className="text-2xl sm:text-3xl font-extrabold mb-3">

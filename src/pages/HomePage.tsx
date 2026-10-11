@@ -12,6 +12,7 @@ import { PerformanceSection } from '../components/PerformanceSection';
 import { AboutSection } from '../components/AboutSection';
 import { FreeConsultationSection } from '../components/FreeConsultationSection';
 import { ContactSection } from '../components/ContactSection';
+import { TestimonialSlider } from '../components/TestimonialSlider';
 import { ServiceId } from '../types';
 import { ArrowRight, Sparkles } from 'lucide-react';
 
@@ -136,7 +137,12 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
 
-        {/* 9. About Section featuring Founder & CEO Shantono Mitra */}
+        {/* 9. Interactive Framer Motion Client Testimonials Slider */}
+        <div className="relative">
+          <TestimonialSlider onOpenConsultation={onOpenConsultation} />
+        </div>
+
+        {/* 10. About Section featuring Founder & CEO Shantono Mitra */}
         <div className="relative">
           <AboutSection onLearnMoreClick={onOpenConsultation} />
           <div className="bg-transparent pb-12 -mt-8 text-center">

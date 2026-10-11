@@ -1,5 +1,7 @@
 import React from 'react';
 import { Target, Search, Rocket, BarChart2, RefreshCw, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { AnimatedWordReveal, AnimatedFadeUp } from './AnimatedText';
 
 export const PerformanceSection: React.FC = () => {
   const frameworkStages = [
@@ -41,21 +43,34 @@ export const PerformanceSection: React.FC = () => {
         
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 text-xs font-bold uppercase tracking-wider text-[#2EA8FF] mb-4">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 text-xs font-bold uppercase tracking-wider text-[#2EA8FF] mb-4"
+          >
             <span>Our Approach to Results</span>
-          </div>
+          </motion.div>
 
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4 justify-center"
             style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
           >
-            Focused on Meaningful Growth
+            <AnimatedWordReveal
+              text="Focused on Meaningful Growth"
+              className="justify-center text-center"
+              highlightWords={['Meaningful', 'Growth']}
+              highlightClass="text-transparent bg-clip-text bg-gradient-to-r from-[#2EA8FF] via-[#70C5FF] to-white"
+            />
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
-            Every business is different. That's why we focus on understanding your goals, audience
-            and market before recommending a strategy.
-          </p>
+          <AnimatedFadeUp delay={0.2}>
+            <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
+              Every business is different. That's why we focus on understanding your goals, audience
+              and market before recommending a strategy.
+            </p>
+          </AnimatedFadeUp>
         </div>
 
         {/* Strategic Framework Flow */}
