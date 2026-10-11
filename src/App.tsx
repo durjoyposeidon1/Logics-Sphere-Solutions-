@@ -7,6 +7,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
 import { ConsultationModal } from './components/ConsultationModal';
+import { GlobalSearchModal } from './components/GlobalSearchModal';
 import { CursorLightEffect } from './components/CursorLightEffect';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { JsonLdSchema } from './components/JsonLdSchema';
@@ -160,9 +161,22 @@ function RouteSEOManager() {
 
 function AppLayout() {
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
+  const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
   const location = useLocation();
   const themeContext = useTheme();
   const isDark = themeContext?.theme !== 'light';
+
+  // Global Keyboard Shortcut: Cmd+K / Ctrl+K opens the global search palette
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsSearchModalOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   return (
     <div
@@ -187,6 +201,7 @@ function AppLayout() {
       {/* Navigation Header */}
       <Navbar
         onOpenConsultation={() => setIsConsultationModalOpen(true)}
+        onOpenSearch={() => setIsSearchModalOpen(true)}
       />
 
       {/* Main Multi-Page Routed Content with Framer Motion Page Transition Animations */}
@@ -285,7 +300,17 @@ function AppLayout() {
       </main>
 
       {/* Professional Footer */}
-      <Footer />
+      <Footer onOpenSearch={() => setIsSearchModalOpen(true)} />
+
+      {/* Global Command Palette / Search Modal */}
+      <GlobalSearchModal
+        isOpen={isSearchModalOpen}
+        onClose={() => setIsSearchModalOpen(false)}
+        onOpenConsultation={() => {
+          setIsSearchModalOpen(false);
+          setIsConsultationModalOpen(true);
+        }}
+      />
 
       {/* Global Interactive Consultation Modal with Firestore Database Storage */}
       <ConsultationModal

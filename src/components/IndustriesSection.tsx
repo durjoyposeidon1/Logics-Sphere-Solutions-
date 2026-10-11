@@ -1,5 +1,6 @@
 import React from 'react';
-import { Home, Stethoscope, ShoppingBag, Store, Briefcase, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Home, Stethoscope, ShoppingBag, Store, Briefcase, ArrowRight, ShieldCheck, Layers } from 'lucide-react';
+import { ScrollRevealHeading, ScrollRevealCard } from './animations';
 
 interface IndustriesSectionProps {
   onConsultIndustry: (industryName: string) => void;
@@ -58,31 +59,28 @@ export const IndustriesSection: React.FC<IndustriesSectionProps> = ({ onConsultI
     <section id="industries" className="py-24 bg-[#071A2F]/65 backdrop-blur-md border-b border-white/10 text-white relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 text-xs font-bold uppercase tracking-wider text-[#2EA8FF] mb-4">
-            <span>Industries We Serve</span>
-          </div>
+        {/* Intersection-Observer Scroll Reveal Section Heading */}
+        <ScrollRevealHeading
+          badge="Industries We Serve"
+          badgeIcon={Layers}
+          title="Digital Solutions for Different Business Needs"
+          highlightWords={['Solutions', 'Business', 'Needs']}
+          description="Tailored acquisition architectures adapted to the exact buying cycle and decision points of your industry."
+          threshold={0.2}
+          showAccentLine={true}
+        />
 
-          <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4"
-            style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
-          >
-            Digital Solutions for Different Business Needs
-          </h2>
-
-          <p className="text-base sm:text-lg text-slate-300">
-            Tailored acquisition architectures adapted to the exact buying cycle and decision points of your industry.
-          </p>
-        </div>
-
-        {/* 5 Industry Cards */}
+        {/* 5 Industry Cards with Intersection-Observer Staggered Reveal */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {industries.map((ind) => {
+          {industries.map((ind, index) => {
             const Icon = ind.icon;
             return (
-              <div
+              <ScrollRevealCard
                 key={ind.id}
+                index={index}
+                staggerStep={0.09}
+                animation="slideUp"
+                hoverLift={true}
                 className="group relative p-8 rounded-2xl bg-[#0D2A4A]/50 backdrop-blur-md border border-white/10 hover:border-[#2EA8FF]/50 transition-all duration-300 shadow-xl shadow-black/20 flex flex-col justify-between"
               >
                 <div>
@@ -129,12 +127,18 @@ export const IndustriesSection: React.FC<IndustriesSectionProps> = ({ onConsultI
                     <ArrowRight className="w-4 h-4 text-[#2EA8FF] group-hover:text-[#071A2F]" />
                   </button>
                 </div>
-              </div>
+              </ScrollRevealCard>
             );
           })}
 
-          {/* 6th Card: Other Industries */}
-          <div className="p-8 rounded-2xl bg-gradient-to-br from-[#071A2F] to-[#0D2A4A] text-white flex flex-col justify-between border border-[#0D2A4A] shadow-xl">
+          {/* 6th Card: Other Industries with ScrollRevealCard */}
+          <ScrollRevealCard
+            index={5}
+            staggerStep={0.09}
+            animation="slideUp"
+            hoverLift={true}
+            className="p-8 rounded-2xl bg-gradient-to-br from-[#071A2F] to-[#0D2A4A] text-white flex flex-col justify-between border border-[#0D2A4A] hover:border-[#2EA8FF]/50 shadow-xl transition-all"
+          >
             <div>
               <div className="w-14 h-14 rounded-xl bg-[#2EA8FF]/20 border border-[#2EA8FF]/30 flex items-center justify-center text-2xl mb-5">
                 <span>🌐</span>
@@ -163,7 +167,7 @@ export const IndustriesSection: React.FC<IndustriesSectionProps> = ({ onConsultI
               <span>Explore Custom Industry Fit</span>
               <ArrowRight className="w-4 h-4 text-[#0070F3]" />
             </button>
-          </div>
+          </ScrollRevealCard>
         </div>
 
       </div>

@@ -3,13 +3,14 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { LogicSphereLogo } from './LogicSphereLogo';
 import { ThemeToggleButton } from './ThemeToggleButton';
 import { useTheme } from '../contexts/ThemeContext';
-import { Phone, Menu, X, ArrowRight, MessageCircle, LayoutDashboard } from 'lucide-react';
+import { Phone, Menu, X, ArrowRight, MessageCircle, LayoutDashboard, Search, Command } from 'lucide-react';
 
 interface NavbarProps {
   onOpenConsultation: () => void;
+  onOpenSearch: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenSearch }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
@@ -101,6 +102,31 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation }) => {
 
           {/* Right Action buttons */}
           <div className="hidden sm:flex items-center gap-2 2xl:gap-2.5 shrink-0">
+            {/* Global Search Button */}
+            <button
+              id="nav-search-btn"
+              onClick={onOpenSearch}
+              className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                isDark
+                  ? 'bg-[#0D2A4A] text-slate-300 hover:text-white border-slate-700/60 hover:border-[#2EA8FF]/60 hover:bg-[#153e6b]'
+                  : 'bg-slate-100 text-slate-700 hover:text-slate-900 border-slate-200 hover:border-[#0070F3]/40 hover:bg-slate-200/80'
+              }`}
+              title="Search services, case studies, blogs (Cmd+K)"
+              aria-label="Open global search"
+            >
+              <Search className={`w-3.5 h-3.5 ${isDark ? 'text-[#2EA8FF]' : 'text-[#0070F3]'}`} />
+              <span className="hidden xl:inline text-slate-400">Search...</span>
+              <kbd
+                className={`hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-mono rounded border ${
+                  isDark
+                    ? 'bg-[#071A2F] text-slate-400 border-slate-700/80'
+                    : 'bg-white text-slate-500 border-slate-300'
+                }`}
+              >
+                <Command className="w-2.5 h-2.5 inline" />K
+              </kbd>
+            </button>
+
             {/* Dark/Light Theme Mode Toggle Button */}
             <ThemeToggleButton />
 
@@ -132,8 +158,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation }) => {
             </button>
           </div>
 
-          {/* Mobile Right Controls: Theme Toggle + Direct Dashboard Button + Hamburger Toggle */}
+          {/* Mobile Right Controls: Search + Theme Toggle + Dashboard + Hamburger Toggle */}
           <div className="flex items-center gap-1.5 lg:hidden">
+            <button
+              onClick={onOpenSearch}
+              className={`p-2 rounded-xl border transition-all cursor-pointer ${
+                isDark
+                  ? 'bg-[#0D2A4A] border-slate-700 text-slate-200 hover:text-[#2EA8FF]'
+                  : 'bg-slate-100 border-slate-200 text-slate-700 hover:text-[#0070F3]'
+              }`}
+              aria-label="Open search dialog"
+              title="Search (Cmd+K)"
+            >
+              <Search className="w-4 h-4" />
+            </button>
+
             <ThemeToggleButton />
 
             <Link
@@ -174,6 +213,27 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation }) => {
               : 'bg-white border-slate-200 text-slate-900'
           }`}
         >
+          {/* Mobile Search Bar Trigger */}
+          <button
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onOpenSearch();
+            }}
+            className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold border transition-all cursor-pointer mb-2 ${
+              isDark
+                ? 'bg-[#0D2A4A] border-slate-700/80 text-slate-300 hover:text-white hover:border-[#2EA8FF]/50'
+                : 'bg-slate-100 border-slate-200 text-slate-700 hover:text-slate-900'
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <Search className={`w-4 h-4 ${isDark ? 'text-[#2EA8FF]' : 'text-[#0070F3]'}`} />
+              <span>Search services, blogs, case studies...</span>
+            </div>
+            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/20 text-slate-400">
+              ⌘K
+            </span>
+          </button>
+
           <div className="space-y-1">
             {navLinks.map((link) => (
               <NavLink

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { AboutSection } from '../components/AboutSection';
+import { ScrollRevealHeading, ScrollRevealCard } from '../components/animations';
 import {
   ChevronRight,
   ShieldCheck,
@@ -78,18 +79,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenConsultation }) => {
 
       {/* 3. Core Agency Pillars & Guiding Values */}
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#071A2F]/5 border border-[#071A2F]/10 text-xs font-bold uppercase tracking-wider text-[#071A2F] mb-3">
-            <Compass className="w-3.5 h-3.5 text-[#0070F3]" />
-            <span>Our Guiding Principles</span>
-          </div>
-          <h2 className="text-3xl font-extrabold text-[#071A2F] tracking-tight mb-3">
-            The Principles Behind Every Campaign We Run
-          </h2>
-          <p className="text-sm text-slate-600">
-            Every decision from keyword bids to landing page copy is governed by four non-negotiable standards.
-          </p>
-        </div>
+        <ScrollRevealHeading
+          badge="Our Guiding Principles"
+          badgeIcon={Compass}
+          title="The Principles Behind Every Campaign We Run"
+          highlightWords={['Principles', 'Campaign']}
+          description="Every decision from keyword bids to landing page copy is governed by four non-negotiable standards."
+          align="center"
+          threshold={0.2}
+          showAccentLine={true}
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
@@ -116,8 +115,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenConsultation }) => {
           ].map((principle, idx) => {
             const Icon = principle.icon;
             return (
-              <div
+              <ScrollRevealCard
                 key={idx}
+                index={idx}
+                staggerStep={0.08}
+                animation="slideUp"
+                hoverLift={true}
                 className="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm hover:border-[#2EA8FF]/50 transition-all hover:shadow-md"
               >
                 <div className="w-12 h-12 rounded-xl bg-[#071A2F] text-[#2EA8FF] flex items-center justify-center mb-5">
@@ -125,7 +128,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenConsultation }) => {
                 </div>
                 <h3 className="text-lg font-bold text-[#071A2F] mb-2">{principle.title}</h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{principle.desc}</p>
-              </div>
+              </ScrollRevealCard>
             );
           })}
         </div>
@@ -134,39 +137,53 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenConsultation }) => {
       {/* 4. Strategic Milestone Timeline */}
       <section className="py-16 bg-white border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center mb-12">
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#071A2F] tracking-tight mb-3">
-              Why Ambitious Businesses Partner With LogicSphere
-            </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              We eliminate the friction between sales and marketing by engineering systems that deliver warmed-up leads straight to your calendar.
-            </p>
-          </div>
+          <ScrollRevealHeading
+            badge="Execution Framework"
+            badgeIcon={ShieldCheck}
+            title="Why Ambitious Businesses Partner With LogicSphere"
+            highlightWords={['Ambitious', 'Partner', 'LogicSphere']}
+            description="We eliminate the friction between sales and marketing by engineering systems that deliver warmed-up leads straight to your calendar."
+            align="center"
+            threshold={0.2}
+            showAccentLine={true}
+          />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-[#F7FAFC] border border-slate-200">
+            <ScrollRevealCard
+              index={0}
+              animation="scaleIn"
+              className="p-6 rounded-2xl bg-[#F7FAFC] border border-slate-200 hover:border-[#2EA8FF]/40 transition-colors shadow-sm"
+            >
               <span className="text-xs font-mono font-bold text-[#0070F3] block mb-2">01. PRE-LAUNCH AUDIT</span>
               <h4 className="text-base font-bold text-[#071A2F] mb-2">Rigorous Competitive Intelligence</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Before writing a single ad, we reverse-engineer competitor keyword spending, top search queries, and demographic behaviors in your market.
               </p>
-            </div>
+            </ScrollRevealCard>
 
-            <div className="p-6 rounded-2xl bg-[#F7FAFC] border border-slate-200">
+            <ScrollRevealCard
+              index={1}
+              animation="scaleIn"
+              className="p-6 rounded-2xl bg-[#F7FAFC] border border-slate-200 hover:border-[#2EA8FF]/40 transition-colors shadow-sm"
+            >
               <span className="text-xs font-mono font-bold text-[#0070F3] block mb-2">02. BESPOKE ASSETS</span>
               <h4 className="text-base font-bold text-[#071A2F] mb-2">Zero-Leak Landing Pages</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
                 We build dedicated conversion landing pages with sub-second load times that isolate decision factors and maximize opt-in rates.
               </p>
-            </div>
+            </ScrollRevealCard>
 
-            <div className="p-6 rounded-2xl bg-[#F7FAFC] border border-slate-200">
+            <ScrollRevealCard
+              index={2}
+              animation="scaleIn"
+              className="p-6 rounded-2xl bg-[#F7FAFC] border border-slate-200 hover:border-[#2EA8FF]/40 transition-colors shadow-sm"
+            >
               <span className="text-xs font-mono font-bold text-[#0070F3] block mb-2">03. CONTINUOUS ITERATION</span>
               <h4 className="text-base font-bold text-[#071A2F] mb-2">Algorithmic Ad Optimization</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Weekly creative refreshes, audience refinement, and bid adjustments ensure your cost-per-lead consistently trends downward.
               </p>
-            </div>
+            </ScrollRevealCard>
           </div>
         </div>
       </section>

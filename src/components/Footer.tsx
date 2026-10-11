@@ -2,14 +2,15 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { LogicSphereLogo } from './LogicSphereLogo';
 import { ThemeToggleButton } from './ThemeToggleButton';
-import { Phone, Mail, ArrowUp, MessageCircle, ExternalLink, ShieldCheck, Database } from 'lucide-react';
+import { Phone, Mail, ArrowUp, MessageCircle, ExternalLink, ShieldCheck, Database, Search } from 'lucide-react';
 import { ServiceId } from '../types';
 
 interface FooterProps {
   onSelectService?: (serviceId: ServiceId) => void;
+  onOpenSearch?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
+export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch }) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -174,6 +175,16 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
             <Link to="/sitemap" className="hover:text-[#2EA8FF] text-slate-300 transition-colors font-medium">
               Sitemap
             </Link>
+            {onOpenSearch && (
+              <button
+                onClick={onOpenSearch}
+                className="hover:text-[#2EA8FF] text-slate-400 hover:text-slate-200 transition-colors flex items-center gap-1 cursor-pointer font-medium"
+                title="Search services, case studies, blogs (Cmd+K)"
+              >
+                <Search className="w-3 h-3 text-[#2EA8FF]" />
+                <span>Search (⌘K)</span>
+              </button>
+            )}
             <Link to="/admin" className="text-slate-500 hover:text-[#2EA8FF] transition-colors flex items-center gap-1 font-medium">
               <Database className="w-3 h-3 text-[#2EA8FF]" />
               <span>Admin Database</span>

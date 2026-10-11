@@ -12,3 +12,9 @@ export type { StaggerContainerProps, StaggerCardProps } from './StaggeredCardAni
 
 export { FloatingGradientOrbs } from './FloatingGradientOrbs';
 export type { FloatingGradientOrbsProps } from './FloatingGradientOrbs';
+
+export { ScrollRevealHeading } from './ScrollRevealHeading';
+export type { ScrollRevealHeadingProps } from './ScrollRevealHeading';
+
+export { ScrollRevealCard, ScrollRevealGrid } from './ScrollRevealCard';
+export type { ScrollRevealCardProps, ScrollRevealGridProps, ScrollAnimationType } from './ScrollRevealCard';

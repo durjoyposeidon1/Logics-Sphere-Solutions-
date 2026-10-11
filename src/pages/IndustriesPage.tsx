@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { IndustriesSection } from '../components/IndustriesSection';
+import { ScrollRevealHeading, ScrollRevealCard } from '../components/animations';
 import {
   ChevronRight,
   Building,
@@ -116,21 +117,27 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({ onOpenConsultati
 
       {/* 3. Deep-Dive Sector Playbooks */}
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-3xl font-extrabold text-[#071A2F] tracking-tight mb-3">
-            Industry Benchmarks & Growth Architectures
-          </h2>
-          <p className="text-sm text-slate-600">
-            See how we approach pain points, channels, and deliverable targets across specialized sectors.
-          </p>
-        </div>
+        <ScrollRevealHeading
+          badge="Specialized Blueprints"
+          badgeIcon={Layers}
+          title="Industry Benchmarks & Growth Architectures"
+          highlightWords={['Benchmarks', 'Growth', 'Architectures']}
+          description="See how we approach pain points, channels, and deliverable targets across specialized sectors."
+          align="center"
+          threshold={0.2}
+          showAccentLine={true}
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {industryPlaybooks.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <div
+              <ScrollRevealCard
                 key={idx}
+                index={idx}
+                staggerStep={0.12}
+                animation="slideUp"
+                hoverLift={true}
                 className="bg-white rounded-3xl border border-slate-200 p-7 shadow-sm hover:border-[#2EA8FF]/60 transition-all flex flex-col justify-between"
               >
                 <div>
@@ -187,7 +194,7 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({ onOpenConsultati
                   </button>
                 </div>
 
-              </div>
+              </ScrollRevealCard>
             );
           })}
         </div>

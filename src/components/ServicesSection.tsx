@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { AnimatedWordReveal } from './AnimatedText';
-import { FloatingGradientOrbs } from './animations';
+import { FloatingGradientOrbs, ScrollRevealHeading } from './animations';
 import { ServiceId } from '../types';
 import { 
   Search, 
@@ -153,34 +153,16 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Section Header with Scroll Reveal */}
-        <motion.div 
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const }}
-          className="max-w-3xl mx-auto text-center mb-16"
-        >
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 text-xs font-bold uppercase tracking-wider text-[#2EA8FF] mb-4">
-            <span>Our Core Services</span>
-          </div>
-
-          <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4 justify-center"
-            style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
-          >
-            <AnimatedWordReveal
-              text="Solutions Built Around Your Business Goals"
-              className="justify-center text-center"
-              highlightWords={['Business', 'Goals']}
-              highlightClass="text-transparent bg-clip-text bg-gradient-to-r from-[#2EA8FF] via-[#70C5FF] to-white"
-            />
-          </h2>
-
-          <p className="text-base sm:text-lg text-slate-300">
-            Tailored digital marketing and technology capabilities designed to generate measurable business results.
-          </p>
-        </motion.div>
+        {/* Intersection-Observer Scroll Reveal Section Header */}
+        <ScrollRevealHeading
+          badge="Our Core Services"
+          badgeIcon={Sparkles}
+          title="Solutions Built Around Your Business Goals"
+          highlightWords={['Business', 'Goals']}
+          description="Tailored digital marketing and technology capabilities designed to generate measurable business results."
+          threshold={0.25}
+          showAccentLine={true}
+        />
 
         {/* 5 Service Cards Grid with Scroll-Based Staggered Reveal */}
         <motion.div 

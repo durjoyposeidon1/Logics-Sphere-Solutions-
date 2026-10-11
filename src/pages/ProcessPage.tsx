@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ProcessSection } from '../components/ProcessSection';
+import { ScrollRevealHeading, ScrollRevealCard } from '../components/animations';
 import {
   ChevronRight,
   Zap,
@@ -108,19 +109,25 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ onOpenConsultation }) 
 
       {/* 3. Detailed Client Onboarding Timeline */}
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-3xl font-extrabold text-[#071A2F] tracking-tight mb-3">
-            What Happens When You Partner With Us
-          </h2>
-          <p className="text-sm text-slate-600">
-            A transparent timeline of deliverables from your first strategy session to full-scale campaign deployment.
-          </p>
-        </div>
+        <ScrollRevealHeading
+          badge="Deployment Roadmap"
+          badgeIcon={FileCheck}
+          title="What Happens When You Partner With Us"
+          highlightWords={['Partner', 'Happen']}
+          description="A transparent timeline of deliverables from your first strategy session to full-scale campaign deployment."
+          align="center"
+          threshold={0.2}
+          showAccentLine={true}
+        />
 
         <div className="space-y-6">
           {roadmapMilestones.map((milestone, idx) => (
-            <div
+            <ScrollRevealCard
               key={idx}
+              index={idx}
+              staggerStep={0.1}
+              animation="slideUp"
+              hoverLift={true}
               className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm hover:border-[#2EA8FF]/50 transition-all flex flex-col md:flex-row md:items-center justify-between gap-6"
             >
               <div className="flex items-start gap-4">
@@ -155,7 +162,7 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ onOpenConsultation }) 
                 </ul>
               </div>
 
-            </div>
+            </ScrollRevealCard>
           ))}
         </div>
       </section>
