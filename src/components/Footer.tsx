@@ -28,6 +28,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
     { label: 'Industries We Serve', to: '/industries' },
     { label: 'Our 5-Stage Process', to: '/process' },
     { label: 'Growth & Strategy Blog', to: '/blog' },
+    { label: 'HTML & XML Sitemap', to: '/sitemap' },
     { label: 'Contact & Consultation', to: '/contact' },
   ];
 
@@ -169,6 +170,9 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService }) => {
             </Link>
             <Link to="/contact" className="hover:text-slate-200 transition-colors">
               Contact
+            </Link>
+            <Link to="/sitemap" className="hover:text-[#2EA8FF] text-slate-300 transition-colors font-medium">
+              Sitemap
             </Link>
             <Link to="/admin" className="text-slate-500 hover:text-[#2EA8FF] transition-colors flex items-center gap-1 font-medium">
               <Database className="w-3 h-3 text-[#2EA8FF]" />

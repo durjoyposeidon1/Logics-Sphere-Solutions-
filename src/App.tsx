@@ -22,6 +22,7 @@ import { IndustriesPage } from './pages/IndustriesPage';
 import { ProcessPage } from './pages/ProcessPage';
 import { ContactPage } from './pages/ContactPage';
 import { BlogPage } from './pages/BlogPage';
+import { SitemapPage } from './pages/SitemapPage';
 import { AdminPage } from './pages/AdminPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
@@ -63,6 +64,10 @@ const ROUTE_METADATA: Record<string, RouteSEO> = {
   '/blog': {
     title: 'Growth Insights, Media Buying & Strategy Blog | LogicSphere Solutions',
     description: 'Explore actionable guides, Google Ads & Meta Ads benchmarks, conversion web engineering techniques, and scaling frameworks from Shantono Mitra.',
+  },
+  '/sitemap': {
+    title: 'Visual HTML Sitemap & SEO Index | LogicSphere Solutions',
+    description: 'Explore the complete sitemap directory for LogicSphere Solutions. Direct access to all services, case studies, industries, sitemap.xml, and crawler directives.',
   },
   '/admin': {
     title: 'Admin Leads & Inquiries Database | LogicSphere Solutions',
@@ -259,6 +264,14 @@ function AppLayout() {
                 path="/blog"
                 element={
                   <BlogPage
+                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
+                  />
+                }
+              />
+              <Route
+                path="/sitemap"
+                element={
+                  <SitemapPage
                     onOpenConsultation={() => setIsConsultationModalOpen(true)}
                   />
                 }

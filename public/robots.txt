@@ -1,0 +1,10 @@
+# LogicSphere Solutions - robots.txt
+# Controls web crawling bots (Googlebot, Bingbot, Applebot, etc.)
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+
+# Primary XML Sitemap for search indexing
+Sitemap: https://logicspheresolutions.com/sitemap.xml
