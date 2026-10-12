@@ -189,12 +189,12 @@ export const FixedBackgroundVideo: React.FC = () => {
           }}
         />
 
-        {/* Ambient Tint Overlay (Dark Navy in dark mode, Clean Crisp Glass in light mode) */}
+        {/* Ambient Tint Overlay (Midnight Navy in dark mode, Clean Crisp Glass in light mode) */}
         <div
           className="absolute inset-0 transition-all duration-500 pointer-events-none"
           style={{
             backgroundColor: isDark
-              ? `rgba(7, 26, 47, ${overlayOpacity})`
+              ? `rgba(6, 20, 38, ${overlayOpacity})`
               : `rgba(248, 250, 252, ${Math.max(overlayOpacity, 0.86)})`,
           }}
         />
@@ -204,7 +204,7 @@ export const FixedBackgroundVideo: React.FC = () => {
           className="absolute inset-0 pointer-events-none transition-all duration-500"
           style={{
             background: isDark
-              ? 'radial-gradient(circle at 50% 35%, transparent 30%, rgba(7, 26, 47, 0.6) 80%, rgba(4, 14, 27, 0.95) 100%)'
+              ? 'radial-gradient(circle at 50% 35%, transparent 25%, rgba(6, 20, 38, 0.65) 75%, rgba(4, 14, 27, 0.98) 100%)'
               : 'radial-gradient(circle at 50% 35%, transparent 30%, rgba(248, 250, 252, 0.65) 80%, rgba(241, 245, 249, 0.95) 100%)',
           }}
         />
@@ -215,7 +215,7 @@ export const FixedBackgroundVideo: React.FC = () => {
             isDark ? 'opacity-[0.06]' : 'opacity-[0.03]'
           }`}
           style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, ${isDark ? '#2EA8FF' : '#0070F3'} 1px, transparent 0)`,
+            backgroundImage: `radial-gradient(circle at 1px 1px, ${isDark ? '#38A8FF' : '#0070F3'} 1px, transparent 0)`,
             backgroundSize: '40px 40px',
           }}
         />
@@ -223,12 +223,12 @@ export const FixedBackgroundVideo: React.FC = () => {
         {/* Soft Ambient Corner Glows */}
         <div
           className={`absolute -top-32 -left-32 w-96 h-96 rounded-full blur-3xl pointer-events-none transition-colors duration-500 ${
-            isDark ? 'bg-[#2EA8FF]/15' : 'bg-[#2EA8FF]/10'
+            isDark ? 'bg-[#38A8FF]/15' : 'bg-[#38A8FF]/10'
           }`}
         />
         <div
           className={`absolute top-1/2 -right-32 w-[32rem] h-[32rem] rounded-full blur-3xl pointer-events-none transition-colors duration-500 ${
-            isDark ? 'bg-[#0070F3]/20' : 'bg-[#0070F3]/10'
+            isDark ? 'bg-[#48D8FF]/15' : 'bg-[#0070F3]/10'
           }`}
         />
       </div>
@@ -237,7 +237,7 @@ export const FixedBackgroundVideo: React.FC = () => {
       <div
         className={`fixed bottom-6 left-6 z-40 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full backdrop-blur-md transition-colors duration-300 shadow-xl pointer-events-auto ${
           isDark
-            ? 'bg-[#071A2F]/85 border border-white/10 text-white shadow-black/30'
+            ? 'bg-[#061426]/85 border border-[#38A8FF]/20 text-white shadow-black/40'
             : 'bg-white/90 border border-slate-200 text-slate-800 shadow-slate-300/40'
         }`}
       >

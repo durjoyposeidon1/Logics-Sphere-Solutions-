@@ -68,10 +68,10 @@ export const HomePage: React.FC<HomePageProps> = ({
           {/* Banner to Explore Full Services Hub */}
           <div className="relative z-10 bg-transparent pb-12 -mt-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-              <div className="inline-flex flex-col sm:flex-row items-center gap-4 p-5 rounded-2xl bg-[#0D2A4A]/80 backdrop-blur-md text-white border border-white/10 shadow-xl max-w-3xl mx-auto">
+              <div className="inline-flex flex-col sm:flex-row items-center gap-4 p-5 rounded-2xl bg-[#0A1F3D]/80 backdrop-blur-xl text-white border border-[#38A8FF]/25 shadow-xl max-w-3xl mx-auto metallic-sheen">
                 <div className="flex items-center gap-3 text-left">
-                  <div className="w-10 h-10 rounded-xl bg-[#2EA8FF]/20 flex items-center justify-center shrink-0">
-                    <Sparkles className="w-5 h-5 text-[#2EA8FF]" />
+                  <div className="w-10 h-10 rounded-xl bg-[#38A8FF]/20 border border-[#38A8FF]/30 flex items-center justify-center shrink-0">
+                    <Sparkles className="w-5 h-5 text-[#48D8FF]" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-white">Need a customized multi-channel growth system?</h4>
@@ -80,7 +80,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
                 <Link
                   to="/services"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2EA8FF] hover:bg-[#2595e6] text-[#071A2F] font-bold text-xs shrink-0 transition-all shadow-md"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#38A8FF] hover:bg-[#48D8FF] text-[#061426] font-bold text-xs shrink-0 transition-all shadow-md shadow-[#38A8FF]/20 cursor-pointer"
                 >
                   <span>View All Services</span>
                   <ArrowRight className="w-4 h-4" />
@@ -102,10 +102,10 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="bg-transparent pb-12 -mt-8 text-center">
             <Link
               to="/process"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0D2A4A]/70 backdrop-blur-md border border-white/10 text-sm font-bold text-white hover:bg-[#0D2A4A] transition-all shadow-lg"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0A1F3D]/70 backdrop-blur-xl border border-[#38A8FF]/20 text-sm font-bold text-white hover:bg-[#0A1F3D] hover:border-[#38A8FF]/50 transition-all shadow-lg shadow-black/30"
             >
               <span>Explore Complete 5-Phase Methodology & Milestones</span>
-              <ArrowRight className="w-4 h-4 text-[#2EA8FF]" />
+              <ArrowRight className="w-4 h-4 text-[#38A8FF]" />
             </Link>
           </div>
         </div>
@@ -116,7 +116,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="bg-transparent pb-12 -mt-4 text-center">
             <Link
               to="/industries"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#2EA8FF] hover:text-white transition-colors px-4 py-2 rounded-xl bg-[#071A2F]/60 backdrop-blur-md border border-white/10"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#38A8FF] hover:text-[#48D8FF] transition-colors px-4 py-2 rounded-xl bg-[#061426]/70 backdrop-blur-xl border border-[#38A8FF]/20"
             >
               <span>Explore all industry-specific playbooks & benchmarks</span>
               <ArrowRight className="w-4 h-4" />
@@ -130,10 +130,10 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="bg-transparent pb-12 -mt-4 text-center">
             <Link
               to="/case-studies"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0D2A4A]/70 backdrop-blur-md border border-white/10 text-sm font-bold text-white hover:bg-[#0D2A4A] transition-all shadow-lg"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0A1F3D]/70 backdrop-blur-xl border border-[#38A8FF]/20 text-sm font-bold text-white hover:bg-[#0A1F3D] hover:border-[#38A8FF]/50 transition-all shadow-lg shadow-black/30"
             >
               <span>Read Detailed Case Studies & Growth Metrics</span>
-              <ArrowRight className="w-4 h-4 text-[#2EA8FF]" />
+              <ArrowRight className="w-4 h-4 text-[#38A8FF]" />
             </Link>
           </div>
         </div>
@@ -149,7 +149,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="bg-transparent pb-12 -mt-8 text-center">
             <Link
               to="/about"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#2EA8FF] hover:text-white transition-colors px-4 py-2 rounded-xl bg-[#071A2F]/60 backdrop-blur-md border border-white/10"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#38A8FF] hover:text-[#48D8FF] transition-colors px-4 py-2 rounded-xl bg-[#061426]/70 backdrop-blur-xl border border-[#38A8FF]/20"
             >
               <span>Read complete agency mission, values & leadership manifesto</span>
               <ArrowRight className="w-4 h-4" />

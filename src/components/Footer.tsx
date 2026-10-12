@@ -34,11 +34,11 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
   ];
 
   return (
-    <footer id="main-footer" className="bg-[#071A2F] text-white border-t border-[#0D2A4A] relative">
+    <footer id="main-footer" className="bg-[#061426] text-white border-t border-[#38A8FF]/15 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
         
         {/* Main Footer Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-12 border-b border-slate-800">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-12 border-b border-[#38A8FF]/15">
           
           {/* Brand Info (2 Columns on large screens) */}
           <div className="lg:col-span-2 space-y-4">
@@ -47,7 +47,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
             </Link>
 
             <p
-              className="text-sm font-semibold text-[#2EA8FF] tracking-wide"
+              className="text-sm font-semibold text-[#38A8FF] tracking-wide"
               style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
             >
               Where Strategy Meets Digital Growth.

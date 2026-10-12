@@ -104,11 +104,11 @@ export const CursorLightEffect: React.FC = () => {
           height: isHovered ? 420 : 340,
           background: isDark
             ? isHovered
-              ? 'radial-gradient(circle, rgba(46, 168, 255, 0.20) 0%, rgba(0, 112, 243, 0.08) 40%, rgba(7, 26, 47, 0) 70%)'
-              : 'radial-gradient(circle, rgba(46, 168, 255, 0.12) 0%, rgba(0, 112, 243, 0.05) 45%, rgba(7, 26, 47, 0) 70%)'
+              ? 'radial-gradient(circle, rgba(56, 168, 255, 0.22) 0%, rgba(72, 216, 255, 0.10) 40%, rgba(6, 20, 38, 0) 70%)'
+              : 'radial-gradient(circle, rgba(56, 168, 255, 0.14) 0%, rgba(72, 216, 255, 0.06) 45%, rgba(6, 20, 38, 0) 70%)'
             : isHovered
-              ? 'radial-gradient(circle, rgba(0, 112, 243, 0.14) 0%, rgba(46, 168, 255, 0.07) 40%, rgba(248, 250, 252, 0) 70%)'
-              : 'radial-gradient(circle, rgba(0, 112, 243, 0.08) 0%, rgba(46, 168, 255, 0.04) 45%, rgba(248, 250, 252, 0) 70%)',
+              ? 'radial-gradient(circle, rgba(0, 112, 243, 0.14) 0%, rgba(56, 168, 255, 0.07) 40%, rgba(248, 250, 252, 0) 70%)'
+              : 'radial-gradient(circle, rgba(0, 112, 243, 0.08) 0%, rgba(56, 168, 255, 0.04) 45%, rgba(248, 250, 252, 0) 70%)',
           transition: 'width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       />
@@ -127,17 +127,17 @@ export const CursorLightEffect: React.FC = () => {
           width: isMouseDown ? 28 : isHovered ? 48 : 34,
           height: isMouseDown ? 28 : isHovered ? 48 : 34,
           backgroundColor: isDark
-            ? isHovered ? 'rgba(46, 168, 255, 0.12)' : 'rgba(46, 168, 255, 0.03)'
+            ? isHovered ? 'rgba(56, 168, 255, 0.15)' : 'rgba(56, 168, 255, 0.04)'
             : isHovered ? 'rgba(0, 112, 243, 0.10)' : 'rgba(0, 112, 243, 0.02)',
           borderColor: isDark
-            ? isHovered ? 'rgba(46, 168, 255, 0.85)' : 'rgba(46, 168, 255, 0.45)'
+            ? isHovered ? 'rgba(72, 216, 255, 0.9)' : 'rgba(56, 168, 255, 0.5)'
             : isHovered ? 'rgba(0, 112, 243, 0.85)' : 'rgba(0, 112, 243, 0.40)',
           borderWidth: 1,
           borderStyle: 'solid',
           boxShadow: isDark
             ? isHovered
-              ? '0 0 20px rgba(46, 168, 255, 0.4), inset 0 0 10px rgba(46, 168, 255, 0.2)'
-              : '0 0 10px rgba(46, 168, 255, 0.2)'
+              ? '0 0 20px rgba(56, 168, 255, 0.45), inset 0 0 10px rgba(72, 216, 255, 0.25)'
+              : '0 0 10px rgba(56, 168, 255, 0.25)'
             : isHovered
               ? '0 0 18px rgba(0, 112, 243, 0.3), inset 0 0 8px rgba(0, 112, 243, 0.15)'
               : '0 0 8px rgba(0, 112, 243, 0.15)',
@@ -152,7 +152,7 @@ export const CursorLightEffect: React.FC = () => {
       <motion.div
         className={`absolute rounded-full ${
           isDark
-            ? 'bg-[#2EA8FF] shadow-[0_0_8px_#2EA8FF]'
+            ? 'bg-[#48D8FF] shadow-[0_0_8px_#38A8FF]'
             : 'bg-[#0070F3] shadow-[0_0_8px_#0070F3]'
         }`}
         style={{

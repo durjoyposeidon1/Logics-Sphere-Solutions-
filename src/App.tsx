@@ -180,9 +180,9 @@ function AppLayout() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col font-sans transition-colors duration-300 relative ${
+      className={`min-h-screen flex flex-col font-sans transition-colors duration-300 relative overflow-x-hidden ${
         isDark
-          ? 'bg-[#071A2F] text-slate-100 selection:bg-[#2EA8FF]/20 selection:text-white'
+          ? 'bg-[#061426] text-slate-100 selection:bg-[#38A8FF]/20 selection:text-white'
           : 'bg-[#F8FAFC] text-slate-900 selection:bg-[#0070F3]/20 selection:text-slate-900'
       }`}
     >
@@ -325,11 +325,11 @@ function AppLayout() {
         href="https://wa.me/8801618921651?text=Hi%20LogicSphere%20Solutions,%20I%20have%20an%20inquiry%20regarding%20digital%20marketing%20services."
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20ba59] text-white font-bold px-4 py-3 rounded-full shadow-xl shadow-emerald-600/30 hover:shadow-emerald-600/50 transition-all duration-300 transform hover:scale-105 group"
+        className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#20ba59] text-white font-bold w-13 h-13 sm:w-auto sm:h-auto sm:px-4 sm:py-3 rounded-full shadow-[0_6px_25px_rgba(37,211,102,0.45)] hover:shadow-[0_8px_30px_rgba(37,211,102,0.6)] transition-all duration-300 transform hover:scale-105 active:scale-95 group focus:outline-none focus:ring-2 focus:ring-[#25D366]/60 border border-emerald-300/30"
         aria-label="Chat on WhatsApp with LogicSphere Solutions"
       >
-        <MessageCircle className="w-5 h-5 fill-white text-[#25D366]" />
-        <span className="hidden sm:inline text-sm font-semibold">WhatsApp Us</span>
+        <MessageCircle className="w-5 h-5 sm:w-5 sm:h-5 fill-white text-[#25D366] shrink-0" />
+        <span className="hidden sm:inline text-sm font-semibold tracking-wide whitespace-nowrap">WhatsApp Us</span>
       </a>
     </div>
   );

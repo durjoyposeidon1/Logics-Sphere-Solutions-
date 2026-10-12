@@ -29,6 +29,8 @@ import {
   FloatingGradientOrbs,
 } from './animations';
 import { AnimationShowcaseModal } from './animations/AnimationShowcaseModal';
+import { HeroCinematic3DVisual } from './HeroCinematic3DVisual';
+import { CinematicBackgroundSystem } from './CinematicBackgroundSystem';
 
 interface HeroSectionProps {
   onOpenConsultation: () => void;
@@ -180,30 +182,37 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="hero"
-      className="relative pt-28 pb-20 md:pt-36 md:pb-28 bg-transparent text-white z-10 overflow-hidden"
+      className="relative pt-24 pb-16 md:pt-32 md:pb-24 bg-transparent text-white z-10 overflow-hidden"
     >
-      {/* 5. Floating Gradient Orbs Ambient Aura in Hero Background */}
-      <FloatingGradientOrbs count={3} opacity={0.38} blurAmount={95} />
+      {/* Cinematic Background System with Layered Gradients and Particles */}
+      <CinematicBackgroundSystem variant="hero" showParticles={true} showTrails={true} />
+
+      {/* Floating Gradient Orbs Ambient Aura in Hero Background */}
+      <FloatingGradientOrbs count={3} opacity={0.32} blurAmount={95} />
 
       {/* Hero Content Container */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           
           {/* Left Column: Messaging & CTAs */}
           <div className="lg:col-span-7 flex flex-col justify-center text-left">
             
-            {/* Small Trust Line Badge */}
+            {/* Quiet, Anti-Pill Strategic Kicker */}
             <motion.div
-              initial={{ opacity: 0, y: -12 }}
+              initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: 'easeOut' }}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D2A4A]/80 border border-[#2EA8FF]/30 text-xs sm:text-sm font-medium text-slate-200 w-fit mb-6 shadow-sm backdrop-blur-md"
+              className="flex items-center gap-2 text-xs font-mono tracking-widest uppercase text-[#38A8FF] font-bold mb-4"
             >
-              <span className="w-2 h-2 rounded-full bg-[#2EA8FF] animate-pulse" />
-              <span>Digital Marketing • Lead Generation • Web Development</span>
+              <span className="w-2 h-2 rounded-full bg-[#48D8FF] shadow-[0_0_8px_#48D8FF] animate-pulse" />
+              <span>Digital Marketing</span>
+              <span className="text-[#8DA0BC]">·</span>
+              <span>Lead Generation</span>
+              <span className="text-[#8DA0BC]">·</span>
+              <span>Web Development</span>
             </motion.div>
 
-            {/* 3. Animated Gradient Text Brand Title */}
+            {/* Brand Title */}
             <motion.div
               initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
@@ -214,83 +223,87 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 preset="electricBlue"
                 glow={true}
                 as="h2"
-                className="text-xs sm:text-sm uppercase tracking-[0.28em] font-bold"
+                className="text-xs sm:text-sm uppercase tracking-[0.25em] font-extrabold text-[#38A8FF]"
               >
                 LOGICSPHERE SOLUTIONS
               </AnimatedGradientText>
             </motion.div>
 
-            {/* 2. Main Tagline with Fluid Typing Animation */}
+            {/* Main Tagline with Refined Blue Gradient to Selected Words */}
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-white leading-[1.18] mb-6 drop-shadow-md"
+              className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-white leading-[1.15] mb-6 drop-shadow-md"
               style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
             >
               Where Strategy Meets{' '}
-              <TypingAnimation
-                phrases={[
-                  'Digital Growth.',
-                  'Predictable Pipelines.',
-                  'High-Intent Leads.',
-                  'Scalable Ad ROI.',
-                  'Compounding Revenue.',
-                ]}
-                typingSpeed={60}
-                deletingSpeed={32}
-                pauseDuration={2400}
-                textClassName="text-transparent bg-clip-text bg-gradient-to-r from-[#2EA8FF] via-[#70C5FF] to-white font-extrabold"
-              />
+              <span className="block sm:inline text-transparent bg-clip-text bg-gradient-to-r from-[#38A8FF] via-[#48D8FF] to-[#F5F8FF]">
+                High-Intent Leads.
+              </span>
             </motion.h1>
 
-            {/* 1. Paragraph copy with Text Reveal Animation */}
-            <div className="mb-8">
+            {/* Paragraph copy with Text Reveal Animation */}
+            <div className="mb-8 max-w-2xl">
               <TextRevealAnimation
                 as="p"
                 text="Data-driven digital marketing and technology solutions designed to help businesses attract the right audience, generate quality leads, and grow with confidence."
-                className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-normal drop-shadow-sm"
+                className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal drop-shadow-sm"
                 highlightWords={['quality', 'leads,', 'confidence.']}
-                highlightClass="text-[#70C5FF] font-semibold"
+                highlightClass="text-[#48D8FF] font-semibold"
                 delay={0.25}
                 stagger={0.03}
               />
             </div>
 
-            {/* CTA Action Buttons + Animation Showcase Trigger */}
+            {/* Primary Action Buttons + Inquiry CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.45, ease: 'easeOut' }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-10 flex-wrap"
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10 flex-wrap"
             >
-              <button
+              {/* Prominent WhatsApp Inquiry CTA */}
+              <a
                 id="hero-book-consultation-btn"
-                onClick={onOpenConsultation}
-                className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-xl font-bold text-white bg-[#25D366] hover:bg-[#20ba59] shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                href="https://wa.me/8801618921651?text=Hi%20LogicSphere%20Solutions,%20I%20would%20like%20to%20discuss%20a%20strategy%20for%20high-intent%20lead%20acquisition."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-xl font-bold text-white bg-[#25D366] hover:bg-[#20ba59] shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer text-sm sm:text-base border border-emerald-400/40"
               >
                 <MessageCircle className="w-5 h-5 fill-white text-[#25D366]" />
-                <span>Send Inquiry via WhatsApp</span>
+                <span>Inquire via WhatsApp</span>
                 <ArrowRight className="w-4 h-4" />
+              </a>
+
+              {/* Consultation Modal Trigger */}
+              <button
+                type="button"
+                onClick={onOpenConsultation}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-[#F5F8FF] bg-[#0A1F3D]/80 hover:bg-[#0A1F3D] border border-[#38A8FF]/30 hover:border-[#38A8FF]/70 transition-all duration-200 backdrop-blur-md cursor-pointer text-sm shadow-md"
+              >
+                <span>Free Growth Audit</span>
+                <ChevronRight className="w-4 h-4 text-[#38A8FF]" />
               </button>
 
+              {/* Explore Services */}
               <button
                 id="hero-explore-services-btn"
                 onClick={onExploreServices}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-slate-200 bg-[#0D2A4A]/80 hover:bg-[#0D2A4A] border border-slate-700/80 hover:border-slate-500 hover:text-white transition-all duration-200 backdrop-blur-md cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent hover:border-white/10 transition-all duration-200 cursor-pointer text-sm"
               >
                 <span>Explore Services</span>
-                <ChevronRight className="w-4 h-4 text-slate-400" />
               </button>
 
+              {/* 5 Animations Showcase Trigger */}
               <button
                 type="button"
                 onClick={() => setIsShowcaseOpen(true)}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-3.5 rounded-xl font-medium text-xs text-[#2EA8FF] bg-[#0D2A4A]/60 hover:bg-[#0D2A4A] border border-[#2EA8FF]/40 hover:border-[#2EA8FF]/80 transition-all duration-200 backdrop-blur-md cursor-pointer shadow-md hover:shadow-[#2EA8FF]/15"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-3 rounded-xl font-medium text-xs text-[#38A8FF] bg-[#0A1F3D]/40 hover:bg-[#0A1F3D] border border-[#38A8FF]/30 hover:border-[#38A8FF]/70 transition-all duration-200 backdrop-blur-md cursor-pointer shadow-sm ml-auto sm:ml-0"
                 title="Open Interactive 5 Animations Playground"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#2EA8FF] animate-pulse" />
-                <span>5 Animations Demo</span>
+                <Sparkles className="w-3.5 h-3.5 text-[#48D8FF] animate-pulse" />
+                <span>Animations Demo</span>
               </button>
             </motion.div>
 
@@ -299,10 +312,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.55, ease: 'easeOut' }}
-              className="pt-6 border-t border-slate-800/80 grid grid-cols-3 gap-4 max-w-lg"
+              className="pt-6 border-t border-[#38A8FF]/15 grid grid-cols-3 gap-4 max-w-lg"
             >
               <div>
-                <span className="block text-xl sm:text-2xl font-black text-[#2EA8FF]">100%</span>
+                <span className="block text-xl sm:text-2xl font-black text-[#38A8FF]">100%</span>
                 <span className="text-xs text-slate-400">Ad Transparency</span>
               </div>
               <div>
@@ -310,129 +323,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <span className="text-xs text-slate-400">WhatsApp Inquiries</span>
               </div>
               <div>
-                <span className="block text-xl sm:text-2xl font-black text-emerald-400">ROI-First</span>
+                <span className="block text-xl sm:text-2xl font-black text-[#48D8FF]">ROI-First</span>
                 <span className="text-xs text-slate-400">Acquisition Pipeline</span>
               </div>
             </motion.div>
 
           </div>
 
-          {/* Right Column: Interactive 4-Stage Acquisition Engine Visualizer */}
-          <div className="lg:col-span-5">
-            <div className="rounded-3xl bg-[#0B1E36]/90 border border-[#1A3D66] p-6 sm:p-7 shadow-2xl backdrop-blur-xl relative overflow-hidden">
-              
-              {/* Subtle visual accent */}
-              <div className="absolute top-0 right-0 w-40 h-40 bg-[#2EA8FF]/10 rounded-full blur-2xl pointer-events-none" />
-
-              <div className="flex items-center justify-between mb-5 pb-4 border-b border-slate-800">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-[#2EA8FF]/10 flex items-center justify-center text-[#2EA8FF]">
-                    <TrendingUp className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-white tracking-wide">
-                      Lead Acquisition Engine
-                    </h3>
-                    <p className="text-[11px] text-slate-400">
-                      Predictable 4-Phase Funnel
-                    </p>
-                  </div>
-                </div>
-
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-semibold text-emerald-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Live Funnel
-                </span>
-              </div>
-
-              {/* 4. Staggered Card Animation: Interactive Stages Navigation */}
-              <StaggerContainer stagger={0.08} delay={0.15} className="space-y-3">
-                {stages.map((stage, idx) => {
-                  const Icon = stage.icon;
-                  const isActive = activeStage === idx;
-
-                  return (
-                    <StaggerCard
-                      key={stage.id}
-                      hoverLift={false}
-                      onClick={() => setActiveStage(idx)}
-                      className={`p-3 rounded-2xl border transition-all duration-200 cursor-pointer ${
-                        isActive
-                          ? 'bg-[#0D2A4A] border-[#2EA8FF]/60 shadow-lg shadow-[#0070F3]/10 translate-x-1'
-                          : 'bg-white/5 border-white/5 hover:bg-white/10 text-slate-400'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                          <div
-                            className={`w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs transition-colors ${
-                              isActive
-                                ? 'bg-[#2EA8FF] text-[#071A2F]'
-                                : 'bg-slate-800 text-slate-400'
-                            }`}
-                          >
-                            <Icon className="w-4 h-4" />
-                          </div>
-
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <span className="text-xs font-mono text-slate-400">
-                                {stage.step}
-                              </span>
-                              <span
-                                className={`text-sm font-bold transition-colors ${
-                                  isActive ? 'text-white' : 'text-slate-300'
-                                }`}
-                              >
-                                {stage.title}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-
-                        <span
-                          className={`text-xs font-semibold px-2 py-0.5 rounded-md ${
-                            isActive
-                              ? 'bg-[#2EA8FF]/20 text-[#2EA8FF]'
-                              : 'text-slate-500'
-                          }`}
-                        >
-                          {stage.metric}
-                        </span>
-                      </div>
-                    </StaggerCard>
-                  );
-                })}
-              </StaggerContainer>
-
-              {/* Dynamic Stage Details Card */}
-              <div className="mt-3 p-3.5 rounded-xl bg-[#071A2F]/90 border border-slate-700/70">
-                <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-xs font-semibold text-white flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#2EA8FF]" />
-                    {stages[activeStage].title} Phase
-                  </span>
-                  <span className="text-[11px] font-mono text-[#2EA8FF] bg-[#2EA8FF]/10 px-2 py-0.5 rounded">
-                    {stages[activeStage].metric}
-                  </span>
-                </div>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  {stages[activeStage].desc}
-                </p>
-              </div>
-
-            {/* Live Flow Connection Visualizer */}
-            <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-              <span className="flex items-center gap-1 text-[11px]">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                Strategy-first alignment
-              </span>
-              <span className="text-[11px] font-mono text-slate-500">
-                LogicSphere Engine
-              </span>
-            </div>
-
+          {/* Right Column: Custom Abstract 3D Visual with Interactive Pipeline Stages */}
+          <div className="lg:col-span-5 flex justify-center">
+            <HeroCinematic3DVisual
+              activeStageIndex={activeStage}
+              onSelectStage={(idx) => setActiveStage(idx)}
+            />
           </div>
+
         </div>
 
       </div>
@@ -472,10 +377,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         isOpen={isShowcaseOpen}
         onClose={() => setIsShowcaseOpen(false)}
       />
-
-    </div>
-  </section>
-);
+    </section>
+  );
 };
 
 

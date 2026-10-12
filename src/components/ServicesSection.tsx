@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { AnimatedWordReveal } from './AnimatedText';
 import { FloatingGradientOrbs, ScrollRevealHeading } from './animations';
+import { CinematicBackgroundSystem } from './CinematicBackgroundSystem';
 import { ServiceId } from '../types';
 import { 
   Search, 
@@ -147,30 +148,33 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
   };
 
   return (
-    <section id="services" className="relative z-10 py-24 bg-[#071A2F]/70 backdrop-blur-md border-b border-white/10 text-white overflow-hidden">
+    <section id="services" className="relative z-10 py-24 bg-[#061426]/80 backdrop-blur-md border-b border-[#38A8FF]/15 text-white overflow-hidden">
+      {/* Cinematic Ambient Background System */}
+      <CinematicBackgroundSystem variant="section-a" showParticles={true} showTrails={true} />
+
       {/* Ambient Floating Gradient Orbs */}
-      <FloatingGradientOrbs count={2} opacity={0.25} blurAmount={85} />
+      <FloatingGradientOrbs count={2} opacity={0.22} blurAmount={95} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Intersection-Observer Scroll Reveal Section Header */}
         <ScrollRevealHeading
-          badge="Our Core Services"
+          badge="High-Intent Capabilities"
           badgeIcon={Sparkles}
-          title="Solutions Built Around Your Business Goals"
-          highlightWords={['Business', 'Goals']}
-          description="Tailored digital marketing and technology capabilities designed to generate measurable business results."
-          threshold={0.25}
+          title="Solutions Built Around Predictable Revenue"
+          highlightWords={['Predictable', 'Revenue']}
+          description="Tailored digital marketing and web engineering capabilities designed to filter real buyers and scale profitable return on ad spend."
+          threshold={0.2}
           showAccentLine={true}
         />
 
-        {/* 5 Service Cards Grid with Scroll-Based Staggered Reveal */}
+        {/* 6 Service Cards Grid with Scroll-Based Staggered Reveal */}
         <motion.div 
           variants={gridContainerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"
         >
           {services.map((service) => {
             const Icon = service.icon;
@@ -180,70 +184,74 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
               <motion.div
                 key={service.id}
                 variants={cardVariants}
-                whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
-                className={`relative rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 ${
+                whileHover={{ y: -7, transition: { duration: 0.28, ease: 'easeOut' } }}
+                className={`group relative rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 metallic-sheen h-full ${
                   isFeatured
-                    ? 'bg-gradient-to-b from-[#0D2A4A]/80 to-[#071A2F]/80 backdrop-blur-md border-2 border-[#2EA8FF]/60 shadow-xl shadow-[#2EA8FF]/10 lg:-translate-y-2'
-                    : 'bg-[#0D2A4A]/50 backdrop-blur-md border border-white/10 hover:border-[#2EA8FF]/50 shadow-xl shadow-black/20'
+                    ? 'bg-gradient-to-b from-[#0A1F3D]/85 to-[#061426]/90 backdrop-blur-xl border border-[#38A8FF]/60 shadow-[0_20px_45px_-12px_rgba(56,168,255,0.22)] ring-1 ring-[#38A8FF]/30'
+                    : 'bg-[#0A1F3D]/65 backdrop-blur-xl border border-[#38A8FF]/15 hover:border-[#38A8FF]/50 shadow-[0_15px_35px_-10px_rgba(6,20,38,0.8)] hover:shadow-[0_20px_40px_-10px_rgba(56,168,255,0.2)]'
                 }`}
               >
+                {/* Luminous top border accent */}
+                <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-[#38A8FF]/40 to-transparent group-hover:via-[#48D8FF]/70 transition-all" />
+
                 <div>
-                  {/* Card Header & Badge */}
+                  {/* Card Header & 3D Styled Icon Container */}
                   <div className="flex items-center justify-between mb-6">
                     <div
-                      className={`w-14 h-14 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-105 ${
+                      className={`relative w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-105 ${
                         isFeatured
-                          ? 'bg-[#071A2F] text-[#2EA8FF] border border-[#2EA8FF]/40'
-                          : 'bg-[#071A2F]/80 border border-white/10 text-[#2EA8FF]'
+                          ? 'bg-gradient-to-br from-[#061426] to-[#0A1F3D] text-[#48D8FF] border border-[#38A8FF]/60 shadow-[0_0_20px_rgba(56,168,255,0.35)]'
+                          : 'bg-gradient-to-br from-[#061426] to-[#0A1F3D] border border-[#38A8FF]/25 text-[#38A8FF] group-hover:border-[#48D8FF]/50 group-hover:shadow-[0_0_20px_rgba(72,216,255,0.3)]'
                       }`}
                     >
-                      <Icon className="w-7 h-7" />
+                      {/* Ambient internal lighting rim */}
+                      <div className="absolute inset-0 rounded-2xl bg-radial from-[#38A8FF]/20 to-transparent opacity-60 pointer-events-none" />
+                      <Icon className="w-7 h-7 relative z-10 drop-shadow-[0_0_6px_rgba(56,168,255,0.5)]" />
                     </div>
 
-                    <span
-                      className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
-                        isFeatured
-                          ? 'bg-[#2EA8FF]/20 text-[#2EA8FF] border border-[#2EA8FF]/40'
-                          : 'bg-white/10 text-slate-300 border border-white/10'
-                      }`}
-                    >
+                    {/* Quiet, Anti-Pill Categorical Kicker */}
+                    <span className="text-xs font-mono font-semibold tracking-wider uppercase text-[#48D8FF]">
                       {service.badge}
                     </span>
                   </div>
 
                   {/* Title & Tagline */}
                   <h3
-                    className="text-2xl font-bold text-white mb-2"
+                    className="text-2xl font-bold text-white mb-1.5 group-hover:text-[#F5F8FF] transition-colors"
                     style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
                   >
                     {service.title}
                   </h3>
 
-                  <div className="text-xs font-semibold text-[#2EA8FF] mb-4 uppercase tracking-wider">
+                  <div className="text-xs font-mono font-medium text-[#8DA0BC] mb-4">
                     {service.tagline}
                   </div>
 
                   {/* Description */}
-                  <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                  <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 font-normal">
                     {service.description}
                   </p>
                 </div>
 
-                {/* Card Footer Actions */}
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                {/* Card Footer Actions with Directional Arrow */}
+                <div className="pt-4 border-t border-[#38A8FF]/15 flex items-center justify-between">
                   <button
                     onClick={() => setSelectedServiceModal(service)}
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-200 hover:text-white group cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-200 hover:text-white group/btn cursor-pointer transition-colors"
                   >
-                    <span>Learn More</span>
-                    <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform text-[#2EA8FF]" />
+                    <span>View Scope</span>
+                    <ArrowRight className="w-4 h-4 transform group-hover/btn:translate-x-1.5 transition-transform text-[#38A8FF]" />
                   </button>
 
                   <button
                     onClick={() => handleInquire(service.id)}
-                    className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/10 hover:bg-[#2EA8FF] text-white hover:text-[#071A2F] transition-colors cursor-pointer"
+                    className={`text-xs font-semibold px-3.5 py-1.5 rounded-xl transition-all cursor-pointer ${
+                      isFeatured
+                        ? 'bg-[#38A8FF] hover:bg-[#2595e6] text-[#061426] font-bold shadow-md shadow-[#38A8FF]/20'
+                        : 'bg-white/10 hover:bg-[#38A8FF] text-white hover:text-[#061426] border border-white/10 hover:border-[#38A8FF]'
+                    }`}
                   >
-                    Select
+                    Inquire
                   </button>
                 </div>
               </motion.div>
@@ -253,36 +261,39 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
           {/* 6th Card: Custom Solution Box with Scroll Reveal & Hover */}
           <motion.div 
             variants={cardVariants}
-            whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
-            className="rounded-2xl p-8 bg-gradient-to-br from-[#071A2F] to-[#0D2A4A] text-white flex flex-col justify-between border border-[#0D2A4A] shadow-xl"
+            whileHover={{ y: -7, transition: { duration: 0.28, ease: 'easeOut' } }}
+            className="group relative rounded-3xl p-7 sm:p-8 bg-gradient-to-br from-[#061426]/95 via-[#0A1F3D]/85 to-[#061426]/95 backdrop-blur-xl text-white flex flex-col justify-between border border-[#38A8FF]/25 hover:border-[#38A8FF]/60 shadow-[0_15px_35px_-10px_rgba(6,20,38,0.8)] hover:shadow-[0_20px_40px_-10px_rgba(56,168,255,0.25)] metallic-sheen h-full"
           >
+            {/* Luminous top border accent */}
+            <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-[#48D8FF]/40 to-transparent group-hover:via-[#38A8FF]/80 transition-all" />
+
             <div>
-              <div className="w-14 h-14 rounded-xl bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 flex items-center justify-center text-[#2EA8FF] mb-6">
-                <Sparkles className="w-7 h-7" />
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#061426] to-[#0A1F3D] border border-[#48D8FF]/35 flex items-center justify-center text-[#48D8FF] mb-6 shadow-[0_0_20px_rgba(72,216,255,0.25)] group-hover:scale-105 transition-transform">
+                <Sparkles className="w-7 h-7 drop-shadow-[0_0_6px_rgba(72,216,255,0.6)]" />
               </div>
 
-              <span className="text-xs font-mono text-[#2EA8FF] uppercase tracking-wider block mb-2">
-                Custom Architecture
+              <span className="text-xs font-mono text-[#38A8FF] uppercase tracking-wider block mb-1.5 font-semibold">
+                Multi-Channel Architecture
               </span>
 
               <h3
-                className="text-2xl font-bold text-white mb-3"
+                className="text-2xl font-bold text-white mb-2"
                 style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
               >
-                Need a Combined Strategy?
+                Full-Funnel Growth System
               </h3>
 
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
-                Combine high-converting web landing pages, targeted Google search ads, and Meta retargeting into a unified growth engine.
+                Combine high-converting web landing pages, targeted Google search ads, and Meta retargeting into a cohesive client acquisition engine.
               </p>
             </div>
 
             <button
               onClick={() => handleInquire('other')}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-[#071A2F] bg-white hover:bg-slate-100 transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-xs sm:text-sm text-[#061426] bg-[#38A8FF] hover:bg-[#48D8FF] shadow-lg shadow-[#38A8FF]/25 transition-all cursor-pointer"
             >
-              <span>Discuss Custom Package</span>
-              <ArrowRight className="w-4 h-4 text-[#0070F3]" />
+              <span>Build Custom Growth Stack</span>
+              <ArrowRight className="w-4 h-4 text-[#061426]" />
             </button>
           </motion.div>
         </motion.div>

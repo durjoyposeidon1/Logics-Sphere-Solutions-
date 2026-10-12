@@ -26,6 +26,7 @@ import {
 } from '../services/testimonialService';
 import { useTheme } from '../contexts/ThemeContext';
 import { FloatingGradientOrbs } from './animations';
+import { CinematicBackgroundSystem } from './CinematicBackgroundSystem';
 
 interface TestimonialCarouselProps {
   onOpenConsultation?: () => void;
@@ -158,16 +159,19 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
   return (
     <section
       id="testimonials-carousel"
-      className="relative py-24 bg-[#071A2F]/80 backdrop-blur-md border-b border-white/10 text-white overflow-hidden z-10"
+      className="relative py-24 bg-[#061426]/80 backdrop-blur-md border-b border-[#38A8FF]/15 text-white overflow-hidden z-10"
     >
+      {/* Cinematic Ambient Background System */}
+      <CinematicBackgroundSystem variant="section-a" showParticles={true} showTrails={false} />
+
       {/* Ambient background glow */}
       <FloatingGradientOrbs count={3} opacity={0.25} blurAmount={90} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 text-xs font-bold uppercase tracking-wider text-[#2EA8FF] mb-4 shadow-sm shadow-[#2EA8FF]/10">
-            <ShieldCheck className="w-4 h-4" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#38A8FF]/15 border border-[#38A8FF]/30 text-xs font-bold uppercase tracking-wider text-[#38A8FF] mb-4 shadow-sm shadow-[#38A8FF]/10">
+            <ShieldCheck className="w-4 h-4 text-[#48D8FF]" />
             <span>{badge}</span>
           </div>
 
@@ -178,7 +182,7 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
             {title}
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed font-normal">
             Verifiable results from founders, directors, and CMOs who trust LogicSphere Solutions
             to turn paid ad spend into compounding enterprise pipeline.
           </p>
@@ -196,8 +200,8 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                   }}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-[#2EA8FF] text-[#071A2F] font-bold shadow-md shadow-[#2EA8FF]/20 scale-105'
-                      : 'bg-[#0D2A4A]/70 text-slate-300 hover:text-white hover:bg-[#153e6b] border border-white/10'
+                      ? 'bg-[#38A8FF] text-[#061426] font-bold shadow-md shadow-[#38A8FF]/20 scale-105'
+                      : 'bg-[#0A1F3D]/70 text-slate-300 hover:text-white hover:bg-[#0E2850] border border-[#38A8FF]/20'
                   }`}
                 >
                   {ind}
@@ -219,7 +223,7 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                   initial="enter"
                   animate="center"
                   exit="exit"
-                  className="w-full bg-[#0A223D]/90 rounded-3xl border border-slate-700/80 p-6 sm:p-10 shadow-2xl shadow-black/40 relative overflow-hidden flex flex-col justify-between backdrop-blur-xl"
+                  className="w-full bg-[#0A1F3D]/85 rounded-3xl border border-[#38A8FF]/25 p-6 sm:p-10 shadow-2xl shadow-black/50 relative overflow-hidden flex flex-col justify-between backdrop-blur-xl metallic-sheen"
                 >
                   {/* Top Row: Industry Tag + 5 Star Rating + Verified Year */}
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-800">

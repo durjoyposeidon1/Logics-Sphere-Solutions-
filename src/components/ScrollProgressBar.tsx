@@ -23,8 +23,8 @@ export const ScrollProgressBar: React.FC = () => {
       <motion.div
         className={`h-full w-full origin-left transition-colors duration-300 ${
           isDark
-            ? 'bg-gradient-to-r from-[#0070F3] via-[#2EA8FF] to-[#38BDF8] shadow-[0_0_10px_rgba(46,168,255,0.8)]'
-            : 'bg-gradient-to-r from-[#0052CC] via-[#0070F3] to-[#2EA8FF] shadow-[0_0_8px_rgba(0,112,243,0.6)]'
+            ? 'bg-gradient-to-r from-[#0A1F3D] via-[#38A8FF] to-[#48D8FF] shadow-[0_0_12px_rgba(56,168,255,0.85)]'
+            : 'bg-gradient-to-r from-[#0052CC] via-[#0070F3] to-[#38A8FF] shadow-[0_0_8px_rgba(0,112,243,0.6)]'
         }`}
         style={{ scaleX }}
       />
