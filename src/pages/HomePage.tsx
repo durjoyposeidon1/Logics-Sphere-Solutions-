@@ -13,6 +13,7 @@ import { AboutSection } from '../components/AboutSection';
 import { FreeConsultationSection } from '../components/FreeConsultationSection';
 import { ContactSection } from '../components/ContactSection';
 import { TestimonialSlider } from '../components/TestimonialSlider';
+import { TestimonialCarousel } from '../components/TestimonialCarousel';
 import { ServiceId } from '../types';
 import { ArrowRight, Sparkles } from 'lucide-react';
 
@@ -137,9 +138,9 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
 
-        {/* 9. Interactive Framer Motion Client Testimonials Slider */}
+        {/* 9. Interactive Framer Motion Client Testimonial Carousel */}
         <div className="relative">
-          <TestimonialSlider onOpenConsultation={onOpenConsultation} />
+          <TestimonialCarousel onOpenConsultation={onOpenConsultation} />
         </div>
 
         {/* 10. About Section featuring Founder & CEO Shantono Mitra */}

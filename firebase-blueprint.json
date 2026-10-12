@@ -130,6 +130,29 @@
         }
       },
       "required": ["userId", "title", "createdAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Client success story, review, and verified project outcome",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "description": "Full name of the client" },
+        "role": { "type": "string", "description": "Client role / designation" },
+        "company": { "type": "string", "description": "Client company name" },
+        "projectOutcome": { "type": "string", "description": "Key verified result and project outcome" },
+        "metric": { "type": "string", "description": "Primary numerical impact metric" },
+        "metricLabel": { "type": "string", "description": "Description of numerical metric" },
+        "quote": { "type": "string", "description": "Client testimonial statement" },
+        "industry": { "type": "string", "description": "Industry sector" },
+        "service": { "type": "string", "description": "Delivered service" },
+        "rating": { "type": "number", "description": "Star rating out of 5" },
+        "verifiedYear": { "type": "string", "description": "Verification timeframe" },
+        "avatarUrl": { "type": "string", "description": "Optional avatar URL" },
+        "initials": { "type": "string", "description": "Client initials for avatar fallback" },
+        "createdAt": { "type": "string", "description": "Creation timestamp" }
+      },
+      "required": ["name", "company", "projectOutcome", "quote"]
     }
   },
   "firestore": {
@@ -144,6 +167,10 @@
     "/users/{userId}/audits/{auditId}": {
       "schema": "SavedAudit",
       "description": "Saved marketing audits belonging to a specific user"
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": "Testimonial",
+      "description": "Public verified client testimonials and project outcomes"
     }
   }
 }
