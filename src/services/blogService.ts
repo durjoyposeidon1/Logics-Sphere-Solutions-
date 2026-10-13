@@ -147,6 +147,18 @@ export function cacheBlogs(blogs: BlogPost[]) {
   }
 }
 
+const activeSubscribers = new Set<(blogs: BlogPost[]) => void>();
+
+function notifySubscribers(blogs: BlogPost[]) {
+  activeSubscribers.forEach((cb) => {
+    try {
+      cb(blogs);
+    } catch (e) {
+      console.warn('Error notifying blog subscriber:', e);
+    }
+  });
+}
+
 /**
  * Subscribes to real-time updates from Firestore 'blogs' collection.
  * If empty on initial load, auto-seeds default blogs so the site is never blank.
@@ -155,7 +167,7 @@ export function subscribeAllBlogs(
   onData: (blogs: BlogPost[]) => void,
   onError?: (err: unknown) => void
 ): Unsubscribe {
-  const blogsCol = collection(db, 'blogs');
+  activeSubscribers.add(onData);
 
   // Immediately notify caller with local cache if available
   const cached = getCachedBlogs();
@@ -163,12 +175,24 @@ export function subscribeAllBlogs(
     onData(cached);
   }
 
-  return onSnapshot(
+  const blogsCol = collection(db, 'blogs');
+
+  const unsubscribeFirestore = onSnapshot(
     blogsCol,
     async (snapshot) => {
       if (snapshot.empty) {
-        // Seed initial blogs so the site has high-quality content right away
+        // Seed initial blogs if truly empty and no cached blogs
         try {
+          const currentCached = getCachedBlogs();
+          if (currentCached.length > 0) {
+            // Already have blogs locally, sync them to Firestore
+            for (const item of currentCached) {
+              await setDoc(doc(db, 'blogs', item.id), item);
+            }
+            onData(currentCached);
+            return;
+          }
+
           const seeded: BlogPost[] = [];
           for (const item of INITIAL_SEED_BLOGS) {
             const blogId = `post_${Date.now()}_${item.slug.slice(0, 8)}`;
@@ -182,7 +206,7 @@ export function subscribeAllBlogs(
             seeded.push(fullPost);
           }
           cacheBlogs(seeded);
-          onData(seeded);
+          notifySubscribers(seeded);
         } catch (seedErr) {
           console.warn('Error auto-seeding blogs:', seedErr);
         }
@@ -198,18 +222,28 @@ export function subscribeAllBlogs(
       list.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
       cacheBlogs(list);
-      onData(list);
+      notifySubscribers(list);
     },
     (err) => {
-      console.warn('Error subscribing to blogs:', err);
+      console.warn('Error subscribing to blogs in Firestore:', err);
+      // Fallback to cache
+      const local = getCachedBlogs();
+      if (local.length > 0) {
+        onData(local);
+      }
       if (onError) onError(err);
     }
   );
+
+  return () => {
+    activeSubscribers.delete(onData);
+    unsubscribeFirestore();
+  };
 }
 
 export async function createBlogPost(
   post: Omit<BlogPost, 'id' | 'createdAt' | 'updatedAt'>
-): Promise<string> {
+): Promise<BlogPost> {
   const blogId = `post_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
   const now = new Date().toISOString();
 
@@ -220,21 +254,66 @@ export async function createBlogPost(
     updatedAt: now,
   };
 
-  const docRef = doc(db, 'blogs', blogId);
-  await setDoc(docRef, newPost);
-  return blogId;
+  // 1. Immediately update local storage and notify active subscribers (instant UI response)
+  const current = getCachedBlogs();
+  const updated = [newPost, ...current.filter((b) => b.id !== blogId)];
+  cacheBlogs(updated);
+  notifySubscribers(updated);
+
+  // 2. Persist to Firestore
+  try {
+    const docRef = doc(db, 'blogs', blogId);
+    await setDoc(docRef, newPost);
+  } catch (firestoreErr) {
+    console.error('Firestore blog persist error (saved locally in cache):', firestoreErr);
+  }
+
+  return newPost;
 }
 
 export async function updateBlogPost(
   id: string,
   updates: Partial<Omit<BlogPost, 'id' | 'createdAt'>>
-): Promise<void> {
-  const docRef = doc(db, 'blogs', id);
+): Promise<BlogPost | null> {
   const now = new Date().toISOString();
-  await setDoc(docRef, { ...updates, updatedAt: now }, { merge: true });
+
+  // 1. Update local cache immediately
+  const current = getCachedBlogs();
+  let updatedPost: BlogPost | null = null;
+  const updated = current.map((item) => {
+    if (item.id === id) {
+      updatedPost = { ...item, ...updates, updatedAt: now };
+      return updatedPost;
+    }
+    return item;
+  });
+
+  cacheBlogs(updated);
+  notifySubscribers(updated);
+
+  // 2. Persist to Firestore
+  try {
+    const docRef = doc(db, 'blogs', id);
+    await setDoc(docRef, { ...updates, updatedAt: now }, { merge: true });
+  } catch (firestoreErr) {
+    console.error('Firestore blog update error (saved locally in cache):', firestoreErr);
+  }
+
+  return updatedPost;
 }
 
 export async function deleteBlogPost(id: string): Promise<void> {
-  const docRef = doc(db, 'blogs', id);
-  await deleteDoc(docRef);
+  // 1. Remove from local cache immediately
+  const current = getCachedBlogs();
+  const updated = current.filter((b) => b.id !== id);
+  cacheBlogs(updated);
+  notifySubscribers(updated);
+
+  // 2. Remove from Firestore
+  try {
+    const docRef = doc(db, 'blogs', id);
+    await deleteDoc(docRef);
+  } catch (firestoreErr) {
+    console.error('Firestore blog delete error:', firestoreErr);
+  }
 }
