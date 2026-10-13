@@ -1,10 +1,15 @@
 # LogicSphere Solutions - robots.txt
-# Controls web crawling bots (Googlebot, Bingbot, Applebot, etc.)
+# Controls web crawling bots (Googlebot, Bingbot, Mediapartners-Google, etc.)
 
 User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /dashboard
 
+# Google AdSense Crawler
+User-agent: Mediapartners-Google
+Allow: /
+
 # Primary XML Sitemap for search indexing
-Sitemap: https://logicspheresolutions.com/sitemap.xml
+Sitemap: https://www.logicspheresolutions.online/sitemap.xml
+Sitemap: https://logicspheresolutions.online/sitemap.xml
