@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LogicSphere Solutions</title>
+    <script>
+      // Single Page Application redirect for static hosting (GitHub Pages / CDN)
+      // Preserves the path and query string when redirecting to root index.html
+      var path = window.location.pathname;
+      var search = window.location.search;
+      var hash = window.location.hash;
+      window.location.replace('/' + (path.startsWith('/') ? path.slice(1) : path) + search + hash);
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to LogicSphere Solutions...</p>
+  </body>
+</html>

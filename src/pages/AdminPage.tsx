@@ -24,6 +24,7 @@ import {
   BlogPost,
   BLOG_CATEGORIES,
 } from '../services/blogService';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Database,
   ShieldCheck,
@@ -65,7 +66,9 @@ import {
   Tag,
   Share2,
   PenTool,
-  RotateCcw
+  RotateCcw,
+  X,
+  ArrowRight
 } from 'lucide-react';
 
 const ADMIN_EMAIL = 'shantonu.mitra9@gmail.com';
@@ -138,12 +141,18 @@ export const AdminPage: React.FC = () => {
   const [blogReadingTime, setBlogReadingTime] = useState('5 min read');
   const [blogAuthorName, setBlogAuthorName] = useState('Shantono Mitra');
   const [blogAuthorTitle, setBlogAuthorTitle] = useState('Founder & CEO, LogicSphere Solutions');
+  const navigate = useNavigate();
   const [blogPublished, setBlogPublished] = useState(true);
   const [isSubmittingBlog, setIsSubmittingBlog] = useState(false);
   const [isUploadingBlogCover, setIsUploadingBlogCover] = useState(false);
   const [blogMessage, setBlogMessage] = useState<string | null>(null);
   const [blogStatusType, setBlogStatusType] = useState<'success' | 'error' | null>(null);
   const [confirmDeleteBlogId, setConfirmDeleteBlogId] = useState<string | null>(null);
+  const [justSavedPost, setJustSavedPost] = useState<BlogPost | null>(null);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [readingPost, setReadingPost] = useState<BlogPost | null>(null);
+  const [newlyCreatedId, setNewlyCreatedId] = useState<string | null>(null);
+  const [copiedShare, setCopiedShare] = useState(false);
 
   useEffect(() => {
     setVideoUrlInput(mediaSettings.videoBackground.videoUrl);
@@ -556,6 +565,9 @@ export const AdminPage: React.FC = () => {
           setBlogsList((prev) =>
             prev.map((b) => (b.id === editingBlogId ? updated : b))
           );
+          setJustSavedPost(updated);
+          setNewlyCreatedId(editingBlogId);
+          setShowSuccessModal(true);
         }
         setBlogMessage('ব্লগ পোস্টটি সফলভাবে আপডেট করা হয়েছে এবং সাইটে লাইভ হয়েছে!');
         setBlogStatusType('success');
@@ -578,6 +590,9 @@ export const AdminPage: React.FC = () => {
         });
 
         setBlogsList((prev) => [createdPost, ...prev.filter((b) => b.id !== createdPost.id)]);
+        setJustSavedPost(createdPost);
+        setNewlyCreatedId(createdPost.id);
+        setShowSuccessModal(true);
         setBlogMessage('নতুন ব্লগ পোস্ট সফলভাবে সেভ ও সাইটে প্রকাশ করা হয়েছে!');
         setBlogStatusType('success');
       }
@@ -593,7 +608,7 @@ export const AdminPage: React.FC = () => {
       setTimeout(() => {
         setBlogMessage(null);
         setBlogStatusType(null);
-      }, 5000);
+      }, 7000);
     } catch (err: any) {
       console.error('Error saving blog post:', err);
       const msg = err?.message || 'অনুগ্রহ করে ইন্টারনেট ও তথ্য চেক করুন।';
@@ -626,6 +641,21 @@ export const AdminPage: React.FC = () => {
       await deleteBlogPost(id);
     } catch (err) {
       console.error('Error deleting blog post from Firestore:', err);
+    }
+  };
+
+  const handleShare = (post: BlogPost) => {
+    const url = `${window.location.origin}/blog`;
+    if (navigator.share) {
+      navigator.share({
+        title: post.title,
+        text: post.excerpt,
+        url,
+      }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(url);
+      setCopiedShare(true);
+      setTimeout(() => setCopiedShare(false), 2000);
     }
   };
 
@@ -1346,7 +1376,7 @@ export const AdminPage: React.FC = () => {
             </div>
 
             {/* Author & Publish Status */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-slate-100">
               <div className="flex items-center gap-4 text-xs">
                 <label className="flex items-center gap-2 cursor-pointer font-bold text-slate-700">
                   <input
@@ -1362,24 +1392,70 @@ export const AdminPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmittingBlog}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-white bg-[#0070F3] hover:bg-blue-600 shadow-md shadow-blue-500/25 transition-all cursor-pointer text-xs sm:text-sm disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl font-bold text-white bg-[#0070F3] hover:bg-blue-600 shadow-md shadow-blue-500/25 transition-all cursor-pointer text-xs sm:text-sm disabled:opacity-60"
               >
-                <Save className="w-4 h-4" />
-                <span>
-                  {isSubmittingBlog
-                    ? 'Saving to Firebase...'
-                    : editingBlogId
-                    ? 'Update Post (পোস্ট আপডেট করুন)'
-                    : 'Publish Post to Website (সাইটে প্রকাশ করুন)'}
-                </span>
+                {isSubmittingBlog ? (
+                  <>
+                    <RefreshCw className="w-4 h-4 animate-spin text-white" />
+                    <span>Google Firebase-এ সেভ হচ্ছে...</span>
+                  </>
+                ) : (
+                  <>
+                    <Save className="w-4 h-4" />
+                    <span>
+                      {editingBlogId
+                        ? 'Update Post (পোস্ট আপডেট করুন)'
+                        : 'Publish Post to Website (সাইটে প্রকাশ করুন)'}
+                    </span>
+                  </>
+                )}
               </button>
             </div>
+
+            {/* Direct Mobile-Friendly Status Notification (Right under submit button) */}
+            {blogMessage && (
+              <div
+                className={`p-4 rounded-2xl border text-xs sm:text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs animate-in fade-in duration-200 ${
+                  blogStatusType === 'error'
+                    ? 'bg-rose-50 border-rose-200 text-rose-800'
+                    : 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  {blogStatusType === 'error' ? (
+                    <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
+                  ) : (
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                  )}
+                  <span className="font-bold">{blogMessage}</span>
+                </div>
+                {justSavedPost && (
+                  <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setReadingPost(justSavedPost)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer shadow-xs transition-colors"
+                    >
+                      <Eye className="w-3.5 h-3.5" />
+                      <span>প্রিভিউ দেখুন</span>
+                    </button>
+                    <Link
+                      to="/blog"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-black text-white font-bold text-xs cursor-pointer shadow-xs transition-colors"
+                    >
+                      <span>পাবলিক পেজে যান</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                )}
+              </div>
+            )}
           </form>
         </div>
 
         {/* Existing Articles Table / List */}
         <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-          <div className="flex items-center justify-between pb-6 border-b border-slate-100">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-slate-100 gap-3">
             <div>
               <h3 className="text-lg font-bold text-[#071A2F]">
                 All Published Blogs in Firebase ({blogsList.length})
@@ -1389,82 +1465,313 @@ export const AdminPage: React.FC = () => {
               </p>
             </div>
 
-            <a
-              href="/blog"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0070F3] hover:underline"
+            {/* Seamless React Router link that navigates inside SPA without 404 */}
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0070F3] hover:bg-blue-600 text-white text-xs font-bold transition-all shadow-sm shadow-blue-500/20 cursor-pointer w-fit"
             >
+              <BookOpen className="w-3.5 h-3.5" />
               <span>View Public Blog Page</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
 
           <div className="divide-y divide-slate-100 mt-4">
-            {blogsList.map((post) => (
-              <div key={post.id} className="py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div className="flex items-start gap-4">
-                  <img
-                    src={post.coverImage}
-                    alt={post.title}
-                    className="w-16 h-12 object-cover rounded-xl bg-slate-100 shrink-0"
-                  />
+            {blogsList.map((post) => {
+              const isNewlyCreated = post.id === newlyCreatedId;
+              return (
+                <div
+                  key={post.id}
+                  className={`py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all rounded-2xl p-2 ${
+                    isNewlyCreated ? 'bg-emerald-50/70 border border-emerald-200' : ''
+                  }`}
+                >
+                  <div className="flex items-start gap-4">
+                    <img
+                      src={post.coverImage}
+                      alt={post.title}
+                      className="w-16 h-12 object-cover rounded-xl bg-slate-100 shrink-0 border border-slate-200"
+                    />
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#0070F3] bg-blue-50 px-2 py-0.5 rounded-full">
+                          {post.category}
+                        </span>
+                        {isNewlyCreated && (
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full flex items-center gap-1">
+                            <Check className="w-3 h-3" /> Just Saved
+                          </span>
+                        )}
+                      </div>
+                      <h4 className="text-sm font-bold text-[#071A2F] mt-1 leading-snug">
+                        {post.title}
+                      </h4>
+                      <span className="text-[11px] text-slate-400">
+                        {new Date(post.createdAt).toLocaleDateString()} &bull; {post.readingTime}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
+                    {/* Instant Preview in Reader Modal */}
+                    <button
+                      type="button"
+                      onClick={() => setReadingPost(post)}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-xs font-bold text-[#0070F3] transition-colors cursor-pointer"
+                      title="Preview Article"
+                    >
+                      <Eye className="w-3.5 h-3.5" />
+                      <span>Preview</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleEditBlog(post)}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition-colors cursor-pointer"
+                    >
+                      <Edit3 className="w-3.5 h-3.5" />
+                      <span>Edit</span>
+                    </button>
+
+                    {confirmDeleteBlogId === post.id ? (
+                      <div className="flex items-center gap-1.5 bg-rose-50 border border-rose-200 px-2 py-1 rounded-xl">
+                        <span className="text-[11px] font-bold text-rose-700">Delete?</span>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteBlog(post.id)}
+                          className="px-2 py-0.5 rounded-lg bg-rose-600 text-white text-[11px] font-bold cursor-pointer"
+                        >
+                          Yes
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteBlogId(null)}
+                          className="px-2 py-0.5 rounded-lg bg-slate-200 text-slate-700 text-[11px] cursor-pointer"
+                        >
+                          No
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDeleteBlogId(post.id)}
+                        className="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                        title="Delete Post"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Floating Success Confirmation Modal */}
+        {showSuccessModal && justSavedPost && (
+          <div className="fixed inset-0 z-50 bg-[#071A2F]/80 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
+            <div className="bg-white rounded-3xl max-w-md w-full border border-slate-200 shadow-2xl p-6 sm:p-8 space-y-5 text-center relative animate-in zoom-in-95 duration-200">
+              <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto shadow-inner border border-emerald-100">
+                <CheckCircle2 className="w-8 h-8" />
+              </div>
+
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
+                  সফলভাবে লাইভ হয়েছে (Live on Website)
+                </span>
+                <h3 className="text-xl font-black text-[#071A2F] mt-2.5 leading-snug">
+                  ব্লগ পোস্টটি ফায়ারবেসে সেভ হয়েছে!
+                </h3>
+                <p className="text-xs text-slate-600 mt-1 line-clamp-2 font-medium">
+                  "{justSavedPost.title}"
+                </p>
+              </div>
+
+              <div className="p-3 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center gap-3 text-xs text-slate-500 font-medium">
+                <span>{justSavedPost.category}</span>
+                <span>&bull;</span>
+                <span>{justSavedPost.readingTime}</span>
+                <span>&bull;</span>
+                <span className="text-emerald-600 font-bold">Status: Published</span>
+              </div>
+
+              <div className="space-y-2.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowSuccessModal(false);
+                    navigate('/blog');
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl font-bold text-white bg-[#0070F3] hover:bg-blue-600 shadow-md shadow-blue-500/25 text-xs sm:text-sm cursor-pointer transition-all"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  <span>View Public Blog Page (পাবলিক পেজে দেখুন)</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowSuccessModal(false);
+                    setReadingPost(justSavedPost);
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 text-xs sm:text-sm cursor-pointer transition-all"
+                >
+                  <Eye className="w-4 h-4 text-[#0070F3]" />
+                  <span>Preview Article (এখানেই প্রিভিউ পড়ুন)</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setShowSuccessModal(false)}
+                  className="text-xs font-semibold text-slate-400 hover:text-slate-600 py-1.5 cursor-pointer block mx-auto"
+                >
+                  Close (আরেকটি পোস্ট লিখুন)
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Full Article Reader Modal */}
+        {readingPost && (
+          <div className="fixed inset-0 z-50 bg-[#071A2F]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200">
+            <div className="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-slate-200 shadow-2xl relative my-auto">
+              {/* Top Close Bar */}
+              <div className="sticky top-0 bg-white/95 backdrop-blur-md border-b border-slate-100 p-4 px-6 flex items-center justify-between z-20">
+                <span className="text-xs font-bold text-[#0070F3] uppercase tracking-wider">
+                  {readingPost.category}
+                </span>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleShare(readingPost)}
+                    className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer text-xs font-semibold flex items-center gap-1.5"
+                    title="Share Article"
+                  >
+                    <Share2 className="w-4 h-4" />
+                    <span className="hidden sm:inline">{copiedShare ? 'Copied Link!' : 'Share'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setReadingPost(null)}
+                    className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+                    title="Close Reader"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Article Content */}
+              <div className="p-6 sm:p-10 space-y-6">
+                <h1
+                  className="text-2xl sm:text-3xl font-extrabold text-[#071A2F] tracking-tight leading-tight"
+                  style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
+                >
+                  {readingPost.title}
+                </h1>
+
+                {/* Author & Meta */}
+                <div className="flex items-center gap-3 py-3 border-y border-slate-100 text-xs text-slate-500">
+                  <div className="w-9 h-9 rounded-full bg-[#071A2F] text-[#2EA8FF] flex items-center justify-center font-bold text-sm">
+                    {readingPost.author.name.charAt(0)}
+                  </div>
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#0070F3] bg-blue-50 px-2 py-0.5 rounded-full">
-                      {post.category}
+                    <span className="font-bold text-[#071A2F] block">
+                      {readingPost.author.name}
                     </span>
-                    <h4 className="text-sm font-bold text-[#071A2F] mt-1 leading-snug">
-                      {post.title}
-                    </h4>
+                    <span>{readingPost.author.title}</span>
+                  </div>
+                  <div className="ml-auto text-right">
+                    <span className="block font-medium">{readingPost.readingTime}</span>
                     <span className="text-[11px] text-slate-400">
-                      {new Date(post.createdAt).toLocaleDateString()} &bull; {post.readingTime}
+                      {new Date(readingPost.createdAt).toLocaleDateString()}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 self-end sm:self-auto">
+                {/* Cover Image */}
+                {readingPost.coverImage && (
+                  <div className="rounded-2xl overflow-hidden aspect-video bg-slate-100 shadow-md">
+                    <img
+                      src={readingPost.coverImage}
+                      alt={readingPost.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                )}
+
+                {/* Excerpt Lead */}
+                <p className="text-base text-slate-700 font-medium leading-relaxed italic border-l-4 border-[#2EA8FF] pl-4 py-1 bg-slate-50 rounded-r-xl">
+                  {readingPost.excerpt}
+                </p>
+
+                {/* Full Article Body */}
+                <div className="text-slate-700 text-sm sm:text-base leading-relaxed space-y-4">
+                  {readingPost.content.split('\n\n').map((paragraph, idx) => {
+                    if (paragraph.startsWith('### ')) {
+                      return (
+                        <h3
+                          key={idx}
+                          className="text-lg sm:text-xl font-bold text-[#071A2F] pt-4"
+                          style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
+                        >
+                          {paragraph.replace('### ', '')}
+                        </h3>
+                      );
+                    }
+                    return (
+                      <p key={idx} className="leading-relaxed">
+                        {paragraph}
+                      </p>
+                    );
+                  })}
+                </div>
+
+                {/* Tags */}
+                {readingPost.tags && readingPost.tags.length > 0 && (
+                  <div className="pt-6 border-t border-slate-100 flex flex-wrap gap-2 items-center">
+                    <Tag className="w-4 h-4 text-slate-400 mr-1" />
+                    {readingPost.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold"
+                      >
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {/* Modal Footer CTA */}
+                <div className="pt-6 border-t border-slate-100 flex items-center justify-between">
                   <button
                     type="button"
-                    onClick={() => handleEditBlog(post)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition-colors cursor-pointer"
+                    onClick={() => setReadingPost(null)}
+                    className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
                   >
-                    <Edit3 className="w-3.5 h-3.5" />
-                    <span>Edit</span>
+                    Close Reader
                   </button>
-
-                  {confirmDeleteBlogId === post.id ? (
-                    <div className="flex items-center gap-1.5 bg-rose-50 border border-rose-200 px-2 py-1 rounded-xl">
-                      <span className="text-[11px] font-bold text-rose-700">Delete?</span>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteBlog(post.id)}
-                        className="px-2 py-0.5 rounded-lg bg-rose-600 text-white text-[11px] font-bold cursor-pointer"
-                      >
-                        Yes
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setConfirmDeleteBlogId(null)}
-                        className="px-2 py-0.5 rounded-lg bg-slate-200 text-slate-700 text-[11px] cursor-pointer"
-                      >
-                        No
-                      </button>
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setConfirmDeleteBlogId(post.id)}
-                      className="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
-                      title="Delete Post"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setReadingPost(null);
+                      navigate('/blog');
+                    }}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0070F3] hover:bg-blue-600 text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+                  >
+                    <span>Go to Public /blog Page</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
-            ))}
+            </div>
           </div>
-        </div>
+        )}
 
       </div>
     )}
