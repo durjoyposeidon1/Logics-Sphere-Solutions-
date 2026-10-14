@@ -219,6 +219,17 @@ export const STATIC_SEARCH_ITEMS: SearchResultItem[] = [
     category: 'Navigation',
   },
   {
+    id: 'page-seo-audit',
+    type: 'page',
+    title: 'Free SEO Audit & Automated Code Fix Tool',
+    subtitle: 'Real-Time URL Scanner & Copy-Paste Remediation',
+    description: 'Audit any URL for 25+ ranking factors: meta tags, headings, schema markup, mobile readiness. Instantly generate copy-paste HTML code fixes.',
+    path: '/seo-audit',
+    tags: ['seo', 'seo audit', 'audit', 'fix', 'meta tags', 'schema', 'headings', 'code fix', 'tool', 'scanner', 'sudit', 'problem'],
+    badge: 'Interactive Tool',
+    category: 'Free Utilities',
+  },
+  {
     id: 'page-dashboard',
     type: 'page',
     title: 'Admin Leads & Inquiries Dashboard',
@@ -232,6 +243,7 @@ export const STATIC_SEARCH_ITEMS: SearchResultItem[] = [
 ];
 
 export const POPULAR_SEARCH_PROMPTS = [
+  'Free SEO Audit Tool',
   'Google Ads ROAS',
   'Real Estate Pipeline',
   'Meta CAPI Retargeting',

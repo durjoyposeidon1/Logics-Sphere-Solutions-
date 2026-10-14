@@ -23,6 +23,7 @@ import { IndustriesPage } from './pages/IndustriesPage';
 import { ProcessPage } from './pages/ProcessPage';
 import { ContactPage } from './pages/ContactPage';
 import { BlogPage } from './pages/BlogPage';
+import { SeoAuditPage } from './pages/SeoAuditPage';
 import { SitemapPage } from './pages/SitemapPage';
 import { AdminPage } from './pages/AdminPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -65,6 +66,10 @@ const ROUTE_METADATA: Record<string, RouteSEO> = {
   '/blog': {
     title: 'Growth Insights, Media Buying & Strategy Blog | LogicSphere Solutions',
     description: 'Explore actionable guides, Google Ads & Meta Ads benchmarks, conversion web engineering techniques, and scaling frameworks from Shantono Mitra.',
+  },
+  '/seo-audit': {
+    title: 'Free SEO Audit & Automated Code Fix Tool | LogicSphere Solutions',
+    description: 'Audit any URL in real-time. Scan title tags, meta descriptions, headings, schema markup, and mobile responsiveness. Generate instant copy-paste code fixes.',
   },
   '/sitemap': {
     title: 'Visual HTML Sitemap & SEO Index | LogicSphere Solutions',
@@ -283,6 +288,14 @@ function AppLayout() {
                 path="/blog"
                 element={
                   <BlogPage
+                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
+                  />
+                }
+              />
+              <Route
+                path="/seo-audit"
+                element={
+                  <SeoAuditPage
                     onOpenConsultation={() => setIsConsultationModalOpen(true)}
                   />
                 }

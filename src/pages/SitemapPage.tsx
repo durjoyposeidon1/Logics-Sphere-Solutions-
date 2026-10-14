@@ -180,6 +180,17 @@ const SITEMAP_DATA: SitemapItem[] = [
     changefreq: 'weekly',
     lastmod: '2026-10-11',
   },
+  {
+    path: '/seo-audit',
+    url: 'https://logicspheresolutions.com/seo-audit',
+    title: 'Free SEO Audit & Automated Code Fix Tool',
+    description: 'Interactive URL audit scanner checking meta tags, headings, schema, and mobile readiness with instant copy-paste code fixes.',
+    category: 'insights',
+    priority: '0.9',
+    changefreq: 'weekly',
+    lastmod: '2026-10-14',
+    badge: 'Interactive Utility',
+  },
 
   // Technical & Indexing
   {

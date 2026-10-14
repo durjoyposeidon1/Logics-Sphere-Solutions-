@@ -29,6 +29,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
     { label: 'Industries We Serve', to: '/industries' },
     { label: 'Our 5-Stage Process', to: '/process' },
     { label: 'Growth & Strategy Blog', to: '/blog' },
+    { label: 'Free SEO Audit & Fix Tool', to: '/seo-audit' },
     { label: 'HTML & XML Sitemap', to: '/sitemap' },
     { label: 'Contact & Consultation', to: '/contact' },
   ];

@@ -15,7 +15,7 @@ import { ContactSection } from '../components/ContactSection';
 import { TestimonialSlider } from '../components/TestimonialSlider';
 import { TestimonialCarousel } from '../components/TestimonialCarousel';
 import { ServiceId } from '../types';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles, Code2, Zap, Search, ShieldCheck } from 'lucide-react';
 
 interface HomePageProps {
   onOpenConsultation: () => void;
@@ -95,6 +95,46 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         {/* 5. What We Can Help You Achieve */}
         <WhatWeAchieveSection onSelectObjective={handleSelectObjective} />
+
+        {/* 5.5 Free SEO Audit & Automated Code Fix Tool Showcase Banner */}
+        <div className="relative z-10 py-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="rounded-3xl p-8 sm:p-10 lg:p-12 bg-gradient-to-r from-[#0D2A4A]/90 via-[#061426]/95 to-[#0D2A4A]/90 backdrop-blur-xl border border-[#38A8FF]/30 shadow-2xl relative overflow-hidden">
+              <div className="flex flex-col lg:flex-row items-center justify-between gap-8 relative z-10">
+                <div className="space-y-4 max-w-2xl text-center lg:text-left">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38A8FF]/10 text-[#38A8FF] border border-[#38A8FF]/25 text-xs font-bold tracking-wide uppercase">
+                    <Zap className="w-3.5 h-3.5" />
+                    <span>Free Interactive Utility</span>
+                  </div>
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                    Audit Your Website SEO & Generate <span className="text-[#38A8FF]">Instant Code Fixes</span>
+                  </h3>
+                  <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Check your website across 25+ technical criteria—including missing meta descriptions, schema markup errors, canonical tag issues, and heading hierarchies. Get copy-paste code snippets immediately.
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-slate-400 pt-1">
+                    <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-400" /> 100% Free Scanner</span>
+                    <span>·</span>
+                    <span className="flex items-center gap-1.5"><Code2 className="w-4 h-4 text-[#38A8FF]" /> Instant HTML Code Fixes</span>
+                    <span>·</span>
+                    <span>Zero Sign-Up Required</span>
+                  </div>
+                </div>
+
+                <div className="shrink-0 flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+                  <Link
+                    to="/seo-audit"
+                    className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#0066CC] hover:bg-[#0052A3] text-white font-bold text-sm transition-all shadow-lg hover:shadow-[#38A8FF]/25 flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <Search className="w-4 h-4" />
+                    <span>Launch Free SEO Auditor</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
         {/* 6. Structured Growth Process Timeline with Framer Motion Reveal */}
         <div className="relative">
