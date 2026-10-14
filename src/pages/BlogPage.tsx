@@ -41,6 +41,22 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
     return () => unsubscribe();
   }, []);
 
+  // Check URL parameters on load or blogs update to auto-open shared blog article
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const targetId = params.get('post') || params.get('id');
+      if (targetId && blogs.length > 0) {
+        const found = blogs.find((b) => b.id === targetId);
+        if (found) {
+          setReadingPost(found);
+        }
+      }
+    } catch (e) {
+      console.warn('URL param parse error:', e);
+    }
+  }, [blogs]);
+
   const filteredBlogs = blogs.filter((post) => {
     const matchesCategory =
       selectedCategory === 'All' ||
@@ -60,14 +76,15 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
   const standardPosts = filteredBlogs.length > 0 ? filteredBlogs.slice(1) : [];
 
   const handleShare = (post: BlogPost) => {
+    const postUrl = `${window.location.origin}/blog?post=${encodeURIComponent(post.id)}`;
     if (navigator.share) {
       navigator.share({
         title: post.title,
         text: post.excerpt,
-        url: window.location.href,
+        url: postUrl,
       }).catch(() => {});
     } else {
-      navigator.clipboard.writeText(window.location.href);
+      navigator.clipboard.writeText(postUrl);
       setCopiedShare(true);
       setTimeout(() => setCopiedShare(false), 2000);
     }

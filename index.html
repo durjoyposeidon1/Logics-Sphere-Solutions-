@@ -6,6 +6,24 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
+    <script>
+      // Single Page Application (SPA) path restoration:
+      // If user navigated directly to a subpage on a static host (GitHub Pages, etc.),
+      // 404.html redirected here with ?p=/subpage. Immediately restore the URL path
+      // in history before React Router loads.
+      (function() {
+        var search = window.location.search;
+        if (search && search.indexOf('p=') !== -1) {
+          try {
+            var params = new URLSearchParams(search);
+            var p = params.get('p');
+            if (p) {
+              window.history.replaceState(null, '', p + window.location.hash);
+            }
+          } catch (e) {}
+        }
+      })();
+    </script>
     <title>LogicSphere Solutions — Where Strategy Meets Digital Growth</title>
     <meta name="description" content="Data-driven digital marketing and technology solutions designed to help businesses attract the right audience, generate quality leads, and grow with confidence." />
     <meta property="og:title" content="LogicSphere Solutions — Where Strategy Meets Digital Growth" />
@@ -27,7 +45,8 @@
 
       gtag('config', 'G-ZGBB4LVD4J');
     </script>
-    <!-- Google AdSense -->
+    <!-- Google AdSense Verification & Script -->
+    <meta name="google-adsense-account" content="ca-pub-8384791503974134" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8384791503974134" crossorigin="anonymous"></script>
 
     <!-- Schema.org JSON-LD Structured Data Markup (Business Services & Contact Information) -->

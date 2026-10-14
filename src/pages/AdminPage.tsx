@@ -68,8 +68,10 @@ import {
   PenTool,
   RotateCcw,
   X,
-  ArrowRight
+  ArrowRight,
+  Activity
 } from 'lucide-react';
+import { SEOHealthCheckDashboard } from '../components/admin/SEOHealthCheckDashboard';
 
 const ADMIN_EMAIL = 'shantonu.mitra9@gmail.com';
 const ADMIN_PASS = '@SabitaSukhendu';
@@ -84,7 +86,7 @@ export const AdminPage: React.FC = () => {
     setAgencyOfficePhoto
   } = useMedia();
 
-  const [activeTab, setActiveTab] = useState<'leads' | 'media' | 'blogs'>('leads');
+  const [activeTab, setActiveTab] = useState<'leads' | 'media' | 'blogs' | 'seo'>('leads');
   const [inquiries, setInquiries] = useState<ConsultationRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -896,6 +898,23 @@ export const AdminPage: React.FC = () => {
                 Cloud Synced
               </span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('seo')}
+              className={`pb-3.5 px-3 text-xs sm:text-sm font-bold flex items-center gap-2 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+                activeTab === 'seo'
+                  ? 'border-[#2EA8FF] text-[#2EA8FF]'
+                  : 'border-transparent text-slate-400 hover:text-white'
+              }`}
+            >
+              <Activity className="w-4 h-4" />
+              <span>SEO Health Check (অটোমেটেড অডিট)</span>
+              <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-300 font-bold flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                Live Scan
+              </span>
+            </button>
           </div>
         </div>
       </section>
@@ -1518,11 +1537,23 @@ export const AdminPage: React.FC = () => {
                       type="button"
                       onClick={() => setReadingPost(post)}
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-xs font-bold text-[#0070F3] transition-colors cursor-pointer"
-                      title="Preview Article"
+                      title="Preview Article (প্রিভিউ পড়ুন)"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>Preview</span>
                     </button>
+
+                    {/* Direct Public Page Link with ID */}
+                    <a
+                      href={`/blog?post=${encodeURIComponent(post.id)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-xs font-bold text-emerald-700 transition-colors cursor-pointer"
+                      title="View on Public Blog (পাবলিক পেজে সরাসরি দেখুন)"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>Live</span>
+                    </a>
 
                     <button
                       type="button"
@@ -2331,6 +2362,17 @@ export const AdminPage: React.FC = () => {
         </div>
 
       </div>
+    )}
+
+    {/* TAB 4: SEO HEALTH CHECK DASHBOARD */}
+    {activeTab === 'seo' && (
+      <SEOHealthCheckDashboard
+        blogs={blogsList}
+        onEditBlog={(post) => {
+          handleEditBlog(post);
+          setActiveTab('blogs');
+        }}
+      />
     )}
 
       </div>

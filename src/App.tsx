@@ -90,7 +90,11 @@ function RouteSEOManager() {
   const location = useLocation();
 
   useEffect(() => {
-    const meta = ROUTE_METADATA[location.pathname] || DEFAULT_METADATA;
+    const normalizedPath =
+      location.pathname.endsWith('/') && location.pathname.length > 1
+        ? location.pathname.slice(0, -1)
+        : location.pathname;
+    const meta = ROUTE_METADATA[normalizedPath] || DEFAULT_METADATA;
 
     // 1. Update Document Title
     document.title = meta.title;

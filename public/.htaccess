@@ -1,0 +1,25 @@
+# Apache / LiteSpeed / cPanel SPA rewrite configuration
+# Ensures direct navigation to subpages and browser refreshes work properly without 404s
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Allow direct access to existing files and directories (css, js, images, ads.txt, robots.txt, sitemap.xml)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Route all other URLs to index.html for client-side React Router
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Optional security and caching headers for standard static assets
+<IfModule mod_headers.c>
+  <FilesMatch "\.(txt|xml)$">
+    Header set Cache-Control "max-age=3600, public"
+  </FilesMatch>
+  <FilesMatch "ads\.txt$">
+    Header set Content-Type "text/plain; charset=utf-8"
+  </FilesMatch>
+</IfModule>

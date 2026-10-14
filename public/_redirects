@@ -1,0 +1,8 @@
+# SPA routing rule for Netlify and Cloudflare Pages
+# Ensures direct navigation and page refreshes on sub-routes (/services, /about, /process, /blog, etc.)
+# route seamlessly to index.html with a 200 HTTP status code.
+
+/ads.txt        /ads.txt        200!
+/robots.txt     /robots.txt     200!
+/sitemap.xml    /sitemap.xml    200!
+/*              /index.html     200

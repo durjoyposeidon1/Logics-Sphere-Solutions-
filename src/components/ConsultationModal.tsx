@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
-import { X, ArrowRight, MessageCircle, Sparkles } from 'lucide-react';
+import { X, ArrowRight, MessageCircle, Sparkles, CheckCircle2, Check } from 'lucide-react';
 import { ServiceId } from '../types';
 import { useAuth } from '../contexts/AuthContext';
 import { createConsultation } from '../services/dataService';
@@ -199,45 +199,50 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 initial={{ opacity: 0, scale: 0.9, y: 10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ type: 'spring', damping: 20, stiffness: 280 }}
-                className="py-8 text-center space-y-4"
+                className="py-6 text-center space-y-4"
               >
-                <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-                  <MessageCircle className="w-9 h-9 text-[#25D366] fill-[#25D366]" />
+                <div className="w-16 h-16 rounded-full bg-emerald-100 border-2 border-emerald-400 text-emerald-600 flex items-center justify-center mx-auto shadow-md shadow-emerald-500/20">
+                  <CheckCircle2 className="w-9 h-9 text-emerald-600" />
+                </div>
+
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700 uppercase tracking-wider">
+                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>সফলভাবে জমা হয়েছে • Successfully Submitted</span>
                 </div>
 
                 <h3
                   className="text-2xl font-bold text-[#071A2F]"
                   style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
                 >
-                  Inquiry Sent to WhatsApp!
+                  Inquiry Received & Forwarded!
                 </h3>
 
                 {createdId && (
-                  <div className="inline-block px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-mono text-slate-600">
-                    Inquiry ID: <span className="font-bold text-[#071A2F]">{createdId}</span>
+                  <div className="inline-block px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-mono text-slate-700">
+                    Inquiry Ref: <span className="font-bold text-[#071A2F]">{createdId}</span>
                   </div>
                 )}
 
                 <p className="text-slate-600 text-sm max-w-sm mx-auto leading-relaxed">
-                  Your inquiry details have been forwarded to Shantono Mitra's WhatsApp (<strong>+8801618921651</strong>).
+                  ধন্যবাদ! আপনার তথ্য সংরক্ষিত হয়েছে এবং শান্তনু মিত্রের হোয়াটসঅ্যাপে (<strong>+8801618921651</strong>) পাঠানো হয়েছে।
                 </p>
 
-                <div className="pt-4 flex flex-col gap-2.5">
+                <div className="pt-3 flex flex-col gap-2.5">
                   <a
                     href={getDirectWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-xl font-bold text-white bg-[#25D366] hover:bg-[#20ba59] shadow-xl shadow-emerald-500/25 transition-all text-base"
+                    className="inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-xl font-bold text-white bg-[#25D366] hover:bg-[#20ba59] shadow-xl shadow-emerald-500/25 transition-all text-base cursor-pointer"
                   >
                     <MessageCircle className="w-5 h-5 fill-white text-[#25D366]" />
-                    <span>Open WhatsApp Chat Now</span>
+                    <span>Open WhatsApp Chat (চ্যাট শুরু করুন)</span>
                   </a>
 
                   <button
                     onClick={onClose}
                     className="py-2.5 px-4 rounded-xl font-semibold text-slate-600 hover:bg-slate-100 transition-colors text-sm cursor-pointer"
                   >
-                    Close Window
+                    Close Window (বন্ধ করুন)
                   </button>
                 </div>
               </motion.div>

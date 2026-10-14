@@ -3,17 +3,65 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LogicSphere Solutions</title>
+    <title>Redirecting — LogicSphere Solutions</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background-color: #071A2F;
+        color: #FFFFFF;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        text-align: center;
+        padding: 24px;
+        box-sizing: border-box;
+      }
+      .spinner {
+        width: 44px;
+        height: 44px;
+        border: 4px solid rgba(46, 168, 255, 0.2);
+        border-top: 4px solid #2EA8FF;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin-bottom: 20px;
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 8px;
+        font-weight: 700;
+        color: #F8FAFC;
+      }
+      p {
+        font-size: 14px;
+        color: #94A3B8;
+        margin: 0;
+        max-width: 360px;
+        line-height: 1.5;
+      }
+    </style>
     <script>
-      // Single Page Application redirect for static hosting (GitHub Pages / CDN)
-      // Preserves the path and query string when redirecting to root index.html
-      var path = window.location.pathname;
-      var search = window.location.search;
-      var hash = window.location.hash;
-      window.location.replace('/' + (path.startsWith('/') ? path.slice(1) : path) + search + hash);
+      // Single Page Application (SPA) redirect handler for static hosts (GitHub Pages, GitLab, S3, etc.)
+      // It captures the deep sub-page path, query string, and hash, and redirects to root index.html
+      // with a ?p= query parameter. Root index.html immediately restores the URL via history.replaceState.
+      (function() {
+        var l = window.location;
+        var fullPath = l.pathname + l.search;
+        // Build destination URL back to root index.html with preserved path
+        var redirectUrl = l.protocol + '//' + l.host + '/?p=' + encodeURIComponent(fullPath) + l.hash;
+        window.location.replace(redirectUrl);
+      })();
     </script>
   </head>
   <body>
-    <p>Redirecting to LogicSphere Solutions...</p>
+    <div class="spinner"></div>
+    <h1>Connecting to LogicSphere Solutions...</h1>
+    <p>Restoring your session and directing you to the requested page.</p>
   </body>
 </html>
