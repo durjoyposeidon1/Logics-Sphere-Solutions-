@@ -18,3 +18,6 @@ export type { ScrollRevealHeadingProps } from './ScrollRevealHeading';
 
 export { ScrollRevealCard, ScrollRevealGrid } from './ScrollRevealCard';
 export type { ScrollRevealCardProps, ScrollRevealGridProps, ScrollAnimationType } from './ScrollRevealCard';
+
+export { LottieProcessAnimation } from './LottieProcessAnimation';
+

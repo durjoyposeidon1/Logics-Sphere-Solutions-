@@ -10,8 +10,10 @@ import {
   CheckCircle2, 
   ChevronLeft, 
   ChevronRight, 
-  Clock 
+  Clock,
+  Sparkles
 } from 'lucide-react';
+import { LottieProcessAnimation } from './animations';
 
 export const ProcessSection: React.FC = () => {
   const [activeStep, setActiveStep] = useState<number>(0);
@@ -287,54 +289,90 @@ export const ProcessSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Right Col: Deliverable Output Card */}
-              <div className="lg:col-span-5">
+              {/* Right Col: Interactive Lottie Process Simulation & Outcome */}
+              <div className="lg:col-span-5 flex flex-col gap-5">
+                {/* Lottie Animation Display Card */}
                 <motion.div 
                   whileHover={{ scale: 1.01 }}
                   transition={{ duration: 0.2 }}
-                  className="p-8 rounded-2xl bg-[#071A2F] text-white border border-[#0D2A4A] shadow-xl flex flex-col justify-between"
+                  className="p-6 sm:p-7 rounded-3xl bg-[#061426]/90 border border-[#38A8FF]/25 shadow-2xl shadow-black/50 relative overflow-hidden flex flex-col items-center justify-center text-center"
                 >
-                  <div>
-                    <div className="w-14 h-14 rounded-xl bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 flex items-center justify-center text-[#2EA8FF] mb-6">
-                      <StepIcon className="w-7 h-7" />
-                    </div>
-
-                    <span className="text-xs font-mono text-[#2EA8FF] uppercase tracking-wider block mb-2">
-                      Phase Outcome
+                  <div className="w-full flex items-center justify-between mb-2">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0A1F3D] border border-[#38A8FF]/30 text-[10px] font-mono font-bold text-[#48D8FF] uppercase tracking-wider">
+                      <Sparkles className="w-3 h-3 text-[#38A8FF]" />
+                      <span>Stage {current.num} Simulation</span>
                     </span>
+                    <span className="text-[11px] font-mono text-slate-400">
+                      Step {activeStep + 1} of {steps.length}
+                    </span>
+                  </div>
 
-                    <h4 className="text-xl font-bold text-white mb-3">
-                      Tangible Result
-                    </h4>
+                  {/* Lottie Canvas */}
+                  <LottieProcessAnimation
+                    stageIndex={activeStep}
+                    size="hero"
+                    showControls={true}
+                    interactiveHover={true}
+                    stageName={current.title}
+                    className="my-1"
+                  />
 
-                    <p className="text-slate-300 text-sm leading-relaxed mb-6">
+                  {/* Phase Outcome Box */}
+                  <div className="w-full mt-4 p-4 rounded-2xl bg-[#0A1F3D]/80 border border-[#38A8FF]/20 text-left">
+                    <div className="flex items-center gap-2 mb-1.5">
+                      <div className="w-6 h-6 rounded-lg bg-[#38A8FF]/20 flex items-center justify-center text-[#48D8FF]">
+                        <StepIcon className="w-3.5 h-3.5" />
+                      </div>
+                      <span className="text-[11px] font-mono font-bold text-[#48D8FF] uppercase tracking-wider">
+                        Tangible Phase Deliverable:
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed pl-8">
                       {current.outcome}
                     </p>
                   </div>
 
-                  <div className="pt-6 border-t border-slate-700/80 flex items-center justify-between">
+                  {/* Next / Previous Controls */}
+                  <div className="w-full pt-4 mt-3 border-t border-white/10 flex items-center justify-between">
                     <div className="flex gap-2">
                       <button
+                        type="button"
                         onClick={() => setActiveStep(Math.max(0, activeStep - 1))}
                         disabled={activeStep === 0}
-                        className="p-2.5 rounded-lg bg-[#0D2A4A] text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#0A1F3D] text-slate-300 hover:text-white hover:bg-[#0E2850] border border-[#38A8FF]/20 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer text-xs font-semibold"
                         aria-label="Previous step"
                       >
-                        <ChevronLeft className="w-5 h-5" />
+                        <ChevronLeft className="w-4 h-4" />
+                        <span>Prev</span>
                       </button>
                       <button
+                        type="button"
                         onClick={() => setActiveStep(Math.min(steps.length - 1, activeStep + 1))}
                         disabled={activeStep === steps.length - 1}
-                        className="p-2.5 rounded-lg bg-[#0D2A4A] text-slate-300 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#38A8FF] text-[#061426] hover:bg-[#48D8FF] font-bold disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer text-xs"
                         aria-label="Next step"
                       >
-                        <ChevronRight className="w-5 h-5" />
+                        <span>Next</span>
+                        <ChevronRight className="w-4 h-4" />
                       </button>
                     </div>
 
-                    <span className="text-xs font-mono text-slate-400">
-                      Step {activeStep + 1} of {steps.length}
-                    </span>
+                    {/* Stage quick jump dots */}
+                    <div className="flex items-center gap-1.5">
+                      {steps.map((_, dotIdx) => (
+                        <button
+                          key={dotIdx}
+                          type="button"
+                          onClick={() => setActiveStep(dotIdx)}
+                          className={`w-2 h-2 rounded-full transition-all cursor-pointer ${
+                            activeStep === dotIdx
+                              ? 'bg-[#48D8FF] w-5 shadow-[0_0_8px_#48D8FF]'
+                              : 'bg-white/20 hover:bg-white/40'
+                          }`}
+                          aria-label={`Jump to step ${dotIdx + 1}`}
+                        />
+                      ))}
+                    </div>
                   </div>
                 </motion.div>
               </div>

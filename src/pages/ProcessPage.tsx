@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ProcessSection } from '../components/ProcessSection';
-import { ScrollRevealHeading, ScrollRevealCard } from '../components/animations';
+import { ScrollRevealHeading, ScrollRevealCard, LottieProcessAnimation } from '../components/animations';
 import {
   ChevronRight,
   Zap,
@@ -23,36 +23,46 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ onOpenConsultation }) 
   const roadmapMilestones = [
     {
       phase: 'Phase 01',
+      stageName: 'Discover',
       title: 'Forensic Audit & Audience Intelligence',
       duration: 'Days 1 – 3',
+      badge: 'Audience Forensics',
       description: 'We audit your historical ad accounts, analyze competitor bidding footprints, and build an avatar of your highest-margin buyers.',
       outputs: ['Competitor keyword tear-down', 'Audience persona matrix', 'Historical ad waste audit'],
     },
     {
       phase: 'Phase 02',
+      stageName: 'Strategy',
       title: 'Conversion Asset & Tracking Infrastructure',
       duration: 'Days 4 – 7',
+      badge: 'Telemetry & Asset Build',
       description: 'We build sub-second custom landing pages, deploy Meta Conversions API (CAPI), set up Google Tag Manager telemetry, and link CRM webhooks.',
       outputs: ['High-speed landing page deployment', 'Server-side tracking & attribution setup', 'Instant WhatsApp/SMS notification triggers'],
     },
     {
       phase: 'Phase 03',
+      stageName: 'Launch',
       title: 'High-Velocity Campaign Launch',
       duration: 'Days 8 – 10',
+      badge: 'Market Infiltration',
       description: 'We launch initial ad sets across search and social with multiple hook angles and structured negative keyword safety nets.',
       outputs: ['Search campaigns with Single-Theme Ad Groups', 'Creative testing sprints across Facebook & Instagram', 'Budget pacing calibration'],
     },
     {
       phase: 'Phase 04',
+      stageName: 'Optimize',
       title: 'Attribution Audit & Cost-Per-Lead Reduction',
       duration: 'Days 11 – 21',
+      badge: 'Efficiency Tuning',
       description: 'We review real inquiry quality with your sales team, prune non-performing keywords and ad creatives, and double down on winning hooks.',
       outputs: ['Negative keyword pruning', 'Creative hook refinement', 'Landing page A/B testing'],
     },
     {
       phase: 'Phase 05',
+      stageName: 'Grow',
       title: 'Compounding Scale & Pipeline Domination',
       duration: 'Month 2 and Beyond',
+      badge: 'Exponential Scaling',
       description: 'Once cost-per-acquisition is stabilized, we incrementally scale ad budgets to dominate market share while maintaining profitability.',
       outputs: ['Lookalike expansion and horizontal scaling', 'Omnichannel retargeting ecosystems', 'Executive monthly ROI performance audits'],
     },
@@ -128,40 +138,73 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ onOpenConsultation }) 
               staggerStep={0.1}
               animation="slideUp"
               hoverLift={true}
-              className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm hover:border-[#2EA8FF]/50 transition-all flex flex-col md:flex-row md:items-center justify-between gap-6"
+              className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-sm hover:border-[#2EA8FF]/50 hover:shadow-xl transition-all"
             >
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-[#071A2F] text-[#2EA8FF] flex items-center justify-center font-bold text-sm shrink-0">
-                  {idx + 1}
+              <div className="flex flex-col lg:flex-row items-center lg:items-stretch gap-6">
+                
+                {/* Lottie Animation Visual Stage Container */}
+                <div className="relative shrink-0 w-full sm:w-44 h-44 rounded-2xl bg-gradient-to-b from-[#071A2F] to-[#0A1F3D] border border-[#2EA8FF]/30 shadow-lg shadow-[#071A2F]/20 flex flex-col items-center justify-center p-3 overflow-hidden group">
+                  <div className="absolute top-2.5 left-2.5 z-20 flex items-center gap-1.5">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#061426]/90 border border-[#2EA8FF]/40 text-[#48D8FF]">
+                      Stage 0{idx + 1}
+                    </span>
+                  </div>
+                  <div className="absolute top-2.5 right-2.5 z-20">
+                    <span className="text-[10px] font-mono text-slate-400">60 FPS</span>
+                  </div>
+                  
+                  <LottieProcessAnimation
+                    stageIndex={idx}
+                    size="sm"
+                    showControls={false}
+                    interactiveHover={true}
+                    stageName={milestone.stageName}
+                    className="my-auto"
+                  />
+
+                  <div className="absolute bottom-2 inset-x-2 text-center z-20">
+                    <span className="text-[11px] font-bold text-[#48D8FF] font-mono tracking-wider uppercase">
+                      {milestone.stageName}
+                    </span>
+                  </div>
                 </div>
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
+
+                {/* Middle Content Column */}
+                <div className="flex-1 min-w-0 flex flex-col justify-center">
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
                     <span className="text-xs font-bold text-[#0070F3] uppercase tracking-wider">{milestone.phase}</span>
-                    <span className="inline-flex items-center gap-1 text-[11px] text-slate-500 font-mono bg-slate-100 px-2 py-0.5 rounded-full">
+                    <span className="inline-flex items-center gap-1 text-[11px] text-slate-600 font-mono bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-200">
                       <Clock className="w-3 h-3 text-slate-400" />
                       {milestone.duration}
                     </span>
+                    <span className="inline-flex items-center gap-1 text-[11px] text-[#0070F3] font-mono bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">
+                      <Sparkles className="w-3 h-3 text-[#0070F3]" />
+                      {milestone.badge}
+                    </span>
                   </div>
-                  <h3 className="text-lg font-bold text-[#071A2F] mb-1.5">{milestone.title}</h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
+
+                  <h3 className="text-xl font-bold text-[#071A2F] mb-2">{milestone.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed mb-1">
                     {milestone.description}
                   </p>
                 </div>
-              </div>
 
-              {/* Deliverable outputs pill list */}
-              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200/80 md:w-80 shrink-0">
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">Key Outputs:</span>
-                <ul className="space-y-1.5">
-                  {milestone.outputs.map((out, i) => (
-                    <li key={i} className="text-xs text-slate-700 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#0070F3]" />
-                      <span>{out}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                {/* Right Deliverables Column */}
+                <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200/90 lg:w-72 shrink-0 flex flex-col justify-center w-full">
+                  <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-2.5">
+                    Deliverable Outputs:
+                  </span>
+                  <ul className="space-y-2">
+                    {milestone.outputs.map((out, i) => (
+                      <li key={i} className="text-xs text-slate-700 flex items-start gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                        <span className="leading-tight">{out}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
+              </div>
             </ScrollRevealCard>
           ))}
         </div>
