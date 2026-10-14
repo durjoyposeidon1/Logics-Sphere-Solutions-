@@ -34,7 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenSearch
     { label: 'Process', to: '/process' },
     { label: 'About', to: '/about' },
     { label: 'Blog', to: '/blog' },
-    { label: 'SEO Tool', to: '/seo-audit' },
+    { label: 'Free SEO Tools', to: '/seo-tools' },
     { label: 'Contact', to: '/contact' },
     { label: 'Dashboard', to: '/dashboard' },
   ];

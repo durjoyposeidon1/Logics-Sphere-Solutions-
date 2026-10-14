@@ -29,6 +29,7 @@ import {
   AuditCategory,
   normalizeUrl
 } from '../utils/seoAuditEngine';
+import { SeoAuditCharts } from '../components/seo/SeoAuditCharts';
 
 interface SeoAuditPageProps {
   onOpenConsultation: () => void;
@@ -415,6 +416,12 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({ onOpenConsultation }
                 })}
               </div>
             </div>
+
+            {/* 1.5 VISUAL DIAGNOSTICS & RADAR / DONUT CHARTS (RECHARTS) */}
+            <SeoAuditCharts
+              result={auditResult}
+              onSelectCategory={(cat) => setFilterCategory(cat)}
+            />
 
             {/* --- FILTER & SEARCH CONTROLS --- */}
             <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">

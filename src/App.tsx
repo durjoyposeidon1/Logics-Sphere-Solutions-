@@ -23,7 +23,11 @@ import { IndustriesPage } from './pages/IndustriesPage';
 import { ProcessPage } from './pages/ProcessPage';
 import { ContactPage } from './pages/ContactPage';
 import { BlogPage } from './pages/BlogPage';
-import { SeoAuditPage } from './pages/SeoAuditPage';
+import { SeoToolsHubPage } from './pages/seo/SeoToolsHubPage';
+import { SeoAuditToolPage } from './pages/seo/SeoAuditToolPage';
+import { SchemaGeneratorPage } from './pages/seo/SchemaGeneratorPage';
+import { PageSpeedAnalyzerPage } from './pages/seo/PageSpeedAnalyzerPage';
+import { SavedReportsPage } from './pages/seo/SavedReportsPage';
 import { SitemapPage } from './pages/SitemapPage';
 import { AdminPage } from './pages/AdminPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -66,6 +70,26 @@ const ROUTE_METADATA: Record<string, RouteSEO> = {
   '/blog': {
     title: 'Growth Insights, Media Buying & Strategy Blog | LogicSphere Solutions',
     description: 'Explore actionable guides, Google Ads & Meta Ads benchmarks, conversion web engineering techniques, and scaling frameworks from Shantono Mitra.',
+  },
+  '/seo-tools': {
+    title: 'Free SEO Tools & Technical Optimization Suite | LogicSphere Solutions',
+    description: 'Free SEO tools for website owners: full website auditor, Schema.org JSON-LD generator, Google PageSpeed analysis, and audit history.',
+  },
+  '/seo-tools/audit': {
+    title: 'Free Website SEO Audit & Fix Center | LogicSphere Solutions',
+    description: 'Crawl and audit up to 10 pages for 25+ ranking signals, duplicate titles, canonical tags, and Core Web Vitals. Get instant code fixes.',
+  },
+  '/seo-tools/schema-generator': {
+    title: 'Free Schema Markup Generator (JSON-LD) | LogicSphere Solutions',
+    description: 'Generate valid, error-free Schema.org JSON-LD structured data for Organizations, Local Businesses, Articles, Products, and FAQs.',
+  },
+  '/seo-tools/page-speed': {
+    title: 'Google PageSpeed Insights & Core Web Vitals Tool | LogicSphere Solutions',
+    description: 'Inspect real Google PageSpeed Insights metrics, Core Web Vitals (LCP, INP, CLS, FCP), and high-impact Lighthouse optimization opportunities.',
+  },
+  '/seo-tools/reports': {
+    title: 'Saved SEO Audit Reports & Tracking | LogicSphere Solutions',
+    description: 'Access past website audit reports, track resolved SEO defects over time, and export structured CSV records.',
   },
   '/seo-audit': {
     title: 'Free SEO Audit & Automated Code Fix Tool | LogicSphere Solutions',
@@ -293,9 +317,37 @@ function AppLayout() {
                 }
               />
               <Route
+                path="/seo-tools"
+                element={
+                  <SeoToolsHubPage
+                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
+                  />
+                }
+              />
+              <Route
+                path="/seo-tools/audit"
+                element={
+                  <SeoAuditToolPage
+                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
+                  />
+                }
+              />
+              <Route
+                path="/seo-tools/schema-generator"
+                element={<SchemaGeneratorPage />}
+              />
+              <Route
+                path="/seo-tools/page-speed"
+                element={<PageSpeedAnalyzerPage />}
+              />
+              <Route
+                path="/seo-tools/reports"
+                element={<SavedReportsPage />}
+              />
+              <Route
                 path="/seo-audit"
                 element={
-                  <SeoAuditPage
+                  <SeoAuditToolPage
                     onOpenConsultation={() => setIsConsultationModalOpen(true)}
                   />
                 }

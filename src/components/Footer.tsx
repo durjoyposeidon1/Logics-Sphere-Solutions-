@@ -29,7 +29,10 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
     { label: 'Industries We Serve', to: '/industries' },
     { label: 'Our 5-Stage Process', to: '/process' },
     { label: 'Growth & Strategy Blog', to: '/blog' },
-    { label: 'Free SEO Audit & Fix Tool', to: '/seo-audit' },
+    { label: 'Free SEO Tools Hub', to: '/seo-tools' },
+    { label: 'Website SEO Auditor', to: '/seo-tools/audit' },
+    { label: 'Schema Generator', to: '/seo-tools/schema-generator' },
+    { label: 'PageSpeed & Web Vitals', to: '/seo-tools/page-speed' },
     { label: 'HTML & XML Sitemap', to: '/sitemap' },
     { label: 'Contact & Consultation', to: '/contact' },
   ];

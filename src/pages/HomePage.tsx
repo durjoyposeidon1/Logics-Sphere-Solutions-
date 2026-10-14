@@ -96,39 +96,46 @@ export const HomePage: React.FC<HomePageProps> = ({
         {/* 5. What We Can Help You Achieve */}
         <WhatWeAchieveSection onSelectObjective={handleSelectObjective} />
 
-        {/* 5.5 Free SEO Audit & Automated Code Fix Tool Showcase Banner */}
-        <div className="relative z-10 py-8">
+        {/* 5.5 Free SEO Audit Tool Homepage Section */}
+        <div className="relative z-10 py-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="rounded-3xl p-8 sm:p-10 lg:p-12 bg-gradient-to-r from-[#0D2A4A]/90 via-[#061426]/95 to-[#0D2A4A]/90 backdrop-blur-xl border border-[#38A8FF]/30 shadow-2xl relative overflow-hidden">
               <div className="flex flex-col lg:flex-row items-center justify-between gap-8 relative z-10">
                 <div className="space-y-4 max-w-2xl text-center lg:text-left">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38A8FF]/10 text-[#38A8FF] border border-[#38A8FF]/25 text-xs font-bold tracking-wide uppercase">
                     <Zap className="w-3.5 h-3.5" />
-                    <span>Free Interactive Utility</span>
+                    <span>Free SEO Diagnostic Suite</span>
                   </div>
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
-                    Audit Your Website SEO & Generate <span className="text-[#38A8FF]">Instant Code Fixes</span>
-                  </h3>
+                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                    Free SEO Audit Tool
+                  </h2>
                   <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                    Check your website across 25+ technical criteria—including missing meta descriptions, schema markup errors, canonical tag issues, and heading hierarchies. Get copy-paste code snippets immediately.
+                    Analyze your website, discover SEO issues, and get actionable recommendations to improve your search visibility.
                   </p>
                   <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-slate-400 pt-1">
-                    <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-400" /> 100% Free Scanner</span>
+                    <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-400" /> Multi-Page Crawler</span>
                     <span>·</span>
-                    <span className="flex items-center gap-1.5"><Code2 className="w-4 h-4 text-[#38A8FF]" /> Instant HTML Code Fixes</span>
+                    <span className="flex items-center gap-1.5"><Code2 className="w-4 h-4 text-[#38A8FF]" /> Instant Copy-Paste Code Fixes</span>
                     <span>·</span>
-                    <span>Zero Sign-Up Required</span>
+                    <span>No Signup Required</span>
                   </div>
                 </div>
 
                 <div className="shrink-0 flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
                   <Link
-                    to="/seo-audit"
-                    className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#0066CC] hover:bg-[#0052A3] text-white font-bold text-sm transition-all shadow-lg hover:shadow-[#38A8FF]/25 flex items-center justify-center gap-2 cursor-pointer"
+                    to="/seo-tools/audit"
+                    className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#0066CC] hover:bg-[#0052A3] text-white font-bold text-sm transition-all shadow-lg hover:shadow-[#38A8FF]/25 flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Search className="w-4 h-4" />
-                    <span>Launch Free SEO Auditor</span>
+                    <span>Start Free SEO Audit</span>
                     <ArrowRight className="w-4 h-4" />
+                  </Link>
+
+                  <Link
+                    to="/seo-tools"
+                    className="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-slate-700 bg-[#061426] text-slate-200 hover:text-white hover:border-[#38A8FF] font-semibold text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <span>Explore SEO Tools</span>
                   </Link>
                 </div>
               </div>
