@@ -78,12 +78,65 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
   const [autoFixFocusedIssue, setAutoFixFocusedIssue] = useState<AuditIssue | null>(null);
 
   const handleApplyAutoFix = (issueIds: string[]) => {
-    setResolvedIds((prev) => Array.from(new Set([...prev, ...issueIds])));
+    if (!issueIds || issueIds.length === 0) return;
+
+    // 1. Immutable functional update for resolved issue IDs
+    setResolvedIds((prevResolved) => {
+      const nextResolved = Array.from(new Set([...prevResolved, ...issueIds]));
+      return nextResolved;
+    });
+
+    // 2. Immutable functional update removing newly resolved from dismissed IDs
+    setDismissedIds((prevDismissed) =>
+      prevDismissed.filter((id) => !issueIds.includes(id))
+    );
+
+    // 3. Immutable functional update for auditResult: Preserves the entire existing audit result without wiping or mutating
+    setAuditResult((prevResult) => {
+      if (!prevResult) return null;
+
+      // Immutably clone and update issues list
+      const nextIssues: AuditIssue[] = (prevResult.issues || []).map((issue) => {
+        if (issueIds.includes(issue.id)) {
+          return {
+            ...issue,
+            resolved: true,
+            dismissed: false,
+          };
+        }
+        return { ...issue };
+      });
+
+      // Calculate boosted score based on resolved issues
+      const fixableCount = nextIssues.filter((i) => i.severity !== 'passed').length;
+      const allResolvedIds = new Set([...resolvedIds, ...issueIds]);
+      const resolvedFixable = nextIssues.filter(
+        (i) => i.severity !== 'passed' && (i.resolved || allResolvedIds.has(i.id))
+      ).length;
+      const baseScore = prevResult.overallScore || 0;
+      const maxGain = 100 - baseScore;
+      const gain = fixableCount > 0 ? Math.round((resolvedFixable / fixableCount) * maxGain) : 0;
+      const boostedScore = Math.min(100, baseScore + gain);
+      const boostedGrade =
+        boostedScore >= 90 ? 'A+' : boostedScore >= 80 ? 'A' : boostedScore >= 70 ? 'B' : prevResult.grade;
+
+      // Return a brand-new immutable copy preserving all previous audit results
+      return {
+        ...prevResult,
+        overallScore: boostedScore,
+        grade: boostedGrade,
+        issues: nextIssues,
+        crawledPages: prevResult.crawledPages ? [...prevResult.crawledPages] : [],
+        categoryScores: prevResult.categoryScores ? { ...prevResult.categoryScores } : ({} as any),
+        metrics: prevResult.metrics ? { ...prevResult.metrics } : ({} as any),
+      };
+    });
   };
 
   const handleSelectBulkResult = (result: AuditResult) => {
-    setAuditResult(result);
-    setInputUrl(result.url);
+    if (!result) return;
+    setAuditResult(() => ({ ...result }));
+    setInputUrl(result.url || '');
     setResolvedIds([]);
     setDismissedIds([]);
     setAuditMode('single');
@@ -93,7 +146,8 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
   };
 
   const handleOpenAutoFixForBulk = (result: AuditResult) => {
-    setAuditResult(result);
+    if (!result) return;
+    setAuditResult((prev) => (prev && prev.url === result.url ? prev : { ...result }));
     setAutoFixFocusedIssue(null);
     setIsAutoFixModalOpen(true);
   };
@@ -124,7 +178,7 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
     }
 
     setLoading(true);
-    setAuditResult(null);
+    // Keep existing audit result in state so the UI does not blank out during re-scan
     setResolvedIds([]);
     setDismissedIds([]);
 
@@ -132,7 +186,7 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
       const result = await auditWebsite(targetUrl, limit, (step) => {
         setProgressStep(step);
       });
-      setAuditResult(result);
+      setAuditResult(() => ({ ...result }));
       setLeadWebsite(result.url);
 
       // Auto-save to local reports history
@@ -168,19 +222,49 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
 
   const handleToggleResolved = (issueId: string) => {
     setResolvedIds((prev) => {
-      const updated = prev.includes(issueId) ? prev.filter((id) => id !== issueId) : [...prev, issueId];
-      // remove from dismissed if resolved
-      setDismissedIds((dPrev) => dPrev.filter((id) => id !== issueId));
-      return updated;
+      const isResolved = prev.includes(issueId);
+      return isResolved ? prev.filter((id) => id !== issueId) : [...prev, issueId];
+    });
+
+    setDismissedIds((prev) => prev.filter((id) => id !== issueId));
+
+    setAuditResult((prevResult) => {
+      if (!prevResult) return null;
+      return {
+        ...prevResult,
+        issues: (prevResult.issues || []).map((issue) =>
+          issue.id === issueId
+            ? { ...issue, resolved: !issue.resolved, dismissed: false }
+            : { ...issue }
+        ),
+        crawledPages: prevResult.crawledPages ? [...prevResult.crawledPages] : [],
+        categoryScores: prevResult.categoryScores ? { ...prevResult.categoryScores } : ({} as any),
+        metrics: prevResult.metrics ? { ...prevResult.metrics } : ({} as any),
+      };
     });
   };
 
   const handleToggleDismissed = (issueId: string) => {
     setDismissedIds((prev) => {
-      const updated = prev.includes(issueId) ? prev.filter((id) => id !== issueId) : [...prev, issueId];
-      // remove from resolved if dismissed
-      setResolvedIds((rPrev) => rPrev.filter((id) => id !== issueId));
-      return updated;
+      const isDismissed = prev.includes(issueId);
+      return isDismissed ? prev.filter((id) => id !== issueId) : [...prev, issueId];
+    });
+
+    setResolvedIds((prev) => prev.filter((id) => id !== issueId));
+
+    setAuditResult((prevResult) => {
+      if (!prevResult) return null;
+      return {
+        ...prevResult,
+        issues: (prevResult.issues || []).map((issue) =>
+          issue.id === issueId
+            ? { ...issue, dismissed: !issue.dismissed, resolved: false }
+            : { ...issue }
+        ),
+        crawledPages: prevResult.crawledPages ? [...prevResult.crawledPages] : [],
+        categoryScores: prevResult.categoryScores ? { ...prevResult.categoryScores } : ({} as any),
+        metrics: prevResult.metrics ? { ...prevResult.metrics } : ({} as any),
+      };
     });
   };
 
@@ -271,15 +355,17 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
   // Dynamic Live SEO Score Boosted by Auto-Fixes & Resolved Issues
   const liveOverallScore = React.useMemo(() => {
     if (!auditResult) return 0;
-    if (resolvedIds.length === 0) return auditResult.overallScore;
-    const fixableCount = auditResult.issues.filter((i) => i.severity !== 'passed').length;
+    const issues = auditResult.issues || [];
+    if (resolvedIds.length === 0) return auditResult.overallScore || 0;
+    const fixableCount = issues.filter((i) => i.severity !== 'passed').length;
     if (fixableCount === 0) return 100;
-    const resolvedFixable = auditResult.issues.filter(
-      (i) => i.severity !== 'passed' && resolvedIds.includes(i.id)
+    const resolvedFixable = issues.filter(
+      (i) => i.severity !== 'passed' && (resolvedIds.includes(i.id) || i.resolved)
     ).length;
-    const maxGain = 100 - auditResult.overallScore;
-    const gain = Math.round((resolvedFixable / fixableCount) * maxGain);
-    return Math.min(100, auditResult.overallScore + gain);
+    const baseScore = auditResult.overallScore || 0;
+    const maxGain = 100 - baseScore;
+    const gain = fixableCount > 0 ? Math.round((resolvedFixable / fixableCount) * maxGain) : 0;
+    return Math.min(100, baseScore + gain);
   }, [auditResult, resolvedIds]);
 
   return (
@@ -1290,9 +1376,8 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
         )}
       </>
     )}
-
-    {/* --- 1-CLICK AUTO-FIX STUDIO MODAL --- */}
-        {auditResult && (
+        {/* --- 1-CLICK AUTO-FIX STUDIO MODAL --- */}
+        {auditResult && isAutoFixModalOpen && (
           <AutoFixStudioModal
             isOpen={isAutoFixModalOpen}
             onClose={() => {

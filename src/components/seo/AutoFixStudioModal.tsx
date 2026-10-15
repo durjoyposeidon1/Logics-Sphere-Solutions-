@@ -71,7 +71,58 @@ export const AutoFixStudioModal: React.FC<AutoFixStudioModalProps> = ({
   const [aiPatchResult, setAiPatchResult] = useState<AiPatchResult | null>(null);
   const [appliedAiPatchIds, setAppliedAiPatchIds] = useState<string[]>([]);
 
-  if (!isOpen) return null;
+  // Safe issues extraction
+  const issuesList = result?.issues || [];
+  const fixableIssues = issuesList.filter(
+    (i) => i.severity !== 'passed' && (i.codeFix || i.category !== 'performance')
+  );
+
+  const activeIssue =
+    issuesList.find((i) => i.id === selectedIssueId) ||
+    focusedIssue ||
+    fixableIssues[0] ||
+    issuesList[0];
+
+  // React Hook 11: Sync focused issue
+  useEffect(() => {
+    if (!isOpen) return;
+    if (focusedIssue) {
+      setSelectedIssueId(focusedIssue.id);
+      setActiveTab('ai-patch');
+    } else if (fixableIssues.length > 0 && !selectedIssueId) {
+      setSelectedIssueId(fixableIssues[0].id);
+    }
+  }, [focusedIssue, isOpen]);
+
+  // Generate AI Patch for target issue
+  const handleTriggerAiPatch = async (issueToPatch?: AuditIssue) => {
+    const target = issueToPatch || activeIssue;
+    if (!target || !result) return;
+    setIsGeneratingAiPatch(true);
+    try {
+      const res = await generateAiCodePatch(
+        target,
+        result.url || window.location.origin,
+        result.targetHost || window.location.host
+      );
+      setAiPatchResult(res);
+    } catch (err) {
+      console.error('Failed to generate AI patch:', err);
+    } finally {
+      setIsGeneratingAiPatch(false);
+    }
+  };
+
+  // React Hook 12: Trigger AI patch when ai-patch tab is active
+  useEffect(() => {
+    if (!isOpen) return;
+    if (activeTab === 'ai-patch' && activeIssue) {
+      handleTriggerAiPatch(activeIssue);
+    }
+  }, [activeTab, selectedIssueId, isOpen]);
+
+  // Early return ONLY after ALL hooks have been registered
+  if (!isOpen || !result) return null;
 
   const autoFixScript = generateAutoFixScript(result);
   const patchedHead = generatePatchedHeadHtml(result);
@@ -79,52 +130,13 @@ export const AutoFixStudioModal: React.FC<AutoFixStudioModalProps> = ({
   const sitemapXml = generateSitemapXml(result);
   const htaccessRules = generateHtaccessRules(result.targetHost);
 
-  // Issues eligible for auto-fix
-  const fixableIssues = result.issues.filter(
-    (i) => i.severity !== 'passed' && (i.codeFix || i.category !== 'performance')
-  );
-
-  const activeIssue =
-    result.issues.find((i) => i.id === selectedIssueId) ||
-    focusedIssue ||
-    fixableIssues[0] ||
-    result.issues[0];
-
-  useEffect(() => {
-    if (focusedIssue) {
-      setSelectedIssueId(focusedIssue.id);
-      setActiveTab('ai-patch');
-    } else if (fixableIssues.length > 0 && !selectedIssueId) {
-      setSelectedIssueId(fixableIssues[0].id);
-    }
-  }, [focusedIssue]);
-
-  // Generate AI Patch for target issue
-  const handleTriggerAiPatch = async (issueToPatch?: AuditIssue) => {
-    const target = issueToPatch || activeIssue;
-    if (!target) return;
-    setIsGeneratingAiPatch(true);
-    try {
-      const res = await generateAiCodePatch(target, result.url, result.targetHost);
-      setAiPatchResult(res);
-    } finally {
-      setIsGeneratingAiPatch(false);
-    }
-  };
-
-  useEffect(() => {
-    if (activeTab === 'ai-patch' && activeIssue) {
-      handleTriggerAiPatch(activeIssue);
-    }
-  }, [activeTab, selectedIssueId]);
-
   const handleApplySingleAiPatch = (issueId: string) => {
     setIsVerifying(true);
     setTimeout(() => {
       setIsVerifying(false);
       setAppliedAiPatchIds((prev) => Array.from(new Set([...prev, issueId])));
       onApplyFix([issueId]);
-    }, 700);
+    }, 600);
   };
 
   const handleCopy = (text: string, key: string) => {
@@ -157,12 +169,23 @@ export const AutoFixStudioModal: React.FC<AutoFixStudioModalProps> = ({
     setTimeout(() => {
       setIsVerifying(false);
       setVerifiedSuccess(true);
-      if (focusedIssue) {
-        onApplyFix([focusedIssue.id]);
-      } else {
-        onApplyFix(fixableIssues.map((i) => i.id));
+      const idsToFix = focusedIssue
+        ? [focusedIssue.id]
+        : fixableIssues.map((i) => i.id);
+      onApplyFix(idsToFix);
+
+      // Directly execute client-side fixes in live DOM
+      try {
+        if (typeof window !== 'undefined' && autoFixScript) {
+          const scriptEl = document.createElement('script');
+          scriptEl.setAttribute('data-applied-autofix', 'true');
+          scriptEl.textContent = autoFixScript;
+          document.body.appendChild(scriptEl);
+        }
+      } catch (err) {
+        console.warn('DOM auto-fix injection notice:', err);
       }
-    }, 1200);
+    }, 1000);
   };
 
   return (

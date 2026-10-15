@@ -13,6 +13,7 @@ import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { JsonLdSchema } from './components/JsonLdSchema';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
+import { ErrorBoundary } from './components/common/ErrorBoundary';
 
 // Multi-Page Views
 import { HomePage } from './pages/HomePage';
@@ -406,14 +407,16 @@ function AppLayout() {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <AuthProvider>
-        <MediaProvider>
-          <BrowserRouter>
-            <AppLayout />
-          </BrowserRouter>
-        </MediaProvider>
-      </AuthProvider>
-    </ThemeProvider>
+    <ErrorBoundary>
+      <ThemeProvider>
+        <AuthProvider>
+          <MediaProvider>
+            <BrowserRouter>
+              <AppLayout />
+            </BrowserRouter>
+          </MediaProvider>
+        </AuthProvider>
+      </ThemeProvider>
+    </ErrorBoundary>
   );
 }
