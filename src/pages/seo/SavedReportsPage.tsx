@@ -163,12 +163,19 @@ export const SavedReportsPage: React.FC = () => {
                   <div className="flex items-center gap-2 shrink-0 self-end md:self-center">
                     <button
                       type="button"
-                      onClick={() => exportAuditIssuesToCsv(report.fullResult)}
-                      title="Export CSV"
+                      onClick={() =>
+                        exportAuditIssuesToCsv(report.fullResult, {
+                          resolvedIssueIds: report.resolvedIssueIds,
+                          dismissedIssueIds: report.dismissedIssueIds,
+                          liveScore: report.overallScore,
+                          filterLabel: 'saved-report',
+                        })
+                      }
+                      title="Download CSV report documentation"
                       className="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-700 bg-[#061426] text-slate-300 hover:text-white transition-all flex items-center gap-1.5 cursor-pointer"
                     >
-                      <FileSpreadsheet className="w-3.5 h-3.5" />
-                      <span className="hidden sm:inline">Export CSV</span>
+                      <Download className="w-3.5 h-3.5 text-[#38A8FF]" />
+                      <span className="hidden sm:inline">Download CSV</span>
                     </button>
 
                     <Link

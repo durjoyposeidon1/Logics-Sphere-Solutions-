@@ -34,7 +34,7 @@ export const SeoToolsHubPage: React.FC<SeoToolsHubPageProps> = ({ onOpenConsulta
       tag: 'Most Popular',
       color: 'from-blue-500/20 to-cyan-500/10',
       badgeColor: 'text-[#38A8FF] bg-[#38A8FF]/10 border-[#38A8FF]/30',
-      features: ['Multi-page crawler', 'Duplicate title detection', 'Instant code fixes', 'CSV & PDF export'],
+      features: ['Single & Bulk URL auditing', 'Multi-page crawler', 'Duplicate title detection', 'Instant code fixes', 'CSV & PDF export'],
     },
     {
       id: 'schema',
@@ -109,10 +109,21 @@ export const SeoToolsHubPage: React.FC<SeoToolsHubPageProps> = ({ onOpenConsulta
             </Link>
 
             <Link
+              to="/seo-tools/audit?mode=bulk"
+              className={`px-6 py-3.5 rounded-xl text-sm font-semibold border transition-all flex items-center gap-2 cursor-pointer ${
+                isDark
+                  ? 'bg-[#0D2A4A]/60 border-[#38A8FF]/30 text-[#38A8FF] hover:text-white hover:border-[#38A8FF]'
+                  : 'bg-white border-blue-200 text-[#0066CC] hover:bg-blue-50'
+              }`}
+            >
+              <span>Bulk URLs Audit</span>
+            </Link>
+
+            <Link
               to="/seo-tools/schema-generator"
               className={`px-6 py-3.5 rounded-xl text-sm font-semibold border transition-all cursor-pointer ${
                 isDark
-                  ? 'bg-[#0D2A4A]/60 border-[#38A8FF]/30 text-slate-200 hover:text-white hover:border-[#38A8FF]'
+                  ? 'bg-[#0D2A4A]/60 border-slate-700 text-slate-200 hover:text-white hover:border-[#38A8FF]'
                   : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
               }`}
             >

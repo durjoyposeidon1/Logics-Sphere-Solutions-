@@ -21,7 +21,8 @@ import {
   EyeOff,
   BookmarkPlus,
   Send,
-  FileSpreadsheet
+  FileSpreadsheet,
+  Layers
 } from 'lucide-react';
 import {
   auditWebsite,
@@ -34,6 +35,7 @@ import {
 import { SeoAuditCharts } from '../../components/seo/SeoAuditCharts';
 import { ScanProgressIndicator } from '../../components/seo/ScanProgressIndicator';
 import { AutoFixStudioModal } from '../../components/seo/AutoFixStudioModal';
+import { BulkAuditView } from '../../components/seo/BulkAuditView';
 import {
   saveAuditReport,
   exportAuditIssuesToCsv,
@@ -49,6 +51,7 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
   const { theme } = useTheme();
   const isDark = theme !== 'light';
 
+  const [auditMode, setAuditMode] = useState<'single' | 'bulk'>('single');
   const [inputUrl, setInputUrl] = useState('');
   const [crawlLimit, setCrawlLimit] = useState(3);
   const [loading, setLoading] = useState(false);
@@ -64,6 +67,7 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
   const [expandedIssueId, setExpandedIssueId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [saveSuccess, setSaveSuccess] = useState(false);
+  const [downloadSuccess, setDownloadSuccess] = useState(false);
 
   // Issue Tracking States
   const [resolvedIds, setResolvedIds] = useState<string[]>([]);
@@ -75,6 +79,23 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
 
   const handleApplyAutoFix = (issueIds: string[]) => {
     setResolvedIds((prev) => Array.from(new Set([...prev, ...issueIds])));
+  };
+
+  const handleSelectBulkResult = (result: AuditResult) => {
+    setAuditResult(result);
+    setInputUrl(result.url);
+    setResolvedIds([]);
+    setDismissedIds([]);
+    setAuditMode('single');
+    setTimeout(() => {
+      window.scrollTo({ top: 420, behavior: 'smooth' });
+    }, 100);
+  };
+
+  const handleOpenAutoFixForBulk = (result: AuditResult) => {
+    setAuditResult(result);
+    setAutoFixFocusedIssue(null);
+    setIsAutoFixModalOpen(true);
   };
 
   // Lead Form States
@@ -168,6 +189,26 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
     await saveAuditReport(auditResult, resolvedIds, dismissedIds);
     setSaveSuccess(true);
     setTimeout(() => setSaveSuccess(false), 2500);
+  };
+
+  const handleDownloadDisplayedCsv = () => {
+    if (!auditResult) return;
+
+    let filterTag = viewMode;
+    if (filterSeverity !== 'all') filterTag += `-${filterSeverity}`;
+    if (filterCategory !== 'all') filterTag += `-${filterCategory}`;
+    if (searchQuery.trim()) filterTag += '-search';
+
+    exportAuditIssuesToCsv(auditResult, {
+      issues: filteredIssues.length > 0 ? filteredIssues : auditResult.issues,
+      resolvedIssueIds: resolvedIds,
+      dismissedIssueIds: dismissedIds,
+      filterLabel: filterTag,
+      liveScore: liveOverallScore,
+    });
+
+    setDownloadSuccess(true);
+    setTimeout(() => setDownloadSuccess(false), 2500);
   };
 
   const handleLeadSubmit = async (e: React.FormEvent) => {
@@ -269,14 +310,68 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
           </p>
         </div>
 
-        {/* --- AUDIT CONTROLS & INPUT FORM --- */}
-        <div
-          className={`p-5 sm:p-7 rounded-2xl border ${
-            isDark
-              ? 'bg-[#0D2A4A]/60 backdrop-blur-md border-[#38A8FF]/20 shadow-xl'
-              : 'bg-white border-slate-200 shadow-sm'
-          }`}
-        >
+        {/* --- AUDIT MODE SELECTOR (Single URL vs Bulk URLs) --- */}
+        <div className="flex items-center justify-center pt-2">
+          <div
+            className={`inline-flex items-center p-1.5 rounded-2xl border ${
+              isDark ? 'bg-[#0D2A4A]/70 border-slate-800' : 'bg-slate-200/80 border-slate-300'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => setAuditMode('single')}
+              className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
+                auditMode === 'single'
+                  ? isDark
+                    ? 'bg-[#0066CC] text-white shadow-md shadow-[#0066CC]/30'
+                    : 'bg-white text-slate-900 shadow-md'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <Globe className="w-4 h-4" />
+              <span>Single URL Audit</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setAuditMode('bulk')}
+              className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
+                auditMode === 'bulk'
+                  ? isDark
+                    ? 'bg-[#0066CC] text-white shadow-md shadow-[#0066CC]/30'
+                    : 'bg-white text-slate-900 shadow-md'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <Layers className="w-4 h-4" />
+              <span>Bulk URLs Audit</span>
+              <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#38A8FF]/20 text-[#38A8FF] border border-[#38A8FF]/30">
+                Multi-URL
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {/* --- BULK AUDIT VIEW --- */}
+        {auditMode === 'bulk' && (
+          <BulkAuditView
+            isDark={isDark}
+            onSelectAuditResult={handleSelectBulkResult}
+            onOpenAutoFix={handleOpenAutoFixForBulk}
+            onOpenConsultation={onOpenConsultation}
+          />
+        )}
+
+        {/* --- SINGLE AUDIT CONTROLS & INPUT FORM --- */}
+        {auditMode === 'single' && (
+          <>
+            <div
+              className={`p-5 sm:p-7 rounded-2xl border ${
+                isDark
+                  ? 'bg-[#0D2A4A]/60 backdrop-blur-md border-[#38A8FF]/20 shadow-xl'
+                  : 'bg-white border-slate-200 shadow-sm'
+              }`}
+            >
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -487,15 +582,28 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
                   </button>
 
                   <button
-                    onClick={() => exportAuditIssuesToCsv(auditResult)}
+                    type="button"
+                    onClick={handleDownloadDisplayedCsv}
                     className={`px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-all cursor-pointer ${
-                      isDark
-                        ? 'bg-[#061426] border-slate-700 text-slate-300 hover:text-white hover:border-[#38A8FF]/40'
-                        : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50 shadow-sm'
+                      downloadSuccess
+                        ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm'
+                        : isDark
+                          ? 'bg-[#061426] border-slate-700 text-slate-300 hover:text-white hover:border-[#38A8FF]/40'
+                          : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50 shadow-sm'
                     }`}
+                    title="Download currently displayed audit results as a CSV spreadsheet for user documentation"
                   >
-                    <FileSpreadsheet className="w-3.5 h-3.5" />
-                    <span>Export CSV</span>
+                    {downloadSuccess ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-white" />
+                        <span>Downloaded!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Download className="w-3.5 h-3.5 text-[#38A8FF]" />
+                        <span>Download CSV</span>
+                      </>
+                    )}
                   </button>
 
                   <button
@@ -703,20 +811,47 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
                   </button>
                 </div>
 
-                {/* Search query input */}
-                <div className="relative">
-                  <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search issues..."
-                    className={`pl-8 pr-3 py-1.5 rounded-lg text-xs outline-none border transition-all ${
-                      isDark
-                        ? 'bg-[#0D2A4A]/50 border-slate-700 text-white placeholder-slate-500 focus:border-[#38A8FF]'
-                        : 'bg-white border-slate-300 text-slate-900 placeholder-slate-400 focus:border-blue-600'
+                {/* Search query input & Download CSV action */}
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search issues..."
+                      className={`pl-8 pr-3 py-1.5 rounded-lg text-xs outline-none border transition-all ${
+                        isDark
+                          ? 'bg-[#0D2A4A]/50 border-slate-700 text-white placeholder-slate-500 focus:border-[#38A8FF]'
+                          : 'bg-white border-slate-300 text-slate-900 placeholder-slate-400 focus:border-blue-600'
+                      }`}
+                    />
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleDownloadDisplayedCsv}
+                    title="Download currently displayed audit results as CSV documentation"
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 border transition-all cursor-pointer ${
+                      downloadSuccess
+                        ? 'bg-emerald-600 text-white border-emerald-500 shadow-sm'
+                        : isDark
+                          ? 'bg-[#0D2A4A]/70 border-slate-700 text-slate-300 hover:text-white hover:border-[#38A8FF]/50'
+                          : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50 shadow-sm'
                     }`}
-                  />
+                  >
+                    {downloadSuccess ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-white" />
+                        <span>Downloaded!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Download className="w-3.5 h-3.5 text-[#38A8FF]" />
+                        <span>Download CSV ({filteredIssues.length})</span>
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
 
@@ -1153,8 +1288,10 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
             </div>
           </div>
         )}
+      </>
+    )}
 
-        {/* --- 1-CLICK AUTO-FIX STUDIO MODAL --- */}
+    {/* --- 1-CLICK AUTO-FIX STUDIO MODAL --- */}
         {auditResult && (
           <AutoFixStudioModal
             isOpen={isAutoFixModalOpen}
