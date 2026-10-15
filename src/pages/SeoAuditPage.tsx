@@ -30,6 +30,8 @@ import {
   normalizeUrl
 } from '../utils/seoAuditEngine';
 import { SeoAuditCharts } from '../components/seo/SeoAuditCharts';
+import { ScanProgressIndicator } from '../components/seo/ScanProgressIndicator';
+import { AutoFixStudioModal } from '../components/seo/AutoFixStudioModal';
 
 interface SeoAuditPageProps {
   onOpenConsultation: () => void;
@@ -48,6 +50,15 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({ onOpenConsultation }
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [expandedIssueId, setExpandedIssueId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+
+  // 1-Click Auto-Fix Studio States
+  const [resolvedIds, setResolvedIds] = useState<string[]>([]);
+  const [isAutoFixModalOpen, setIsAutoFixModalOpen] = useState(false);
+  const [autoFixFocusedIssue, setAutoFixFocusedIssue] = useState<AuditIssue | null>(null);
+
+  const handleApplyAutoFix = (issueIds: string[]) => {
+    setResolvedIds((prev) => Array.from(new Set([...prev, ...issueIds])));
+  };
 
   // Sample quick presets
   const presets = [
@@ -142,6 +153,19 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({ onOpenConsultation }
   const criticalCount = (auditResult?.issues || []).filter((i) => i.severity === 'critical').length;
   const warningCount = (auditResult?.issues || []).filter((i) => i.severity === 'warning').length;
   const passedCount = (auditResult?.issues || []).filter((i) => i.severity === 'passed').length;
+
+  const liveOverallScore = React.useMemo(() => {
+    if (!auditResult) return 0;
+    if (resolvedIds.length === 0) return auditResult.overallScore;
+    const fixableCount = auditResult.issues.filter((i) => i.severity !== 'passed').length;
+    if (fixableCount === 0) return 100;
+    const resolvedFixable = auditResult.issues.filter(
+      (i) => i.severity !== 'passed' && resolvedIds.includes(i.id)
+    ).length;
+    const maxGain = 100 - auditResult.overallScore;
+    const gain = Math.round((resolvedFixable / fixableCount) * maxGain);
+    return Math.min(100, auditResult.overallScore + gain);
+  }, [auditResult, resolvedIds]);
 
   return (
     <div
@@ -247,20 +271,12 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({ onOpenConsultation }
 
         {/* --- LOADING SCANNER STATE --- */}
         {loading && (
-          <div
-            className={`p-10 rounded-2xl border text-center mb-10 space-y-4 animate-in fade-in-50 duration-300 ${
-              isDark
-                ? 'bg-[#0D2A4A]/40 border-[#38A8FF]/30'
-                : 'bg-white border-blue-100 shadow-sm'
-            }`}
-          >
-            <div className="w-16 h-16 rounded-full mx-auto flex items-center justify-center bg-[#38A8FF]/10 text-[#38A8FF] border border-[#38A8FF]/30">
-              <RefreshCw className="w-8 h-8 animate-spin" />
-            </div>
-            <div className="space-y-1">
-              <h3 className="text-lg font-bold">Auditing {inputUrl}...</h3>
-              <p className="text-sm font-mono text-[#38A8FF]">{progressStep}</p>
-            </div>
+          <div className="mb-10 animate-in fade-in-50 duration-300">
+            <ScanProgressIndicator
+              currentStepMessage={progressStep}
+              targetUrl={inputUrl}
+              crawlLimit={1}
+            />
           </div>
         )}
 
@@ -281,18 +297,23 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({ onOpenConsultation }
                   <div className="relative w-28 h-28 flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#0D2A4A] to-[#061426] border-2 border-[#38A8FF]/40 shadow-inner">
                     <div className="text-center">
                       <div className="text-3xl font-extrabold text-[#38A8FF] font-mono tabular-nums leading-none">
-                        {auditResult.overallScore}
+                        {liveOverallScore}
                       </div>
                       <div className="text-[11px] uppercase tracking-wider text-slate-400 mt-1">
                         / 100 Score
                       </div>
+                      {liveOverallScore > auditResult.overallScore && (
+                        <div className="text-[9px] font-bold text-emerald-400 bg-emerald-500/20 px-1 py-0.2 rounded mt-1">
+                          +{liveOverallScore - auditResult.overallScore} Auto-Fixed!
+                        </div>
+                      )}
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs">
                       <span className="font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                        Grade: {auditResult.grade}
+                        Grade: {liveOverallScore >= 90 ? 'A+' : liveOverallScore >= 80 ? 'A' : auditResult.grade}
                       </span>
                       <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>·</span>
                       <span className={`font-mono tabular-nums ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
@@ -326,6 +347,18 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({ onOpenConsultation }
 
                 {/* Export & Action Buttons */}
                 <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAutoFixFocusedIssue(null);
+                      setIsAutoFixModalOpen(true);
+                    }}
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#0066CC] via-[#38A8FF] to-cyan-500 hover:opacity-95 transition-all flex items-center gap-1.5 shadow-md shadow-[#38A8FF]/20 cursor-pointer"
+                  >
+                    <Zap className="w-3.5 h-3.5 text-amber-300" />
+                    <span>⚡ 1-Click Auto-Fix (অটো ফিক্স)</span>
+                  </button>
+
                   <button
                     onClick={handleExportJson}
                     className={`px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-all cursor-pointer ${
@@ -422,6 +455,44 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({ onOpenConsultation }
               result={auditResult}
               onSelectCategory={(cat) => setFilterCategory(cat)}
             />
+
+            {/* 1-Click Auto-Fix Studio Callout */}
+            <div
+              className={`p-5 rounded-2xl border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
+                isDark
+                  ? 'bg-gradient-to-r from-[#0066CC]/20 via-[#0D2A4A] to-[#061426] border-[#38A8FF]/40'
+                  : 'bg-gradient-to-r from-blue-50 via-white to-blue-50 border-blue-200'
+              }`}
+            >
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                    অটোমেটিক সমাধান
+                  </span>
+                  <h3 className="text-base font-bold text-white flex items-center gap-2">
+                    <Zap className="w-4 h-4 text-amber-400" />
+                    <span>1-Click Website Auto-Fix Engine</span>
+                  </h3>
+                </div>
+                <p className="text-xs text-slate-300 max-w-xl">
+                  Automatically repair missing meta tags, viewport, canonical URLs, image alt attributes, and JSON-LD structured schemas on your site with instant code generation or 1-line script injection.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAutoFixFocusedIssue(null);
+                    setIsAutoFixModalOpen(true);
+                  }}
+                  className="px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#0066CC] to-[#38A8FF] hover:opacity-90 transition-all flex items-center gap-2 shadow-md cursor-pointer"
+                >
+                  <Zap className="w-3.5 h-3.5 text-amber-300" />
+                  <span>⚡ Launch Auto-Fix Studio</span>
+                </button>
+              </div>
+            </div>
 
             {/* --- FILTER & SEARCH CONTROLS --- */}
             <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
@@ -587,7 +658,22 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({ onOpenConsultation }
                         </div>
 
                         {/* Right side status / action preview */}
-                        <div className="flex items-center gap-3 self-end sm:self-center shrink-0">
+                        <div className="flex items-center gap-2.5 self-end sm:self-center shrink-0">
+                          {issue.severity !== 'passed' && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setAutoFixFocusedIssue(issue);
+                                setIsAutoFixModalOpen(true);
+                              }}
+                              className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-300 bg-emerald-500/15 hover:bg-emerald-500/25 px-2.5 py-1 rounded-lg border border-emerald-500/30 transition-all cursor-pointer"
+                            >
+                              <Zap className="w-3 h-3 text-emerald-400" />
+                              <span>⚡ Auto-Fix</span>
+                            </button>
+                          )}
+
                           {hasFix && (
                             <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#38A8FF] bg-[#38A8FF]/10 px-2 py-0.5 rounded border border-[#38A8FF]/30">
                               <Code2 className="w-3 h-3" />
@@ -723,6 +809,21 @@ export const SeoAuditPage: React.FC<SeoAuditPageProps> = ({ onOpenConsultation }
               </div>
             </div>
           </div>
+        )}
+
+        {/* --- 1-CLICK AUTO-FIX STUDIO MODAL --- */}
+        {auditResult && (
+          <AutoFixStudioModal
+            isOpen={isAutoFixModalOpen}
+            onClose={() => {
+              setIsAutoFixModalOpen(false);
+              setAutoFixFocusedIssue(null);
+            }}
+            result={auditResult}
+            focusedIssue={autoFixFocusedIssue}
+            onApplyFix={handleApplyAutoFix}
+            isDark={isDark}
+          />
         )}
       </div>
     </div>
