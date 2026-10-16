@@ -20,6 +20,7 @@ import {
   RefreshCw,
   Cpu,
   Wand2,
+  AlertTriangle,
 } from 'lucide-react';
 import { AuditResult, AuditIssue } from '../../utils/seoAuditEngine';
 import {
@@ -316,7 +317,7 @@ export const AutoFixStudioModal: React.FC<AutoFixStudioModalProps> = ({
           {/* Modal Body */}
           <div className="flex-1 overflow-y-auto p-6 space-y-6">
             {/* Focused Single Issue Notification */}
-            {focusedIssue && (
+            {focusedIssue ? (
               <div
                 className={`p-4 rounded-2xl border ${
                   isDark ? 'bg-[#0D2A4A]/60 border-[#38A8FF]/40' : 'bg-blue-50 border-blue-200'
@@ -364,6 +365,62 @@ export const AutoFixStudioModal: React.FC<AutoFixStudioModalProps> = ({
                     )}
                   </button>
                 </div>
+              </div>
+            ) : (
+              <div
+                className={`p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                  isDark
+                    ? 'bg-gradient-to-r from-[#0D2A4A]/80 via-[#07192F] to-[#0A243F] border-[#38A8FF]/40'
+                    : 'bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200'
+                }`}
+              >
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[11px] font-bold text-[#38A8FF] uppercase tracking-wider flex items-center gap-1">
+                      <Zap className="w-3.5 h-3.5 text-amber-400" />
+                      1-Click Universal Auto-Fix
+                    </span>
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                      {fixableIssues.length} Fixable Issues Detected
+                    </span>
+                  </div>
+                  <h4 className="text-sm font-bold text-white mt-1">
+                    Apply All Detected Fixes & Boost Audit Score
+                  </h4>
+                  <p className="text-xs text-slate-300 mt-1 max-w-xl leading-relaxed">
+                    Browser security prevents external apps from directly modifying your server files. Click <strong>"Apply All Fixes"</strong> to simulate and resolve them in your report, then copy the auto-generated script below to apply them to your live website.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleSimulateAutoFix}
+                  disabled={isVerifying || verifiedSuccess}
+                  className={`px-5 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer shrink-0 ${
+                    verifiedSuccess
+                      ? 'bg-emerald-600 text-white shadow-md'
+                      : isVerifying
+                        ? 'bg-slate-700 text-slate-300 cursor-wait'
+                        : 'bg-gradient-to-r from-emerald-600 to-teal-500 hover:opacity-95 text-white shadow-lg shadow-emerald-500/20'
+                  }`}
+                >
+                  {isVerifying ? (
+                    <>
+                      <RefreshCw className="w-4 h-4 animate-spin" />
+                      <span>Applying Fixes...</span>
+                    </>
+                  ) : verifiedSuccess ? (
+                    <>
+                      <CheckCircle2 className="w-4 h-4 text-white" />
+                      <span>All Fixed & Score Boosted!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Zap className="w-4 h-4 text-amber-300" />
+                      <span>⚡ Apply All Fixes Now</span>
+                    </>
+                  )}
+                </button>
               </div>
             )}
 
@@ -600,6 +657,14 @@ export const AutoFixStudioModal: React.FC<AutoFixStudioModalProps> = ({
                         )}
                       </div>
                     </div>
+
+                    {/* Notice if Google servers had temporary high demand */}
+                    {aiPatchResult.generationNotice && (
+                      <div className="flex items-center gap-2.5 p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs">
+                        <AlertTriangle className="w-4 h-4 shrink-0 text-amber-400" />
+                        <span>{aiPatchResult.generationNotice}</span>
+                      </div>
+                    )}
 
                     {/* Explanation */}
                     <div

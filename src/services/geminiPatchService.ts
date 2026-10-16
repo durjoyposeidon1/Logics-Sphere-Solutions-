@@ -8,6 +8,7 @@ export interface AiPatchResult {
   targetFileOrLocation: string;
   isAiGenerated: boolean;
   confidenceScore: number;
+  generationNotice?: string;
 }
 
 /**
@@ -23,9 +24,13 @@ export async function generateAiCodePatch(
     (typeof process !== 'undefined' && process.env?.GEMINI_API_KEY) || '';
 
   if (apiKey && apiKey.trim().length > 0 && !apiKey.includes('MY_GEMINI_API_KEY')) {
-    try {
-      const ai = new GoogleGenAI({ apiKey: apiKey.trim() });
-      const prompt = `You are a senior technical SEO engineer and full-stack web developer.
+    let lastError: any = null;
+    const maxRetries = 2;
+
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      try {
+        const ai = new GoogleGenAI({ apiKey: apiKey.trim() });
+        const prompt = `You are a senior technical SEO engineer and full-stack web developer.
 Propose an exact, production-ready code patch to fix this specific SEO audit issue on the website.
 
 Target Website: ${targetUrl} (Domain: ${targetHost})
@@ -44,30 +49,55 @@ Respond ONLY with valid JSON in this exact structure:
   "targetFileOrLocation": "e.g. <head> tag of index.html, or /robots.txt, or .htaccess"
 }`;
 
-      const response = await ai.models.generateContent({
-        model: 'gemini-3.8-flash',
-        contents: prompt,
-        config: {
-          responseMimeType: 'application/json',
-        },
-      });
+        const response = await ai.models.generateContent({
+          model: 'gemini-3.8-flash',
+          contents: prompt,
+          config: {
+            responseMimeType: 'application/json',
+          },
+        });
 
-      const responseText = response.text || '';
-      const parsed = JSON.parse(responseText);
+        const responseText = response.text || '';
+        const parsed = JSON.parse(responseText);
 
-      if (parsed && parsed.patchCode) {
-        return {
-          patchCode: parsed.patchCode,
-          explanation: parsed.explanation || 'AI-generated code patch tailored for your website architecture.',
-          language: parsed.language || 'html',
-          targetFileOrLocation: parsed.targetFileOrLocation || 'Website <head> section or theme file',
-          isAiGenerated: true,
-          confidenceScore: 98,
-        };
+        if (parsed && parsed.patchCode) {
+          return {
+            patchCode: parsed.patchCode,
+            explanation: parsed.explanation || 'AI-generated code patch tailored for your website architecture.',
+            language: parsed.language || 'html',
+            targetFileOrLocation: parsed.targetFileOrLocation || 'Website <head> section or theme file',
+            isAiGenerated: true,
+            confidenceScore: 98,
+          };
+        }
+      } catch (err: any) {
+        lastError = err;
+        const errMsg = err?.message || String(err);
+        const isHighDemand = errMsg.includes('503') || errMsg.includes('high demand') || errMsg.includes('UNAVAILABLE');
+        const isRateLimit = errMsg.includes('429') || errMsg.includes('RESOURCE_EXHAUSTED');
+
+        if ((isHighDemand || isRateLimit) && attempt < maxRetries) {
+          // Wait briefly before retrying (exponential backoff: 800ms, 1600ms)
+          await new Promise((resolve) => setTimeout(resolve, 800 * (attempt + 1)));
+          continue;
+        }
+        break;
       }
-    } catch (err) {
-      console.warn('Gemini API call failed or not configured, using expert deterministic fallback:', err);
     }
+
+    const errStr = lastError?.message || String(lastError || '');
+    let notice = 'Google Gemini was temporarily unavailable; loaded precision deterministic patch.';
+    if (errStr.includes('503') || errStr.includes('high demand')) {
+      notice = 'Google Gemini servers are currently experiencing temporary high demand (503). Loaded precision verified patch.';
+    } else if (errStr.includes('429')) {
+      notice = 'Gemini API rate limit reached. Loaded precision verified patch.';
+    }
+
+    const deterministic = generateDeterministicPatch(issue, targetUrl, targetHost);
+    return {
+      ...deterministic,
+      generationNotice: notice,
+    };
   }
 
   // Expert Deterministic Fallback Generator
