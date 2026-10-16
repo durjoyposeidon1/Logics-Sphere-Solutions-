@@ -22,7 +22,8 @@ import {
   BookmarkPlus,
   Send,
   FileSpreadsheet,
-  Layers
+  Layers,
+  Printer
 } from 'lucide-react';
 import {
   auditWebsite,
@@ -36,6 +37,8 @@ import { SeoAuditCharts } from '../../components/seo/SeoAuditCharts';
 import { ScanProgressIndicator } from '../../components/seo/ScanProgressIndicator';
 import { AutoFixStudioModal } from '../../components/seo/AutoFixStudioModal';
 import { BulkAuditView } from '../../components/seo/BulkAuditView';
+import { ShareResultsModal } from '../../components/seo/ShareResultsModal';
+import { ShareResultsCard } from '../../components/seo/ShareResultsCard';
 import {
   saveAuditReport,
   exportAuditIssuesToCsv,
@@ -76,6 +79,9 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
   // 1-Click Auto-Fix Studio States
   const [isAutoFixModalOpen, setIsAutoFixModalOpen] = useState(false);
   const [autoFixFocusedIssue, setAutoFixFocusedIssue] = useState<AuditIssue | null>(null);
+
+  // Share Results Modal State
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false);
 
   const handleApplyAutoFix = (issueIds: string[]) => {
     if (!issueIds || issueIds.length === 0) return;
@@ -693,14 +699,29 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
                   </button>
 
                   <button
+                    type="button"
+                    onClick={() => setIsShareModalOpen(true)}
+                    className={`px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-all cursor-pointer ${
+                      isDark
+                        ? 'bg-[#061426] border-[#38A8FF]/40 text-[#38A8FF] hover:bg-[#38A8FF]/15 hover:text-white'
+                        : 'bg-blue-50 border-blue-200 text-[#0066CC] hover:bg-blue-100 shadow-sm'
+                    }`}
+                    title="Share audit score and summary to LinkedIn, Twitter, or via Email"
+                  >
+                    <Share2 className="w-3.5 h-3.5 text-[#38A8FF]" />
+                    <span>Share Results</span>
+                  </button>
+
+                  <button
                     onClick={() => window.print()}
                     className={`px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-all cursor-pointer ${
                       isDark
                         ? 'bg-[#061426] border-slate-700 text-slate-300 hover:text-white hover:border-[#38A8FF]/40'
                         : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50 shadow-sm'
                     }`}
+                    title="Print report or save as PDF"
                   >
-                    <Share2 className="w-3.5 h-3.5" />
+                    <Printer className="w-3.5 h-3.5" />
                     <span>Print PDF</span>
                   </button>
 
@@ -798,6 +819,14 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
             <SeoAuditCharts
               result={auditResult}
               onSelectCategory={(cat) => setFilterCategory(cat)}
+            />
+
+            {/* 2.5 INLINE SHARE RESULTS CARD */}
+            <ShareResultsCard
+              result={auditResult}
+              liveScore={liveOverallScore}
+              isDark={isDark}
+              onOpenModal={() => setIsShareModalOpen(true)}
             />
 
             {/* 3. FIX CENTER & ISSUE MANAGEMENT BAR */}
@@ -1387,6 +1416,17 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
             result={auditResult}
             focusedIssue={autoFixFocusedIssue}
             onApplyFix={handleApplyAutoFix}
+            isDark={isDark}
+          />
+        )}
+
+        {/* --- SHARE RESULTS MODAL --- */}
+        {auditResult && isShareModalOpen && (
+          <ShareResultsModal
+            isOpen={isShareModalOpen}
+            onClose={() => setIsShareModalOpen(false)}
+            result={auditResult}
+            liveScore={liveOverallScore}
             isDark={isDark}
           />
         )}
