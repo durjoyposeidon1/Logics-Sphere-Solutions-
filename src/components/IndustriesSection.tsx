@@ -56,7 +56,7 @@ export const IndustriesSection: React.FC<IndustriesSectionProps> = ({ onConsultI
   ];
 
   return (
-    <section id="industries" className="py-24 bg-[#071A2F]/65 backdrop-blur-md border-b border-white/10 text-white relative z-10">
+    <section id="industries" className="py-24 bg-transparent border-b border-white/10 text-white relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Intersection-Observer Scroll Reveal Section Heading */}
@@ -70,7 +70,7 @@ export const IndustriesSection: React.FC<IndustriesSectionProps> = ({ onConsultI
           showAccentLine={true}
         />
 
-        {/* 5 Industry Cards with Intersection-Observer Staggered Reveal */}
+        {/* 5 Industry Cards (Transparent over Background Video) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {industries.map((ind, index) => {
             const Icon = ind.icon;
@@ -81,20 +81,20 @@ export const IndustriesSection: React.FC<IndustriesSectionProps> = ({ onConsultI
                 staggerStep={0.09}
                 animation="slideUp"
                 hoverLift={true}
-                className="group relative p-8 rounded-2xl bg-[#0D2A4A]/50 backdrop-blur-md border border-white/10 hover:border-[#2EA8FF]/50 transition-all duration-300 shadow-xl shadow-black/20 flex flex-col justify-between"
+                className="group relative p-8 rounded-2xl bg-transparent border border-white/15 hover:border-[#2EA8FF]/60 hover:bg-white/[0.04] transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className="w-14 h-14 rounded-xl bg-[#071A2F]/80 border border-white/10 flex items-center justify-center text-2xl shadow-sm group-hover:scale-105 transition-transform">
+                    <div className="w-14 h-14 rounded-xl bg-white/5 border border-white/20 flex items-center justify-center text-2xl shadow-sm group-hover:scale-105 transition-transform">
                       <span>{ind.emoji}</span>
                     </div>
-                    <span className="text-xs font-medium text-slate-300 bg-white/10 px-3 py-1 rounded-full border border-white/10">
+                    <span className="text-xs font-medium text-slate-300 bg-white/10 px-3 py-1 rounded-full border border-white/15">
                       Sector Focus
                     </span>
                   </div>
 
                   <h3
-                    className="text-2xl font-bold text-white mb-1.5 group-hover:text-[#2EA8FF] transition-colors"
+                    className="text-2xl font-bold text-white mb-1.5 group-hover:text-[#2EA8FF] transition-colors drop-shadow-sm"
                     style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
                   >
                     {ind.title}
@@ -104,7 +104,7 @@ export const IndustriesSection: React.FC<IndustriesSectionProps> = ({ onConsultI
                     {ind.tagline}
                   </div>
 
-                  <p className="text-slate-300 text-sm leading-relaxed mb-6">
+                  <p className="text-slate-200 text-sm leading-relaxed mb-6 drop-shadow-sm">
                     {ind.description}
                   </p>
 

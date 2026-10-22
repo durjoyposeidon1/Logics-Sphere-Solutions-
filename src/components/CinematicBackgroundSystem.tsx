@@ -49,23 +49,22 @@ export const CinematicBackgroundSystem: React.FC<CinematicBackgroundSystemProps>
       {/* 1. Base Midnight Navy & Deep Blue Atmospheric Gradients */}
       {variant === 'hero' && (
         <>
-          <div className="absolute top-[-10%] left-[15%] w-[650px] h-[650px] rounded-full bg-[#38A8FF]/10 blur-[130px]" />
-          <div className="absolute top-[20%] right-[-5%] w-[600px] h-[600px] rounded-full bg-[#48D8FF]/12 blur-[140px]" />
-          <div className="absolute bottom-[-15%] left-[-10%] w-[550px] h-[550px] rounded-full bg-[#0A1F3D]/80 blur-[120px]" />
+          <div className="absolute top-[-10%] left-[15%] w-[500px] h-[500px] rounded-full bg-[#38A8FF]/08 blur-[120px]" />
+          <div className="absolute top-[20%] right-[-5%] w-[450px] h-[450px] rounded-full bg-[#48D8FF]/08 blur-[120px]" />
         </>
       )}
 
       {variant === 'section-a' && (
         <>
-          <div className="absolute top-[-20%] right-[10%] w-[500px] h-[500px] rounded-full bg-[#38A8FF]/08 blur-[120px]" />
-          <div className="absolute bottom-[-20%] left-[5%] w-[520px] h-[520px] rounded-full bg-[#48D8FF]/06 blur-[110px]" />
+          <div className="absolute top-[-20%] right-[10%] w-[450px] h-[450px] rounded-full bg-[#38A8FF]/06 blur-[120px]" />
+          <div className="absolute bottom-[-20%] left-[5%] w-[450px] h-[450px] rounded-full bg-[#48D8FF]/05 blur-[110px]" />
         </>
       )}
 
       {variant === 'section-b' && (
         <>
-          <div className="absolute top-[30%] left-[50%] -translate-x-1/2 w-[700px] h-[450px] rounded-full bg-[#0A1F3D]/60 blur-[140px]" />
-          <div className="absolute bottom-0 right-[15%] w-[420px] h-[420px] rounded-full bg-[#38A8FF]/08 blur-[100px]" />
+          <div className="absolute top-[30%] left-[50%] -translate-x-1/2 w-[500px] h-[350px] rounded-full bg-[#38A8FF]/05 blur-[120px]" />
+          <div className="absolute bottom-0 right-[15%] w-[350px] h-[350px] rounded-full bg-[#48D8FF]/05 blur-[100px]" />
         </>
       )}
 

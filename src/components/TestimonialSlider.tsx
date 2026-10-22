@@ -318,7 +318,7 @@ export const TestimonialSlider: React.FC<TestimonialSliderProps> = ({
           <div
             className={`relative rounded-3xl p-6 sm:p-10 lg:p-12 transition-all duration-300 border ${
               isDark
-                ? 'bg-[#0A223E]/80 backdrop-blur-xl border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]'
+                ? 'bg-transparent border-white/15'
                 : 'bg-white/95 backdrop-blur-xl border-slate-200/90 shadow-[0_20px_50px_rgba(15,23,42,0.08)]'
             }`}
           >

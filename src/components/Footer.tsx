@@ -43,7 +43,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
   ];
 
   return (
-    <footer id="main-footer" className="bg-[#061426] text-white border-t border-[#38A8FF]/15 relative">
+    <footer id="main-footer" className="bg-[#061426]/75 backdrop-blur-md text-white border-t border-white/10 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
         
         {/* Main Footer Columns */}

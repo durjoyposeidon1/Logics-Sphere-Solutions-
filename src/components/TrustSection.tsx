@@ -30,7 +30,7 @@ export const TrustSection: React.FC = () => {
   ];
 
   return (
-    <section id="partner" className="relative z-10 py-24 bg-[#061426]/75 backdrop-blur-md border-b border-[#38A8FF]/15 text-white overflow-hidden">
+    <section id="partner" className="relative z-10 py-24 bg-transparent border-b border-white/10 text-white overflow-hidden">
       {/* Cinematic Background System */}
       <CinematicBackgroundSystem variant="section-b" showParticles={true} showTrails={false} />
 
@@ -50,7 +50,7 @@ export const TrustSection: React.FC = () => {
           </motion.div>
           
           <h2
-            className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-5 justify-center"
+            className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-5 justify-center drop-shadow-md"
             style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
           >
             <AnimatedWordReveal
@@ -62,28 +62,28 @@ export const TrustSection: React.FC = () => {
           </h2>
           
           <AnimatedFadeUp delay={0.2}>
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
+            <p className="text-base sm:text-lg text-slate-200 leading-relaxed font-normal drop-shadow-sm">
               LogicSphere Solutions helps businesses establish market authority through
               strategic multi-channel marketing, precision lead capture, and conversion web technology.
             </p>
           </AnimatedFadeUp>
         </div>
 
-        {/* 3 Pillars / Highlights */}
+        {/* 3 Pillars / Highlights (Transparent over Background Video) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           {highlights.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.id}
-                className="group relative p-8 rounded-3xl bg-[#0A1F3D]/60 backdrop-blur-xl border border-[#38A8FF]/15 hover:border-[#38A8FF]/50 transition-all duration-300 hover:shadow-[0_20px_40px_-10px_rgba(56,168,255,0.2)] hover:-translate-y-1.5 flex flex-col justify-between metallic-sheen"
+                className="group relative p-8 rounded-3xl bg-transparent border border-white/15 hover:border-[#38A8FF]/60 hover:bg-white/[0.04] transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between"
               >
                 {/* Luminous Top Accent */}
-                <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-[#38A8FF]/30 to-transparent group-hover:via-[#48D8FF]/60 transition-all" />
+                <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-[#38A8FF]/40 to-transparent group-hover:via-[#48D8FF]/70 transition-all" />
 
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <div className="w-13 h-13 rounded-2xl bg-gradient-to-br from-[#061426] to-[#0A1F3D] border border-[#38A8FF]/25 flex items-center justify-center text-[#38A8FF] group-hover:border-[#48D8FF]/50 group-hover:text-[#48D8FF] group-hover:shadow-[0_0_20px_rgba(72,216,255,0.3)] transition-all shadow-md">
+                    <div className="w-13 h-13 rounded-2xl bg-white/5 border border-white/20 flex items-center justify-center text-[#38A8FF] group-hover:border-[#48D8FF]/50 group-hover:text-[#48D8FF] group-hover:shadow-[0_0_20px_rgba(72,216,255,0.3)] transition-all shadow-md">
                       <Icon className="w-6 h-6" />
                     </div>
                     <span className="text-xs font-mono font-semibold text-[#48D8FF] uppercase tracking-wider">
@@ -92,18 +92,18 @@ export const TrustSection: React.FC = () => {
                   </div>
 
                   <h3
-                    className="text-xl font-bold text-white mb-3 group-hover:text-[#F5F8FF] transition-colors"
+                    className="text-xl font-bold text-white mb-3 group-hover:text-[#F5F8FF] transition-colors drop-shadow-sm"
                     style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
                   >
                     {item.title}
                   </h3>
 
-                  <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                  <p className="text-slate-200 text-sm sm:text-base leading-relaxed drop-shadow-sm">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#38A8FF]/15 flex items-center text-xs font-semibold text-[#38A8FF] gap-1.5">
+                <div className="mt-6 pt-4 border-t border-white/10 flex items-center text-xs font-semibold text-[#38A8FF] gap-1.5">
                   <CheckCircle className="w-4 h-4 text-[#48D8FF]" />
                   <span>Core Growth Methodology</span>
                 </div>

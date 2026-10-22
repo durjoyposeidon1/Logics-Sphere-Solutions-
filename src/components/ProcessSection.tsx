@@ -121,7 +121,7 @@ export const ProcessSection: React.FC = () => {
   };
 
   return (
-    <section id="process" className="py-24 bg-[#071A2F]/70 backdrop-blur-md border-b border-white/10 text-white overflow-hidden relative z-10">
+    <section id="process" className="py-24 bg-transparent border-b border-white/10 text-white overflow-hidden relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header with Scroll Reveal */}
@@ -137,18 +137,18 @@ export const ProcessSection: React.FC = () => {
           </div>
 
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4 drop-shadow-md"
             style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
           >
             A Clear Process. A Smarter Way to Grow.
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-300">
+          <p className="text-base sm:text-lg text-slate-200 drop-shadow-sm">
             Click through our structured 5-step growth framework from initial discovery to measurable scaling.
           </p>
         </motion.div>
 
-        {/* Interactive Timeline Navigation Bar with Scroll Reveal */}
+        {/* Interactive Timeline Navigation Bar (Transparent over Video) */}
         <div className="relative mb-12">
           {/* Connecting track line */}
           <div className="hidden md:block absolute top-1/2 left-0 right-0 h-1 bg-white/10 -translate-y-1/2 z-0" />
@@ -182,8 +182,8 @@ export const ProcessSection: React.FC = () => {
                     isSelected
                       ? 'bg-[#2EA8FF] text-[#071A2F] shadow-xl shadow-[#2EA8FF]/20 ring-2 ring-white'
                       : isPassed
-                      ? 'bg-[#0D2A4A]/80 backdrop-blur-md border border-[#2EA8FF]/50 text-white'
-                      : 'bg-[#0D2A4A]/50 backdrop-blur-md border border-white/10 text-slate-300 hover:border-[#2EA8FF]/40'
+                      ? 'bg-transparent border border-[#2EA8FF]/50 text-white hover:bg-white/[0.04]'
+                      : 'bg-transparent border border-white/15 text-slate-200 hover:border-[#2EA8FF]/40 hover:bg-white/[0.04]'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-3">
@@ -217,7 +217,7 @@ export const ProcessSection: React.FC = () => {
                     </div>
                     <div
                       className={`text-[11px] truncate mt-0.5 transition-colors ${
-                        isSelected ? 'text-[#071A2F]/80' : 'text-slate-400'
+                        isSelected ? 'text-[#071A2F]/80' : 'text-slate-300'
                       }`}
                     >
                       {step.duration}
@@ -229,13 +229,13 @@ export const ProcessSection: React.FC = () => {
           </motion.div>
         </div>
 
-        {/* Detailed Interactive Step Card with Scroll Reveal and Smooth Transitions */}
+        {/* Detailed Interactive Step Card (Transparent over Background Video) */}
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] as const }}
-          className="bg-[#0D2A4A]/60 backdrop-blur-md rounded-3xl border border-white/10 p-8 sm:p-12 shadow-2xl shadow-black/25 relative overflow-hidden text-white"
+          className="bg-transparent rounded-3xl border border-white/15 p-8 sm:p-12 relative overflow-hidden text-white"
         >
           <AnimatePresence mode="wait">
             <motion.div
@@ -291,18 +291,18 @@ export const ProcessSection: React.FC = () => {
 
               {/* Right Col: Interactive Lottie Process Simulation & Outcome */}
               <div className="lg:col-span-5 flex flex-col gap-5">
-                {/* Lottie Animation Display Card */}
+                {/* Lottie Animation Display Card (Transparent over Video) */}
                 <motion.div 
                   whileHover={{ scale: 1.01 }}
                   transition={{ duration: 0.2 }}
-                  className="p-6 sm:p-7 rounded-3xl bg-[#061426]/90 border border-[#38A8FF]/25 shadow-2xl shadow-black/50 relative overflow-hidden flex flex-col items-center justify-center text-center"
+                  className="p-6 sm:p-7 rounded-3xl bg-transparent border border-white/15 relative overflow-hidden flex flex-col items-center justify-center text-center"
                 >
                   <div className="w-full flex items-center justify-between mb-2">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0A1F3D] border border-[#38A8FF]/30 text-[10px] font-mono font-bold text-[#48D8FF] uppercase tracking-wider">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-[10px] font-mono font-bold text-[#48D8FF] uppercase tracking-wider">
                       <Sparkles className="w-3 h-3 text-[#38A8FF]" />
                       <span>Stage {current.num} Simulation</span>
                     </span>
-                    <span className="text-[11px] font-mono text-slate-400">
+                    <span className="text-[11px] font-mono text-slate-300">
                       Step {activeStep + 1} of {steps.length}
                     </span>
                   </div>
@@ -317,8 +317,8 @@ export const ProcessSection: React.FC = () => {
                     className="my-1"
                   />
 
-                  {/* Phase Outcome Box */}
-                  <div className="w-full mt-4 p-4 rounded-2xl bg-[#0A1F3D]/80 border border-[#38A8FF]/20 text-left">
+                  {/* Phase Outcome Box (Transparent over Video) */}
+                  <div className="w-full mt-4 p-4 rounded-2xl bg-white/5 border border-white/15 text-left">
                     <div className="flex items-center gap-2 mb-1.5">
                       <div className="w-6 h-6 rounded-lg bg-[#38A8FF]/20 flex items-center justify-center text-[#48D8FF]">
                         <StepIcon className="w-3.5 h-3.5" />
@@ -327,7 +327,7 @@ export const ProcessSection: React.FC = () => {
                         Tangible Phase Deliverable:
                       </span>
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed pl-8">
+                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed pl-8 drop-shadow-sm">
                       {current.outcome}
                     </p>
                   </div>
@@ -339,7 +339,7 @@ export const ProcessSection: React.FC = () => {
                         type="button"
                         onClick={() => setActiveStep(Math.max(0, activeStep - 1))}
                         disabled={activeStep === 0}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#0A1F3D] text-slate-300 hover:text-white hover:bg-[#0E2850] border border-[#38A8FF]/20 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer text-xs font-semibold"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white/10 text-slate-200 hover:text-white hover:bg-white/20 border border-white/15 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer text-xs font-semibold"
                         aria-label="Previous step"
                       >
                         <ChevronLeft className="w-4 h-4" />

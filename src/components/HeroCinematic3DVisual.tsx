@@ -88,39 +88,39 @@ export const HeroCinematic3DVisual: React.FC<HeroCinematic3DVisualProps> = ({
       {/* Ambient Lighting Dome behind the 3D Visual */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] sm:w-[460px] h-[380px] sm:h-[460px] rounded-full bg-gradient-to-tr from-[#38A8FF]/20 via-[#48D8FF]/15 to-transparent blur-[80px] pointer-events-none" />
 
-      {/* Main Glassmorphic Housing */}
-      <div className="relative rounded-3xl p-5 sm:p-7 bg-[#0A1F3D]/75 backdrop-blur-xl border border-[#38A8FF]/20 shadow-[0_25px_60px_-15px_rgba(6,20,38,0.95)] overflow-hidden">
+      {/* Main Transparent Housing (Video visible directly behind) */}
+      <div className="relative rounded-3xl p-5 sm:p-7 bg-transparent border border-white/15 overflow-hidden">
         
         {/* Subtle Metallic Corner Sheen */}
-        <div className="absolute -top-24 -right-24 w-48 h-48 bg-[#48D8FF]/10 rounded-full blur-2xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-[#38A8FF]/10 rounded-full blur-2xl pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-48 h-48 bg-[#48D8FF]/05 rounded-full blur-2xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-[#38A8FF]/05 rounded-full blur-2xl pointer-events-none" />
 
         {/* Top Header Row with Live Status Tag */}
-        <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#38A8FF]/15">
+        <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#38A8FF]/15 border border-[#38A8FF]/30 flex items-center justify-center text-[#38A8FF] shadow-[0_0_12px_rgba(56,168,255,0.3)]">
+            <div className="w-8 h-8 rounded-lg bg-[#38A8FF]/20 border border-[#38A8FF]/40 flex items-center justify-center text-[#38A8FF] shadow-[0_0_12px_rgba(56,168,255,0.3)]">
               <Zap className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-xs font-bold text-white tracking-wide uppercase font-mono">
+              <div className="text-xs font-bold text-white tracking-wide uppercase font-mono drop-shadow-sm">
                 Acquisition Engine
               </div>
-              <div className="text-[11px] text-[#8DA0BC]">
+              <div className="text-[11px] text-slate-300">
                 Real-Time Growth Nexus
               </div>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-[11px] font-semibold text-emerald-400">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-semibold text-emerald-400">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>Engine Active</span>
             </span>
           </div>
         </div>
 
-        {/* 3D Isometric Orbital Visualizer Arena */}
-        <div className="relative h-[220px] sm:h-[250px] w-full flex items-center justify-center my-2 overflow-hidden rounded-2xl bg-gradient-to-b from-[#061426]/90 to-[#0A1F3D]/90 border border-white/5">
+        {/* 3D Isometric Orbital Visualizer Arena (Transparent over video) */}
+        <div className="relative h-[220px] sm:h-[250px] w-full flex items-center justify-center my-2 overflow-hidden rounded-2xl bg-transparent border border-white/10">
           
           {/* Subtle Grid floor in 3D perspective */}
           <div
@@ -226,8 +226,8 @@ export const HeroCinematic3DVisual: React.FC<HeroCinematic3DVisualProps> = ({
                 onMouseLeave={() => setHoveredNode(null)}
                 className={`p-2.5 rounded-xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between ${
                   isSelected
-                    ? 'bg-[#0A1F3D] border-[#38A8FF] shadow-[0_0_15px_rgba(56,168,255,0.25)] ring-1 ring-[#38A8FF]/40'
-                    : 'bg-[#061426]/70 border-white/5 hover:border-[#38A8FF]/40 hover:bg-[#0A1F3D]/60'
+                    ? 'bg-[#38A8FF]/15 border-[#38A8FF] shadow-[0_0_15px_rgba(56,168,255,0.25)] ring-1 ring-[#38A8FF]/40'
+                    : 'bg-black/20 border-white/10 hover:border-[#38A8FF]/40 hover:bg-white/5'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1.5">
@@ -235,14 +235,14 @@ export const HeroCinematic3DVisual: React.FC<HeroCinematic3DVisualProps> = ({
                     className={`w-6 h-6 rounded-md flex items-center justify-center transition-colors ${
                       isSelected
                         ? 'bg-[#38A8FF] text-[#061426]'
-                        : 'bg-white/5 text-[#8DA0BC]'
+                        : 'bg-white/10 text-slate-300'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
                   </div>
                   <span
                     className={`text-[10px] font-mono font-semibold ${
-                      isSelected ? 'text-[#48D8FF]' : 'text-slate-500'
+                      isSelected ? 'text-[#48D8FF]' : 'text-slate-400'
                     }`}
                   >
                     {stg.step}
@@ -252,12 +252,12 @@ export const HeroCinematic3DVisual: React.FC<HeroCinematic3DVisualProps> = ({
                 <div>
                   <div
                     className={`text-xs font-bold truncate ${
-                      isSelected ? 'text-white' : 'text-slate-300'
+                      isSelected ? 'text-white' : 'text-slate-200'
                     }`}
                   >
                     {stg.title}
                   </div>
-                  <div className="text-[10px] text-[#8DA0BC] truncate">
+                  <div className="text-[10px] text-slate-300 truncate">
                     {stg.metric}
                   </div>
                 </div>
@@ -267,8 +267,8 @@ export const HeroCinematic3DVisual: React.FC<HeroCinematic3DVisualProps> = ({
         </div>
 
         {/* Selected Stage Explanation Strip */}
-        <div className="mt-3 p-3 rounded-xl bg-[#061426]/90 border border-[#38A8FF]/15 flex items-center justify-between text-xs">
-          <p className="text-[#F5F8FF]/80 text-[11px] sm:text-xs leading-relaxed max-w-sm">
+        <div className="mt-3 p-3 rounded-xl bg-black/20 border border-white/10 flex items-center justify-between text-xs">
+          <p className="text-white text-[11px] sm:text-xs leading-relaxed max-w-sm drop-shadow-sm">
             {activeStage.desc}
           </p>
           <div className="flex items-center gap-1 text-[11px] font-semibold text-[#48D8FF] shrink-0 ml-3">

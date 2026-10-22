@@ -183,12 +183,12 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
   };
 
   return (
-    <section id="services" className="relative z-10 py-24 bg-[#061426]/80 backdrop-blur-md border-b border-[#38A8FF]/15 text-white overflow-hidden">
+    <section id="services" className="relative z-10 py-24 bg-transparent border-b border-white/10 text-white overflow-hidden">
       {/* Cinematic Ambient Background System */}
       <CinematicBackgroundSystem variant="section-a" showParticles={true} showTrails={true} />
 
       {/* Ambient Floating Gradient Orbs */}
-      <FloatingGradientOrbs count={2} opacity={0.22} blurAmount={95} />
+      <FloatingGradientOrbs count={2} opacity={0.15} blurAmount={95} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
@@ -203,7 +203,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
           showAccentLine={true}
         />
 
-        {/* 6 Service Cards Grid with Scroll-Based Staggered Reveal */}
+        {/* 6 Service Cards Grid (Transparent over Background Video) */}
         <motion.div 
           variants={gridContainerVariants}
           initial="hidden"
@@ -219,11 +219,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
               <motion.div
                 key={service.id}
                 variants={cardVariants}
-                whileHover={{ y: -7, transition: { duration: 0.28, ease: 'easeOut' } }}
-                className={`group relative rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 metallic-sheen h-full ${
+                whileHover={{ y: -6, transition: { duration: 0.28, ease: 'easeOut' } }}
+                className={`group relative rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 h-full ${
                   isFeatured
-                    ? 'bg-gradient-to-b from-[#0A1F3D]/85 to-[#061426]/90 backdrop-blur-xl border border-[#38A8FF]/60 shadow-[0_20px_45px_-12px_rgba(56,168,255,0.22)] ring-1 ring-[#38A8FF]/30'
-                    : 'bg-[#0A1F3D]/65 backdrop-blur-xl border border-[#38A8FF]/15 hover:border-[#38A8FF]/50 shadow-[0_15px_35px_-10px_rgba(6,20,38,0.8)] hover:shadow-[0_20px_40px_-10px_rgba(56,168,255,0.2)]'
+                    ? 'bg-transparent border border-[#38A8FF]/60 hover:bg-white/[0.04] ring-1 ring-[#38A8FF]/30'
+                    : 'bg-transparent border border-white/15 hover:border-[#38A8FF]/60 hover:bg-white/[0.03]'
                 }`}
               >
                 {/* Luminous top border accent */}
@@ -235,8 +235,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                     <div
                       className={`relative w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-105 ${
                         isFeatured
-                          ? 'bg-gradient-to-br from-[#061426] to-[#0A1F3D] text-[#48D8FF] border border-[#38A8FF]/60 shadow-[0_0_20px_rgba(56,168,255,0.35)]'
-                          : 'bg-gradient-to-br from-[#061426] to-[#0A1F3D] border border-[#38A8FF]/25 text-[#38A8FF] group-hover:border-[#48D8FF]/50 group-hover:shadow-[0_0_20px_rgba(72,216,255,0.3)]'
+                          ? 'bg-white/10 text-[#48D8FF] border border-[#38A8FF]/60 shadow-[0_0_20px_rgba(56,168,255,0.3)]'
+                          : 'bg-white/5 border border-white/20 text-[#38A8FF] group-hover:border-[#48D8FF]/50 group-hover:shadow-[0_0_20px_rgba(72,216,255,0.3)]'
                       }`}
                     >
                       {/* Ambient internal lighting rim */}
@@ -303,17 +303,17 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
             );
           })}
 
-          {/* 6th Card: Custom Solution Box with Scroll Reveal & Hover */}
+          {/* 6th Card: Custom Solution Box (Transparent over Background Video) */}
           <motion.div 
             variants={cardVariants}
-            whileHover={{ y: -7, transition: { duration: 0.28, ease: 'easeOut' } }}
-            className="group relative rounded-3xl p-7 sm:p-8 bg-gradient-to-br from-[#061426]/95 via-[#0A1F3D]/85 to-[#061426]/95 backdrop-blur-xl text-white flex flex-col justify-between border border-[#38A8FF]/25 hover:border-[#38A8FF]/60 shadow-[0_15px_35px_-10px_rgba(6,20,38,0.8)] hover:shadow-[0_20px_40px_-10px_rgba(56,168,255,0.25)] metallic-sheen h-full"
+            whileHover={{ y: -6, transition: { duration: 0.28, ease: 'easeOut' } }}
+            className="group relative rounded-3xl p-7 sm:p-8 bg-transparent text-white flex flex-col justify-between border border-white/15 hover:border-[#38A8FF]/70 hover:bg-white/[0.04] transition-all duration-300 h-full"
           >
             {/* Luminous top border accent */}
             <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-[#48D8FF]/40 to-transparent group-hover:via-[#38A8FF]/80 transition-all" />
 
             <div>
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#061426] to-[#0A1F3D] border border-[#48D8FF]/35 flex items-center justify-center text-[#48D8FF] mb-6 shadow-[0_0_20px_rgba(72,216,255,0.25)] group-hover:scale-105 transition-transform">
+              <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/20 flex items-center justify-center text-[#48D8FF] mb-6 shadow-[0_0_20px_rgba(72,216,255,0.25)] group-hover:scale-105 transition-transform">
                 <Sparkles className="w-7 h-7 drop-shadow-[0_0_6px_rgba(72,216,255,0.6)]" />
               </div>
 
@@ -322,13 +322,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
               </span>
 
               <h3
-                className="text-2xl font-bold text-white mb-2"
+                className="text-2xl font-bold text-white mb-2 drop-shadow-sm"
                 style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
               >
                 Full-Funnel Growth System
               </h3>
 
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+              <p className="text-slate-200 text-sm sm:text-base leading-relaxed mb-6 drop-shadow-sm">
                 Combine high-converting web landing pages, targeted Google search ads, and Meta retargeting into a cohesive client acquisition engine.
               </p>
             </div>

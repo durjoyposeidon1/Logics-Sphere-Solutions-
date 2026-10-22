@@ -11,9 +11,9 @@ export const FreeConsultationSection: React.FC<FreeConsultationSectionProps> = (
   onMessageUs,
 }) => {
   return (
-    <section id="consultation" className="py-24 bg-[#071A2F]/75 backdrop-blur-md border-b border-white/10 text-white relative overflow-hidden z-10">
+    <section id="consultation" className="py-24 bg-transparent border-b border-white/10 text-white relative overflow-hidden z-10">
       {/* Decorative Light Rays & Subtle Grid */}
-      <div className="absolute inset-0 pointer-events-none">
+      <div className="absolute inset-0 pointer-events-none opacity-20">
         <div className="absolute top-0 right-1/4 w-[32rem] h-[32rem] bg-[#2EA8FF]/15 rounded-full blur-[100px]" />
         <div className="absolute -bottom-10 left-1/4 w-[28rem] h-[28rem] bg-[#0070F3]/20 rounded-full blur-[100px]" />
       </div>
@@ -28,14 +28,14 @@ export const FreeConsultationSection: React.FC<FreeConsultationSectionProps> = (
 
         {/* Headline */}
         <h2
-          className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6"
+          className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6 drop-shadow-md"
           style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
         >
           Ready to Take Your Digital Growth to the Next Level?
         </h2>
 
         {/* Copy */}
-        <p className="text-base sm:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto mb-10">
+        <p className="text-base sm:text-xl text-slate-200 leading-relaxed max-w-3xl mx-auto mb-10 drop-shadow-sm">
           Tell us about your business, your current challenges and your goals. We'll discuss potential strategies during a free consultation.
         </p>
 
@@ -56,7 +56,7 @@ export const FreeConsultationSection: React.FC<FreeConsultationSectionProps> = (
             href="https://wa.me/8801618921651?text=Hi%20LogicSphere%20Solutions,%20I%20would%20like%20to%20discuss%20a%20digital%20growth%20strategy%20for%20my%20business."
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl font-bold text-slate-100 bg-[#071A2F]/80 hover:bg-[#071A2F] border border-slate-600 hover:border-slate-400 transition-all text-base"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl font-bold text-white bg-transparent hover:bg-white/10 border border-white/20 hover:border-white/40 transition-all text-base"
           >
             <MessageCircle className="w-5 h-5 text-[#25D366]" />
             <span>Message Us on WhatsApp</span>

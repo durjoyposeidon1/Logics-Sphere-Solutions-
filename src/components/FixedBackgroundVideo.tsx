@@ -152,8 +152,8 @@ export const FixedBackgroundVideo: React.FC = () => {
   }
 
   const overlayOpacity = typeof videoSettings.overlayOpacity === 'number' 
-    ? Math.min(Math.max(videoSettings.overlayOpacity, 0.4), 0.95)
-    : 0.72;
+    ? Math.min(Math.max(videoSettings.overlayOpacity, 0.15), 0.85)
+    : 0.32;
 
   return (
     <>
@@ -181,31 +181,31 @@ export const FixedBackgroundVideo: React.FC = () => {
           }}
           className={`w-full h-full object-cover object-center transform scale-105 filter ${
             isDark
-              ? 'brightness-[0.8] contrast-[1.1]'
-              : 'brightness-[0.95] contrast-[1.05]'
+              ? 'brightness-[0.92] contrast-[1.05]'
+              : 'brightness-[0.98] contrast-[1.02]'
           }`}
           style={{
             filter: videoSettings.blur ? `blur(${videoSettings.blur}px)` : undefined,
           }}
         />
 
-        {/* Ambient Tint Overlay (Midnight Navy in dark mode, Clean Crisp Glass in light mode) */}
+        {/* Ambient Translucent Tint Overlay (Light enough so video is crystal clear) */}
         <div
           className="absolute inset-0 transition-all duration-500 pointer-events-none"
           style={{
             backgroundColor: isDark
               ? `rgba(6, 20, 38, ${overlayOpacity})`
-              : `rgba(248, 250, 252, ${Math.max(overlayOpacity, 0.86)})`,
+              : `rgba(248, 250, 252, ${Math.max(overlayOpacity, 0.45)})`,
           }}
         />
 
-        {/* Ambient Radial Vignette */}
+        {/* Subtle Ambient Radial Vignette */}
         <div 
           className="absolute inset-0 pointer-events-none transition-all duration-500"
           style={{
             background: isDark
-              ? 'radial-gradient(circle at 50% 35%, transparent 25%, rgba(6, 20, 38, 0.65) 75%, rgba(4, 14, 27, 0.98) 100%)'
-              : 'radial-gradient(circle at 50% 35%, transparent 30%, rgba(248, 250, 252, 0.65) 80%, rgba(241, 245, 249, 0.95) 100%)',
+              ? 'radial-gradient(circle at 50% 40%, transparent 45%, rgba(6, 20, 38, 0.35) 85%, rgba(4, 14, 27, 0.55) 100%)'
+              : 'radial-gradient(circle at 50% 40%, transparent 50%, rgba(248, 250, 252, 0.4) 85%, rgba(241, 245, 249, 0.6) 100%)',
           }}
         />
 

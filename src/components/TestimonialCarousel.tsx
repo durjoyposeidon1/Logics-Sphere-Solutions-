@@ -223,18 +223,18 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                   initial="enter"
                   animate="center"
                   exit="exit"
-                  className="w-full bg-[#0A1F3D]/85 rounded-3xl border border-[#38A8FF]/25 p-6 sm:p-10 shadow-2xl shadow-black/50 relative overflow-hidden flex flex-col justify-between backdrop-blur-xl metallic-sheen"
+                  className="w-full bg-transparent rounded-3xl border border-white/15 p-6 sm:p-10 relative overflow-hidden flex flex-col justify-between"
                 >
                   {/* Top Row: Industry Tag + 5 Star Rating + Verified Year */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-800">
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
                     <div className="flex items-center gap-2">
-                      <div className="p-1.5 rounded-lg bg-[#071A2F] border border-slate-700/80">
+                      <div className="p-1.5 rounded-lg bg-white/5 border border-white/15">
                         {getIndustryIcon(currentStory.industry)}
                       </div>
-                      <span className="text-xs font-bold text-slate-200">
+                      <span className="text-xs font-bold text-white drop-shadow-sm">
                         {currentStory.industry}
                       </span>
-                      <span className="text-slate-500">•</span>
+                      <span className="text-slate-400">•</span>
                       <span className="text-xs text-[#2EA8FF] font-medium hidden sm:inline">
                         {currentStory.service}
                       </span>
@@ -246,15 +246,15 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                           <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                         ))}
                       </div>
-                      <span className="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 flex items-center gap-1">
+                      <span className="text-[11px] font-mono text-emerald-400 bg-emerald-500/15 px-2 py-0.5 rounded border border-emerald-500/30 flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3" />
                         <span>Verified {currentStory.verifiedYear}</span>
                       </span>
                     </div>
                   </div>
 
-                  {/* PROMINENT PROJECT OUTCOME BANNER (Required by user request) */}
-                  <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-[#071A2F] via-[#0D2A4A] to-[#071A2F] border border-[#2EA8FF]/40 shadow-inner flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  {/* PROMINENT PROJECT OUTCOME BANNER (Transparent over video) */}
+                  <div className="mb-6 p-4 rounded-2xl bg-white/5 border border-[#2EA8FF]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-xl bg-[#2EA8FF]/20 border border-[#2EA8FF]/40 flex items-center justify-center text-[#2EA8FF] shrink-0">
                         <Award className="w-5 h-5 text-[#2EA8FF]" />
@@ -263,14 +263,14 @@ export const TestimonialCarousel: React.FC<TestimonialCarouselProps> = ({
                         <span className="text-[10px] font-mono uppercase tracking-wider text-[#2EA8FF] font-bold block">
                           Verified Project Outcome
                         </span>
-                        <h4 className="text-sm sm:text-base font-extrabold text-white">
+                        <h4 className="text-sm sm:text-base font-extrabold text-white drop-shadow-sm">
                           {currentStory.projectOutcome}
                         </h4>
                       </div>
                     </div>
 
                     {/* Numeric Metric Badge */}
-                    <div className="sm:text-right shrink-0 bg-[#071A2F]/80 px-3.5 py-1.5 rounded-xl border border-slate-700">
+                    <div className="sm:text-right shrink-0 bg-white/10 px-3.5 py-1.5 rounded-xl border border-white/15">
                       <span className="text-lg font-black text-emerald-400 block font-mono">
                         {currentStory.metric}
                       </span>

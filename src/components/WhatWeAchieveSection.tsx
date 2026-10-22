@@ -57,9 +57,9 @@ export const WhatWeAchieveSection: React.FC<WhatWeAchieveSectionProps> = ({ onSe
   };
 
   return (
-    <section id="achieve" className="py-24 bg-[#071A2F]/70 backdrop-blur-md text-white border-b border-white/10 relative overflow-hidden z-10">
+    <section id="achieve" className="py-24 bg-transparent text-white border-b border-white/10 relative overflow-hidden z-10">
       {/* Background Subtle Ambience */}
-      <div className="absolute inset-0 pointer-events-none opacity-20">
+      <div className="absolute inset-0 pointer-events-none opacity-10">
         <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-[#2EA8FF] rounded-full blur-[120px]" />
       </div>
 
@@ -72,13 +72,13 @@ export const WhatWeAchieveSection: React.FC<WhatWeAchieveSectionProps> = ({ onSe
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#0D2A4A] border border-[#2EA8FF]/30 text-xs font-bold uppercase tracking-wider text-[#2EA8FF] mb-4"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 text-xs font-bold uppercase tracking-wider text-[#2EA8FF] mb-4"
           >
             <span>Featured Solutions</span>
           </motion.div>
 
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4 justify-center"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4 justify-center drop-shadow-md"
             style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
           >
             <AnimatedWordReveal
@@ -90,13 +90,13 @@ export const WhatWeAchieveSection: React.FC<WhatWeAchieveSectionProps> = ({ onSe
           </h2>
 
           <AnimatedFadeUp delay={0.2}>
-            <p className="text-base sm:text-lg text-slate-300">
+            <p className="text-base sm:text-lg text-slate-200 drop-shadow-sm">
               Select your primary objective below to map out the most direct strategy for your business.
             </p>
           </AnimatedFadeUp>
         </div>
 
-        {/* 4. Staggered Card Animation: 4 Interactive Objective Cards */}
+        {/* 4. Staggered Card Animation: 4 Interactive Objective Cards (Transparent over Video) */}
         <StaggerContainer
           stagger={0.08}
           delay={0.1}
@@ -114,8 +114,8 @@ export const WhatWeAchieveSection: React.FC<WhatWeAchieveSectionProps> = ({ onSe
                 onClick={() => setSelectedGoal(index)}
                 className={`relative p-7 rounded-2xl cursor-pointer transition-all duration-300 flex flex-col justify-between ${
                   isSelected
-                    ? 'bg-gradient-to-b from-[#0D2A4A] to-[#0A223E] border-2 border-[#2EA8FF] shadow-2xl shadow-[#2EA8FF]/20 translate-y-[-4px]'
-                    : 'bg-[#0A1F36]/60 border border-slate-700/60 hover:border-slate-500 hover:bg-[#0D2A4A]/50'
+                    ? 'bg-[#2EA8FF]/15 border-2 border-[#2EA8FF] shadow-2xl shadow-[#2EA8FF]/20 translate-y-[-4px]'
+                    : 'bg-transparent border border-white/15 hover:border-slate-400 hover:bg-white/[0.04]'
                 }`}
               >
                 <div>
@@ -124,7 +124,7 @@ export const WhatWeAchieveSection: React.FC<WhatWeAchieveSectionProps> = ({ onSe
                       className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors ${
                         isSelected
                           ? 'bg-[#2EA8FF] text-[#071A2F]'
-                          : 'bg-[#0D2A4A] text-slate-300'
+                          : 'bg-white/10 text-slate-200'
                       }`}
                     >
                       <Icon className="w-6 h-6" />
@@ -134,7 +134,7 @@ export const WhatWeAchieveSection: React.FC<WhatWeAchieveSectionProps> = ({ onSe
                       className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded ${
                         isSelected
                           ? 'bg-[#2EA8FF]/20 text-[#2EA8FF] border border-[#2EA8FF]/30'
-                          : 'bg-slate-800 text-slate-400'
+                          : 'bg-white/10 text-slate-300'
                       }`}
                     >
                       {goal.tag}
@@ -142,26 +142,26 @@ export const WhatWeAchieveSection: React.FC<WhatWeAchieveSectionProps> = ({ onSe
                   </div>
 
                   <h3
-                    className="text-xl font-bold text-white mb-2.5"
+                    className="text-xl font-bold text-white mb-2.5 drop-shadow-sm"
                     style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
                   >
                     {goal.title}
                   </h3>
 
-                  <p className="text-sm text-slate-300 leading-relaxed mb-4">
+                  <p className="text-sm text-slate-200 leading-relaxed mb-4 drop-shadow-sm">
                     {goal.description}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-700/60 flex items-center justify-between">
-                  <span className="text-xs text-slate-400">
+                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                  <span className="text-xs text-slate-300">
                     {isSelected ? '✓ Selected Focus' : 'Click to select'}
                   </span>
                   <div
                     className={`w-5 h-5 rounded-full flex items-center justify-center text-xs ${
                       isSelected
                         ? 'bg-[#2EA8FF] text-[#071A2F]'
-                        : 'border border-slate-600 text-transparent'
+                        : 'border border-slate-500 text-transparent'
                     }`}
                   >
                     ✓
@@ -172,17 +172,17 @@ export const WhatWeAchieveSection: React.FC<WhatWeAchieveSectionProps> = ({ onSe
           })}
         </StaggerContainer>
 
-        {/* Selected Focus Detail & Primary CTA */}
-        <div className="p-8 rounded-2xl bg-[#0D2A4A]/70 border border-[#2EA8FF]/30 max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        {/* Selected Focus Detail & Primary CTA (Transparent over Video) */}
+        <div className="p-8 rounded-2xl bg-transparent border border-[#2EA8FF]/40 max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-lg bg-[#2EA8FF]/15 text-[#2EA8FF] flex items-center justify-center shrink-0 mt-1">
+            <div className="w-10 h-10 rounded-lg bg-[#2EA8FF]/20 text-[#2EA8FF] flex items-center justify-center shrink-0 mt-1">
               <CheckCircle2 className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-xs font-mono text-[#2EA8FF] uppercase tracking-wider mb-1">
+              <div className="text-xs font-mono text-[#2EA8FF] uppercase tracking-wider mb-1 font-bold">
                 Selected Focus: {goals[selectedGoal].title}
               </div>
-              <div className="text-base text-slate-200">
+              <div className="text-base text-slate-100 drop-shadow-sm">
                 {goals[selectedGoal].deliverablePoint}
               </div>
             </div>

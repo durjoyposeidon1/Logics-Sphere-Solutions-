@@ -280,7 +280,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <button
                 type="button"
                 onClick={onOpenConsultation}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-[#F5F8FF] bg-[#0A1F3D]/80 hover:bg-[#0A1F3D] border border-[#38A8FF]/30 hover:border-[#38A8FF]/70 transition-all duration-200 backdrop-blur-md cursor-pointer text-sm shadow-md"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-white bg-transparent hover:bg-white/10 border border-white/25 hover:border-[#38A8FF] transition-all duration-200 cursor-pointer text-sm shadow-md"
               >
                 <span>Free Growth Audit</span>
                 <ChevronRight className="w-4 h-4 text-[#38A8FF]" />
@@ -290,7 +290,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <button
                 id="hero-explore-services-btn"
                 onClick={onExploreServices}
-                className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent hover:border-white/10 transition-all duration-200 cursor-pointer text-sm"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl font-medium text-slate-200 hover:text-white hover:bg-white/10 border border-transparent hover:border-white/20 transition-all duration-200 cursor-pointer text-sm"
               >
                 <span>Explore Services</span>
               </button>
@@ -299,7 +299,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setIsShowcaseOpen(true)}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-3 rounded-xl font-medium text-xs text-[#38A8FF] bg-[#0A1F3D]/40 hover:bg-[#0A1F3D] border border-[#38A8FF]/30 hover:border-[#38A8FF]/70 transition-all duration-200 backdrop-blur-md cursor-pointer shadow-sm ml-auto sm:ml-0"
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-3 rounded-xl font-medium text-xs text-[#38A8FF] bg-transparent hover:bg-white/10 border border-white/20 hover:border-[#38A8FF] transition-all duration-200 cursor-pointer shadow-sm ml-auto sm:ml-0"
                 title="Open Interactive 5 Animations Playground"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#48D8FF] animate-pulse" />

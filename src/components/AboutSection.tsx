@@ -39,7 +39,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
   ];
 
   return (
-    <section id="about" className="py-24 bg-[#071A2F]/70 backdrop-blur-md border-b border-white/10 relative text-white z-10">
+    <section id="about" className="py-24 bg-transparent border-b border-white/10 relative text-white z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -55,7 +55,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
             <span>Leadership & Agency Profile</span>
           </motion.div>
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4 justify-center"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4 justify-center drop-shadow-md"
             style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
           >
             <AnimatedWordReveal
@@ -66,7 +66,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
             />
           </h2>
           <AnimatedFadeUp delay={0.2}>
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-200 leading-relaxed drop-shadow-sm">
               LogicSphere Solutions is a premier digital marketing and technology solutions agency engineered to help ambitious businesses capture high-intent leads and build scalable revenue engines.
             </p>
           </AnimatedFadeUp>
@@ -75,17 +75,17 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
         {/* 2-Column Grid: Left = Founder & CEO Executive Leadership Card, Right = Agency Narrative & Strategy */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-16">
           
-          {/* Left Column: Founder & CEO Corporate Executive Card (No Photo) */}
+          {/* Left Column: Founder & CEO Corporate Executive Card (Transparent over Video) */}
           <div className="lg:col-span-5">
-            <div className="rounded-3xl bg-[#071A2F] text-white border border-[#0D2A4A] shadow-2xl overflow-hidden relative">
+            <div className="rounded-3xl bg-transparent text-white border border-white/15 overflow-hidden relative">
               {/* Top ambient glow */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#2EA8FF]/15 rounded-full blur-3xl pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#0070F3]/10 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute top-0 right-0 w-64 h-64 bg-[#2EA8FF]/10 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#0070F3]/05 rounded-full blur-2xl pointer-events-none" />
 
               {/* Executive Header Banner */}
-              <div className="p-7 sm:p-8 border-b border-slate-800/80 relative z-10">
+              <div className="p-7 sm:p-8 border-b border-white/10 relative z-10">
                 <div className="flex items-center justify-between gap-4 mb-6">
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#2EA8FF]/10 border border-[#2EA8FF]/20 text-xs font-semibold text-[#2EA8FF]">
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#2EA8FF]/15 border border-[#2EA8FF]/30 text-xs font-semibold text-[#2EA8FF]">
                     <ShieldCheck className="w-4 h-4 text-[#2EA8FF]" />
                     <span>Executive Leadership</span>
                   </div>
@@ -220,9 +220,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
             </div>
 
             {/* Approach Progression: Think → Strategize → Execute → Optimize → Grow */}
-            <div className="mb-8 bg-[#0D2A4A]/50 backdrop-blur-md p-6 rounded-2xl border border-white/10 shadow-xl">
+            <div className="mb-8 bg-transparent p-6 rounded-2xl border border-white/15">
               <div className="flex items-center justify-between mb-4">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200">
                   Our 5-Stage Growth Framework
                 </h4>
                 <span className="text-[11px] font-semibold text-[#2EA8FF] bg-[#2EA8FF]/15 px-2 py-0.5 rounded-full border border-[#2EA8FF]/30">
@@ -236,16 +236,16 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
                   return (
                     <div
                       key={pillar.label}
-                      className="p-3.5 rounded-xl bg-[#071A2F]/70 border border-white/10 flex flex-col justify-between hover:border-[#2EA8FF]/50 transition-colors"
+                      className="p-3.5 rounded-xl bg-white/5 border border-white/10 flex flex-col justify-between hover:border-[#2EA8FF]/50 transition-colors"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-[#2EA8FF] mb-2">
+                      <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-[#2EA8FF] mb-2">
                         <Icon className="w-4 h-4 text-[#2EA8FF]" />
                       </div>
                       <div>
-                        <span className="text-xs font-bold text-white block">
+                        <span className="text-xs font-bold text-white block drop-shadow-sm">
                           {pillar.label}
                         </span>
-                        <p className="text-[11px] text-slate-400 mt-1 leading-snug">
+                        <p className="text-[11px] text-slate-300 mt-1 leading-snug">
                           {pillar.desc}
                         </p>
                       </div>
@@ -256,27 +256,27 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
             </div>
 
             {/* Toggle for In-Depth Background Story */}
-            <div className="bg-blue-50/50 rounded-2xl p-6 border border-blue-100">
+            <div className="bg-transparent rounded-2xl p-6 border border-white/15 text-white">
               <div className="flex items-start justify-between">
                 <div>
-                  <h4 className="text-base font-bold text-[#071A2F]">
+                  <h4 className="text-base font-bold text-white drop-shadow-sm">
                     Our Origin & Core Methodology
                   </h4>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                  <p className="text-xs sm:text-sm text-slate-200 mt-1 drop-shadow-sm">
                     Discover how Shantono Mitra structured LogicSphere Solutions into an agile growth partner.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowDetailedStory(!showDetailedStory)}
-                  className="px-3.5 py-1.5 rounded-xl bg-white border border-blue-200 text-xs font-semibold text-[#0070F3] hover:bg-blue-50 transition-colors cursor-pointer shrink-0 ml-4"
+                  className="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer shrink-0 ml-4"
                 >
                   {showDetailedStory ? 'Hide Narrative' : 'Read Full Story'}
                 </button>
               </div>
 
               {showDetailedStory && (
-                <div className="mt-5 pt-5 border-t border-blue-100 text-sm text-slate-700 leading-relaxed space-y-3 animate-in fade-in duration-300">
+                <div className="mt-5 pt-5 border-t border-white/10 text-sm text-slate-200 leading-relaxed space-y-3 animate-in fade-in duration-300">
                   <p>
                     Having audited dozens of client ad accounts, our leadership team recognized an alarming pattern: businesses were consistently losing 40% to 60% of their ad spend due to leaky funnels, poorly configured conversion pixels, and untracked offline conversions.
                   </p>

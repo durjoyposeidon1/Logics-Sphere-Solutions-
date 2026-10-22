@@ -38,7 +38,7 @@ export const PerformanceSection: React.FC = () => {
   ];
 
   return (
-    <section id="approach" className="py-24 bg-[#071A2F]/70 backdrop-blur-md border-b border-white/10 text-white relative z-10">
+    <section id="approach" className="py-24 bg-transparent border-b border-white/10 text-white relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Intersection-Observer Scroll Reveal Section Header */}
@@ -52,7 +52,7 @@ export const PerformanceSection: React.FC = () => {
           showAccentLine={true}
         />
 
-        {/* Strategic Framework Flow: 5 Cards with Intersection-Observer Stagger */}
+        {/* Strategic Framework Flow: 5 Cards (Transparent over Video) */}
         <div className="relative mb-16">
           <div className="grid grid-cols-1 md:grid-cols-5 gap-4 relative z-10">
             {frameworkStages.map((stage, idx) => {
@@ -64,24 +64,24 @@ export const PerformanceSection: React.FC = () => {
                   staggerStep={0.08}
                   animation="slideUp"
                   hoverLift={true}
-                  className="relative p-6 rounded-2xl bg-[#0D2A4A]/50 backdrop-blur-md border border-white/10 flex flex-col justify-between hover:border-[#2EA8FF]/60 hover:bg-[#0D2A4A]/70 transition-all shadow-xl shadow-black/15 group"
+                  className="relative p-6 rounded-2xl bg-transparent border border-white/15 flex flex-col justify-between hover:border-[#2EA8FF]/60 hover:bg-white/[0.04] transition-all group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-xs font-mono font-bold text-[#2EA8FF] bg-white/10 px-2 py-0.5 rounded border border-white/10">
+                      <span className="text-xs font-mono font-bold text-[#2EA8FF] bg-white/10 px-2 py-0.5 rounded border border-white/15">
                         {stage.num}
                       </span>
                       <Icon className="w-5 h-5 text-[#2EA8FF] group-hover:scale-110 transition-transform" />
                     </div>
 
                     <h3
-                      className="text-lg font-bold text-white mb-2 group-hover:text-[#2EA8FF] transition-colors"
+                      className="text-lg font-bold text-white mb-2 group-hover:text-[#2EA8FF] transition-colors drop-shadow-sm"
                       style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
                     >
                       {stage.title}
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed drop-shadow-sm">
                       {stage.desc}
                     </p>
                   </div>
@@ -97,50 +97,50 @@ export const PerformanceSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Commitment to Honest & Meaningful Partnerships with Staggered Grid */}
+        {/* Commitment to Honest & Meaningful Partnerships (Transparent over Video) */}
         <ScrollRevealCard
           animation="scaleIn"
           delay={0.1}
           hoverLift={false}
-          className="p-8 sm:p-10 rounded-3xl bg-[#0D2A4A]/60 backdrop-blur-md border border-white/10 grid grid-cols-1 md:grid-cols-3 gap-8 shadow-2xl shadow-black/20"
+          className="p-8 sm:p-10 rounded-3xl bg-transparent border border-white/15 grid grid-cols-1 md:grid-cols-3 gap-8"
         >
           <div className="flex gap-4">
-            <div className="w-10 h-10 rounded-xl bg-[#071A2F] border border-white/10 flex items-center justify-center text-white shrink-0 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/20 flex items-center justify-center text-white shrink-0 shadow-sm">
               <CheckCircle2 className="w-5 h-5 text-emerald-400" />
             </div>
             <div>
-              <h4 className="text-base font-bold text-white mb-1">
+              <h4 className="text-base font-bold text-white mb-1 drop-shadow-sm">
                 Zero Vanity Metrics
               </h4>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed drop-shadow-sm">
                 We measure phone calls, verified lead forms, and direct revenue—not arbitrary vanity impressions that don't pay bills.
               </p>
             </div>
           </div>
 
           <div className="flex gap-4">
-            <div className="w-10 h-10 rounded-xl bg-[#071A2F] border border-white/10 flex items-center justify-center text-white shrink-0 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/20 flex items-center justify-center text-white shrink-0 shadow-sm">
               <CheckCircle2 className="w-5 h-5 text-[#2EA8FF]" />
             </div>
             <div>
-              <h4 className="text-base font-bold text-white mb-1">
+              <h4 className="text-base font-bold text-white mb-1 drop-shadow-sm">
                 Transparent Reporting
               </h4>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed drop-shadow-sm">
                 You retain 100% ownership of your ad accounts, pixel data, and assets with transparent cost-per-lead clarity.
               </p>
             </div>
           </div>
 
           <div className="flex gap-4">
-            <div className="w-10 h-10 rounded-xl bg-[#071A2F] border border-white/10 flex items-center justify-center text-white shrink-0 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/20 flex items-center justify-center text-white shrink-0 shadow-sm">
               <CheckCircle2 className="w-5 h-5 text-cyan-400" />
             </div>
             <div>
-              <h4 className="text-base font-bold text-white mb-1">
+              <h4 className="text-base font-bold text-white mb-1 drop-shadow-sm">
                 Agile Budget Allocation
               </h4>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed drop-shadow-sm">
                 We proactively shift daily ad spend towards the campaigns that produce genuine conversations and qualified prospects.
               </p>
             </div>

@@ -65,17 +65,17 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="relative">
           <ServicesSection onSelectService={handleSelectService} />
           
-          {/* Banner to Explore Full Services Hub */}
+          {/* Banner to Explore Full Services Hub (Transparent over Video) */}
           <div className="relative z-10 bg-transparent pb-12 -mt-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-              <div className="inline-flex flex-col sm:flex-row items-center gap-4 p-5 rounded-2xl bg-[#0A1F3D]/80 backdrop-blur-xl text-white border border-[#38A8FF]/25 shadow-xl max-w-3xl mx-auto metallic-sheen">
+              <div className="inline-flex flex-col sm:flex-row items-center gap-4 p-5 rounded-2xl bg-white/5 text-white border border-white/20 max-w-3xl mx-auto">
                 <div className="flex items-center gap-3 text-left">
                   <div className="w-10 h-10 rounded-xl bg-[#38A8FF]/20 border border-[#38A8FF]/30 flex items-center justify-center shrink-0">
                     <Sparkles className="w-5 h-5 text-[#48D8FF]" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white">Need a customized multi-channel growth system?</h4>
-                    <p className="text-xs text-slate-300">Compare deliverables, pricing timelines, and ROI forecasts on our dedicated services page.</p>
+                    <h4 className="text-sm font-bold text-white drop-shadow-sm">Need a customized multi-channel growth system?</h4>
+                    <p className="text-xs text-slate-200">Compare deliverables, pricing timelines, and ROI forecasts on our dedicated services page.</p>
                   </div>
                 </div>
                 <Link
@@ -96,23 +96,23 @@ export const HomePage: React.FC<HomePageProps> = ({
         {/* 5. What We Can Help You Achieve */}
         <WhatWeAchieveSection onSelectObjective={handleSelectObjective} />
 
-        {/* 5.5 Free SEO Audit Tool Homepage Section */}
+        {/* 5.5 Free SEO Audit Tool Homepage Section (Transparent over Video) */}
         <div className="relative z-10 py-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="rounded-3xl p-8 sm:p-10 lg:p-12 bg-gradient-to-r from-[#0D2A4A]/90 via-[#061426]/95 to-[#0D2A4A]/90 backdrop-blur-xl border border-[#38A8FF]/30 shadow-2xl relative overflow-hidden">
+            <div className="rounded-3xl p-8 sm:p-10 lg:p-12 bg-transparent border border-white/15 relative overflow-hidden">
               <div className="flex flex-col lg:flex-row items-center justify-between gap-8 relative z-10">
                 <div className="space-y-4 max-w-2xl text-center lg:text-left">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38A8FF]/10 text-[#38A8FF] border border-[#38A8FF]/25 text-xs font-bold tracking-wide uppercase">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38A8FF]/15 text-[#38A8FF] border border-[#38A8FF]/30 text-xs font-bold tracking-wide uppercase">
                     <Zap className="w-3.5 h-3.5" />
                     <span>Free SEO Diagnostic Suite</span>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight drop-shadow-md">
                     Free SEO Audit Tool
                   </h2>
-                  <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                  <p className="text-slate-200 text-sm sm:text-base leading-relaxed drop-shadow-sm">
                     Analyze your website, discover SEO issues, and get actionable recommendations to improve your search visibility.
                   </p>
-                  <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-slate-400 pt-1">
+                  <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-slate-300 pt-1">
                     <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-400" /> Multi-Page Crawler</span>
                     <span>·</span>
                     <span className="flex items-center gap-1.5"><Code2 className="w-4 h-4 text-[#38A8FF]" /> Instant Copy-Paste Code Fixes</span>
@@ -133,7 +133,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                   <Link
                     to="/seo-tools"
-                    className="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-slate-700 bg-[#061426] text-slate-200 hover:text-white hover:border-[#38A8FF] font-semibold text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white font-semibold text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <span>Explore SEO Tools</span>
                   </Link>
@@ -149,7 +149,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="bg-transparent pb-12 -mt-8 text-center">
             <Link
               to="/process"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0A1F3D]/70 backdrop-blur-xl border border-[#38A8FF]/20 text-sm font-bold text-white hover:bg-[#0A1F3D] hover:border-[#38A8FF]/50 transition-all shadow-lg shadow-black/30"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/20 text-sm font-bold text-white transition-all shadow-lg"
             >
               <span>Explore Complete 5-Phase Methodology & Milestones</span>
               <ArrowRight className="w-4 h-4 text-[#38A8FF]" />
@@ -163,7 +163,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="bg-transparent pb-12 -mt-4 text-center">
             <Link
               to="/industries"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#38A8FF] hover:text-[#48D8FF] transition-colors px-4 py-2 rounded-xl bg-[#061426]/70 backdrop-blur-xl border border-[#38A8FF]/20"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#38A8FF] hover:text-[#48D8FF] transition-colors px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/20"
             >
               <span>Explore all industry-specific playbooks & benchmarks</span>
               <ArrowRight className="w-4 h-4" />
@@ -177,7 +177,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="bg-transparent pb-12 -mt-4 text-center">
             <Link
               to="/case-studies"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0A1F3D]/70 backdrop-blur-xl border border-[#38A8FF]/20 text-sm font-bold text-white hover:bg-[#0A1F3D] hover:border-[#38A8FF]/50 transition-all shadow-lg shadow-black/30"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/20 text-sm font-bold text-white transition-all shadow-lg"
             >
               <span>Read Detailed Case Studies & Growth Metrics</span>
               <ArrowRight className="w-4 h-4 text-[#38A8FF]" />
@@ -196,7 +196,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="bg-transparent pb-12 -mt-8 text-center">
             <Link
               to="/about"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#38A8FF] hover:text-[#48D8FF] transition-colors px-4 py-2 rounded-xl bg-[#061426]/70 backdrop-blur-xl border border-[#38A8FF]/20"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#38A8FF] hover:text-[#48D8FF] transition-colors px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/20"
             >
               <span>Read complete agency mission, values & leadership manifesto</span>
               <ArrowRight className="w-4 h-4" />
