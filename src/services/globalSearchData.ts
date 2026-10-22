@@ -18,12 +18,23 @@ export interface SearchResultItem {
 export const STATIC_SEARCH_ITEMS: SearchResultItem[] = [
   // --- Services ---
   {
+    id: 'service-digital-marketing',
+    type: 'service',
+    title: 'Full-Funnel Digital Marketing',
+    subtitle: 'Synchronized Acquisition Architecture That Converts',
+    description: 'Coordinated acquisition systems combining paid search, performance social ads, conversion landing pages, and qualification funnels.',
+    path: '/services/digital-marketing',
+    tags: ['digital marketing', 'marketing strategy', 'acquisition', 'funnel', 'growth', 'b2b', 'multi-channel'],
+    badge: 'Holistic Growth',
+    category: 'Digital Marketing',
+  },
+  {
     id: 'service-lead-gen',
     type: 'service',
     title: 'High-Converting Lead Generation',
     subtitle: 'Predictable Inbound Client Pipelines',
     description: 'Automated acquisition systems capturing qualified buyers with survey gating, CRM routing, and instant WhatsApp alerts.',
-    path: '/services?service=lead-generation',
+    path: '/services/lead-generation',
     tags: ['lead gen', 'funnel', 'crm', 'zapier', 'conversion', 'b2b', 'leads', 'inbound'],
     badge: 'Popular Service',
     category: 'Full-Funnel Acquisition',
@@ -67,10 +78,21 @@ export const STATIC_SEARCH_ITEMS: SearchResultItem[] = [
     title: 'Strategic Social Media & Content Growth',
     subtitle: 'Build Long-Term Digital Brand Equity & Community Trust',
     description: 'Organic content distribution, executive LinkedIn branding, and multi-platform authority positioning.',
-    path: '/services?service=social-media',
+    path: '/services/social-media',
     tags: ['social media', 'organic', 'content', 'branding', 'linkedin', 'instagram', 'community'],
     badge: 'Brand Authority',
     category: 'Organic Growth',
+  },
+  {
+    id: 'service-seo',
+    type: 'service',
+    title: 'Search Engine Optimization (SEO)',
+    subtitle: 'Technical Cleanliness, Topical Authority & Sustainable Rankings',
+    description: 'Technical site audits, Schema JSON-LD structured data, on-page semantic architecture, and Google Business Profile local dominance.',
+    path: '/services/seo',
+    tags: ['seo', 'search engine optimization', 'technical seo', 'schema', 'google maps', 'local seo', 'rankings'],
+    badge: 'Organic Growth',
+    category: 'SEO',
   },
 
   // --- Case Studies ---
@@ -303,7 +325,7 @@ export function searchAllItems(
     title: blog.title,
     subtitle: `${blog.category} • ${blog.readingTime}`,
     description: blog.excerpt,
-    path: `/blog?post=${encodeURIComponent(blog.slug || blog.id)}`,
+    path: `/blog/${encodeURIComponent(blog.slug || blog.id)}`,
     tags: [
       'blog',
       'article',

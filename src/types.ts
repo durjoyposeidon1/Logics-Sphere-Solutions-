@@ -1,8 +1,10 @@
 export type ServiceId = 
+  | 'digital-marketing'
   | 'google-ads'
   | 'meta-ads'
   | 'lead-generation'
   | 'social-media'
+  | 'seo'
   | 'web-development'
   | 'other';
 

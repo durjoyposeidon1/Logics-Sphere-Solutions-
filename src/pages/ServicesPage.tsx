@@ -17,7 +17,8 @@ import {
   Layers,
   Check,
   PhoneCall,
-  ChevronRight
+  ChevronRight,
+  Globe
 } from 'lucide-react';
 
 interface ServicesPageProps {
@@ -56,6 +57,30 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
   }, [searchParams]);
 
   const allServices: ServiceDetail[] = [
+    {
+      id: 'digital-marketing',
+      title: 'Full-Funnel Digital Marketing',
+      category: 'Holistic Growth',
+      tagline: 'Synchronized Acquisition Architecture That Converts',
+      icon: Globe,
+      badge: 'Comprehensive',
+      description: 'We architect and execute synchronized digital marketing systems combining paid search, performance social ads, conversion landing pages, and lead qualification funnels into one predictable revenue engine.',
+      idealFor: 'Growth-minded small to midsize businesses, clinics, and B2B firms looking to replace disjointed marketing tasks with a unified acquisition strategy.',
+      keyDeliverables: [
+        'Multi-channel inbound lead funnels (Search + Social)',
+        'Comprehensive market and competitor intelligence mapping',
+        'Lead qualification survey forms & CRM synchronization',
+        'Server-side Google Tag Manager (GTM) telemetry & Meta CAPI',
+        'Weekly transparent pipeline reporting with founder Shantono Mitra',
+      ],
+      strategyHighlights: [
+        'Cross-platform intent matching (Google Search + Meta Retargeting)',
+        'Full-funnel attribution tracking with zero data leaks',
+        'Direct founder collaboration and weekly executive reviews',
+      ],
+      techStack: ['Google Ads', 'Meta Ads', 'GA4', 'GTM', 'Looker Studio', 'React'],
+      timeline: 'Deployment in 5-7 business days',
+    },
     {
       id: 'lead-generation',
       title: 'High-Converting Lead Generation',
@@ -176,6 +201,30 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
       techStack: ['Meta Suite', 'Buffer', 'Figma', 'Notion', 'Canva Pro'],
       timeline: 'Monthly ongoing retainer (bi-weekly sprints)',
     },
+    {
+      id: 'seo',
+      title: 'Search Engine Optimization (SEO)',
+      category: 'Organic Growth',
+      tagline: 'Technical Cleanliness, Topical Authority & Sustainable Rankings',
+      icon: TrendingUp,
+      badge: 'Long-Term ROI',
+      description: 'We implement rigorous technical SEO, semantic Schema.org structured data, on-page content architecture, and local citation optimization to earn sustainable top rankings on Google without risky shortcuts.',
+      idealFor: 'Companies seeking sustainable organic traffic, local market dominance, and long-term search engine visibility.',
+      keyDeliverables: [
+        'Comprehensive technical site audit diagnosing 25+ ranking signals',
+        'Schema.org JSON-LD structured data for rich search results',
+        'Semantic on-page heading structure and keyword silo mapping',
+        'Google Business Profile and Name, Address, Phone (NAP) citation tuning',
+        'Core Web Vitals speed optimization and mobile usability enhancements',
+      ],
+      strategyHighlights: [
+        '100% Google Search Central compliant white-hat optimization',
+        'Zero spam backlinks or artificial manipulation',
+        'Direct integration with our free SEO audit and diagnostic suite',
+      ],
+      techStack: ['Search Console', 'Schema.org', 'Lighthouse', 'Looker Studio', 'GTM'],
+      timeline: 'Technical fixes in 7 days; compounding rankings in 60-90 days',
+    },
   ];
 
   const filteredServices = activeTab === 'all'
@@ -249,7 +298,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
                 : 'text-slate-600 hover:text-[#071A2F] hover:bg-slate-100'
             }`}
           >
-            All Capabilities (5)
+            All Capabilities ({allServices.length})
           </button>
           {allServices.map((service) => {
             const Icon = service.icon;
@@ -371,10 +420,18 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
                       </ul>
                     </div>
 
-                    <div className="pt-4 border-t border-slate-200/80">
+                    <div className="pt-4 border-t border-slate-200/80 space-y-2">
+                      <Link
+                        to={`/services/${service.id}`}
+                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#071A2F] font-bold text-xs sm:text-sm transition-all border border-slate-200"
+                      >
+                        <span>View Dedicated Specifications</span>
+                        <ChevronRight className="w-4 h-4 text-[#0070F3]" />
+                      </Link>
+
                       <Link
                         to={`/contact?service=${service.id}`}
-                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0070F3] hover:bg-blue-600 text-white font-bold text-xs sm:text-sm transition-all shadow-md"
+                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0070F3] hover:bg-blue-600 text-white font-bold text-xs sm:text-sm transition-all shadow-md"
                       >
                         <span>Start With {service.title.split(' ')[0]}</span>
                         <ArrowRight className="w-4 h-4" />

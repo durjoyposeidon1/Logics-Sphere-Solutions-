@@ -23,7 +23,8 @@ import {
   Send,
   FileSpreadsheet,
   Layers,
-  Printer
+  Printer,
+  Settings2
 } from 'lucide-react';
 import {
   auditWebsite,
@@ -79,6 +80,12 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
   // 1-Click Auto-Fix Studio States
   const [isAutoFixModalOpen, setIsAutoFixModalOpen] = useState(false);
   const [autoFixFocusedIssue, setAutoFixFocusedIssue] = useState<AuditIssue | null>(null);
+  const [autoFixInitialTab, setAutoFixInitialTab] = useState<'script' | 'head' | 'ai-patch' | 'files' | 'cms'>('script');
+
+  // Deployment Notice & Studio Fix Tracking
+  const [previousStudioFixes, setPreviousStudioFixes] = useState<string[]>([]);
+  const [showDeploymentBanner, setShowDeploymentBanner] = useState(false);
+  const [copiedEmbedScript, setCopiedEmbedScript] = useState(false);
 
   // Share Results Modal State
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
@@ -86,11 +93,10 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
   const handleApplyAutoFix = (issueIds: string[]) => {
     if (!issueIds || issueIds.length === 0) return;
 
+    const nextResolvedList = Array.from(new Set([...resolvedIds, ...issueIds]));
+
     // 1. Immutable functional update for resolved issue IDs
-    setResolvedIds((prevResolved) => {
-      const nextResolved = Array.from(new Set([...prevResolved, ...issueIds]));
-      return nextResolved;
-    });
+    setResolvedIds(nextResolvedList);
 
     // 2. Immutable functional update removing newly resolved from dismissed IDs
     setDismissedIds((prevDismissed) =>
@@ -100,6 +106,11 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
     // 3. Immutable functional update for auditResult: Preserves the entire existing audit result without wiping or mutating
     setAuditResult((prevResult) => {
       if (!prevResult) return null;
+
+      // Save applied fixes persistently for this target URL in localStorage
+      try {
+        localStorage.setItem(`seo_applied_fixes_${encodeURIComponent(prevResult.url)}`, JSON.stringify(nextResolvedList));
+      } catch {}
 
       // Immutably clone and update issues list
       const nextIssues: AuditIssue[] = (prevResult.issues || []).map((issue) => {
@@ -139,12 +150,27 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
     });
   };
 
+  const handleRestoreStudioFixes = () => {
+    if (previousStudioFixes.length > 0) {
+      handleApplyAutoFix(previousStudioFixes);
+      setShowDeploymentBanner(false);
+    }
+  };
+
+  const handleCopyEmbedScriptDirect = (url: string) => {
+    const script = `<script src="https://cdn.jsdelivr.net/gh/logicspheresolutions/seo-autofix@1.0.0/dist/autofix.min.js" data-site="${url}" defer></script>`;
+    navigator.clipboard.writeText(script);
+    setCopiedEmbedScript(true);
+    setTimeout(() => setCopiedEmbedScript(false), 2500);
+  };
+
   const handleSelectBulkResult = (result: AuditResult) => {
     if (!result) return;
     setAuditResult(() => ({ ...result }));
     setInputUrl(result.url || '');
     setResolvedIds([]);
     setDismissedIds([]);
+    setShowDeploymentBanner(false);
     setAuditMode('single');
     setTimeout(() => {
       window.scrollTo({ top: 420, behavior: 'smooth' });
@@ -155,6 +181,7 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
     if (!result) return;
     setAuditResult((prev) => (prev && prev.url === result.url ? prev : { ...result }));
     setAutoFixFocusedIssue(null);
+    setAutoFixInitialTab('script');
     setIsAutoFixModalOpen(true);
   };
 
@@ -188,12 +215,38 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
     setResolvedIds([]);
     setDismissedIds([]);
 
+    // Check if user previously applied fixes for this targetUrl
+    let savedFixes: string[] = [];
+    try {
+      const saved = localStorage.getItem(`seo_applied_fixes_${encodeURIComponent(targetUrl)}`);
+      if (saved) {
+        savedFixes = JSON.parse(saved);
+      }
+    } catch {}
+
     try {
       const result = await auditWebsite(targetUrl, limit, (step) => {
         setProgressStep(step);
       });
       setAuditResult(() => ({ ...result }));
       setLeadWebsite(result.url);
+
+      // If user had applied fixes in Studio, check if live server still lacks them
+      if (savedFixes && savedFixes.length > 0) {
+        const stillFailing = result.issues.filter(
+          (i) => i.severity !== 'passed' && savedFixes.includes(i.id)
+        );
+        if (stillFailing.length > 0) {
+          setPreviousStudioFixes(savedFixes);
+          setShowDeploymentBanner(true);
+        } else {
+          setPreviousStudioFixes([]);
+          setShowDeploymentBanner(false);
+        }
+      } else {
+        setPreviousStudioFixes([]);
+        setShowDeploymentBanner(false);
+      }
 
       // Auto-save to local reports history
       await saveAuditReport(result, [], []);
@@ -831,6 +884,77 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
 
             {/* 3. FIX CENTER & ISSUE MANAGEMENT BAR */}
             <div className="space-y-4">
+              {/* Live Server vs Studio Fix Deployment Notice */}
+              {showDeploymentBanner && previousStudioFixes.length > 0 && (
+                <div
+                  className={`p-5 rounded-2xl border ${
+                    isDark
+                      ? 'bg-amber-950/40 border-amber-500/50 text-amber-100 shadow-lg shadow-amber-950/20'
+                      : 'bg-amber-50 border-amber-300 text-amber-900 shadow-sm'
+                  }`}
+                >
+                  <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div className="space-y-1.5 max-w-2xl">
+                      <div className="flex items-center gap-2">
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-400 border border-amber-500/40">
+                          লাইভ সার্ভার অবস্থা
+                        </span>
+                        <h4 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                          <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+                          <span>লাইভ ওয়েবসাইটে কোড এখনও যুক্ত করা হয়নি (Deployment Pending)</span>
+                        </h4>
+                      </div>
+                      <p className="text-xs text-slate-300 leading-relaxed">
+                        আপনি পূর্বে স্টুডিওতে <strong>{previousStudioFixes.length}টি সমস্যার ফিক্স</strong> তৈরি করেছেন। কিন্তু কোনো ব্রাউজার অডিট টুল আপনার পাসওয়ার্ড বা সার্ভার এক্সেস ছাড়া আপনার ওয়েবসাইটের ফাইলে নিজে নিজে কোড বসাতে পারে না।
+                        আপনার সাইটে এই ফিক্স স্থায়ী করতে নিচের স্ক্রিপ্টটি আপনার ওয়েবসাইটের <code className="font-mono text-cyan-300">&lt;head&gt;</code>-এ বা WordPress-এ পেস্ট করে সেভ করুন।
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => handleCopyEmbedScriptDirect(auditResult?.url || '')}
+                        className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0066CC] hover:bg-[#0052A3] text-white shadow-md flex items-center gap-1.5 transition-all cursor-pointer"
+                      >
+                        {copiedEmbedScript ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-emerald-400" />
+                            <span>স্ক্রিপ্ট কপি হয়েছে!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5" />
+                            <span>⚡ স্ক্রিপ্ট কপি করুন</span>
+                          </>
+                        )}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAutoFixInitialTab('cms');
+                          setAutoFixFocusedIssue(null);
+                          setIsAutoFixModalOpen(true);
+                        }}
+                        className="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white shadow-md flex items-center gap-1.5 transition-all cursor-pointer"
+                      >
+                        <Settings2 className="w-3.5 h-3.5" />
+                        <span>📖 WordPress / Shopify গাইড</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={handleRestoreStudioFixes}
+                        className="px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white border border-slate-700 hover:border-slate-600 transition-all cursor-pointer"
+                        title="স্টুডিওতে সমাধানকৃত স্কোর ও রেজাল্ট প্রদর্শন করুন"
+                      >
+                        <span>👁️ স্টুডিও ফিক্স ভিউ চালু করুন</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* 1-Click Auto-Fix Studio Callout */}
               <div
                 className={`p-5 rounded-2xl border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
@@ -1415,6 +1539,7 @@ export const SeoAuditToolPage: React.FC<SeoAuditToolPageProps> = ({ onOpenConsul
             }}
             result={auditResult}
             focusedIssue={autoFixFocusedIssue}
+            initialTab={autoFixInitialTab}
             onApplyFix={handleApplyAutoFix}
             isDark={isDark}
           />

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   subscribeAllBlogs,
   BlogPost,
@@ -165,9 +166,9 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
             
             {/* Featured Hero Article */}
             {featuredPost && (
-              <div
-                onClick={() => setReadingPost(featuredPost)}
-                className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer group"
+              <Link
+                to={`/blog/${featuredPost.slug}`}
+                className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 block group"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-center">
                   <div className="lg:col-span-7 aspect-video lg:aspect-auto lg:h-[380px] overflow-hidden relative">
@@ -227,7 +228,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
                     </div>
                   </div>
                 </div>
-              </div>
+              </Link>
             )}
 
             {/* Grid of Remaining Articles */}
@@ -240,10 +241,10 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                   {standardPosts.map((post) => (
-                    <article
+                    <Link
                       key={post.id}
-                      onClick={() => setReadingPost(post)}
-                      className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer group"
+                      to={`/blog/${post.slug}`}
+                      className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between group"
                     >
                       <div>
                         <div className="aspect-video overflow-hidden relative">
@@ -290,7 +291,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
                           <ChevronRight className="w-3.5 h-3.5" />
                         </span>
                       </div>
-                    </article>
+                    </Link>
                   ))}
                 </div>
               </div>

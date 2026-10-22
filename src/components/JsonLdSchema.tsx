@@ -12,7 +12,7 @@ export const JsonLdSchema: React.FC = () => {
   const location = useLocation();
 
   useEffect(() => {
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://logicspheresolutions.com';
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://www.logicspheresolutions.online';
     const currentUrl = `${origin}${location.pathname}`;
 
     // Base Organization & Local/Professional Service Schema
@@ -171,6 +171,42 @@ export const JsonLdSchema: React.FC = () => {
               price: '0',
               priceCurrency: 'USD',
               description: 'Free Social Content & Competitor Brand Review',
+            },
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            '@id': `${origin}/services#seo`,
+            name: 'Search Engine Optimization (SEO)',
+            serviceType: 'Technical SEO & Structured Data',
+            description:
+              'Earn sustainable search rankings with technical site audits, Schema.org JSON-LD structured data, Core Web Vitals speed optimization, and local citation tuning.',
+            provider: { '@id': `${origin}/#organization` },
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'USD',
+              description: 'Free Instant SEO Audit & Code Fix Diagnostic',
+            },
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            '@id': `${origin}/services#digital-marketing`,
+            name: 'Full-Funnel Digital Marketing',
+            serviceType: 'Digital Marketing Strategy & Media Buying',
+            description:
+              'Synchronized customer acquisition systems combining paid search, performance social ads, conversion landing pages, and lead qualification funnels.',
+            provider: { '@id': `${origin}/#organization` },
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'USD',
+              description: 'Free 30-Minute Growth Strategy Session',
             },
           },
         },

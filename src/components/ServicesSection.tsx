@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { AnimatedWordReveal } from './AnimatedText';
 import { FloatingGradientOrbs, ScrollRevealHeading } from './animations';
@@ -14,7 +15,9 @@ import {
   Check, 
   X,
   Sparkles,
-  ExternalLink
+  ExternalLink,
+  Globe,
+  TrendingUp
 } from 'lucide-react';
 
 interface ServicesSectionProps {
@@ -98,6 +101,38 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
         'Copywriting focused on value, trust, and storytelling',
         'Audience engagement and community interaction guidance',
         'Monthly reach and follower engagement breakdown',
+      ],
+    },
+    {
+      id: 'digital-marketing',
+      title: 'Digital Marketing',
+      tagline: 'Synchronized Acquisition Systems',
+      icon: Globe,
+      badge: 'Full Funnel',
+      description: 'Unified marketing systems combining paid search, performance social ads, landing pages, and automated lead funnels into one revenue engine.',
+      idealFor: 'Businesses wanting a cohesive client acquisition engine rather than disjointed marketing tactics.',
+      keyDeliverables: [
+        'Multi-channel inbound lead funnels (Search + Social)',
+        'Full-funnel attribution tracking with GA4 & Meta CAPI',
+        'High-converting landing pages & lead qualification flows',
+        'Weekly transparent pipeline and return on ad spend reviews',
+        'Direct founder strategy and performance calibration',
+      ],
+    },
+    {
+      id: 'seo',
+      title: 'Search Engine Optimization',
+      tagline: 'Technical Authority & Sustainable Rankings',
+      icon: TrendingUp,
+      badge: 'Organic ROI',
+      description: 'Technical SEO audits, semantic Schema structured data, Core Web Vitals optimization, and high-intent on-page content architecture.',
+      idealFor: 'Businesses seeking long-term organic traffic, top Google rankings, and high-intent search visibility.',
+      keyDeliverables: [
+        'Comprehensive 25+ signal technical site audit',
+        'Schema.org JSON-LD structured data implementation',
+        'Core Web Vitals and mobile UX speed enhancement',
+        'High-intent keyword silo mapping and content optimization',
+        'Google Business Profile & local citation synchronization',
       ],
     },
     {
@@ -234,14 +269,24 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                 </div>
 
                 {/* Card Footer Actions with Directional Arrow */}
-                <div className="pt-4 border-t border-[#38A8FF]/15 flex items-center justify-between">
-                  <button
-                    onClick={() => setSelectedServiceModal(service)}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-200 hover:text-white group/btn cursor-pointer transition-colors"
-                  >
-                    <span>View Scope</span>
-                    <ArrowRight className="w-4 h-4 transform group-hover/btn:translate-x-1.5 transition-transform text-[#38A8FF]" />
-                  </button>
+                <div className="pt-4 border-t border-[#38A8FF]/15 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 sm:gap-3">
+                    <button
+                      onClick={() => setSelectedServiceModal(service)}
+                      className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-slate-200 hover:text-white group/btn cursor-pointer transition-colors"
+                    >
+                      <span>Scope</span>
+                      <ArrowRight className="w-3.5 h-3.5 transform group-hover/btn:translate-x-1 transition-transform text-[#38A8FF]" />
+                    </button>
+                    <Link
+                      to={`/services/${service.id}`}
+                      className="inline-flex items-center gap-1 text-xs text-[#38A8FF] hover:text-[#48D8FF] font-medium transition-colors"
+                      title={`View full specifications for ${service.title}`}
+                    >
+                      <span>Guide</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </Link>
+                  </div>
 
                   <button
                     onClick={() => handleInquire(service.id)}
@@ -373,17 +418,26 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
 
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-200">
+                <Link
+                  to={`/services/${selectedServiceModal.id}`}
+                  onClick={() => setSelectedServiceModal(null)}
+                  className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 transition-colors text-xs sm:text-sm"
+                >
+                  <span>Detailed Specifications</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-[#0070F3]" />
+                </Link>
+
                 <button
                   onClick={() => handleInquire(selectedServiceModal.id)}
-                  className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl font-semibold text-white bg-[#071A2F] hover:bg-[#0D2A4A] transition-colors cursor-pointer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-semibold text-white bg-[#071A2F] hover:bg-[#0D2A4A] transition-colors cursor-pointer text-xs sm:text-sm"
                 >
-                  <span>Request {selectedServiceModal.title}</span>
+                  <span>Request {selectedServiceModal.title.split(' ')[0]}</span>
                   <ArrowRight className="w-4 h-4 text-[#2EA8FF]" />
                 </button>
 
                 <button
                   onClick={() => setSelectedServiceModal(null)}
-                  className="py-3 px-5 rounded-xl font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                  className="py-3 px-4 rounded-xl font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer text-xs sm:text-sm"
                 >
                   Close
                 </button>

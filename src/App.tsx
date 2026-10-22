@@ -32,6 +32,11 @@ import { SavedReportsPage } from './pages/seo/SavedReportsPage';
 import { SitemapPage } from './pages/SitemapPage';
 import { AdminPage } from './pages/AdminPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { BlogDetailPage } from './pages/BlogDetailPage';
+import { ServiceDetailPage } from './pages/ServiceDetailPage';
+import { PrivacyPolicyPage } from './pages/legal/PrivacyPolicyPage';
+import { TermsPage } from './pages/legal/TermsPage';
+import { DisclaimerPage } from './pages/legal/DisclaimerPage';
 
 // Distinct SEO Metadata Definitions for Each Route
 interface RouteSEO {
@@ -71,6 +76,54 @@ const ROUTE_METADATA: Record<string, RouteSEO> = {
   '/blog': {
     title: 'Growth Insights, Media Buying & Strategy Blog | LogicSphere Solutions',
     description: 'Explore actionable guides, Google Ads & Meta Ads benchmarks, conversion web engineering techniques, and scaling frameworks from Shantono Mitra.',
+  },
+  '/resources': {
+    title: 'Resources, Practical Guides & Growth Insights | LogicSphere Solutions',
+    description: 'Practical guides and articles covering Google Ads, Meta Ads, SEO, website conversion engineering, and lead generation from LogicSphere Solutions.',
+  },
+  '/services/digital-marketing': {
+    title: 'Full-Funnel Digital Marketing Services | LogicSphere Solutions',
+    description: 'Synchronized digital marketing combining paid search, performance social ads, conversion landing pages, and lead qualification funnels.',
+  },
+  '/services/google-ads': {
+    title: 'Google Ads & Search Acquisition Management | LogicSphere Solutions',
+    description: 'Capture active buyers with high-intent Google Search and Performance Max campaigns with negative keyword sculpting and server-side tracking.',
+  },
+  '/services/meta-ads': {
+    title: 'Meta Ads (Facebook & Instagram) Management | LogicSphere Solutions',
+    description: 'Scalable paid social advertising using custom lookalikes, hook-driven video creative frameworks, and server-side Meta Conversions API.',
+  },
+  '/services/lead-generation': {
+    title: 'High-Converting Lead Generation Systems | LogicSphere Solutions',
+    description: 'Automated client acquisition funnels that capture high-intent buyers, filter unqualified inquiries, and route booked calls to your team.',
+  },
+  '/services/social-media': {
+    title: 'Strategic Social Media & Content Growth | LogicSphere Solutions',
+    description: 'Build long-term brand authority and community trust with structured content pillars, founder thought leadership, and custom visual assets.',
+  },
+  '/services/seo': {
+    title: 'Technical SEO & Search Engine Optimization | LogicSphere Solutions',
+    description: 'Technical cleanliness, Schema.org JSON-LD structured data, on-page semantic architecture, and Google Business Profile local dominance.',
+  },
+  '/services/web-development': {
+    title: 'Conversion Web Engineering & High-Speed Landing Pages | LogicSphere Solutions',
+    description: 'Sub-second custom landing pages and web applications built with React, TypeScript, and Tailwind CSS to maximize conversion rates.',
+  },
+  '/privacy-policy': {
+    title: 'Privacy Policy & Google AdSense Disclosures | LogicSphere Solutions',
+    description: 'Detailed privacy disclosures covering Google AdSense advertising cookies, Google Analytics 4, data collection practices, and GDPR/CCPA rights.',
+  },
+  '/terms-of-service': {
+    title: 'Terms and Conditions | LogicSphere Solutions',
+    description: 'Terms of service governing client engagements, digital marketing deliverables, intellectual property, and account ownership.',
+  },
+  '/terms': {
+    title: 'Terms and Conditions | LogicSphere Solutions',
+    description: 'Terms of service governing client engagements, digital marketing deliverables, intellectual property, and account ownership.',
+  },
+  '/disclaimer': {
+    title: 'Website & Marketing Performance Disclaimer | LogicSphere Solutions',
+    description: 'Transparency and regulatory disclosures regarding advertising performance, business projections, informational content, and Google AdSense.',
   },
   '/seo-tools': {
     title: 'Free SEO Tools & Technical Optimization Suite | LogicSphere Solutions',
@@ -317,6 +370,42 @@ function AppLayout() {
                   />
                 }
               />
+              <Route
+                path="/blog/:slug"
+                element={
+                  <BlogDetailPage
+                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
+                  />
+                }
+              />
+              <Route
+                path="/resources"
+                element={
+                  <BlogPage
+                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
+                  />
+                }
+              />
+              <Route
+                path="/resources/:slug"
+                element={
+                  <BlogDetailPage
+                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
+                  />
+                }
+              />
+              <Route
+                path="/services/:serviceId"
+                element={
+                  <ServiceDetailPage
+                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
+                  />
+                }
+              />
+              <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+              <Route path="/terms-of-service" element={<TermsPage />} />
+              <Route path="/terms" element={<TermsPage />} />
+              <Route path="/disclaimer" element={<DisclaimerPage />} />
               <Route
                 path="/seo-tools"
                 element={

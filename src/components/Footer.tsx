@@ -15,12 +15,14 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const servicesList: { label: string; id: ServiceId }[] = [
-    { label: 'High-Converting Lead Generation', id: 'lead-generation' },
-    { label: 'Google Search Ads & PMax', id: 'google-ads' },
-    { label: 'Meta & Instagram Ads', id: 'meta-ads' },
-    { label: 'Conversion Web Engineering', id: 'web-development' },
-    { label: 'Social Media & Brand Growth', id: 'social-media' },
+  const servicesList: { label: string; to: string }[] = [
+    { label: 'Full-Funnel Digital Marketing', to: '/services/digital-marketing' },
+    { label: 'Google Search Ads & PMax', to: '/services/google-ads' },
+    { label: 'Meta & Instagram Direct Ads', to: '/services/meta-ads' },
+    { label: 'High-Converting Lead Funnels', to: '/services/lead-generation' },
+    { label: 'Search Engine Optimization (SEO)', to: '/services/seo' },
+    { label: 'Conversion Web Engineering', to: '/services/web-development' },
+    { label: 'Strategic Social Media Growth', to: '/services/social-media' },
   ];
 
   const companyLinks = [
@@ -34,6 +36,9 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
     { label: 'Schema Generator', to: '/seo-tools/schema-generator' },
     { label: 'PageSpeed & Web Vitals', to: '/seo-tools/page-speed' },
     { label: 'HTML & XML Sitemap', to: '/sitemap' },
+    { label: 'Privacy Policy', to: '/privacy-policy' },
+    { label: 'Terms & Conditions', to: '/terms-of-service' },
+    { label: 'Disclaimer', to: '/disclaimer' },
     { label: 'Contact & Consultation', to: '/contact' },
   ];
 
@@ -82,9 +87,9 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
             </h4>
             <ul className="space-y-2.5">
               {servicesList.map((service) => (
-                <li key={service.id}>
+                <li key={service.label}>
                   <Link
-                    to={`/services?service=${service.id}`}
+                    to={service.to}
                     className="text-sm text-slate-400 hover:text-[#2EA8FF] transition-colors text-left block"
                   >
                     {service.label}
@@ -175,6 +180,15 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
             </Link>
             <Link to="/contact" className="hover:text-slate-200 transition-colors">
               Contact
+            </Link>
+            <Link to="/privacy-policy" className="hover:text-slate-200 transition-colors">
+              Privacy Policy
+            </Link>
+            <Link to="/terms-of-service" className="hover:text-slate-200 transition-colors">
+              Terms
+            </Link>
+            <Link to="/disclaimer" className="hover:text-slate-200 transition-colors">
+              Disclaimer
             </Link>
             <Link to="/sitemap" className="hover:text-[#2EA8FF] text-slate-300 transition-colors font-medium">
               Sitemap

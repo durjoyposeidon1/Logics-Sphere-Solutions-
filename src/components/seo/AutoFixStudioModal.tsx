@@ -41,6 +41,7 @@ interface AutoFixStudioModalProps {
   onClose: () => void;
   result: AuditResult;
   focusedIssue?: AuditIssue | null;
+  initialTab?: 'script' | 'head' | 'ai-patch' | 'files' | 'cms';
   onApplyFix: (issueIds: string[]) => void;
   isDark?: boolean;
 }
@@ -50,12 +51,22 @@ export const AutoFixStudioModal: React.FC<AutoFixStudioModalProps> = ({
   onClose,
   result,
   focusedIssue,
+  initialTab,
   onApplyFix,
   isDark = true,
 }) => {
   const [activeTab, setActiveTab] = useState<'script' | 'head' | 'ai-patch' | 'files' | 'cms'>(
-    focusedIssue ? 'ai-patch' : 'script'
+    initialTab || (focusedIssue ? 'ai-patch' : 'script')
   );
+
+  useEffect(() => {
+    if (initialTab) {
+      setActiveTab(initialTab);
+    } else if (focusedIssue) {
+      setActiveTab('ai-patch');
+    }
+  }, [initialTab, focusedIssue]);
+
   const [selectedPlatform, setSelectedPlatform] = useState<
     'html' | 'wordpress' | 'shopify' | 'nextjs' | 'gtm'
   >('html');
@@ -421,6 +432,37 @@ export const AutoFixStudioModal: React.FC<AutoFixStudioModalProps> = ({
                     </>
                   )}
                 </button>
+              </div>
+            )}
+
+            {/* Live Deployment Alert when verifiedSuccess is true */}
+            {verifiedSuccess && (
+              <div className="p-4 rounded-2xl border border-emerald-500/40 bg-emerald-950/30 text-emerald-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+                <div className="space-y-1">
+                  <div className="font-bold flex items-center gap-1.5 text-emerald-300">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                    <span>ফিক্স রিপোর্ট আপডেট হয়েছে! লাইভ ওয়েবসাইটে স্থায়ী করার শেষ ধাপ:</span>
+                  </div>
+                  <p className="text-slate-300 text-[11px] leading-relaxed">
+                    আপনার অডিট রিপোর্টে স্কোর বাড়ানো হয়েছে। কিন্তু ওয়েবসাইটের লাইভ সার্ভারে এটি স্থায়ী করতে নিচের <strong>Universal Script</strong> কপি করে আপনার ওয়েবসাইটের <code className="font-mono text-cyan-300">&lt;head&gt;</code>-এ পেস্ট করে সেভ করুন। তা না হলে পরবর্তী লাইভ অডিটে পুরানো সার্ভার ডেটাই পুনরায় দেখাবে।
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('script')}
+                    className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs cursor-pointer"
+                  >
+                    স্ক্রিপ্ট কপি করুন
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('cms')}
+                    className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 font-semibold text-xs cursor-pointer"
+                  >
+                    CMS গাইড দেখুন
+                  </button>
+                </div>
               </div>
             )}
 
