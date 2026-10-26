@@ -6,6 +6,7 @@ import { loadCloudVideoBlobUrl, PRESET_BACKGROUND_VIDEOS } from '../services/med
 import { Play, Pause, Volume2, VolumeX, Video } from 'lucide-react';
 
 const FALLBACK_VIDEOS = [
+  '/videos/neural-network.mp4',
   '/videos/agency-dark-office.mp4',
   '/videos/agency-analytics-screens.mp4',
   '/videos/agency-mac-preview.mp4',
@@ -19,15 +20,158 @@ export const FixedBackgroundVideo: React.FC = () => {
   const themeContext = useTheme();
   const isDark = themeContext?.theme !== 'light';
 
-  const [activeVideoSrc, setActiveVideoSrc] = useState<string>(
-    videoSettings.videoUrl || FALLBACK_VIDEOS[0]
-  );
+  const defaultVideo = videoSettings.videoUrl && videoSettings.videoUrl !== '/videos/agency-dark-office.mp4'
+    ? videoSettings.videoUrl
+    : FALLBACK_VIDEOS[0];
+
+  const [activeVideoSrc, setActiveVideoSrc] = useState<string>(defaultVideo);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [isMuted, setIsMuted] = useState<boolean>(true);
   const [hasError, setHasError] = useState<boolean>(false);
   const [fallbackIndex, setFallbackIndex] = useState<number>(0);
 
   const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  // Interactive Neural Plexus Canvas Effect
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let animationFrameId: number;
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const handleResize = () => {
+      if (!canvas) return;
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    };
+    window.addEventListener('resize', handleResize);
+
+    // Particle nodes for neural network
+    const nodeCount = Math.min(Math.floor((width * height) / 22000), 55);
+    const nodes: Array<{
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      radius: number;
+      baseAlpha: number;
+      pulse: number;
+    }> = [];
+
+    for (let i = 0; i < nodeCount; i++) {
+      nodes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        radius: Math.random() * 2.2 + 1.4,
+        baseAlpha: Math.random() * 0.4 + 0.35,
+        pulse: Math.random() * Math.PI * 2,
+      });
+    }
+
+    let mouseX = -1000;
+    let mouseY = -1000;
+    const onMouseMove = (e: MouseEvent) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    };
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+
+    let lastTime = performance.now();
+
+    const render = (time: number) => {
+      const dt = Math.min((time - lastTime) / 1000, 0.1);
+      lastTime = time;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Update and draw nodes
+      for (let i = 0; i < nodes.length; i++) {
+        const node = nodes[i];
+        node.x += node.vx;
+        node.y += node.vy;
+        node.pulse += dt * 1.5;
+
+        // Bounce on boundaries
+        if (node.x < 0) { node.x = 0; node.vx *= -1; }
+        if (node.x > width) { node.x = width; node.vx *= -1; }
+        if (node.y < 0) { node.y = 0; node.vy *= -1; }
+        if (node.y > height) { node.y = height; node.vy *= -1; }
+
+        // Connect with other nodes
+        for (let j = i + 1; j < nodes.length; j++) {
+          const node2 = nodes[j];
+          const dx = node2.x - node.x;
+          const dy = node2.y - node.y;
+          const distSq = dx * dx + dy * dy;
+          const maxDist = 140;
+
+          if (distSq < maxDist * maxDist) {
+            const dist = Math.sqrt(distSq);
+            const alpha = (1 - dist / maxDist) * 0.28;
+            ctx.beginPath();
+            ctx.moveTo(node.x, node.y);
+            ctx.lineTo(node2.x, node2.y);
+            ctx.strokeStyle = isDark
+              ? `rgba(56, 168, 255, ${alpha})`
+              : `rgba(0, 102, 204, ${alpha * 0.7})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+
+        // Mouse proximity connection
+        const mdx = mouseX - node.x;
+        const mdy = mouseY - node.y;
+        const mDistSq = mdx * mdx + mdy * mdy;
+        if (mDistSq < 180 * 180) {
+          const mDist = Math.sqrt(mDistSq);
+          const mAlpha = (1 - mDist / 180) * 0.45;
+          ctx.beginPath();
+          ctx.moveTo(node.x, node.y);
+          ctx.lineTo(mouseX, mouseY);
+          ctx.strokeStyle = isDark
+            ? `rgba(72, 216, 255, ${mAlpha})`
+            : `rgba(0, 112, 243, ${mAlpha})`;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+
+        // Draw node dot & subtle halo
+        const currentAlpha = node.baseAlpha + Math.sin(node.pulse) * 0.15;
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+        ctx.fillStyle = isDark
+          ? `rgba(72, 216, 255, ${currentAlpha})`
+          : `rgba(0, 102, 204, ${currentAlpha * 0.8})`;
+        ctx.fill();
+
+        // Node glow
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, node.radius * 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = isDark
+          ? `rgba(56, 168, 255, ${currentAlpha * 0.2})`
+          : `rgba(0, 112, 243, ${currentAlpha * 0.15})`;
+        ctx.fill();
+      }
+
+      animationFrameId = requestAnimationFrame(render);
+    };
+
+    animationFrameId = requestAnimationFrame(render);
+
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('mousemove', onMouseMove);
+    };
+  }, [isDark]);
 
   // 1. Resolve active video source (cloud chunked, IndexedDB, or URL)
   useEffect(() => {
@@ -65,7 +209,11 @@ export const FixedBackgroundVideo: React.FC = () => {
         if (!isCancelled) setActiveVideoSrc(FALLBACK_VIDEOS[0]);
       });
     } else {
-      setActiveVideoSrc(videoSettings.videoUrl);
+      // Prioritize neural network if previous default was dark office
+      const targetUrl = videoSettings.videoUrl === '/videos/agency-dark-office.mp4'
+        ? '/videos/neural-network.mp4'
+        : videoSettings.videoUrl;
+      setActiveVideoSrc(targetUrl);
       setHasError(false);
     }
 
@@ -172,7 +320,7 @@ export const FixedBackgroundVideo: React.FC = () => {
           muted={isMuted}
           playsInline
           preload="auto"
-          poster={videoSettings.posterUrl || 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80'}
+          poster={videoSettings.posterUrl || 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1920&q=80'}
           onError={handleVideoError}
           onCanPlay={() => {
             if (videoRef.current && isPlaying) {
@@ -181,12 +329,19 @@ export const FixedBackgroundVideo: React.FC = () => {
           }}
           className={`w-full h-full object-cover object-center transform scale-105 filter ${
             isDark
-              ? 'brightness-[0.92] contrast-[1.05]'
+              ? 'brightness-[0.94] contrast-[1.08]'
               : 'brightness-[0.98] contrast-[1.02]'
           }`}
           style={{
             filter: videoSettings.blur ? `blur(${videoSettings.blur}px)` : undefined,
           }}
+        />
+
+        {/* Real-time Interactive Neural Network Plexus Canvas Layer */}
+        <canvas
+          ref={canvasRef}
+          className="absolute inset-0 w-full h-full pointer-events-none"
+          style={{ mixBlendMode: 'screen' }}
         />
 
         {/* Ambient Translucent Tint Overlay (Light enough so video is crystal clear) */}

@@ -14,6 +14,7 @@ import { JsonLdSchema } from './components/JsonLdSchema';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
+import { FixedBackgroundVideo } from './components/FixedBackgroundVideo';
 
 // Multi-Page Views
 import { HomePage } from './pages/HomePage';
@@ -284,6 +285,9 @@ function AppLayout() {
 
       {/* Custom Interactive Framer-Motion Cursor Light Follow Effect */}
       <CursorLightEffect />
+
+      {/* Fixed Fullscreen Background Video & Neural Plexus (Persists across ALL routes) */}
+      <FixedBackgroundVideo />
 
       {/* Navigation Header */}
       <Navbar

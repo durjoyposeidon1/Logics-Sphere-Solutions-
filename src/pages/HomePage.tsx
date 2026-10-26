@@ -1,225 +1,525 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FixedBackgroundVideo } from '../components/FixedBackgroundVideo';
 import { HeroSection } from '../components/HeroSection';
 import { TrustSection } from '../components/TrustSection';
-import { ServicesSection } from '../components/ServicesSection';
-import { WhyUsSection } from '../components/WhyUsSection';
-import { IndustriesSection } from '../components/IndustriesSection';
-import { WhatWeAchieveSection } from '../components/WhatWeAchieveSection';
-import { ProcessSection } from '../components/ProcessSection';
-import { PerformanceSection } from '../components/PerformanceSection';
-import { AboutSection } from '../components/AboutSection';
-import { FreeConsultationSection } from '../components/FreeConsultationSection';
-import { ContactSection } from '../components/ContactSection';
-import { TestimonialSlider } from '../components/TestimonialSlider';
-import { TestimonialCarousel } from '../components/TestimonialCarousel';
-import { ServiceId } from '../types';
-import { ArrowRight, Sparkles, Code2, Zap, Search, ShieldCheck } from 'lucide-react';
+import {
+  ArrowRight,
+  Sparkles,
+  Search,
+  Share2,
+  Code2,
+  TrendingUp,
+  Target,
+  BarChart3,
+  Layers,
+  CheckCircle2,
+  Zap,
+  ShieldCheck,
+  Building2,
+  FileText,
+  UserCheck,
+  Send,
+  MessageSquare
+} from 'lucide-react';
 
 interface HomePageProps {
   onOpenConsultation: () => void;
 }
 
-export const HomePage: React.FC<HomePageProps> = ({
-  onOpenConsultation,
-}) => {
+export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
   const navigate = useNavigate();
-
-  const handleSelectService = (serviceId: ServiceId) => {
-    navigate(`/services?service=${serviceId}`);
-  };
-
-  const handleSelectObjective = (objectiveTitle: string, defaultService: ServiceId) => {
-    navigate(`/contact?service=${defaultService}&objective=${encodeURIComponent(objectiveTitle)}`);
-  };
-
-  const handleConsultIndustry = (industryName: string) => {
-    navigate(`/industries?industry=${encodeURIComponent(industryName)}`);
-  };
 
   return (
     <div className="relative min-h-screen bg-transparent overflow-x-hidden">
       {/* 
-        1. FIXED FULLSCREEN BACKGROUND VIDEO LAYER
-        Pinned to the viewport (z-0) — will NOT scroll away. 
-        Video stays continuously fixed and playing while texts scroll over it.
-      */}
-      <FixedBackgroundVideo />
-
-      {/* 
-        2. TRANSPARENT SCROLLING CONTENT LAYER (z-10)
-        All text, cards, and sections float transparently over the video.
+        Transparent scrolling content layer (z-10)
+        The fixed Neural Network video sits persistently in the background from App.tsx.
       */}
       <div className="relative z-10 bg-transparent">
-        {/* 1. Hero Section (Fully Transparent) */}
+        {/* 1. Hero Section (Fully Transparent Glass Aesthetic) */}
         <HeroSection
           onOpenConsultation={onOpenConsultation}
           onExploreServices={() => navigate('/services')}
         />
 
-        {/* 2. Trust Badges (Translucent Dark Glass) */}
+        {/* 2. Trust Badges & Tech Certifications */}
         <TrustSection />
 
-        {/* 3. Core Services Section with "View All Services Page" Link */}
-        <div className="relative">
-          <ServicesSection onSelectService={handleSelectService} />
-          
-          {/* Banner to Explore Full Services Hub (Transparent over Video) */}
-          <div className="relative z-10 bg-transparent pb-12 -mt-8">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-              <div className="inline-flex flex-col sm:flex-row items-center gap-4 p-5 rounded-2xl bg-white/5 text-white border border-white/20 max-w-3xl mx-auto">
-                <div className="flex items-center gap-3 text-left">
-                  <div className="w-10 h-10 rounded-xl bg-[#38A8FF]/20 border border-[#38A8FF]/30 flex items-center justify-center shrink-0">
-                    <Sparkles className="w-5 h-5 text-[#48D8FF]" />
+        {/* 3. Core Growth Services Preview (Gateway to Dedicated /services Page) */}
+        <section className="py-16 sm:py-20 relative bg-transparent">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#38A8FF]/15 text-[#38A8FF] border border-[#38A8FF]/30 text-xs font-bold tracking-wide uppercase mb-4">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Our Core Disciplines</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight drop-shadow-md">
+                Engineered for High-ROAS Client Acquisition
+              </h2>
+              <p className="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed drop-shadow-sm">
+                We combine performance media buying, algorithmic targeting, and custom conversion web development into unified, scalable growth systems.
+              </p>
+            </div>
+
+            {/* 4 Feature Solution Cards (Transparent glass over background video) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {/* Card 1: Google Ads */}
+              <div className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/50 transition-all duration-300 flex flex-col justify-between group backdrop-blur-[2px]">
+                <div>
+                  <div className="w-12 h-12 rounded-xl bg-[#38A8FF]/20 border border-[#38A8FF]/40 flex items-center justify-center text-[#48D8FF] mb-5 group-hover:scale-105 transition-transform">
+                    <Search className="w-6 h-6" />
                   </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-white drop-shadow-sm">Need a customized multi-channel growth system?</h4>
-                    <p className="text-xs text-slate-200">Compare deliverables, pricing timelines, and ROI forecasts on our dedicated services page.</p>
+                  <div className="text-xs font-bold text-[#38A8FF] tracking-wider uppercase mb-1">
+                    High-Intent Search
                   </div>
+                  <h3 className="text-xl font-bold text-white mb-2 drop-shadow-sm">
+                    Google Ads & PPC
+                  </h3>
+                  <p className="text-sm text-slate-200 leading-relaxed mb-4">
+                    Capture in-market buyers with negative keyword sculpting, Single-Theme Ad Groups, and automated Smart Bidding.
+                  </p>
+                  <ul className="space-y-2 mb-6 text-xs text-slate-200">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <span>Zero ad spend waste filtering</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <span>Server-side GA4 telemetry</span>
+                    </li>
+                  </ul>
                 </div>
                 <Link
-                  to="/services"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#38A8FF] hover:bg-[#48D8FF] text-[#061426] font-bold text-xs shrink-0 transition-all shadow-md shadow-[#38A8FF]/20 cursor-pointer"
+                  to="/services?service=google-ads"
+                  className="inline-flex items-center justify-between w-full pt-4 border-t border-white/10 text-xs font-bold text-[#38A8FF] group-hover:text-[#48D8FF] transition-colors"
                 >
-                  <span>View All Services</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>Explore Google Ads</span>
+                  <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+
+              {/* Card 2: Meta Ads */}
+              <div className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/50 transition-all duration-300 flex flex-col justify-between group backdrop-blur-[2px]">
+                <div>
+                  <div className="w-12 h-12 rounded-xl bg-[#38A8FF]/20 border border-[#38A8FF]/40 flex items-center justify-center text-[#48D8FF] mb-5 group-hover:scale-105 transition-transform">
+                    <Share2 className="w-6 h-6" />
+                  </div>
+                  <div className="text-xs font-bold text-[#38A8FF] tracking-wider uppercase mb-1">
+                    Paid Social Scaling
+                  </div>
+                  <h3 className="text-xl font-bold text-white mb-2 drop-shadow-sm">
+                    Meta Ads (FB & IG)
+                  </h3>
+                  <p className="text-sm text-slate-200 leading-relaxed mb-4">
+                    Generate qualified demand through hook-driven creative testing, custom lookalikes, and Meta Conversions API (CAPI).
+                  </p>
+                  <ul className="space-y-2 mb-6 text-xs text-slate-200">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <span>Server-side CAPI tracking</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <span>Hook-retain-convert creatives</span>
+                    </li>
+                  </ul>
+                </div>
+                <Link
+                  to="/services?service=meta-ads"
+                  className="inline-flex items-center justify-between w-full pt-4 border-t border-white/10 text-xs font-bold text-[#38A8FF] group-hover:text-[#48D8FF] transition-colors"
+                >
+                  <span>Explore Meta Ads</span>
+                  <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+
+              {/* Card 3: Custom Web Engineering */}
+              <div className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/50 transition-all duration-300 flex flex-col justify-between group backdrop-blur-[2px]">
+                <div>
+                  <div className="w-12 h-12 rounded-xl bg-[#38A8FF]/20 border border-[#38A8FF]/40 flex items-center justify-center text-[#48D8FF] mb-5 group-hover:scale-105 transition-transform">
+                    <Code2 className="w-6 h-6" />
+                  </div>
+                  <div className="text-xs font-bold text-[#38A8FF] tracking-wider uppercase mb-1">
+                    Conversion Architecture
+                  </div>
+                  <h3 className="text-xl font-bold text-white mb-2 drop-shadow-sm">
+                    Conversion Web Dev
+                  </h3>
+                  <p className="text-sm text-slate-200 leading-relaxed mb-4">
+                    Bespoke, lightning-fast landing funnels built with modern web technologies and engineered to turn traffic into paying clients.
+                  </p>
+                  <ul className="space-y-2 mb-6 text-xs text-slate-200">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <span>Sub-second page load times</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <span>Direct CRM & WhatsApp funnels</span>
+                    </li>
+                  </ul>
+                </div>
+                <Link
+                  to="/services?service=web-development"
+                  className="inline-flex items-center justify-between w-full pt-4 border-t border-white/10 text-xs font-bold text-[#38A8FF] group-hover:text-[#48D8FF] transition-colors"
+                >
+                  <span>Explore Web Dev</span>
+                  <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
+
+              {/* Card 4: Technical SEO */}
+              <div className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/50 transition-all duration-300 flex flex-col justify-between group backdrop-blur-[2px]">
+                <div>
+                  <div className="w-12 h-12 rounded-xl bg-[#38A8FF]/20 border border-[#38A8FF]/40 flex items-center justify-center text-[#48D8FF] mb-5 group-hover:scale-105 transition-transform">
+                    <TrendingUp className="w-6 h-6" />
+                  </div>
+                  <div className="text-xs font-bold text-[#38A8FF] tracking-wider uppercase mb-1">
+                    Organic Authority
+                  </div>
+                  <h3 className="text-xl font-bold text-white mb-2 drop-shadow-sm">
+                    Search Engine (SEO)
+                  </h3>
+                  <p className="text-sm text-slate-200 leading-relaxed mb-4">
+                    Schema architecture, Core Web Vitals optimization, and keyword clustering to dominate search engine results pages.
+                  </p>
+                  <ul className="space-y-2 mb-6 text-xs text-slate-200">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <span>Rich snippet JSON-LD schemas</span>
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <span>Core Web Vitals green scores</span>
+                    </li>
+                  </ul>
+                </div>
+                <Link
+                  to="/services?service=seo"
+                  className="inline-flex items-center justify-between w-full pt-4 border-t border-white/10 text-xs font-bold text-[#38A8FF] group-hover:text-[#48D8FF] transition-colors"
+                >
+                  <span>Explore SEO</span>
+                  <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </div>
+
+            {/* Direct Gateway Link to Dedicated Services Page */}
+            <div className="mt-12 text-center">
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[#0066CC] hover:bg-[#0052A3] text-white font-bold text-sm transition-all shadow-lg hover:shadow-[#38A8FF]/25 cursor-pointer"
+              >
+                <span>View All 6 Services & Full Deliverables</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
-        </div>
+        </section>
 
-        {/* 4. Why LogicSphere Solutions */}
-        <WhyUsSection />
-
-        {/* 5. What We Can Help You Achieve */}
-        <WhatWeAchieveSection onSelectObjective={handleSelectObjective} />
-
-        {/* 5.5 Free SEO Audit Tool Homepage Section (Transparent over Video) */}
-        <div className="relative z-10 py-10">
+        {/* 4. Multi-Page Exploration Hub (Dedicated Page Gateways) */}
+        <section className="py-16 relative bg-transparent border-t border-b border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="rounded-3xl p-8 sm:p-10 lg:p-12 bg-transparent border border-white/15 relative overflow-hidden">
-              <div className="flex flex-col lg:flex-row items-center justify-between gap-8 relative z-10">
-                <div className="space-y-4 max-w-2xl text-center lg:text-left">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38A8FF]/15 text-[#38A8FF] border border-[#38A8FF]/30 text-xs font-bold tracking-wide uppercase">
-                    <Zap className="w-3.5 h-3.5" />
-                    <span>Free SEO Diagnostic Suite</span>
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+              <div>
+                <span className="text-xs font-bold text-[#38A8FF] tracking-wider uppercase mb-2 block">
+                  Dedicated Website Hubs
+                </span>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight drop-shadow-md">
+                  Explore Dedicated Pages & Resources
+                </h2>
+              </div>
+              <p className="text-slate-200 text-sm max-w-md">
+                Each section of LogicSphere Solutions is hosted on its own dedicated, in-depth page with full data, strategy, and tools.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Page 1: Case Studies */}
+              <Link
+                to="/case-studies"
+                className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/60 transition-all duration-300 group backdrop-blur-[2px] block"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform">
+                    <BarChart3 className="w-5 h-5" />
                   </div>
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight drop-shadow-md">
-                    Free SEO Audit Tool
-                  </h2>
-                  <p className="text-slate-200 text-sm sm:text-base leading-relaxed drop-shadow-sm">
-                    Analyze your website, discover SEO issues, and get actionable recommendations to improve your search visibility.
-                  </p>
-                  <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-slate-300 pt-1">
-                    <span className="flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-emerald-400" /> Multi-Page Crawler</span>
-                    <span>·</span>
-                    <span className="flex items-center gap-1.5"><Code2 className="w-4 h-4 text-[#38A8FF]" /> Instant Copy-Paste Code Fixes</span>
-                    <span>·</span>
-                    <span>No Signup Required</span>
+                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                    2.8x Avg ROAS
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#38A8FF] transition-colors drop-shadow-sm">
+                  Case Studies & Proof
+                </h3>
+                <p className="text-xs text-slate-200 leading-relaxed mb-4">
+                  Examine verifiable client data, cost-per-lead drops, and revenue scale across competitive enterprise campaigns.
+                </p>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
+                  <span>Explore Case Studies</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
+
+              {/* Page 2: 5-Stage Process */}
+              <Link
+                to="/process"
+                className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/60 transition-all duration-300 group backdrop-blur-[2px] block"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform">
+                    <Layers className="w-5 h-5" />
+                  </div>
+                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                    5-Stage Framework
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#38A8FF] transition-colors drop-shadow-sm">
+                  Our Growth Methodology
+                </h3>
+                <p className="text-xs text-slate-200 leading-relaxed mb-4">
+                  Learn how our systematic roadmap—Think, Strategize, Execute, Optimize, and Scale—drives predictable client returns.
+                </p>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
+                  <span>Explore Process Page</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
+
+              {/* Page 3: Industries We Serve */}
+              <Link
+                to="/industries"
+                className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/60 transition-all duration-300 group backdrop-blur-[2px] block"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+                    <Building2 className="w-5 h-5" />
+                  </div>
+                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                    6 Niches
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#38A8FF] transition-colors drop-shadow-sm">
+                  Industry Playbooks
+                </h3>
+                <p className="text-xs text-slate-200 leading-relaxed mb-4">
+                  Specialized acquisition playbooks for Real Estate, Healthcare, E-Commerce, B2B SaaS, and Local Professional Services.
+                </p>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
+                  <span>Explore Industries</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
+
+              {/* Page 4: Free SEO Tools Suite */}
+              <Link
+                to="/seo-tools"
+                className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/60 transition-all duration-300 group backdrop-blur-[2px] block"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+                    <Zap className="w-5 h-5" />
+                  </div>
+                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    Free Web Suite
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#38A8FF] transition-colors drop-shadow-sm">
+                  Free SEO Diagnostic Tools
+                </h3>
+                <p className="text-xs text-slate-200 leading-relaxed mb-4">
+                  Instant multi-page site crawler, JSON-LD Schema Generator, PageSpeed Analyzer, and downloadable client audit reports.
+                </p>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
+                  <span>Launch SEO Tools</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
+
+              {/* Page 5: About Us & Leadership */}
+              <Link
+                to="/about"
+                className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/60 transition-all duration-300 group backdrop-blur-[2px] block"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform">
+                    <UserCheck className="w-5 h-5" />
+                  </div>
+                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                    Founder Bio
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#38A8FF] transition-colors drop-shadow-sm">
+                  About Us & Leadership
+                </h3>
+                <p className="text-xs text-slate-200 leading-relaxed mb-4">
+                  Meet Founder & CEO Shantono Mitra, learn our agency values, client acquisition philosophy, and verified credentials.
+                </p>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
+                  <span>Read About Us</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
+
+              {/* Page 6: Articles & Growth Blog */}
+              <Link
+                to="/blog"
+                className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/60 transition-all duration-300 group backdrop-blur-[2px] block"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
+                    <FileText className="w-5 h-5" />
+                  </div>
+                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                    8 Guides
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#38A8FF] transition-colors drop-shadow-sm">
+                  Resources & Growth Blog
+                </h3>
+                <p className="text-xs text-slate-200 leading-relaxed mb-4">
+                  In-depth articles comparing Google Ads vs Meta Ads, lead generation tactics, small business SEO, and landing page engineering.
+                </p>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
+                  <span>Read Articles</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. Why Choose LogicSphere (Clean 3-Pillar Glass Section) */}
+        <section className="py-16 sm:py-20 relative bg-transparent">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <span className="text-xs font-bold text-[#38A8FF] tracking-wider uppercase mb-2 block">
+                The LogicSphere Advantage
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight drop-shadow-md">
+                Why Growing Brands Choose Us
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="p-8 rounded-2xl bg-transparent border border-white/15 backdrop-blur-[2px]">
+                <div className="w-12 h-12 rounded-xl bg-[#38A8FF]/20 border border-[#38A8FF]/40 flex items-center justify-center text-[#48D8FF] mb-6">
+                  <Target className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-3 drop-shadow-sm">
+                  ROI-First Capital Allocation
+                </h3>
+                <p className="text-sm text-slate-200 leading-relaxed">
+                  We don't optimize for vanity impressions or empty clicks. Every dollar of ad budget is tied to qualified inquiries, booked appointments, and measurable customer acquisition.
+                </p>
+              </div>
+
+              <div className="p-8 rounded-2xl bg-transparent border border-white/15 backdrop-blur-[2px]">
+                <div className="w-12 h-12 rounded-xl bg-[#38A8FF]/20 border border-[#38A8FF]/40 flex items-center justify-center text-[#48D8FF] mb-6">
+                  <ShieldCheck className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-3 drop-shadow-sm">
+                  Server-Side Tracking Accuracy
+                </h3>
+                <p className="text-sm text-slate-200 leading-relaxed">
+                  With iOS 14.5+ privacy updates and ad blockers, client-side pixels lose up to 35% of conversion events. We build server-side Meta CAPI and GA4 architectures for 100% data fidelity.
+                </p>
+              </div>
+
+              <div className="p-8 rounded-2xl bg-transparent border border-white/15 backdrop-blur-[2px]">
+                <div className="w-12 h-12 rounded-xl bg-[#38A8FF]/20 border border-[#38A8FF]/40 flex items-center justify-center text-[#48D8FF] mb-6">
+                  <Sparkles className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-3 drop-shadow-sm">
+                  Transparent Weekly Dashboards
+                </h3>
+                <p className="text-sm text-slate-200 leading-relaxed">
+                  No confusing vanity reports or hidden ad markups. You get direct live access to Looker Studio dashboards tracking cost per lead, ROAS curves, and campaign velocity in real time.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Client Testimonial Preview */}
+        <section className="py-14 relative bg-transparent border-t border-white/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="rounded-3xl p-8 sm:p-10 border border-white/15 bg-transparent backdrop-blur-[2px]">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div>
+                  <div className="inline-flex items-center gap-1 text-amber-400 mb-3">
+                    {[...Array(5)].map((_, i) => (
+                      <span key={i} className="text-base">★</span>
+                    ))}
+                    <span className="text-xs font-bold text-slate-200 ml-2">Verified Client Benchmark</span>
+                  </div>
+                  <blockquote className="text-lg sm:text-xl text-white font-medium italic leading-relaxed mb-6 drop-shadow-sm">
+                    "LogicSphere restructured our entire Google Ads account and deployed custom landing pages in under 7 days. Our cost per qualified inquiry dropped by 42% while monthly lead volume doubled."
+                  </blockquote>
+                  <div>
+                    <h4 className="text-base font-bold text-white">Director of Marketing</h4>
+                    <p className="text-xs text-slate-300">Apex Properties & Luxury Developments</p>
                   </div>
                 </div>
 
-                <div className="shrink-0 flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+                <div className="flex flex-col sm:flex-row lg:flex-col gap-4 justify-center lg:items-end">
+                  <div className="p-4 rounded-xl border border-white/15 bg-transparent text-center sm:text-left lg:text-right">
+                    <span className="text-2xl font-black text-[#48D8FF] block">+140%</span>
+                    <span className="text-xs text-slate-200">Growth in Booked Inquiries</span>
+                  </div>
+                  <div className="p-4 rounded-xl border border-white/15 bg-transparent text-center sm:text-left lg:text-right">
+                    <span className="text-2xl font-black text-emerald-400 block">-42%</span>
+                    <span className="text-xs text-slate-200">Reduction in Cost-Per-Lead</span>
+                  </div>
                   <Link
-                    to="/seo-tools/audit"
-                    className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#0066CC] hover:bg-[#0052A3] text-white font-bold text-sm transition-all shadow-lg hover:shadow-[#38A8FF]/25 flex items-center justify-center gap-2 cursor-pointer"
+                    to="/case-studies"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-white transition-all"
                   >
-                    <Search className="w-4 h-4" />
-                    <span>Start Free SEO Audit</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-
-                  <Link
-                    to="/seo-tools"
-                    className="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white font-semibold text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <span>Explore SEO Tools</span>
+                    <span>Read All Client Case Studies</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#38A8FF]" />
                   </Link>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* 6. Structured Growth Process Timeline with Framer Motion Reveal */}
-        <div className="relative">
-          <ProcessSection />
-          <div className="bg-transparent pb-12 -mt-8 text-center">
-            <Link
-              to="/process"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/20 text-sm font-bold text-white transition-all shadow-lg"
-            >
-              <span>Explore Complete 5-Phase Methodology & Milestones</span>
-              <ArrowRight className="w-4 h-4 text-[#38A8FF]" />
-            </Link>
+        {/* 7. Action / Contact Gateway Section */}
+        <section className="py-16 sm:py-24 relative bg-transparent">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div className="rounded-3xl p-8 sm:p-12 border border-white/20 bg-transparent backdrop-blur-[3px] shadow-2xl">
+              <span className="text-xs font-bold text-[#38A8FF] tracking-wider uppercase mb-3 block">
+                Take The Next Step
+              </span>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight drop-shadow-md mb-4">
+                Ready to Scale Your Acquisition Funnel?
+              </h2>
+              <p className="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto mb-8 drop-shadow-sm">
+                Request a complimentary 1-on-1 account audit with our digital growth team. We'll identify wasted spend and build a step-by-step roadmap for your business.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Link
+                  to="/contact"
+                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#0066CC] hover:bg-[#0052A3] text-white font-bold text-sm transition-all shadow-xl hover:shadow-[#38A8FF]/25 flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>Request Free Strategy Audit</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+
+                <a
+                  href="https://wa.me/8801618921651?text=Hi%20LogicSphere%20Solutions,%20I%20would%20like%20to%20discuss%20a%20digital%20growth%20strategy."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto px-6 py-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                  <span>Chat on WhatsApp (+880 1618-921651)</span>
+                </a>
+              </div>
+            </div>
           </div>
-        </div>
-
-        {/* 7. Industries We Serve (with link to dedicated page) */}
-        <div className="relative">
-          <IndustriesSection onConsultIndustry={handleConsultIndustry} />
-          <div className="bg-transparent pb-12 -mt-4 text-center">
-            <Link
-              to="/industries"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#38A8FF] hover:text-[#48D8FF] transition-colors px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/20"
-            >
-              <span>Explore all industry-specific playbooks & benchmarks</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-
-        {/* 8. Results & Performance Highlights */}
-        <div className="relative">
-          <PerformanceSection />
-          <div className="bg-transparent pb-12 -mt-4 text-center">
-            <Link
-              to="/case-studies"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/20 text-sm font-bold text-white transition-all shadow-lg"
-            >
-              <span>Read Detailed Case Studies & Growth Metrics</span>
-              <ArrowRight className="w-4 h-4 text-[#38A8FF]" />
-            </Link>
-          </div>
-        </div>
-
-        {/* 9. Interactive Framer Motion Client Testimonial Carousel */}
-        <div className="relative">
-          <TestimonialCarousel onOpenConsultation={onOpenConsultation} />
-        </div>
-
-        {/* 10. About Section featuring Founder & CEO Shantono Mitra */}
-        <div className="relative">
-          <AboutSection onLearnMoreClick={onOpenConsultation} />
-          <div className="bg-transparent pb-12 -mt-8 text-center">
-            <Link
-              to="/about"
-              className="inline-flex items-center gap-2 text-sm font-bold text-[#38A8FF] hover:text-[#48D8FF] transition-colors px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/20"
-            >
-              <span>Read complete agency mission, values & leadership manifesto</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-
-        {/* 10. Free Consultation Section */}
-        <FreeConsultationSection
-          onBookConsultation={onOpenConsultation}
-          onMessageUs={() => {
-            window.open(
-              'https://wa.me/8801618921651?text=Hi%20LogicSphere%20Solutions,%20I%20would%20like%20to%20discuss%20a%20digital%20growth%20strategy.',
-              '_blank'
-            );
-          }}
-        />
-
-        {/* 11. Contact Section with Real-Time Cloud Persistence */}
-        <ContactSection
-          selectedServicePreset="lead-generation"
-          objectivePreset=""
-        />
+        </section>
       </div>
     </div>
   );

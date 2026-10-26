@@ -25,6 +25,13 @@ export interface MediaSettings {
 
 export const PRESET_BACKGROUND_VIDEOS = [
   {
+    id: 'neural-network',
+    label: 'AI Neural Network & Synaptic Nexus (Electric Cyan & Navy)',
+    url: '/videos/neural-network.mp4',
+    poster: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1920&q=80',
+    description: 'Dynamic neural network with pulsing synaptic nodes, digital data pathways, and glowing electric blue intelligence vectors.',
+  },
+  {
     id: 'agency-dark-office',
     label: 'Modern International Digital Agency Office (Dark Navy & Screens)',
     url: '/videos/agency-dark-office.mp4',
@@ -59,7 +66,7 @@ export const DEFAULT_MEDIA_SETTINGS: MediaSettings = {
     enabled: true,
     videoUrl: PRESET_BACKGROUND_VIDEOS[0].url,
     posterUrl: PRESET_BACKGROUND_VIDEOS[0].poster,
-    overlayOpacity: 0.72,
+    overlayOpacity: 0.32,
     blur: 0,
     title: PRESET_BACKGROUND_VIDEOS[0].label,
     videoType: 'preset',
