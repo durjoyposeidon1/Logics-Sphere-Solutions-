@@ -15,6 +15,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { FixedBackgroundVideo } from './components/FixedBackgroundVideo';
+import { PageTransitionLoader } from './components/PageTransitionLoader';
 
 // Multi-Page Views
 import { HomePage } from './pages/HomePage';
@@ -288,6 +289,9 @@ function AppLayout() {
 
       {/* Fixed Fullscreen Background Video & Neural Plexus (Persists across ALL routes) */}
       <FixedBackgroundVideo />
+
+      {/* High-Tech Animated Page Transition Loader ("Load niye then page open hok") */}
+      <PageTransitionLoader />
 
       {/* Navigation Header */}
       <Navbar

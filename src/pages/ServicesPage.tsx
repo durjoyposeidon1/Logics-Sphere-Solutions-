@@ -232,10 +232,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
     : allServices.filter(s => s.id === activeTab);
 
   return (
-    <div className="pt-24 pb-20 bg-[#F7FAFC] text-[#0B1726]">
+    <div className="pt-24 pb-20 bg-transparent text-white min-h-screen">
       
       {/* 1. Page Header & Value Proposition */}
-      <section className="bg-[#071A2F] text-white py-16 lg:py-20 border-b border-[#0D2A4A] relative overflow-hidden">
+      <section className="bg-transparent text-white py-14 lg:py-18 border-b border-white/10 relative overflow-hidden backdrop-blur-[2px]">
         <div className="absolute top-0 right-0 w-96 h-96 bg-[#2EA8FF]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
@@ -289,13 +289,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
 
       {/* 2. Interactive Service Category Filters */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
-        <div className="bg-white rounded-2xl p-2.5 shadow-xl border border-slate-200/80 flex flex-wrap items-center gap-2">
+        <div className="bg-transparent border border-white/15 backdrop-blur-md rounded-2xl p-2.5 shadow-xl flex flex-wrap items-center gap-2">
           <button
             onClick={() => setActiveTab('all')}
             className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeTab === 'all'
-                ? 'bg-[#071A2F] text-white shadow-md'
-                : 'text-slate-600 hover:text-[#071A2F] hover:bg-slate-100'
+                ? 'bg-[#38A8FF] text-[#061426] shadow-md font-extrabold'
+                : 'text-slate-300 hover:text-white hover:bg-white/10'
             }`}
           >
             All Capabilities ({allServices.length})
@@ -309,8 +309,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
                 onClick={() => setActiveTab(service.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#0070F3] text-white shadow-md'
-                    : 'text-slate-600 hover:text-[#071A2F] hover:bg-slate-100'
+                    ? 'bg-[#0066CC] text-white shadow-md'
+                    : 'text-slate-300 hover:text-white hover:bg-white/10'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -322,20 +322,20 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
       </section>
 
       {/* 3. Detailed Services Breakdown */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 bg-transparent">
         <div className="space-y-12">
-          {filteredServices.map((service, index) => {
+          {filteredServices.map((service) => {
             const Icon = service.icon;
             return (
               <div
                 key={service.id}
                 id={service.id}
-                className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden hover:border-[#2EA8FF]/60 transition-all duration-300"
+                className="bg-transparent rounded-3xl border border-white/15 shadow-sm overflow-hidden hover:border-[#38A8FF]/60 transition-all duration-300 backdrop-blur-[2px]"
               >
                 {/* Header Strip */}
-                <div className="p-6 sm:p-8 bg-gradient-to-r from-slate-50 to-white border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="p-6 sm:p-8 bg-white/5 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 rounded-2xl bg-[#071A2F] text-[#2EA8FF] flex items-center justify-center shrink-0 shadow-md">
+                    <div className="w-14 h-14 rounded-2xl bg-[#38A8FF]/20 text-[#48D8FF] border border-[#38A8FF]/30 flex items-center justify-center shrink-0 shadow-md">
                       <Icon className="w-7 h-7" />
                     </div>
                     <div>
@@ -345,18 +345,18 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
                           {service.badge}
                         </span>
                       </div>
-                      <h2 className="text-2xl font-extrabold text-[#071A2F] tracking-tight">{service.title}</h2>
+                      <h2 className="text-2xl font-extrabold text-white tracking-tight drop-shadow-sm">{service.title}</h2>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <span className="text-xs text-slate-500 font-mono hidden md:inline">Speed: {service.timeline}</span>
+                    <span className="text-xs text-slate-300 font-mono hidden md:inline">Speed: {service.timeline}</span>
                     <button
                       onClick={onOpenConsultation}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#071A2F] hover:bg-[#0D2A4A] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0066CC] hover:bg-[#0052A3] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
                     >
                       <span>Inquire for This Service</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#2EA8FF]" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#48D8FF]" />
                     </button>
                   </div>
                 </div>
@@ -366,21 +366,21 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
                   {/* Left Column: Description & Strategic Pillars */}
                   <div className="lg:col-span-7 space-y-6">
                     <div>
-                      <h4 className="text-sm font-bold text-[#071A2F] uppercase tracking-wider mb-2">Service Overview</h4>
-                      <p className="text-base text-slate-600 leading-relaxed">{service.description}</p>
+                      <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-2">Service Overview</h4>
+                      <p className="text-base text-slate-200 leading-relaxed">{service.description}</p>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#F7FAFC] border border-slate-200/80">
-                      <span className="text-xs font-bold text-[#071A2F] block mb-1">🎯 Ideal Match For:</span>
-                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">{service.idealFor}</p>
+                    <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
+                      <span className="text-xs font-bold text-[#48D8FF] block mb-1">🎯 Ideal Match For:</span>
+                      <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{service.idealFor}</p>
                     </div>
 
                     <div>
-                      <h4 className="text-xs font-bold text-[#071A2F] uppercase tracking-wider mb-3">Core Strategy Highlights</h4>
+                      <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-3">Core Strategy Highlights</h4>
                       <ul className="space-y-2">
                         {service.strategyHighlights.map((hl, i) => (
-                          <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600">
-                            <Zap className="w-4 h-4 text-[#0070F3] shrink-0 mt-0.5" />
+                          <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
+                            <Zap className="w-4 h-4 text-[#38A8FF] shrink-0 mt-0.5" />
                             <span>{hl}</span>
                           </li>
                         ))}
@@ -392,7 +392,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
                       <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Technology & Platforms</h4>
                       <div className="flex flex-wrap gap-2">
                         {service.techStack.map((tech) => (
-                          <span key={tech} className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">
+                          <span key={tech} className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200 text-xs font-medium">
                             {tech}
                           </span>
                         ))}
@@ -401,17 +401,17 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
                   </div>
 
                   {/* Right Column: Key Deliverables Card */}
-                  <div className="lg:col-span-5 bg-slate-50/80 p-6 rounded-2xl border border-slate-200 flex flex-col justify-between">
+                  <div className="lg:col-span-5 bg-white/5 p-6 rounded-2xl border border-white/15 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-200">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-[#071A2F]">Contract Deliverables</h4>
+                      <div className="flex items-center gap-2 mb-4 pb-3 border-b border-white/10">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-white">Contract Deliverables</h4>
                       </div>
 
                       <ul className="space-y-3 mb-6">
                         {service.keyDeliverables.map((item, idx) => (
-                          <li key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-slate-700">
-                            <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">
+                          <li key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-slate-200">
+                            <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">
                               ✓
                             </span>
                             <span className="leading-snug">{item}</span>
@@ -420,18 +420,18 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
                       </ul>
                     </div>
 
-                    <div className="pt-4 border-t border-slate-200/80 space-y-2">
+                    <div className="pt-4 border-t border-white/10 space-y-2">
                       <Link
                         to={`/services/${service.id}`}
-                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#071A2F] font-bold text-xs sm:text-sm transition-all border border-slate-200"
+                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm transition-all border border-white/15"
                       >
                         <span>View Dedicated Specifications</span>
-                        <ChevronRight className="w-4 h-4 text-[#0070F3]" />
+                        <ChevronRight className="w-4 h-4 text-[#38A8FF]" />
                       </Link>
 
                       <Link
                         to={`/contact?service=${service.id}`}
-                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0070F3] hover:bg-blue-600 text-white font-bold text-xs sm:text-sm transition-all shadow-md"
+                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0066CC] hover:bg-[#0052A3] text-white font-bold text-xs sm:text-sm transition-all shadow-md"
                       >
                         <span>Start With {service.title.split(' ')[0]}</span>
                         <ArrowRight className="w-4 h-4" />
@@ -447,27 +447,27 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
       </section>
 
       {/* 4. Agency Comparison Matrix */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 bg-transparent">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#071A2F]/5 border border-[#071A2F]/10 text-xs font-bold uppercase tracking-wider text-[#071A2F] mb-3">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#0070F3]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#38A8FF]/15 border border-[#38A8FF]/30 text-xs font-bold uppercase tracking-wider text-[#48D8FF] mb-3">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#38A8FF]" />
             <span>The LogicSphere Difference</span>
           </div>
-          <h3 className="text-3xl font-extrabold text-[#071A2F] tracking-tight mb-3">
+          <h3 className="text-3xl font-extrabold text-white tracking-tight mb-3 drop-shadow-md">
             How We Compare to Generic Agencies
           </h3>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-slate-200">
             Compare our engineered, revenue-aligned methodology with typical outsourced marketing providers.
           </p>
         </div>
 
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="bg-transparent rounded-3xl border border-white/15 shadow-sm overflow-hidden backdrop-blur-[2px]">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="bg-[#071A2F] text-white">
+                <tr className="bg-white/10 text-white border-b border-white/10">
                   <th className="py-4 px-6 font-bold text-xs uppercase tracking-wider">Evaluation Pillar</th>
-                  <th className="py-4 px-6 font-bold text-xs uppercase tracking-wider text-[#2EA8FF] bg-[#0A2544]">
+                  <th className="py-4 px-6 font-bold text-xs uppercase tracking-wider text-[#48D8FF] bg-[#38A8FF]/10">
                     LogicSphere Solutions
                   </th>
                   <th className="py-4 px-6 font-bold text-xs uppercase tracking-wider text-slate-300">
@@ -475,7 +475,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-white/10">
                 {[
                   {
                     pillar: 'Primary Focus',
@@ -503,16 +503,16 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
                     others: 'Inflexible 6–12 month lock-ins with high cancellation fees',
                   },
                 ].map((row, i) => (
-                  <tr key={i} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="py-4 px-6 font-bold text-slate-800">{row.pillar}</td>
-                    <td className="py-4 px-6 font-medium text-[#0070F3] bg-blue-50/30">
+                  <tr key={i} className="hover:bg-white/5 transition-colors">
+                    <td className="py-4 px-6 font-bold text-white">{row.pillar}</td>
+                    <td className="py-4 px-6 font-medium text-[#48D8FF] bg-[#38A8FF]/5">
                       <div className="flex items-center gap-2">
-                        <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                         <span>{row.us}</span>
                       </div>
                     </td>
-                    <td className="py-4 px-6 text-slate-500">
-                      <span className="text-slate-600">{row.others}</span>
+                    <td className="py-4 px-6 text-slate-300">
+                      <span>{row.others}</span>
                     </td>
                   </tr>
                 ))}
@@ -522,20 +522,20 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
         </div>
       </section>
 
-      {/* 6. Direct CTA Strip */}
+      {/* 5. Direct CTA Strip */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-        <div className="bg-gradient-to-r from-[#071A2F] via-[#0D2A4A] to-[#071A2F] rounded-3xl p-8 sm:p-12 text-white text-center border border-[#0D2A4A] shadow-xl">
-          <h3 className="text-2xl sm:text-3xl font-extrabold mb-4">
+        <div className="bg-transparent rounded-3xl p-8 sm:p-12 text-white text-center border border-white/20 shadow-2xl backdrop-blur-[3px]">
+          <h3 className="text-2xl sm:text-3xl font-extrabold mb-4 drop-shadow-md">
             Ready to Build a Predictable Acquisition Channel?
           </h3>
-          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto mb-8">
+          <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto mb-8 drop-shadow-sm">
             Schedule a free 30-minute growth roadmap session with founder Shantono Mitra. We will audit your current ads and show you exactly where leads are being lost.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
               type="button"
               onClick={onOpenConsultation}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#2EA8FF] hover:bg-[#2595e6] text-[#071A2F] font-extrabold text-sm transition-all shadow-lg shadow-blue-500/20 cursor-pointer"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#0066CC] hover:bg-[#0052A3] text-white font-extrabold text-sm transition-all shadow-lg cursor-pointer"
             >
               <span>Schedule Free Strategy Call</span>
               <ArrowRight className="w-4 h-4" />

@@ -5,13 +5,10 @@ import { ScrollRevealHeading, ScrollRevealCard, LottieProcessAnimation } from '.
 import {
   ChevronRight,
   Zap,
-  ShieldCheck,
   CheckCircle2,
   Clock,
   ArrowRight,
   FileCheck,
-  Activity,
-  Layers,
   Sparkles
 } from 'lucide-react';
 
@@ -43,19 +40,19 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ onOpenConsultation }) 
       phase: 'Phase 03',
       stageName: 'Launch',
       title: 'High-Velocity Campaign Launch',
-      duration: 'Days 8 – 10',
-      badge: 'Market Infiltration',
-      description: 'We launch initial ad sets across search and social with multiple hook angles and structured negative keyword safety nets.',
-      outputs: ['Search campaigns with Single-Theme Ad Groups', 'Creative testing sprints across Facebook & Instagram', 'Budget pacing calibration'],
+      duration: 'Days 8 – 14',
+      badge: 'Precision Traffic',
+      description: 'We launch tightly clustered Single-Theme Ad Groups (STAG), dynamic search ads, and hook-tested paid social video reels.',
+      outputs: ['High-intent search campaigns live', 'A/B creative testing variants deployed', 'Negative keyword lists activated'],
     },
     {
       phase: 'Phase 04',
       stageName: 'Optimize',
-      title: 'Attribution Audit & Cost-Per-Lead Reduction',
-      duration: 'Days 11 – 21',
-      badge: 'Efficiency Tuning',
-      description: 'We review real inquiry quality with your sales team, prune non-performing keywords and ad creatives, and double down on winning hooks.',
-      outputs: ['Negative keyword pruning', 'Creative hook refinement', 'Landing page A/B testing'],
+      title: 'Data-Driven Algorithmic Optimization',
+      duration: 'Weeks 3 – 4',
+      badge: 'CPL Reduction',
+      description: 'We reallocate ad spend from underperforming keywords and ad creatives to high-converting audiences, driving down cost-per-lead.',
+      outputs: ['Ad waste trimmed and reallocated', 'Winning creative formats scaled', 'Bid strategy calibration'],
     },
     {
       phase: 'Phase 05',
@@ -69,43 +66,43 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ onOpenConsultation }) 
   ];
 
   return (
-    <div className="pt-24 pb-20 bg-[#F7FAFC] text-[#0B1726]">
+    <div className="pt-24 pb-20 bg-transparent text-white min-h-screen">
       
       {/* 1. Header Banner */}
-      <section className="bg-[#071A2F] text-white py-16 lg:py-20 border-b border-[#0D2A4A] relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#2EA8FF]/10 rounded-full blur-3xl pointer-events-none" />
+      <section className="bg-transparent text-white py-14 lg:py-18 border-b border-white/10 relative overflow-hidden backdrop-blur-[2px]">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#38A8FF]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
-          <nav className="flex items-center gap-2 text-xs text-slate-400 mb-6 font-medium">
-            <Link to="/" className="hover:text-[#2EA8FF] transition-colors">Home</Link>
+          <nav className="flex items-center gap-2 text-xs text-slate-300 mb-6 font-medium">
+            <Link to="/" className="hover:text-[#38A8FF] transition-colors">Home</Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
-            <span className="text-[#2EA8FF]">Our Process</span>
+            <span className="text-[#38A8FF]">Our Process</span>
           </nav>
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2EA8FF]/10 border border-[#2EA8FF]/30 text-xs font-bold text-[#2EA8FF] uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#38A8FF]/15 border border-[#38A8FF]/30 text-xs font-bold text-[#48D8FF] uppercase tracking-wider mb-4">
               <Zap className="w-3.5 h-3.5" />
               <span>Systematic Execution Engine</span>
             </div>
 
             <h1
-              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-5"
+              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-5 drop-shadow-md"
               style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
             >
               How We Engineer Predictable Growth, Step-by-Step.
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-6">
+            <p className="text-base sm:text-lg text-slate-200 leading-relaxed mb-6 drop-shadow-sm">
               Growth is not an accident. We follow a strict 5-stage engineering process that isolates failure points, cuts wasted ad budget, and scales profitable client acquisition.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-300">
+            <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-200">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 <span>Zero Hostage Assets: You Own 100% of Accounts</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#2EA8FF]" />
+                <CheckCircle2 className="w-4 h-4 text-[#38A8FF]" />
                 <span>Live Weekly Performance Syncs</span>
               </div>
             </div>
@@ -118,7 +115,7 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ onOpenConsultation }) 
       <ProcessSection />
 
       {/* 3. Detailed Client Onboarding Timeline */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-transparent">
         <ScrollRevealHeading
           badge="Deployment Roadmap"
           badgeIcon={FileCheck}
@@ -130,7 +127,7 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ onOpenConsultation }) 
           showAccentLine={true}
         />
 
-        <div className="space-y-6">
+        <div className="space-y-6 mt-10">
           {roadmapMilestones.map((milestone, idx) => (
             <ScrollRevealCard
               key={idx}
@@ -138,14 +135,14 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ onOpenConsultation }) 
               staggerStep={0.1}
               animation="slideUp"
               hoverLift={true}
-              className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-sm hover:border-[#2EA8FF]/50 hover:shadow-xl transition-all"
+              className="bg-transparent rounded-3xl border border-white/15 p-6 sm:p-8 shadow-sm hover:border-[#38A8FF]/50 hover:shadow-xl transition-all backdrop-blur-[2px]"
             >
               <div className="flex flex-col lg:flex-row items-center lg:items-stretch gap-6">
                 
-                {/* Lottie Animation Visual Stage Container */}
-                <div className="relative shrink-0 w-full sm:w-44 h-44 rounded-2xl bg-gradient-to-b from-[#071A2F] to-[#0A1F3D] border border-[#2EA8FF]/30 shadow-lg shadow-[#071A2F]/20 flex flex-col items-center justify-center p-3 overflow-hidden group">
+                {/* Visual Stage Container */}
+                <div className="relative shrink-0 w-full sm:w-44 h-44 rounded-2xl bg-[#061426]/60 border border-[#38A8FF]/30 shadow-lg shadow-black/40 flex flex-col items-center justify-center p-3 overflow-hidden group">
                   <div className="absolute top-2.5 left-2.5 z-20 flex items-center gap-1.5">
-                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#061426]/90 border border-[#2EA8FF]/40 text-[#48D8FF]">
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#061426]/90 border border-[#38A8FF]/40 text-[#48D8FF]">
                       Stage 0{idx + 1}
                     </span>
                   </div>
@@ -172,32 +169,32 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ onOpenConsultation }) 
                 {/* Middle Content Column */}
                 <div className="flex-1 min-w-0 flex flex-col justify-center">
                   <div className="flex flex-wrap items-center gap-2 mb-2">
-                    <span className="text-xs font-bold text-[#0070F3] uppercase tracking-wider">{milestone.phase}</span>
-                    <span className="inline-flex items-center gap-1 text-[11px] text-slate-600 font-mono bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-200">
+                    <span className="text-xs font-bold text-[#48D8FF] uppercase tracking-wider">{milestone.phase}</span>
+                    <span className="inline-flex items-center gap-1 text-[11px] text-slate-300 font-mono bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10">
                       <Clock className="w-3 h-3 text-slate-400" />
                       {milestone.duration}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] text-[#0070F3] font-mono bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">
-                      <Sparkles className="w-3 h-3 text-[#0070F3]" />
+                    <span className="inline-flex items-center gap-1 text-[11px] text-[#38A8FF] font-mono bg-[#38A8FF]/10 px-2 py-0.5 rounded-full border border-[#38A8FF]/20">
+                      <Sparkles className="w-3 h-3 text-[#38A8FF]" />
                       {milestone.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#071A2F] mb-2">{milestone.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-1">
+                  <h3 className="text-xl font-bold text-white mb-2 drop-shadow-sm">{milestone.title}</h3>
+                  <p className="text-sm text-slate-200 leading-relaxed mb-1">
                     {milestone.description}
                   </p>
                 </div>
 
                 {/* Right Deliverables Column */}
-                <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200/90 lg:w-72 shrink-0 flex flex-col justify-center w-full">
-                  <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-2.5">
+                <div className="bg-white/5 p-5 rounded-2xl border border-white/15 lg:w-72 shrink-0 flex flex-col justify-center w-full">
+                  <span className="text-[11px] font-bold text-slate-300 uppercase tracking-wider block mb-2.5">
                     Deliverable Outputs:
                   </span>
                   <ul className="space-y-2">
                     {milestone.outputs.map((out, i) => (
-                      <li key={i} className="text-xs text-slate-700 flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                      <li key={i} className="text-xs text-slate-200 flex items-start gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                         <span className="leading-tight">{out}</span>
                       </li>
                     ))}
@@ -212,14 +209,14 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ onOpenConsultation }) 
 
       {/* 4. Transparency Commitment Card */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="bg-gradient-to-r from-[#071A2F] to-[#0D2A4A] rounded-3xl p-8 sm:p-12 text-white border border-[#0D2A4A] shadow-xl">
+        <div className="bg-transparent rounded-3xl p-8 sm:p-12 text-white border border-white/20 shadow-2xl backdrop-blur-[3px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8">
-              <span className="text-xs font-bold text-[#2EA8FF] uppercase tracking-wider block mb-2">Guaranteed Transparency</span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold mb-3">
+              <span className="text-xs font-bold text-[#38A8FF] uppercase tracking-wider block mb-2">Guaranteed Transparency</span>
+              <h3 className="text-2xl sm:text-3xl font-extrabold mb-3 drop-shadow-md">
                 No Black Boxes. You Retain 100% Ownership.
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm text-slate-200 leading-relaxed drop-shadow-sm">
                 Many agencies build campaigns inside their own accounts and hold your pixel data hostage. At LogicSphere, we build everything directly inside your Google Ads and Meta Business Manager accounts. Your data and assets belong to you forever.
               </p>
             </div>
@@ -227,7 +224,7 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ onOpenConsultation }) 
               <button
                 type="button"
                 onClick={onOpenConsultation}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#2EA8FF] hover:bg-[#2595e6] text-[#071A2F] font-extrabold text-sm transition-all shadow-lg cursor-pointer"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#0066CC] hover:bg-[#0052A3] text-white font-extrabold text-sm transition-all shadow-lg cursor-pointer"
               >
                 <span>Initiate Phase 1 Audit</span>
                 <ArrowRight className="w-4 h-4" />

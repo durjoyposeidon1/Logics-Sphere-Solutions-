@@ -1,46 +1,37 @@
 import React, { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import { ContactSection } from '../components/ContactSection';
-import { ServiceId } from '../types';
 import {
-  ChevronRight,
-  Phone,
   Mail,
-  MapPin,
-  Clock,
   MessageCircle,
+  Clock,
+  ChevronRight,
+  Calendar,
   HelpCircle,
   ChevronDown,
-  Sparkles,
-  ShieldCheck,
-  Calendar
+  ShieldCheck
 } from 'lucide-react';
+import { ServiceId } from '../types';
 
 interface ContactPageProps {
   onOpenConsultation: () => void;
 }
 
-export const ContactPage: React.FC<ContactPageProps> = ({
-  onOpenConsultation,
-}) => {
+export const ContactPage: React.FC<ContactPageProps> = ({ onOpenConsultation }) => {
   const [searchParams] = useSearchParams();
   const serviceParam = (searchParams.get('service') as ServiceId) || 'lead-generation';
   const objectiveParam = searchParams.get('objective') || '';
 
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const faqs = [
     {
-      q: 'How quickly can our ad campaigns and lead funnels go live?',
-      a: 'Typically, campaigns go live within 5 to 7 business days. This gives us adequate time to conduct a thorough competitor intelligence audit, write conversion-engineered ad copy, build dedicated landing pages, and set up server-side conversion tracking telemetry.',
+      q: 'How quickly can our ad campaigns be launched?',
+      a: 'Most standard acquisition funnels (Google Ads, Meta Ads, and bespoke landing pages) are live within 4 to 7 business days following our initial forensic strategy session and ad account access.',
     },
     {
-      q: 'Do I need a large or fixed budget to get started?',
-      a: 'Not at all. Every growth strategy is customized around your specific goals and capacity. We engineer lean, high-ROI acquisition systems designed to turn initial test campaigns into profitable scaling with zero wasted spend.',
-    },
-    {
-      q: 'Do I own my ad accounts and landing pages, or does the agency?',
-      a: 'You retain 100% full ownership of all ad accounts, custom domains, tracking pixels, and creative assets. We never hold your client data or ad accounts hostage.',
+      q: 'Do I retain ownership of our ad accounts and creative assets?',
+      a: '100% yes. We strictly operate directly inside your own Google Ads, Meta Business Manager, and cloud hosting accounts. If our engagement ever ends, you retain all campaign data, pixel history, and creative files.',
     },
     {
       q: 'How do you filter tire-kickers and ensure leads are qualified?',
@@ -57,43 +48,43 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   ];
 
   return (
-    <div className="pt-24 pb-20 bg-[#F7FAFC] text-[#0B1726]">
+    <div className="pt-24 pb-20 bg-transparent text-white min-h-screen">
       
       {/* 1. Header Banner */}
-      <section className="bg-[#071A2F] text-white py-16 lg:py-20 border-b border-[#0D2A4A] relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#2EA8FF]/10 rounded-full blur-3xl pointer-events-none" />
+      <section className="bg-transparent text-white py-14 lg:py-18 border-b border-white/10 relative overflow-hidden backdrop-blur-[2px]">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#38A8FF]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
-          <nav className="flex items-center gap-2 text-xs text-slate-400 mb-6 font-medium">
-            <Link to="/" className="hover:text-[#2EA8FF] transition-colors">Home</Link>
+          <nav className="flex items-center gap-2 text-xs text-slate-300 mb-6 font-medium">
+            <Link to="/" className="hover:text-[#38A8FF] transition-colors">Home</Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
-            <span className="text-[#2EA8FF]">Contact & Consultation</span>
+            <span className="text-[#38A8FF]">Contact & Consultation</span>
           </nav>
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2EA8FF]/10 border border-[#2EA8FF]/30 text-xs font-bold text-[#2EA8FF] uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#38A8FF]/15 border border-[#38A8FF]/30 text-xs font-bold text-[#48D8FF] uppercase tracking-wider mb-4">
               <Calendar className="w-3.5 h-3.5" />
               <span>Direct Strategy Engagement</span>
             </div>
 
             <h1
-              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-5"
+              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-5 drop-shadow-md"
               style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
             >
               Let's Discuss Your Growth Strategy.
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-6">
+            <p className="text-base sm:text-lg text-slate-200 leading-relaxed mb-6 drop-shadow-sm">
               Connect directly with our leadership team. Whether you need a full-funnel lead generation setup, an audit of underperforming Google Ads, or custom web engineering, we are ready to help.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-300">
+            <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-200">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 <span>Response Time: Under 4 Business Hours</span>
               </div>
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#2EA8FF]" />
+                <ShieldCheck className="w-4 h-4 text-[#38A8FF]" />
                 <span>Zero Obligation Strategic Consultation</span>
               </div>
             </div>
@@ -109,26 +100,26 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       />
 
       {/* 3. Direct Contact Channels Cards */}
-      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-transparent">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#0070F3] flex items-center justify-center shrink-0">
+          <div className="bg-transparent p-6 rounded-2xl border border-white/15 backdrop-blur-[2px] shadow-sm flex items-start gap-4">
+            <div className="w-12 h-12 rounded-xl bg-blue-500/20 text-[#48D8FF] border border-blue-500/30 flex items-center justify-center shrink-0">
               <Mail className="w-6 h-6" />
             </div>
             <div>
               <span className="text-xs text-slate-400 font-bold uppercase tracking-wider block">Official Inquiries</span>
               <a
                 href="mailto:Shantonu.mitra9@gmail.com"
-                className="text-base font-bold text-[#071A2F] hover:text-[#0070F3] transition-colors block mt-1"
+                className="text-base font-bold text-white hover:text-[#38A8FF] transition-colors block mt-1"
               >
                 Shantonu.mitra9@gmail.com
               </a>
-              <span className="text-xs text-slate-500 mt-1 block">Monitored directly by Founder & CEO</span>
+              <span className="text-xs text-slate-300 mt-1 block">Monitored directly by Founder & CEO</span>
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#25D366] flex items-center justify-center shrink-0">
+          <div className="bg-transparent p-6 rounded-2xl border border-white/15 backdrop-blur-[2px] shadow-sm flex items-start gap-4">
+            <div className="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0">
               <MessageCircle className="w-6 h-6" />
             </div>
             <div>
@@ -137,37 +128,37 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 href="https://wa.me/8801618921651"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-base font-bold text-[#071A2F] hover:text-emerald-600 transition-colors block mt-1"
+                className="text-base font-bold text-white hover:text-emerald-400 transition-colors block mt-1"
               >
                 +880 1618-921651
               </a>
-              <span className="text-xs text-slate-500 mt-1 block">Instant chat & priority support</span>
+              <span className="text-xs text-slate-300 mt-1 block">Instant chat & priority support</span>
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+          <div className="bg-transparent p-6 rounded-2xl border border-white/15 backdrop-blur-[2px] shadow-sm flex items-start gap-4">
+            <div className="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-400 border border-purple-500/30 flex items-center justify-center shrink-0">
               <Clock className="w-6 h-6" />
             </div>
             <div>
               <span className="text-xs text-slate-400 font-bold uppercase tracking-wider block">Operating Hours</span>
-              <div className="text-base font-bold text-[#071A2F] mt-1">
+              <div className="text-base font-bold text-white mt-1">
                 Mon – Sat: 9:00 AM – 8:00 PM
               </div>
-              <span className="text-xs text-slate-500 mt-1 block">Client support across global timezones</span>
+              <span className="text-xs text-slate-300 mt-1 block">Client support across global timezones</span>
             </div>
           </div>
         </div>
       </section>
 
       {/* 4. Frequently Asked Questions (FAQ) Accordion */}
-      <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 bg-transparent">
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#071A2F]/5 border border-[#071A2F]/10 text-xs font-bold uppercase tracking-wider text-[#071A2F] mb-3">
-            <HelpCircle className="w-3.5 h-3.5 text-[#0070F3]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38A8FF]/15 border border-[#38A8FF]/30 text-xs font-bold uppercase tracking-wider text-[#48D8FF] mb-3">
+            <HelpCircle className="w-3.5 h-3.5 text-[#38A8FF]" />
             <span>Frequently Asked Questions</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#071A2F] tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight drop-shadow-md">
             Common Inquiries Before Getting Started
           </h2>
         </div>
@@ -178,23 +169,23 @@ export const ContactPage: React.FC<ContactPageProps> = ({
             return (
               <div
                 key={idx}
-                className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition-colors"
+                className="bg-transparent rounded-2xl border border-white/15 shadow-sm overflow-hidden transition-colors backdrop-blur-[2px]"
               >
                 <button
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#071A2F] hover:text-[#0070F3] transition-colors cursor-pointer"
+                  className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-[#38A8FF] transition-colors cursor-pointer"
                 >
                   <span>{faq.q}</span>
                   <ChevronDown
                     className={`w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0 ${
-                      isOpen ? 'transform rotate-180 text-[#0070F3]' : ''
+                      isOpen ? 'transform rotate-180 text-[#38A8FF]' : ''
                     }`}
                   />
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-6 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 animate-in fade-in duration-200">
+                  <div className="px-5 sm:px-6 pb-6 text-xs sm:text-sm text-slate-200 leading-relaxed border-t border-white/10 pt-3 animate-in fade-in duration-200">
                     {faq.a}
                   </div>
                 )}

@@ -92,29 +92,29 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
   };
 
   return (
-    <div className="pt-24 pb-20 min-h-screen bg-[#F7FAFC]">
+    <div className="pt-24 pb-20 min-h-screen bg-transparent text-white">
       {/* 1. Header Banner */}
-      <section className="bg-gradient-to-b from-[#071A2F] via-[#0A223E] to-[#071A2F] text-white py-16 sm:py-20 relative overflow-hidden">
+      <section className="bg-transparent text-white py-14 sm:py-18 border-b border-white/10 relative overflow-hidden backdrop-blur-[2px]">
         {/* Ambient glows */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#2EA8FF]/15 rounded-full blur-3xl" />
-          <div className="absolute top-1/2 -right-24 w-80 h-80 bg-[#0070F3]/20 rounded-full blur-3xl" />
+          <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#38A8FF]/15 rounded-full blur-3xl" />
+          <div className="absolute top-1/2 -right-24 w-80 h-80 bg-[#48D8FF]/15 rounded-full blur-3xl" />
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D2A4A] border border-[#2EA8FF]/30 text-xs font-bold text-[#2EA8FF] uppercase tracking-wider mb-4 shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#38A8FF]/15 border border-[#38A8FF]/30 text-xs font-bold text-[#48D8FF] uppercase tracking-wider mb-4 shadow-sm">
             <BookOpen className="w-3.5 h-3.5" />
             <span>LogicSphere Growth Insights</span>
           </div>
 
           <h1
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4"
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4 drop-shadow-md"
             style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
           >
             Strategy, Media Buying & Growth Engineering
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-200 leading-relaxed drop-shadow-sm">
             Data-backed perspectives on scaling Google & Meta Ads, conversion-optimized landing pages, and predictable client acquisition frameworks.
           </p>
 
@@ -126,7 +126,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search articles by title, topic, or keyword..."
-              className="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#2EA8FF] shadow-lg"
+              className="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#38A8FF] shadow-lg"
             />
           </div>
         </div>
@@ -134,15 +134,15 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
 
       {/* 2. Category Filter Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
-        <div className="bg-white rounded-2xl p-3 shadow-md border border-slate-200 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <div className="bg-transparent backdrop-blur-md rounded-2xl p-3 shadow-md border border-white/15 flex items-center gap-2 overflow-x-auto no-scrollbar">
           {BLOG_CATEGORIES.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer ${
                 selectedCategory === cat
-                  ? 'bg-[#071A2F] text-white shadow-md'
-                  : 'bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-[#071A2F]'
+                  ? 'bg-[#38A8FF] text-[#061426] shadow-md font-extrabold'
+                  : 'bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white'
               }`}
             >
               {cat}
@@ -154,10 +154,10 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
       {/* 3. Main Articles Layout */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
         {filteredBlogs.length === 0 ? (
-          <div className="text-center py-20 bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
-            <BookOpen className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-            <h3 className="text-lg font-bold text-slate-700">No Articles Found</h3>
-            <p className="text-sm text-slate-500 mt-1">
+          <div className="text-center py-20 bg-transparent rounded-3xl border border-white/15 p-8 shadow-sm backdrop-blur-[2px]">
+            <BookOpen className="w-12 h-12 text-slate-400 mx-auto mb-3" />
+            <h3 className="text-lg font-bold text-white">No Articles Found</h3>
+            <p className="text-sm text-slate-300 mt-1">
               Try selecting a different category or adjusting your search keywords.
             </p>
           </div>
@@ -168,7 +168,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
             {featuredPost && (
               <Link
                 to={`/blog/${featuredPost.slug}`}
-                className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 block group"
+                className="bg-transparent rounded-3xl border border-white/15 overflow-hidden shadow-sm hover:border-[#38A8FF]/50 hover:shadow-xl transition-all duration-300 block group backdrop-blur-[2px]"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-center">
                   <div className="lg:col-span-7 aspect-video lg:aspect-auto lg:h-[380px] overflow-hidden relative">
@@ -177,15 +177,15 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
                       alt={featuredPost.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#071A2F]/80 backdrop-blur-md border border-white/20 text-white text-xs font-bold uppercase tracking-wider">
+                    <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#061426]/80 backdrop-blur-md border border-white/20 text-white text-xs font-bold uppercase tracking-wider">
                       Featured Strategy
                     </div>
                   </div>
 
                   <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-3 text-xs text-slate-500 font-semibold mb-3">
-                        <span className="text-[#0070F3] bg-blue-50 px-2.5 py-1 rounded-full">
+                      <div className="flex items-center gap-3 text-xs text-slate-300 font-semibold mb-3">
+                        <span className="text-[#48D8FF] bg-[#38A8FF]/15 px-2.5 py-1 rounded-full border border-[#38A8FF]/20">
                           {featuredPost.category}
                         </span>
                         <span className="flex items-center gap-1">
@@ -195,24 +195,24 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
                       </div>
 
                       <h2
-                        className="text-2xl sm:text-3xl font-extrabold text-[#071A2F] group-hover:text-[#0070F3] transition-colors leading-tight mb-4"
+                        className="text-2xl sm:text-3xl font-extrabold text-white group-hover:text-[#48D8FF] transition-colors leading-tight mb-4 drop-shadow-sm"
                         style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
                       >
                         {featuredPost.title}
                       </h2>
 
-                      <p className="text-sm text-slate-600 line-clamp-3 leading-relaxed mb-6">
+                      <p className="text-sm text-slate-200 line-clamp-3 leading-relaxed mb-6">
                         {featuredPost.excerpt}
                       </p>
                     </div>
 
-                    <div className="pt-6 border-t border-slate-100 flex items-center justify-between">
+                    <div className="pt-6 border-t border-white/10 flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-[#071A2F] text-[#2EA8FF] flex items-center justify-center font-bold text-xs">
+                        <div className="w-8 h-8 rounded-full bg-[#38A8FF]/20 text-[#48D8FF] border border-[#38A8FF]/30 flex items-center justify-center font-bold text-xs">
                           {featuredPost.author.name.charAt(0)}
                         </div>
                         <div>
-                          <span className="text-xs font-bold text-[#071A2F] block">
+                          <span className="text-xs font-bold text-white block">
                             {featuredPost.author.name}
                           </span>
                           <span className="text-[10px] text-slate-400 block">
@@ -221,7 +221,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
                         </div>
                       </div>
 
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0070F3] group-hover:translate-x-1 transition-transform">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#48D8FF] group-hover:translate-x-1 transition-transform">
                         <span>Read Article</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </span>
@@ -234,8 +234,8 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
             {/* Grid of Remaining Articles */}
             {standardPosts.length > 0 && (
               <div>
-                <h3 className="text-xl font-extrabold text-[#071A2F] mb-6 flex items-center gap-2">
-                  <TrendingUp className="w-5 h-5 text-[#0070F3]" />
+                <h3 className="text-xl font-extrabold text-white mb-6 flex items-center gap-2 drop-shadow-sm">
+                  <TrendingUp className="w-5 h-5 text-[#38A8FF]" />
                   <span>Latest Agency Perspectives</span>
                 </h3>
 
@@ -244,7 +244,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
                     <Link
                       key={post.id}
                       to={`/blog/${post.slug}`}
-                      className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between group"
+                      className="bg-transparent rounded-3xl border border-white/15 overflow-hidden shadow-sm hover:border-[#38A8FF]/50 hover:shadow-lg transition-all duration-300 flex flex-col justify-between group backdrop-blur-[2px]"
                     >
                       <div>
                         <div className="aspect-video overflow-hidden relative">
@@ -253,7 +253,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
                             alt={post.title}
                             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                           />
-                          <span className="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-[#071A2F]/80 backdrop-blur-md border border-white/20 text-white text-[11px] font-bold">
+                          <span className="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-[#061426]/80 backdrop-blur-md border border-white/20 text-white text-[11px] font-bold">
                             {post.category}
                           </span>
                         </div>
@@ -261,7 +261,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
                         <div className="p-6">
                           <div className="flex items-center gap-2 text-[11px] text-slate-400 font-semibold mb-2">
                             <span className="flex items-center gap-1">
-                              <Clock className="w-3 h-3" />
+                              <Clock className="w-3.5 h-3.5" />
                               {post.readingTime}
                             </span>
                             <span>&bull;</span>
@@ -269,24 +269,24 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
                           </div>
 
                           <h4
-                            className="text-lg font-bold text-[#071A2F] group-hover:text-[#0070F3] transition-colors line-clamp-2 leading-snug mb-3"
+                            className="text-lg font-bold text-white group-hover:text-[#48D8FF] transition-colors line-clamp-2 leading-snug mb-3 drop-shadow-sm"
                             style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
                           >
                             {post.title}
                           </h4>
 
-                          <p className="text-xs text-slate-500 line-clamp-3 leading-relaxed">
+                          <p className="text-xs text-slate-300 line-clamp-3 leading-relaxed">
                             {post.excerpt}
                           </p>
                         </div>
                       </div>
 
-                      <div className="p-6 pt-0 border-t border-slate-50 flex items-center justify-between mt-4">
-                        <span className="text-xs font-semibold text-slate-600">
+                      <div className="p-6 pt-0 border-t border-white/10 flex items-center justify-between mt-4">
+                        <span className="text-xs font-semibold text-slate-300">
                           {post.author.name}
                         </span>
 
-                        <span className="text-xs font-bold text-[#0070F3] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                        <span className="text-xs font-bold text-[#48D8FF] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                           <span>Read</span>
                           <ChevronRight className="w-3.5 h-3.5" />
                         </span>
