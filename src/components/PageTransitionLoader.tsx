@@ -29,6 +29,13 @@ export const PageTransitionLoader: React.FC = () => {
 
   // Trigger loading screen on route changes
   useEffect(() => {
+    // Detect search engine bots / crawlers (AdSense, Googlebot, etc.) and skip loader immediately
+    if (typeof navigator !== 'undefined' && /bot|crawler|spider|crawling|google|mediapartners|adsbot|bingbot|slurp/i.test(navigator.userAgent)) {
+      setIsLoading(false);
+      setProgress(100);
+      return;
+    }
+
     setIsLoading(true);
     setProgress(0);
 
