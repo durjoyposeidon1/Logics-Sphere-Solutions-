@@ -16,6 +16,7 @@ import { MessageCircle } from 'lucide-react';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { FixedBackgroundVideo } from './components/FixedBackgroundVideo';
 import { PageTransitionLoader } from './components/PageTransitionLoader';
+import { Analytics } from '@vercel/analytics/react';
 
 // Multi-Page Views
 import { HomePage } from './pages/HomePage';
@@ -498,6 +499,9 @@ function AppLayout() {
         <MessageCircle className="w-5 h-5 sm:w-5 sm:h-5 fill-white text-[#25D366] shrink-0" />
         <span className="hidden sm:inline text-sm font-semibold tracking-wide whitespace-nowrap">WhatsApp Us</span>
       </a>
+
+      {/* Vercel Web Analytics (Automatic Visitor, Pageview & Core Web Vitals Tracking) */}
+      <Analytics />
     </div>
   );
 }
