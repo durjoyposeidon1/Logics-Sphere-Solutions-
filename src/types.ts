@@ -6,6 +6,7 @@ export type ServiceId =
   | 'social-media'
   | 'seo'
   | 'web-development'
+  | 'software-development'
   | 'other';
 
 export interface ServiceItem {

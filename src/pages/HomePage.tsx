@@ -19,7 +19,8 @@ import {
   FileText,
   UserCheck,
   Send,
-  MessageSquare
+  MessageSquare,
+  Cpu
 } from 'lucide-react';
 
 interface HomePageProps {
@@ -202,6 +203,58 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
                   <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
+
+              {/* Card 5: Software Development & ERP/POS */}
+              <div className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/50 transition-all duration-300 flex flex-col justify-between group backdrop-blur-[2px] md:col-span-2 lg:col-span-4">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                  <div className="lg:col-span-2">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-12 h-12 rounded-xl bg-[#38A8FF]/20 border border-[#38A8FF]/40 flex items-center justify-center text-[#48D8FF] group-hover:scale-105 transition-transform">
+                        <Cpu className="w-6 h-6" />
+                      </div>
+                      <div>
+                        <div className="text-xs font-bold text-[#38A8FF] tracking-wider uppercase">
+                          Custom Enterprise Architecture
+                        </div>
+                        <h3 className="text-xl font-bold text-white drop-shadow-sm">
+                          Software Development & ERP/POS Solutions
+                        </h3>
+                      </div>
+                    </div>
+                    <p className="text-sm text-slate-200 leading-relaxed mb-4">
+                      Tailor-made business automation software: Business Management, Inventory & Stock, POS & Billing, Accounting Systems, Custom CRM/ERP, HR & Payroll, and School/Hospital Management.
+                    </p>
+                    <div className="flex flex-wrap gap-2 text-xs text-slate-200">
+                      <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Business Management</span>
+                      <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Inventory & Stock</span>
+                      <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">POS & Billing</span>
+                      <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Accounting & Tax</span>
+                      <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Custom CRM / ERP</span>
+                      <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">HR & Biometrics</span>
+                      <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">School & Hospital</span>
+                    </div>
+                  </div>
+                  <div className="flex flex-col justify-between h-full pt-4 lg:pt-0 lg:border-l lg:border-white/10 lg:pl-6">
+                    <div className="space-y-2 mb-4 text-xs text-slate-200">
+                      <div className="flex items-center gap-2">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <span>Tailored multi-branch database architecture</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <span>Offline POS & thermal printer hardware ready</span>
+                      </div>
+                    </div>
+                    <Link
+                      to="/services/software-development"
+                      className="inline-flex items-center justify-between w-full pt-4 border-t border-white/10 text-xs font-bold text-[#38A8FF] group-hover:text-[#48D8FF] transition-colors"
+                    >
+                      <span>Explore Software Development & Modules</span>
+                      <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
             </div>
 
             {/* Direct Gateway Link to Dedicated Services Page */}
@@ -210,7 +263,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
                 to="/services"
                 className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[#0066CC] hover:bg-[#0052A3] text-white font-bold text-sm transition-all shadow-lg hover:shadow-[#38A8FF]/25 cursor-pointer"
               >
-                <span>View All 6 Services & Full Deliverables</span>
+                <span>View All 8 Services & Full Deliverables</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

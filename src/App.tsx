@@ -112,6 +112,10 @@ const ROUTE_METADATA: Record<string, RouteSEO> = {
     title: 'Conversion Web Engineering & High-Speed Landing Pages | LogicSphere Solutions',
     description: 'Sub-second custom landing pages and web applications built with React, TypeScript, and Tailwind CSS to maximize conversion rates.',
   },
+  '/services/software-development': {
+    title: 'Custom Software Development, POS & ERP Systems | LogicSphere Solutions',
+    description: 'Custom Business Management, Inventory & Stock, POS & Billing, Accounting Systems, ERP, CRM, and School/Hospital Management Software engineered by LogicSphere Solutions.',
+  },
   '/privacy-policy': {
     title: 'Privacy Policy & Google AdSense Disclosures | LogicSphere Solutions',
     description: 'Detailed privacy disclosures covering Google AdSense advertising cookies, Google Analytics 4, data collection practices, and GDPR/CCPA rights.',

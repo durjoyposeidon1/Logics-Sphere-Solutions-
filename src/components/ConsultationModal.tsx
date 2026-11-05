@@ -56,6 +56,8 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
     { id: 'meta-ads', label: 'Meta Ads' },
     { id: 'lead-generation', label: 'Lead Generation' },
     { id: 'web-development', label: 'Web Development' },
+    { id: 'software-development', label: 'Software Development & ERP/POS' },
+    { id: 'seo', label: 'SEO & Organic Search' },
     { id: 'social-media', label: 'Social Media' },
     { id: 'other', label: 'Full Custom Strategy' },
   ];

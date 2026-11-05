@@ -10,6 +10,7 @@ import {
   Globe,
   Zap,
   ShieldCheck,
+  Cpu,
 } from 'lucide-react';
 
 export interface DetailedService {
@@ -575,6 +576,114 @@ export const DETAILED_SERVICES: Record<string, DetailedService> = {
     relatedArticles: [
       { title: 'Common Website Design Mistakes That Reduce Conversions', slug: 'common-website-design-mistakes-that-reduce-conversions' },
       { title: 'How to Improve Website Speed and Mobile User Experience', slug: 'how-to-improve-website-speed-and-mobile-user-experience' },
+    ],
+  },
+  'software-development': {
+    id: 'software-development',
+    slug: 'software-development',
+    title: 'Custom Software Development & ERP/POS Systems',
+    category: 'Enterprise Engineering',
+    tagline: 'Custom Business Software, POS, Inventory & ERP Automation Built for Scale',
+    badge: 'Enterprise Grade',
+    iconName: 'Cpu',
+    description: 'We architect and build tailored, high-performance software systems designed specifically for your operational workflows. From high-speed retail POS & billing, multi-branch inventory tracking, automated accounting, and custom ERP/CRM to specialized school and hospital management platforms.',
+    targetAudience: 'Growing enterprises, retail chains, wholesalers, educational institutions, healthcare clinics, and service organizations looking to automate manual workflows and eliminate operational bottlenecks.',
+    deliverables: [
+      {
+        title: 'Business Management & Executive Dashboards',
+        desc: 'Centralized operational command centers with real-time KPI graphs, multi-branch reporting, and customizable visual analytics.',
+      },
+      {
+        title: 'Inventory & Stock Management System',
+        desc: 'Real-time multi-warehouse tracking, automated low-stock reorder alerts, batch/expiry monitoring, barcode scanner integration, and supplier purchase orders.',
+      },
+      {
+        title: 'POS & Billing Software (Point of Sale)',
+        desc: 'Lightning-fast checkout interface with thermal receipt printing, offline-first billing sync, barcode support, customer loyalty points, and multiple payment gateway integrations.',
+      },
+      {
+        title: 'Automated Accounting & Financial Management',
+        desc: 'Automated profit/loss calculation, balance sheets, expense categorization, invoicing & receivables, VAT/Tax compliance, and automated bank reconciliation.',
+      },
+      {
+        title: 'Custom CRM & ERP Architecture',
+        desc: 'Unified customer database, multi-department enterprise resource planning, automated sales pipelines, task tracking, and role-based permissions (RBAC).',
+      },
+      {
+        title: 'HR & Employee Attendance/Payroll Management',
+        desc: 'Biometric device & RFID attendance integration, automated monthly salary calculation, leave approval workflows, employee documentation, and tax deductions.',
+      },
+      {
+        title: 'School & Hospital Specialized Management',
+        desc: 'Patient EHR & clinical appointment management, bed/cabin tracking, prescription builder, student admissions, fee collection, gradebooks, and automated parent SMS notifications.',
+      },
+    ],
+    processSteps: [
+      {
+        step: '01',
+        title: 'Operational Workflow & Requirement Mapping',
+        desc: 'We conduct a deep operational audit of your daily manual bottlenecks, data flow, and user roles to draft an airtight functional specification document.',
+      },
+      {
+        step: '02',
+        title: 'Relational Database & System Architecture',
+        desc: 'We engineer scalable, normalized database schemas (PostgreSQL / Cloud SQL) with ACID compliance, role-based access controls, and modular API architecture.',
+      },
+      {
+        step: '03',
+        title: 'UI/UX Design & High-Speed Development',
+        desc: 'We build ultra-fast, responsive web and desktop interfaces using React, TypeScript, and modern backend frameworks with sub-100ms response times.',
+      },
+      {
+        step: '04',
+        title: 'Security Hardening, Testing & Deployment',
+        desc: 'Rigorous penetration testing, automated database backups, multi-user load testing, production cloud server deployment, and staff training.',
+      },
+    ],
+    techStack: [
+      'React',
+      'TypeScript',
+      'Node.js',
+      'PostgreSQL',
+      'Express',
+      'Redis',
+      'Tailwind CSS',
+      'Docker',
+      'Electron',
+      'REST APIs',
+    ],
+    timeline: 'Deployment in 2–5 weeks based on module complexity',
+    faqs: [
+      {
+        q: 'Can the software be customized to our exact company workflow?',
+        a: 'Yes, 100%. Unlike rigid off-the-shelf software where you are forced to change your business rules, we build bespoke modules that fit your exact invoicing rules, multi-warehouse hierarchy, discount policies, and approval chains.',
+      },
+      {
+        q: 'Can the POS and Billing system work offline if the internet drops?',
+        a: 'Yes. We engineer offline-first data caching with automatic background synchronization as soon as internet connectivity is restored, ensuring your counters never stop billing.',
+      },
+      {
+        q: 'Do we own the software and database, or is it a recurring locked-in subscription?',
+        a: 'You retain full ownership of your data, accounts, and application deployment. We deploy directly to your private cloud server or local server with zero vendor lock-in.',
+      },
+      {
+        q: 'Do you integrate with thermal printers, barcode scanners, and biometric devices?',
+        a: 'Yes. We natively support standard thermal receipt printers (ESC/POS), handheld 1D/2D barcode scanners, digital weight scales, and ZKTeco/biometric attendance hardware.',
+      },
+      {
+        q: 'How do you handle data security and daily backups?',
+        a: 'We implement AES-256 server-side encryption, granular Role-Based Access Control (RBAC), session tokens, and automated daily cloud database backups to prevent any data loss.',
+      },
+    ],
+    metrics: [
+      { value: '100%', label: 'Custom Tailored' },
+      { value: '< 100ms', label: 'Query Response' },
+      { value: '99.9%', label: 'System Uptime' },
+      { value: 'Unlimited', label: 'User Roles & Branches' },
+    ],
+    relatedArticles: [
+      { title: 'A Practical SEO Guide for Small Business Websites', slug: 'practical-seo-guide-for-small-business-websites' },
+      { title: 'Common Website Design Mistakes That Reduce Conversions', slug: 'common-website-design-mistakes-that-reduce-conversions' },
     ],
   },
 };

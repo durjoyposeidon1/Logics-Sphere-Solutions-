@@ -17,7 +17,8 @@ import {
   Sparkles,
   ExternalLink,
   Globe,
-  TrendingUp
+  TrendingUp,
+  Cpu
 } from 'lucide-react';
 
 interface ServicesSectionProps {
@@ -149,6 +150,24 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
         'Direct WhatsApp, call, and contact form integration',
         'SEO-ready architecture and metadata optimization',
         'Secure, reliable hosting and domain setup support',
+      ],
+    },
+    {
+      id: 'software-development',
+      title: 'Software Development & ERP/POS',
+      tagline: 'Custom Business Management & Automation',
+      icon: Cpu,
+      badge: 'Custom Architecture',
+      description: 'End-to-end custom software solutions including POS, Inventory, Accounting, ERP, CRM, and institutional management systems tailored to your workflows.',
+      idealFor: 'Enterprises, retail shops, wholesale distribution, schools, and clinics needing custom software systems.',
+      keyDeliverables: [
+        'Business Management Software & KPI Dashboards',
+        'Inventory & Stock Management with Barcode/QR',
+        'POS & Billing Software (Fast Checkout & Thermal Print)',
+        'Accounting Management System & Automated Ledgers',
+        'Custom CRM & ERP Enterprise Solutions',
+        'HR & Employee Management with Biometrics & Payroll',
+        'School & Hospital Management Specialized Platforms',
       ],
     },
   ];

@@ -20,7 +20,8 @@ import {
   Clock,
   BookOpen,
   Layers,
-  BarChart3
+  BarChart3,
+  Cpu
 } from 'lucide-react';
 
 interface ServiceDetailPageProps {
@@ -46,6 +47,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenCons
       case 'MessagesSquare': return MessagesSquare;
       case 'TrendingUp': return TrendingUp;
       case 'Globe': return Globe;
+      case 'Cpu': return Cpu;
       default: return Sparkles;
     }
   };

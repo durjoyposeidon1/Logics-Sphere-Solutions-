@@ -18,7 +18,8 @@ import {
   Check,
   PhoneCall,
   ChevronRight,
-  Globe
+  Globe,
+  Cpu
 } from 'lucide-react';
 
 interface ServicesPageProps {
@@ -224,6 +225,32 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
       ],
       techStack: ['Search Console', 'Schema.org', 'Lighthouse', 'Looker Studio', 'GTM'],
       timeline: 'Technical fixes in 7 days; compounding rankings in 60-90 days',
+    },
+    {
+      id: 'software-development',
+      title: 'Custom Software Development & ERP/POS Systems',
+      category: 'Enterprise Engineering',
+      tagline: 'Tailor-Made Business Management, Inventory, POS, ERP & Automation Systems',
+      icon: Cpu,
+      badge: 'High Value Architecture',
+      description: 'End-to-end custom software solutions built to digitize, streamline, and scale modern organizations. From intuitive POS & billing systems to multi-branch ERPs, automated accounting, and specialized institutional management suites.',
+      idealFor: 'Enterprises, retail chains, wholesalers, healthcare clinics, educational institutions, and fast-growing businesses needing custom software tailored to their exact workflows.',
+      keyDeliverables: [
+        'Business Management Software: Centralized operational workflows, KPI analytics & team oversight',
+        'Inventory & Stock Management: Multi-warehouse tracking, barcode/QR, real-time alerts & supplier requisitions',
+        'POS & Billing Software: Ultra-fast offline-first checkout, thermal printing, multi-counter & split payments',
+        'Accounting Management System: Double-entry ledgers, automated P&L, balance sheets, VAT/tax filing & bank reconciliation',
+        'Custom CRM & ERP Solutions: End-to-end sales pipelines, procurement, manufacturing & enterprise resources',
+        'HR & Employee Management: Biometric attendance integration, automated payroll calculation, leave & performance',
+        'School & Hospital Management Software: Student admissions/fees/exams & clinical OPD/IPD/prescriptions/billing',
+      ],
+      strategyHighlights: [
+        'Secure multi-tier role-based access control (RBAC) with complete audit logging',
+        'Automated local & cloud database backups with 99.9% high-availability guarantees',
+        'Responsive web, desktop, and tablet interfaces with seamless hardware integration (printers, barcode scanners)',
+      ],
+      techStack: ['React', 'Node.js / Express', 'PostgreSQL / Cloud SQL', 'TypeScript', 'Docker', 'REST / GraphQL'],
+      timeline: 'Modular deployments in 3–6 weeks; custom enterprise phases in 6–10 weeks',
     },
   ];
 

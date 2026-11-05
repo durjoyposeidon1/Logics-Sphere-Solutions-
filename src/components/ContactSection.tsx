@@ -71,8 +71,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     { id: 'google-ads', label: 'Google Ads' },
     { id: 'meta-ads', label: 'Meta Ads' },
     { id: 'lead-generation', label: 'Lead Generation' },
-    { id: 'social-media', label: 'Social Media Marketing' },
     { id: 'web-development', label: 'Web Development' },
+    { id: 'software-development', label: 'Software Development & ERP/POS' },
+    { id: 'seo', label: 'SEO & Organic Growth' },
+    { id: 'social-media', label: 'Social Media Marketing' },
     { id: 'other', label: 'Other' },
   ];
 
