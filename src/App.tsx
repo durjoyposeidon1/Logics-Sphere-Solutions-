@@ -27,11 +27,6 @@ import { IndustriesPage } from './pages/IndustriesPage';
 import { ProcessPage } from './pages/ProcessPage';
 import { ContactPage } from './pages/ContactPage';
 import { BlogPage } from './pages/BlogPage';
-import { SeoToolsHubPage } from './pages/seo/SeoToolsHubPage';
-import { SeoAuditToolPage } from './pages/seo/SeoAuditToolPage';
-import { SchemaGeneratorPage } from './pages/seo/SchemaGeneratorPage';
-import { PageSpeedAnalyzerPage } from './pages/seo/PageSpeedAnalyzerPage';
-import { SavedReportsPage } from './pages/seo/SavedReportsPage';
 import { SitemapPage } from './pages/SitemapPage';
 import { AdminPage } from './pages/AdminPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -61,8 +56,8 @@ const ROUTE_METADATA: Record<string, RouteSEO> = {
     description: 'Discover the story behind LogicSphere Solutions, founded by Shantono Mitra. Learn about our ROI-first execution protocol, values, and client acquisition philosophy.',
   },
   '/case-studies': {
-    title: 'Proven Case Studies & Performance Benchmarks | LogicSphere Solutions',
-    description: 'Examine verifiable client results, including 2.8x ROAS improvements, reduced cost-per-lead, and scalable digital infrastructure across competitive industries.',
+    title: 'Growth Blueprints & Implementation Architectures | LogicSphere Solutions',
+    description: 'Examine structured client acquisition blueprints, tracking architectures, conversion funnels, and custom ERP/POS software engineering frameworks.',
   },
   '/industries': {
     title: 'Tailored Industry Growth Solutions | LogicSphere Solutions',
@@ -131,30 +126,6 @@ const ROUTE_METADATA: Record<string, RouteSEO> = {
   '/disclaimer': {
     title: 'Website & Marketing Performance Disclaimer | LogicSphere Solutions',
     description: 'Transparency and regulatory disclosures regarding advertising performance, business projections, informational content, and Google AdSense.',
-  },
-  '/seo-tools': {
-    title: 'Free SEO Tools & Technical Optimization Suite | LogicSphere Solutions',
-    description: 'Free SEO tools for website owners: full website auditor, Schema.org JSON-LD generator, Google PageSpeed analysis, and audit history.',
-  },
-  '/seo-tools/audit': {
-    title: 'Free Website SEO Audit & Fix Center | LogicSphere Solutions',
-    description: 'Crawl and audit up to 10 pages for 25+ ranking signals, duplicate titles, canonical tags, and Core Web Vitals. Get instant code fixes.',
-  },
-  '/seo-tools/schema-generator': {
-    title: 'Free Schema Markup Generator (JSON-LD) | LogicSphere Solutions',
-    description: 'Generate valid, error-free Schema.org JSON-LD structured data for Organizations, Local Businesses, Articles, Products, and FAQs.',
-  },
-  '/seo-tools/page-speed': {
-    title: 'Google PageSpeed Insights & Core Web Vitals Tool | LogicSphere Solutions',
-    description: 'Inspect real Google PageSpeed Insights metrics, Core Web Vitals (LCP, INP, CLS, FCP), and high-impact Lighthouse optimization opportunities.',
-  },
-  '/seo-tools/reports': {
-    title: 'Saved SEO Audit Reports & Tracking | LogicSphere Solutions',
-    description: 'Access past website audit reports, track resolved SEO defects over time, and export structured CSV records.',
-  },
-  '/seo-audit': {
-    title: 'Free SEO Audit & Automated Code Fix Tool | LogicSphere Solutions',
-    description: 'Audit any URL in real-time. Scan title tags, meta descriptions, headings, schema markup, and mobile responsiveness. Generate instant copy-paste code fixes.',
   },
   '/sitemap': {
     title: 'Visual HTML Sitemap & SEO Index | LogicSphere Solutions',
@@ -419,42 +390,6 @@ function AppLayout() {
               <Route path="/terms-of-service" element={<TermsPage />} />
               <Route path="/terms" element={<TermsPage />} />
               <Route path="/disclaimer" element={<DisclaimerPage />} />
-              <Route
-                path="/seo-tools"
-                element={
-                  <SeoToolsHubPage
-                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
-                  />
-                }
-              />
-              <Route
-                path="/seo-tools/audit"
-                element={
-                  <SeoAuditToolPage
-                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
-                  />
-                }
-              />
-              <Route
-                path="/seo-tools/schema-generator"
-                element={<SchemaGeneratorPage />}
-              />
-              <Route
-                path="/seo-tools/page-speed"
-                element={<PageSpeedAnalyzerPage />}
-              />
-              <Route
-                path="/seo-tools/reports"
-                element={<SavedReportsPage />}
-              />
-              <Route
-                path="/seo-audit"
-                element={
-                  <SeoAuditToolPage
-                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
-                  />
-                }
-              />
               <Route
                 path="/sitemap"
                 element={

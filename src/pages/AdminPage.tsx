@@ -68,10 +68,8 @@ import {
   PenTool,
   RotateCcw,
   X,
-  ArrowRight,
-  Activity
+  ArrowRight
 } from 'lucide-react';
-import { SEOHealthCheckDashboard } from '../components/admin/SEOHealthCheckDashboard';
 
 const ADMIN_EMAIL = 'shantonu.mitra9@gmail.com';
 const ADMIN_PASS = '@SabitaSukhendu';
@@ -86,7 +84,7 @@ export const AdminPage: React.FC = () => {
     setAgencyOfficePhoto
   } = useMedia();
 
-  const [activeTab, setActiveTab] = useState<'leads' | 'media' | 'blogs' | 'seo'>('leads');
+  const [activeTab, setActiveTab] = useState<'leads' | 'media' | 'blogs'>('leads');
   const [inquiries, setInquiries] = useState<ConsultationRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -349,11 +347,11 @@ export const AdminPage: React.FC = () => {
         });
       }
 
-      setMediaSaveSuccess('ব্যাকগ্রাউন্ড ভিডিও সফলভাবে Google Firebase-এ সেভ হয়েছে এবং সকল মোবাইল ও ব্রাউজারে লাইভ হয়েছে!');
+      setMediaSaveSuccess('Background video saved to Google Firebase and synced live across all browsers and mobile devices.');
       setTimeout(() => setMediaSaveSuccess(null), 5000);
     } catch (err) {
       console.error('Error saving video settings:', err);
-      alert('ভিডিও সেভ করার সময় ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।');
+      alert('Failed to save video settings. Please try again.');
     } finally {
       setIsSavingMedia(false);
       setVideoUploadProgress(null);
@@ -377,7 +375,7 @@ export const AdminPage: React.FC = () => {
 
     // Check size limit: up to 25MB for web video
     if (file.size > 25 * 1024 * 1024) {
-      alert('ভিডিও ফাইলটি ২৫MB এর চেয়ে ছোট হতে হবে। অনুগ্রহ করে একটি ছোট সাইজের ভিডিও নির্বাচন করুন।');
+      alert('Video file must be smaller than 25MB. Please select a smaller video file.');
       return;
     }
 
@@ -404,7 +402,7 @@ export const AdminPage: React.FC = () => {
       setLogoPreview(compressed);
     } catch (err) {
       console.error('Logo process error:', err);
-      alert('লোগো প্রক্রিয়াকরণে সমস্যা হয়েছে। অনুগ্রহ করে একটি বৈধ PNG বা SVG ফাইল ব্যবহার করুন।');
+      alert('Error processing logo. Please upload a valid PNG or SVG file.');
     }
   };
 
@@ -415,12 +413,12 @@ export const AdminPage: React.FC = () => {
     setMediaSaveSuccess(null);
     try {
       await setCustomLogo(logoPreview);
-      setMediaSaveSuccess('অফিসিয়াল লোগো সফলভাবে Google Firebase Cloud Firestore-এ সেভ হয়েছে এবং ওয়েবসাইটের সকল স্থানে (Navbar, Footer, Modal, ইত্যাদি) সাথে সাথে পরিবর্তিত হয়েছে!');
+      setMediaSaveSuccess('Official logo saved to Google Firebase Cloud Firestore and updated live across the Navbar, Footer, and Modals.');
       setSelectedLogoFile(null);
       setTimeout(() => setMediaSaveSuccess(null), 5000);
     } catch (err) {
       console.error('Save logo error:', err);
-      alert('লোগো সেভ করা সম্ভব হয়নি। অনুগ্রহ করে ইন্টারনেট সংযোগ পরীক্ষা করুন।');
+      alert('Could not save logo. Please check your internet connection.');
     } finally {
       setIsSavingLogo(false);
     }
@@ -428,13 +426,13 @@ export const AdminPage: React.FC = () => {
 
   // Reset to default vector emblem
   const handleResetLogo = async () => {
-    if (!confirm('আপনি কি নিশ্চিত যে আপনি মূল ভেক্টর লোগোতে ফেরত যেতে চান?')) return;
+    if (!confirm('Are you sure you want to reset to the default vector logo?')) return;
     setIsSavingLogo(true);
     try {
       await setCustomLogo(null);
       setLogoPreview(null);
       setSelectedLogoFile(null);
-      setMediaSaveSuccess('লোগো সফলভাবে ডিফল্ট অফিসিয়াল ভেক্টর মডেলে রিসেট করা হয়েছে!');
+      setMediaSaveSuccess('Logo successfully reset to the default official vector emblem.');
       setTimeout(() => setMediaSaveSuccess(null), 4000);
     } catch (err) {
       console.error(err);
@@ -479,7 +477,7 @@ export const AdminPage: React.FC = () => {
     if (!file) return;
 
     if (file.size > 12 * 1024 * 1024) {
-      alert('ইমেজ ফাইলটি ১২MB এর চেয়ে ছোট হতে হবে।');
+      alert('Image file must be smaller than 12MB.');
       return;
     }
 
@@ -488,7 +486,7 @@ export const AdminPage: React.FC = () => {
       // Compress to high-efficiency JPEG (1000x650, quality 0.78) for fast Firestore write & mobile display
       const compressed = await compressImage(file, 1000, 650, 0.78, 'image/jpeg');
       setBlogCoverImage(compressed);
-      setBlogMessage('কভার ছবিটি সফলভাবে অপ্টিমাইজ ও লোড হয়েছে!');
+      setBlogMessage('Cover image optimized and loaded successfully!');
       setBlogStatusType('success');
       setTimeout(() => {
         setBlogMessage(null);
@@ -496,7 +494,7 @@ export const AdminPage: React.FC = () => {
       }, 4000);
     } catch (err) {
       console.error('Blog cover image error:', err);
-      setBlogMessage('ছবি আপলোড করতে ব্যর্থ হয়েছে। অনুগ্রহ করে অন্য কোনো ছবি নির্বাচন করুন।');
+      setBlogMessage('Failed to upload image. Please select another image file.');
       setBlogStatusType('error');
     } finally {
       setIsUploadingBlogCover(false);
@@ -508,11 +506,11 @@ export const AdminPage: React.FC = () => {
   const handleSaveBlogPost = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!blogTitle.trim()) {
-      alert('অনুগ্রহ করে ব্লগের একটি শিরোনাম (Title) লিখুন।');
+      alert('Please enter an article title.');
       return;
     }
     if (!blogContent.trim()) {
-      alert('অনুগ্রহ করে ব্লগের মূল বিষয়বস্তু (Content) লিখুন।');
+      alert('Please enter the article body content.');
       return;
     }
 
@@ -525,7 +523,7 @@ export const AdminPage: React.FC = () => {
       .map((t) => t.trim())
       .filter((t) => t.length > 0);
 
-    // Support both English and Bengali / Unicode titles without generating blank slugs
+    // Support clean URL slugs without generating blank strings
     let slug = blogTitle
       .toLowerCase()
       .trim()
@@ -571,7 +569,7 @@ export const AdminPage: React.FC = () => {
           setNewlyCreatedId(editingBlogId);
           setShowSuccessModal(true);
         }
-        setBlogMessage('ব্লগ পোস্টটি সফলভাবে আপডেট করা হয়েছে এবং সাইটে লাইভ হয়েছে!');
+        setBlogMessage('Blog post updated successfully and published live!');
         setBlogStatusType('success');
       } else {
         // Create new post
@@ -595,7 +593,7 @@ export const AdminPage: React.FC = () => {
         setJustSavedPost(createdPost);
         setNewlyCreatedId(createdPost.id);
         setShowSuccessModal(true);
-        setBlogMessage('নতুন ব্লগ পোস্ট সফলভাবে সেভ ও সাইটে প্রকাশ করা হয়েছে!');
+        setBlogMessage('New blog post saved and published live on the website!');
         setBlogStatusType('success');
       }
 
@@ -613,8 +611,8 @@ export const AdminPage: React.FC = () => {
       }, 7000);
     } catch (err: any) {
       console.error('Error saving blog post:', err);
-      const msg = err?.message || 'অনুগ্রহ করে ইন্টারনেট ও তথ্য চেক করুন।';
-      setBlogMessage(`ব্লগ সেভ করতে সমস্যা হয়েছে: ${msg}`);
+      const msg = err?.message || 'Please verify your internet connection and fields.';
+      setBlogMessage(`Error saving blog post: ${msg}`);
       setBlogStatusType('error');
     } finally {
       setIsSubmittingBlog(false);
@@ -877,7 +875,7 @@ export const AdminPage: React.FC = () => {
               }`}
             >
               <BookOpen className="w-4 h-4" />
-              <span>Blog Manager (পোস্ট লিখুন)</span>
+              <span>Blog Manager</span>
               <span className="px-2 py-0.5 rounded-full text-[11px] bg-[#2EA8FF]/20 text-[#2EA8FF] font-mono">
                 {blogsList.length} Posts
               </span>
@@ -893,26 +891,9 @@ export const AdminPage: React.FC = () => {
               }`}
             >
               <Video className="w-4 h-4" />
-              <span>Logo & Video Media (লোগো ও ব্যাকগ্রাউন্ড ভিডিও)</span>
+              <span>Logo &amp; Video Media</span>
               <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-300 font-bold">
                 Cloud Synced
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('seo')}
-              className={`pb-3.5 px-3 text-xs sm:text-sm font-bold flex items-center gap-2 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
-                activeTab === 'seo'
-                  ? 'border-[#2EA8FF] text-[#2EA8FF]'
-                  : 'border-transparent text-slate-400 hover:text-white'
-              }`}
-            >
-              <Activity className="w-4 h-4" />
-              <span>SEO Health Check (অটোমেটেড অডিট)</span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-300 font-bold flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Live Scan
               </span>
             </button>
           </div>
@@ -1201,10 +1182,10 @@ export const AdminPage: React.FC = () => {
                 <span>Google Firebase Live Blog Publisher</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-bold text-[#071A2F]">
-                {editingBlogId ? 'Edit Blog Post (পোস্ট সম্পাদনা করুন)' : 'নতুন ব্লগ পোস্ট লিখুন (Write New Article)'}
+                {editingBlogId ? 'Edit Blog Post' : 'Write New Article'}
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                এখানে লিখলেই সরাসরি ক্লাউড ফায়ারবেসে সেভ হবে এবং ওয়েবসাইট ও সকল মোবাইলে সাথে সাথে লাইভ দেখা যাবে।
+                Articles published here are saved directly to Firebase Cloud and updated live across all devices.
               </p>
             </div>
 
@@ -1230,7 +1211,7 @@ export const AdminPage: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
               <div className="md:col-span-8">
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                  Article Title (ব্লগের শিরোনাম) *
+                  Article Title *
                 </label>
                 <input
                   type="text"
@@ -1244,7 +1225,7 @@ export const AdminPage: React.FC = () => {
 
               <div className="md:col-span-4">
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                  Category (ক্যাটাগরি) *
+                  Category *
                 </label>
                 <select
                   value={blogCategory}
@@ -1263,7 +1244,7 @@ export const AdminPage: React.FC = () => {
             {/* Excerpt */}
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                Summary / Excerpt (সংক্ষিপ্ত বিবরণী - কার্ডে দেখানোর জন্য)
+                Summary / Excerpt (Displayed on article cards)
               </label>
               <textarea
                 rows={2}
@@ -1278,7 +1259,7 @@ export const AdminPage: React.FC = () => {
             <div>
               <div className="flex items-center justify-between mb-1.5">
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                  Full Article Content (সম্পূর্ণ লেখার বিবরণ) *
+                  Full Article Content *
                 </label>
                 <span className="text-[11px] text-slate-400">
                   Tip: Subheaders can start with <code>### Subheading</code>
@@ -1298,7 +1279,7 @@ export const AdminPage: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5 pt-2 border-t border-slate-100">
               <div className="md:col-span-6 space-y-2">
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
-                  Cover Image (কভার ছবি - ছবি আপলোড করুন অথবা লিংক দিন)
+                  Cover Image (Upload photo or paste URL)
                 </label>
 
                 {/* Live Cover Preview Thumbnail */}
@@ -1369,7 +1350,7 @@ export const AdminPage: React.FC = () => {
 
               <div className="md:col-span-3">
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                  Tags (ট্যাগস)
+                  Tags
                 </label>
                 <input
                   type="text"
@@ -1404,7 +1385,7 @@ export const AdminPage: React.FC = () => {
                     onChange={(e) => setBlogPublished(e.target.checked)}
                     className="w-4 h-4 rounded accent-[#0070F3]"
                   />
-                  <span>Published (সাইটে এখনই লাইভ থাকবে)</span>
+                  <span>Published (Live on website)</span>
                 </label>
               </div>
 
@@ -1416,15 +1397,15 @@ export const AdminPage: React.FC = () => {
                 {isSubmittingBlog ? (
                   <>
                     <RefreshCw className="w-4 h-4 animate-spin text-white" />
-                    <span>Google Firebase-এ সেভ হচ্ছে...</span>
+                    <span>Saving to Google Firebase...</span>
                   </>
                 ) : (
                   <>
                     <Save className="w-4 h-4" />
                     <span>
                       {editingBlogId
-                        ? 'Update Post (পোস্ট আপডেট করুন)'
-                        : 'Publish Post to Website (সাইটে প্রকাশ করুন)'}
+                        ? 'Update Post'
+                        : 'Publish Post to Website'}
                     </span>
                   </>
                 )}
@@ -1456,13 +1437,13 @@ export const AdminPage: React.FC = () => {
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer shadow-xs transition-colors"
                     >
                       <Eye className="w-3.5 h-3.5" />
-                      <span>প্রিভিউ দেখুন</span>
+                      <span>Preview Article</span>
                     </button>
                     <Link
                       to="/blog"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-black text-white font-bold text-xs cursor-pointer shadow-xs transition-colors"
                     >
-                      <span>পাবলিক পেজে যান</span>
+                      <span>Open Public Blog</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
@@ -1480,7 +1461,7 @@ export const AdminPage: React.FC = () => {
                 All Published Blogs in Firebase ({blogsList.length})
               </h3>
               <p className="text-xs text-slate-500">
-                সকল ব্লগ ক্লাউড ফায়ারবেস ডেটাবেসে সংরক্ষিত আছে।
+                All articles are safely stored in the Google Firebase Cloud database.
               </p>
             </div>
 
@@ -1537,7 +1518,7 @@ export const AdminPage: React.FC = () => {
                       type="button"
                       onClick={() => setReadingPost(post)}
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-xs font-bold text-[#0070F3] transition-colors cursor-pointer"
-                      title="Preview Article (প্রিভিউ পড়ুন)"
+                      title="Preview Article"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>Preview</span>
@@ -1549,7 +1530,7 @@ export const AdminPage: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-xs font-bold text-emerald-700 transition-colors cursor-pointer"
-                      title="View on Public Blog (পাবলিক পেজে সরাসরি দেখুন)"
+                      title="View on Public Blog"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>Live</span>
@@ -1609,10 +1590,10 @@ export const AdminPage: React.FC = () => {
 
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
-                  সফলভাবে লাইভ হয়েছে (Live on Website)
+                  Live on Website
                 </span>
                 <h3 className="text-xl font-black text-[#071A2F] mt-2.5 leading-snug">
-                  ব্লগ পোস্টটি ফায়ারবেসে সেভ হয়েছে!
+                  Blog Post Saved to Firebase!
                 </h3>
                 <p className="text-xs text-slate-600 mt-1 line-clamp-2 font-medium">
                   "{justSavedPost.title}"
@@ -1637,7 +1618,7 @@ export const AdminPage: React.FC = () => {
                   className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl font-bold text-white bg-[#0070F3] hover:bg-blue-600 shadow-md shadow-blue-500/25 text-xs sm:text-sm cursor-pointer transition-all"
                 >
                   <BookOpen className="w-4 h-4" />
-                  <span>View Public Blog Page (পাবলিক পেজে দেখুন)</span>
+                  <span>View Public Blog Page</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
@@ -1650,7 +1631,7 @@ export const AdminPage: React.FC = () => {
                   className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 text-xs sm:text-sm cursor-pointer transition-all"
                 >
                   <Eye className="w-4 h-4 text-[#0070F3]" />
-                  <span>Preview Article (এখানেই প্রিভিউ পড়ুন)</span>
+                  <span>Preview Article Here</span>
                 </button>
 
                 <button
@@ -1658,7 +1639,7 @@ export const AdminPage: React.FC = () => {
                   onClick={() => setShowSuccessModal(false)}
                   className="text-xs font-semibold text-slate-400 hover:text-slate-600 py-1.5 cursor-pointer block mx-auto"
                 >
-                  Close (আরেকটি পোস্ট লিখুন)
+                  Close &amp; Write Another Post
                 </button>
               </div>
             </div>
@@ -1819,10 +1800,10 @@ export const AdminPage: React.FC = () => {
                 <span>Global Site Logo & Identity</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-bold text-[#071A2F]">
-                ওয়েবসাইটের অফিসিয়াল লোগো পরিবর্তন ও ব্যবস্থাপনা
+                Official Brand Logo Management
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                এখানে আপনার লোগো আপলোড করে সেভ করলে ওয়েবসাইটের <strong>সকল স্থানে (Navbar, Footer, ইত্যাদি)</strong> সাথে সাথে পরিবর্তিত হবে এবং সকল মোবাইল ও ব্রাউজারে রিয়েল-টাইমে লাইভ থাকবে।
+                Upload your brand logo here to update it across the entire website (<strong>Navbar, Footer, and Modals</strong>) in real time across all browsers and devices.
               </p>
             </div>
 
@@ -1853,14 +1834,14 @@ export const AdminPage: React.FC = () => {
             {/* Live Dual Preview Cards */}
             <div className="lg:col-span-6 space-y-4">
               <span className="text-xs font-bold text-slate-700 uppercase tracking-wider block">
-                Live Logo Preview (হেডার ও ফুটারে কেমন দেখাবে):
+                Live Logo Preview (Header &amp; Footer Appearance):
               </span>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Dark Navy Preview (Navbar & Footer theme) */}
                 <div className="bg-[#071A2F] p-5 rounded-2xl border border-slate-700 flex flex-col items-center justify-center min-h-[130px] shadow-inner text-center">
                   <span className="text-[10px] text-slate-400 font-mono uppercase tracking-wider mb-2 block">
-                    Dark Navy View (Navbar & Footer)
+                    Dark Navy View (Navbar &amp; Footer)
                   </span>
                   {logoPreview ? (
                     <img
@@ -1915,10 +1896,10 @@ export const AdminPage: React.FC = () => {
               <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
                 <div>
                   <h4 className="text-sm font-bold text-[#071A2F]">
-                    ১. নতুন লোগো ফাইল নির্বাচন করুন (Choose Logo File):
+                    1. Choose a New Logo File:
                   </h4>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    স্বচ্ছ ব্যাকগ্রাউন্ডের জন্য PNG বা SVG ফাইল ব্যবহার করা বাঞ্ছনীয় (Max width: 1200px)।
+                    PNG or SVG files are recommended for transparent backgrounds (Max width: 1200px).
                   </p>
                 </div>
 
@@ -1956,7 +1937,7 @@ export const AdminPage: React.FC = () => {
                     <span>
                       {isSavingLogo
                         ? 'Saving to Firebase...'
-                        : 'Save & Apply Logo (সাইটের সব জায়গায় লোগো পরিবর্তন করুন)'}
+                        : 'Save & Apply Logo Across Entire Site'}
                     </span>
                   </button>
                 </div>
@@ -1974,10 +1955,10 @@ export const AdminPage: React.FC = () => {
                 <span>Hero Background Video Engine</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-bold text-[#071A2F]">
-                ওয়েবসাইটের ব্যাকগ্রাউন্ড ভিডিও কাস্টমাইজেশন
+                Website Background Video Customization
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                সব পরিবর্তন Google Cloud Firebase Firestore-এ সেভ হয় এবং সকল মোবাইল ও ব্রাউজারে অবিলম্বে দেখা যায়।
+                All updates save to Google Cloud Firebase Firestore and reflect immediately across desktop and mobile browsers.
               </p>
             </div>
 
@@ -1991,7 +1972,7 @@ export const AdminPage: React.FC = () => {
                   className="w-5 h-5 rounded accent-[#0070F3] cursor-pointer"
                 />
                 <span className={videoEnabled ? 'text-emerald-600' : 'text-slate-400'}>
-                  {videoEnabled ? 'Active (চালু)' : 'Disabled (বন্ধ)'}
+                  {videoEnabled ? 'Active' : 'Disabled'}
                 </span>
               </label>
             </div>
@@ -2001,7 +1982,7 @@ export const AdminPage: React.FC = () => {
           <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-6 space-y-3">
               <span className="text-xs font-bold text-slate-700 uppercase tracking-wider block">
-                Live Video Preview (সাইটে কেমন দেখাবে):
+                Live Video Preview:
               </span>
               <div className="relative rounded-2xl overflow-hidden aspect-video bg-black border border-slate-300 shadow-md">
                 {videoPreviewSrc ? (
@@ -2045,14 +2026,14 @@ export const AdminPage: React.FC = () => {
               </div>
 
               <p className="text-[11px] text-slate-500 italic">
-                ভিডিওর ওপর ডার্ক নেভি ও ব্লু কালার গ্রেডিং থাকায় টেক্সট ও বাটনগুলো পরিষ্কার ফুটে ওঠে।
+                Dark navy and blue color grading sits above the video so typography and CTAs remain crisp and accessible.
               </p>
             </div>
 
             <div className="lg:col-span-6 space-y-5">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
-                  ১. রেডিমেড প্রিমিয়াম এজেন্সি ভিডিও নির্বাচন করুন (Presets):
+                  1. Select a Curated Agency Video Preset:
                 </label>
                 <div className="space-y-2">
                   {PRESET_BACKGROUND_VIDEOS.map((preset) => {
@@ -2093,7 +2074,7 @@ export const AdminPage: React.FC = () => {
               <div className="pt-2 border-t border-slate-100 space-y-3">
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                    ২. অথবা আপনার নিজের ভিডিওর সরাসরি লিংক (Direct MP4 URL) দিন:
+                    2. Or Paste Your Direct MP4 Video URL:
                   </label>
                   <input
                     type="url"
@@ -2107,13 +2088,13 @@ export const AdminPage: React.FC = () => {
                     className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-mono text-[#071A2F] focus:outline-none focus:ring-2 focus:ring-[#0070F3]"
                   />
                   <span className="text-[11px] text-slate-400 block mt-1">
-                    গুগল ড্রাইভ বা ড্রপবক্সের শেয়ার লিংক দিলেও স্বয়ংক্রিয়ভাবে সরাসরি ভিডিও স্ট্রিমে রূপান্তরিত হবে।
+                    Google Drive and Dropbox share links are automatically normalized to direct video streams.
                   </span>
                 </div>
 
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
-                    ৩. অথবা ডিভাইস থেকে সরাসরি ভিডিও ফাইল আপলোড করুন:
+                    3. Or Upload a Video File Directly from Your Device:
                   </label>
                   <input
                     type="file"
@@ -2160,7 +2141,7 @@ export const AdminPage: React.FC = () => {
               <div className="pt-2 border-t border-slate-100 space-y-3">
                 <div>
                   <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
-                    <span>ব্যাকগ্রাউন্ড ডার্কনেস (Overlay Darkness):</span>
+                    <span>Overlay Darkness:</span>
                     <span className="font-mono text-[#0070F3]">{Math.round(overlayOpacity * 100)}%</span>
                   </div>
                   <input
@@ -2176,7 +2157,7 @@ export const AdminPage: React.FC = () => {
 
                 <div>
                   <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
-                    <span>ভিডিও ব্লার ইফেক্ট (Subtle Blur):</span>
+                    <span>Subtle Background Blur:</span>
                     <span className="font-mono text-[#0070F3]">{videoBlur}px</span>
                   </div>
                   <input
@@ -2204,7 +2185,7 @@ export const AdminPage: React.FC = () => {
                       ? videoUploadProgress !== null
                         ? `Uploading to Firebase (${videoUploadProgress}%)...`
                         : 'Saving to Firebase...'
-                      : 'Save & Sync Video to Firebase (সকল ডিভাইসের জন্য সেভ করুন)'}
+                      : 'Save & Sync Video Across All Devices'}
                   </span>
                 </button>
               </div>
@@ -2220,10 +2201,10 @@ export const AdminPage: React.FC = () => {
               <span>Cloud Firebase Persistent Photos</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-[#071A2F]">
-              AI ছাড়া নিজস্ব ছবি ক্লাউড ফায়ারবেসে আপলোড করুন
+              Upload Authentic Team &amp; Office Photos to Cloud Firebase
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              স্বয়ংক্রিয় কম্প্রেশন সুবিধার কারণে ছবিগুলো ফায়ারবেস ক্লাউড ডেটাবেসে স্থায়ীভাবে জমা হয় এবং যেকোনো মোবাইল ও ব্রাউজার থেকে সাথে সাথে দেখা যায়।
+              Uploaded images are automatically compressed, stored permanently in Firebase Cloud, and synced immediately across desktop and mobile devices.
             </p>
           </div>
 
@@ -2362,17 +2343,6 @@ export const AdminPage: React.FC = () => {
         </div>
 
       </div>
-    )}
-
-    {/* TAB 4: SEO HEALTH CHECK DASHBOARD */}
-    {activeTab === 'seo' && (
-      <SEOHealthCheckDashboard
-        blogs={blogsList}
-        onEditBlog={(post) => {
-          handleEditBlog(post);
-          setActiveTab('blogs');
-        }}
-      />
     )}
 
       </div>

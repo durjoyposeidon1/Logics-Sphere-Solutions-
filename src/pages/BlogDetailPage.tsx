@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { getBlogBySlug, getAllBlogs, BlogPost } from '../services/blogService';
+import { MarkdownRenderer } from '../components/MarkdownRenderer';
 import {
   ChevronRight,
   Clock,
@@ -326,68 +327,8 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onOpenConsultati
         )}
 
         {/* Full Article Body */}
-        <div className="bg-white p-6 sm:p-12 rounded-3xl border border-slate-200 shadow-sm space-y-6 text-slate-700 leading-relaxed text-sm sm:text-base">
-          {post.content.split('\n\n').map((block, idx) => {
-            // Heading 3
-            if (block.startsWith('### ')) {
-              const headingText = block.replace('### ', '');
-              const anchorId = headingText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-              return (
-                <h3
-                  key={idx}
-                  id={anchorId}
-                  className="text-xl sm:text-2xl font-bold text-[#071A2F] pt-6 pb-1 border-b border-slate-100"
-                  style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
-                >
-                  {headingText}
-                </h3>
-              );
-            }
-
-            // Bullet list
-            if (block.startsWith('- ')) {
-              const items = block.split('\n').filter((l) => l.trim().startsWith('- '));
-              return (
-                <ul key={idx} className="space-y-2 pl-4 list-disc marker:text-[#0070F3]">
-                  {items.map((item, itemIdx) => (
-                    <li key={itemIdx} className="leading-relaxed">
-                      {item.replace('- ', '')}
-                    </li>
-                  ))}
-                </ul>
-              );
-            }
-
-            // Numbered list
-            if (/^\d+\.\s/.test(block)) {
-              const items = block.split('\n').filter((l) => /^\d+\.\s/.test(l.trim()));
-              return (
-                <ol key={idx} className="space-y-2 pl-4 list-decimal marker:text-[#0070F3] font-medium">
-                  {items.map((item, itemIdx) => (
-                    <li key={itemIdx} className="leading-relaxed font-normal">
-                      {item.replace(/^\d+\.\s/, '')}
-                    </li>
-                  ))}
-                </ol>
-              );
-            }
-
-            // Code snippet blocks
-            if (block.startsWith('```')) {
-              return (
-                <pre key={idx} className="bg-[#071A2F] text-slate-200 p-4 rounded-xl text-xs font-mono overflow-x-auto leading-relaxed border border-slate-800">
-                  {block.replace(/```[a-z]*\n?/g, '').trim()}
-                </pre>
-              );
-            }
-
-            // Standard paragraph with bold text parsing
-            return (
-              <p key={idx} className="leading-relaxed text-slate-700">
-                {block}
-              </p>
-            );
-          })}
+        <div className="bg-white p-6 sm:p-12 rounded-3xl border border-slate-200 shadow-sm">
+          <MarkdownRenderer content={post.content} />
         </div>
 
         {/* Tags */}
@@ -476,10 +417,10 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onOpenConsultati
               Request Strategy Call
             </button>
             <Link
-              to="/seo-tools/audit"
+              to="/services"
               className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition-colors border border-white/15 whitespace-nowrap"
             >
-              Run Free SEO Audit
+              Explore Our Services
             </Link>
           </div>
         </div>

@@ -76,6 +76,14 @@ Many small businesses mistakenly assume that Meta Ads is always cheaper than Goo
 - **Google Search Ads Benchmarks:** Clicks typically range between $2.50 to $15.00+ depending on industry competitiveness. However, conversion rates on high-intent search queries frequently exceed 8% to 15% when paired with a conversion-engineered landing page.
 - **Meta Ads Benchmarks:** Clicks frequently range between $0.60 to $3.00, but conversion rates on cold traffic are typically lower (1% to 4%) because users were not actively looking to buy at that moment.
 
+| Comparison Factor | Google Search Ads | Meta Ads (Facebook & Instagram) |
+| :--- | :--- | :--- |
+| **User Mindset** | Active intent (actively searching) | Passive discovery (scrolling feeds) |
+| **Best Use Case** | Urgent services, local demand, B2B queries | Visual products, lifestyle offers, retargeting |
+| **Primary Targeting** | Exact keywords & negative keyword sculpting | Creative hooks, demographics & Lookalikes |
+| **Cost Dynamic** | Higher CPC, higher initial conversion rate | Lower CPC, requires multi-touch nurturing |
+| **Key Tracking** | Google Enhanced Conversions & GA4 | Meta Pixel + Server-Side Conversions API (CAPI) |
+
 When evaluating your initial budget:
 - If your monthly ad spend is under $1,000, concentrating your budget on high-intent Google Search exact-match keywords provides tighter control over wasted impressions.
 - If your monthly ad spend is between $1,500 and $5,000, you have sufficient budget to implement a disciplined multi-channel strategy.
@@ -118,7 +126,7 @@ Neither Google Ads nor Meta Ads is inherently "better"—the winning platform is
 
 If you are a service-based business with high purchase urgency, start with Google Search Ads. If you have strong visual assets and an offering that requires education or lifestyle proof, begin with Meta Ads. As your cash flow compounds, combine both platforms into an automated client acquisition engine.
 
-**Ready to evaluate your ad strategy?** Explore LogicSphere Solutions' dedicated [Google Ads Management](/services/google-ads) and [Meta Ads Management](/services/meta-ads) services, or run a free diagnostic of your site using our [Website SEO Audit Tool](/seo-tools/audit).`,
+**Ready to evaluate your ad strategy?** Explore LogicSphere Solutions' dedicated [Google Ads Management](/services/google-ads) and [Meta Ads Management](/services/meta-ads) services, or request a tailored architecture review via our [Contact Page](/contact).`,
   },
   {
     id: 'art-real-estate-lead-generation',
@@ -295,7 +303,7 @@ Structured data tells search engines exactly what your content represents using 
 - **Article Schema:** Marks up educational blog posts with author entity references, publication dates, and headline metadata.
 - **BreadcrumbList Schema:** Helps Google render clear navigation paths directly in search engine result snippets.
 
-You can inspect and validate your structured data using Google's official Rich Results Test or our free [Schema Markup Generator](/seo-tools/schema-generator).
+You can inspect and validate your structured data directly using [Google's Rich Results Test](https://search.google.com/test/rich-results) and verify Schema compliance via [Schema.org](https://schema.org/).
 
 ### 5. Conquering the Local Google Map Pack
 
@@ -322,7 +330,7 @@ To maintain your search visibility:
 - [ ] Audit Core Web Vitals using PageSpeed Insights.
 - [ ] Update key content annually to ensure contact details and industry recommendations remain fresh.
 
-**Need an instant diagnostic of your website's technical SEO health?** Run your URL through our free [Website SEO Audit Tool](/seo-tools/audit) to receive immediate, copy-paste code recommendations.`,
+**Want a thorough technical SEO review of your digital presence?** Explore our [Search Engine Optimization Services](/services/seo) or connect with our team on the [Contact Page](/contact) for a structured roadmap.`,
   },
   {
     id: 'art-website-design-mistakes',
@@ -609,9 +617,12 @@ A campaign with a modest click-through rate that generates 15 high-ticket signed
 While these two terms are often used interchangeably, they represent distinct stages of financial calculation:
 
 1. **CPA (Cost per Acquisition / Action):** The total ad spend divided by the number of specific actions completed (e.g., booking a consultation or filling out a qualified lead form).
-   $$\\text{CPA} = \\frac{\\text{Total Ad Spend}}{\\text{Total Inquiries or Leads}}$$
+
+> **Formula:** \`CPA = Total Ad Spend / Total Qualified Inquiries or Leads\`
+
 2. **CAC (Customer Acquisition Cost):** The total financial investment required to turn a prospect into a paying client, factoring in ad spend, software tools, sales commissions, and management fees.
-   $$\\text{CAC} = \\frac{\\text{Total Marketing & Sales Expenditures}}{\\text{Total New Paying Customers Acquired}}$$
+
+> **Formula:** \`CAC = Total Marketing & Sales Expenditures / Total New Paying Customers Acquired\`
 
 Understanding your true CAC allows you to determine exactly how much you can comfortably invest to win a client while maintaining healthy profit margins.
 
@@ -621,7 +632,8 @@ In recent years, platform-reported ROAS inside Facebook Ads Manager or Google Ad
 
 - **Platform ROAS:** Measures ad spend against the revenue that the platform claims responsibility for. It is valuable for comparing the relative performance of two ad creatives within the same account, but dangerous for overall financial planning.
 - **Marketing Efficiency Ratio (MER / Blended ROAS):** Measures your company’s total net revenue against total marketing spend across all channels:
-  $$\\text{MER} = \\frac{\\text{Total Company Revenue}}{\\text{Total Blended Marketing Spend}}$$
+
+> **Formula:** \`MER = Total Company Revenue / Total Blended Marketing Spend\`
 
 If your total ad spend is $5,000 in a month and your business generates $25,000 in gross revenue, your MER is **5.0x**. Tracking MER prevents platform attribution disagreements and keeps your growth grounded in reality.
 
@@ -822,11 +834,14 @@ Every millisecond of latency introduces psychological resistance:
 Google evaluates real-world user experience using three core metrics:
 
 1. **Largest Contentful Paint (LCP):** Measures perceived loading speed. It marks the point when the page’s main content (typically the hero image or headline block) has likely rendered.
-   - *Target: Under 2.5 seconds.*
 2. **Interaction to Next Paint (INP):** Measures user interface responsiveness. It assesses how quickly a page responds when a user taps a button, opens a navigation menu, or interacts with a form.
-   - *Target: Under 200 milliseconds.*
 3. **Cumulative Layout Shift (CLS):** Measures visual stability. It quantifies how much visible elements jump around while the page is still loading (e.g., buttons moving downward as an unoptimized banner loads above them).
-   - *Target: Under 0.1.*
+
+| Core Web Vital | Good Threshold | Needs Improvement | Poor Threshold |
+| :--- | :--- | :--- | :--- |
+| **LCP (Loading)** | ≤ 2.5 seconds | 2.5s – 4.0s | > 4.0 seconds |
+| **INP (Interactivity)** | ≤ 200 ms | 200ms – 500ms | > 500 ms |
+| **CLS (Visual Stability)** | ≤ 0.10 | 0.10 – 0.25 | > 0.25 |
 
 ### 3. How to Optimize Largest Contentful Paint (LCP < 2.5s)
 
@@ -878,6 +893,204 @@ Run through this optimization checklist prior to deploying any production update
 - [ ] Has unused CSS and JavaScript been purged during the build process?
 - [ ] Does your website achieve 90+ across Lighthouse performance diagnostics?
 
-**Want to inspect your website's Core Web Vitals right now?** Test your URL with our free [PageSpeed & Core Web Vitals Analyzer](/seo-tools/page-speed) or run our [Website SEO Audit Tool](/seo-tools/audit) for immediate optimization insights.`,
+**Want to inspect your website's Core Web Vitals right now?** Test your URL directly on [Google PageSpeed Insights](https://pagespeed.web.dev/) or explore our [Conversion Web Engineering Services](/services/web-development) for sub-second front-end optimization.`,
+  },
+  {
+    id: 'art-custom-erp-pos-inventory',
+    slug: 'how-custom-erp-pos-inventory-software-transforms-businesses',
+    title: 'How Custom ERP, POS & Inventory Management Software Transforms Growing Businesses',
+    excerpt: 'Manual spreadsheets and disconnected SaaS tools create inventory shrinkage, billing delays, and blind financial reporting. Learn how unified custom ERP, POS, Inventory, and Accounting software streamlines operations from the checkout counter to the balance sheet.',
+    category: 'Software & ERP',
+    tags: ['Custom Software', 'ERP', 'POS Software', 'Inventory Management', 'Accounting Systems', 'CRM'],
+    readingTime: '10 min read',
+    published: true,
+    createdAt: '2026-11-10T09:00:00Z',
+    updatedAt: '2026-11-10T09:00:00Z',
+    coverImage: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80',
+    author: {
+      name: 'Shantono Mitra',
+      title: 'Founder & CEO, LogicSphere Solutions',
+    },
+    metaDescription: 'Learn how custom ERP, POS & Billing, Inventory & Stock Management, and Accounting software eliminate operational bottlenecks and give business owners real-time financial control.',
+    keyTakeaways: [
+      'Spreadsheets break down once a business passes 500 SKUs, multiple branches, or concurrent cashier terminals.',
+      'Real-time POS-to-Inventory synchronization eliminates overselling, phantom stock, and internal shrinkage.',
+      'Custom ERP & CRM modules match your exact discount rules, credit approvals, and tax workflows without rigid per-seat SaaS fees.',
+      'Offline-first local caching ensures POS billing counters keep printing receipts even when internet connectivity drops.',
+      'Automated double-entry accounting turns daily invoices and expenses into instant Profit & Loss and balance sheet visibility.',
+    ],
+    tableOfContents: [
+      { id: 'hidden-cost-of-spreadsheets', title: '1. The Hidden Operational Cost of Disconnected Spreadsheets' },
+      { id: 'unified-pos-inventory', title: '2. Real-Time POS, Billing & Multi-Branch Inventory Sync' },
+      { id: 'automated-accounting-ledger', title: '3. Automated Accounting, Receivables & Tax Compliance' },
+      { id: 'custom-erp-vs-saas', title: '4. Custom ERP & CRM vs. Off-the-Shelf SaaS Subscriptions' },
+      { id: 'hardware-offline-resilience', title: '5. Barcode Hardware Integration & Offline-First Billing' },
+      { id: 'security-rbac-backups', title: '6. Role-Based Access Control (RBAC) & Audit Trails' },
+      { id: 'implementation-roadmap', title: '7. Practical Software Rollout Roadmap' },
+    ],
+    content: `Every growing retail chain, wholesale distributor, and multi-branch enterprise eventually hits an operational ceiling. In the early days, manual Excel spreadsheets, paper challans, and standalone billing apps feel manageable. However, as SKU counts climb into the thousands and transactions happen simultaneously across multiple counters or warehouses, fragmented tools quietly erode profit margins.
+
+Stock discrepancies accumulate, cashiers wait on sluggish billing screens, managers spend Sundays reconciling receipts by hand, and leadership never sees an accurate Profit & Loss statement until weeks after month-end.
+
+At LogicSphere Solutions, we engineer unified **Business Management, POS & Billing, Inventory & Stock, Accounting, and Custom CRM/ERP Software** that eliminates these manual bottlenecks. Below is how modern bespoke software architecture transforms operational efficiency.
+
+### 1. The Hidden Operational Cost of Disconnected Spreadsheets
+
+When inventory tracking lives in one file, POS billing in another app, and supplier invoices in a third folder, businesses suffer from four predictable revenue leaks:
+
+1. **Phantom Stock & Stockouts:** Sales teams commit inventory that was already sold at another branch, or fast-moving items run dry because no automated reorder threshold triggered a purchase order.
+2. **Untracked Shrinkage & Spoilage:** Without batch tracking, expiry alerts, and serialized audit logs, damaged or misplaced stock disappears silently from margin calculations.
+3. **Delayed Receivables:** Customer credit limits and partial invoice payments are forgotten when sales reps do not have live aging balances inside their quoting screen.
+4. **Manual Double-Entry Errors:** Copying hundreds of daily invoices from a POS terminal into an accounting ledger guarantees human typos and painful tax reconciliation.
+
+### 2. Real-Time POS, Billing & Multi-Branch Inventory Sync
+
+Modern retail and wholesale operations require instantaneous data flow between the point of sale and the central warehouse ledger:
+
+- **Sub-Second Checkout Flow:** Keyboard-first billing interfaces paired with 1D/2D barcode scanners and ESC/POS thermal receipt printers allow cashiers to complete multi-item checkouts in seconds.
+- **Live Warehouse Transfers:** Stock moving from a central depot to regional outlets updates in-transit and on-hand quantities atomically—preventing negative inventory states.
+- **Automated Low-Stock Alerts & Purchase Orders:** When a SKU drops below its safety threshold, the system drafts a supplier purchase order complete with historical landed cost comparisons.
+- **Batch, Serial & Expiry Management:** Essential for pharmacies, electronics, FMCG, and cosmetics to enforce First-Expired-First-Out (FEFO) dispatching.
+
+| Operational Area | Disconnected / Manual Workflow | Unified Custom ERP & POS Architecture |
+| :--- | :--- | :--- |
+| **Checkout Speed** | Manual item lookup, slow receipt entry | Barcode scan + instant ESC/POS thermal print |
+| **Stock Visibility** | End-of-week manual stock counting | Real-time multi-warehouse atomic ledger |
+| **Accounting Entries** | Weekly manual spreadsheet imports | Automated double-entry posting per invoice |
+| **Customer Credit** | Guesswork or paper ledgers | Hard credit limits & automated payment reminders |
+| **User Permissions** | Shared passwords, weak accountability | Strict RBAC roles & immutable action audit logs |
+
+### 3. Automated Accounting, Receivables & Tax Compliance
+
+Accounting should never be an isolated afterthought that happens 30 days after transactions occur. In an integrated **Accounting Management System**, every operational event automatically posts its corresponding financial journal entry:
+
+- **Sale Invoice Issued:** Automatically debits Cash/Bank or Accounts Receivable and credits Sales Revenue, Cost of Goods Sold (COGS), and VAT/Tax Payable.
+- **Vendor Purchase Recorded:** Updates Inventory Valuation (FIFO or Weighted Average) and Accounts Payable due dates simultaneously.
+- **Instant Executive Financial Reports:** Generate real-time Profit & Loss statements, Balance Sheets, Cash Flow summaries, and Customer Aging reports by branch, product category, or sales representative.
+
+### 4. Custom ERP & CRM vs. Off-the-Shelf SaaS Subscriptions
+
+Generic off-the-shelf cloud tools often look affordable at launch, yet rapidly create friction as a business scales:
+- **Per-User Pricing Penalties:** Adding 25 branch staff, warehouse clerks, and accountants to recurring SaaS plans multiplies monthly fixed costs indefinitely.
+- **Rigid Workflow Compromises:** Packaged tools rarely accommodate regional VAT/tax nuances, tiered wholesale commissions, multi-unit packaging (carton vs. piece conversion), or custom approval hierarchies.
+
+With custom software engineered around a normalized **PostgreSQL** relational database and a clean **React + TypeScript** interface, your team owns the deployment, pays zero arbitrary per-seat surcharges, and works inside screens tailored specifically to your daily operations.
+
+### 5. Barcode Hardware Integration & Offline-First Billing
+
+Real-world retail stores and warehouses cannot halt operations whenever an ISP experiences brief downtime:
+- **Offline-First Resilience:** Local browser storage (IndexedDB) or lightweight desktop wrappers (Electron) queue invoices safely during internet interruptions and synchronize automatically with the cloud database once connectivity resumes.
+- **Peripheral Compatibility:** Native support for USB/Bluetooth barcode scanners, digital weighing scales, customer pole displays, and cash drawers ensures hardware works seamlessly out of the box.
+
+### 6. Role-Based Access Control (RBAC) & Audit Trails
+
+Protecting financial data requires strict internal governance:
+- **Granular Role Permissions:** Cashiers process sales without seeing wholesale purchase margins or deleting historical receipts; warehouse managers approve stock adjustments; directors inspect consolidated branch analytics.
+- **Immutable Audit Logs:** Every price override, invoice void, discount applied, and stock adjustment records the exact user ID, timestamp, IP/device, and before/after values.
+
+### 7. Practical Software Rollout Roadmap
+
+Transitioning from manual workflows to custom software works best in disciplined phases:
+- [ ] **Phase 1 — Workflow & Data Audit:** Map item masters, SKU barcodes, tax rules, supplier terms, and user roles.
+- [ ] **Phase 2 — Database & Core Module Build:** Launch central inventory, POS billing, and customer receivables with clean historical opening balances.
+- [ ] **Phase 3 — Accounting & CRM Automation:** Connect automated P&L reporting, loyalty points, WhatsApp/SMS invoice notifications, and supplier ledgers.
+- [ ] **Phase 4 — Staff Training & Multi-Branch Rollout:** Conduct parallel testing for 3–5 days before retiring legacy spreadsheets permanently.
+
+**Planning to digitize your retail, wholesale, or enterprise operations?** Explore our [Custom Software Development & ERP/POS Services](/services/software-development) or book a technical architecture review on our [Contact Page](/contact).`,
+  },
+  {
+    id: 'art-school-hospital-hr-software',
+    slug: 'guide-to-school-hospital-hr-management-software',
+    title: 'A Practical Guide to School, Hospital & HR Management Software Architecture',
+    excerpt: 'Service institutions like schools, hospitals, and growing offices rely on error-free coordination across staff, students, patients, and payroll. Discover the essential architectural modules and security standards for specialized institutional management software.',
+    category: 'Software & ERP',
+    tags: ['Hospital Software', 'School Management', 'HR & Payroll', 'Biometric Attendance', 'Custom Software', 'RBAC'],
+    readingTime: '9 min read',
+    published: true,
+    createdAt: '2026-11-12T10:30:00Z',
+    updatedAt: '2026-11-12T10:30:00Z',
+    coverImage: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80',
+    author: {
+      name: 'Shantono Mitra',
+      title: 'Founder & CEO, LogicSphere Solutions',
+    },
+    metaDescription: 'A comprehensive architecture guide to School Management, Hospital Management (HMS/EHR), and HR & Biometric Payroll systems—covering modules, security, and scalability.',
+    keyTakeaways: [
+      'Service institutions require strict tenant isolation, role-based access control (RBAC), and encrypted backups for sensitive records.',
+      'Hospital Management Software must connect Outpatient (OPD), Pharmacy, Lab Diagnostics, and Inpatient Billing into a single patient ledger.',
+      'School Management platforms streamline admissions, fee collection, exam gradebooks, and automated parent SMS attendance alerts.',
+      'Automated HR & Payroll systems integrate directly with biometric fingerprint/RFID hardware to eliminate manual attendance calculations.',
+      'Clean UI/UX dramatically reduces reception desk queues and administrative burnout.',
+    ],
+    tableOfContents: [
+      { id: 'why-institutions-need-custom-platforms', title: '1. Why Institutions Outgrow Generic Management Tools' },
+      { id: 'hospital-management-architecture', title: '2. Core Modules of Modern Hospital & Clinic Software' },
+      { id: 'school-management-architecture', title: '3. Essential Features of School & Academic Platforms' },
+      { id: 'hr-biometric-payroll-engine', title: '4. HR, Biometric Attendance & Automated Payroll Engine' },
+      { id: 'privacy-rbac-uptime', title: '5. Data Privacy, Encryption & Audit Compliance' },
+      { id: 'institutional-deployment-checklist', title: '6. Pre-Deployment Checklist for Institutions' },
+    ],
+    content: `Unlike standard retail businesses that track physical merchandise, **hospitals, diagnostic centers, schools, colleges, and multi-department offices** manage high-stakes human workflows. Every missed lab report, miscalculated payroll deduction, unrecorded tuition payment, or delayed patient appointment directly impacts institutional trust and service quality.
+
+Yet many clinics, schools, and growing companies still rely on fragmented desktop apps built fifteen years ago alongside manual paper registers. Below is a practical blueprint for modern **School Management, Hospital Management, and HR & Payroll Software** built on reliable cloud-ready web technologies.
+
+### 1. Why Institutions Outgrow Generic Management Tools
+
+Institutions share three demanding operational requirements that off-the-shelf generic tools struggle to satisfy simultaneously:
+
+1. **Multi-Department Synchronization:** Front-desk reception, doctors, nurses, laboratory technicians, pharmacists, and cashiers—or principals, teachers, accountants, and parents—must access the same real-time record without walking paper slips between floors.
+2. **Zero-Friction Speed Under Peak Load:** Morning clinic hours and school fee deadlines generate intense burst traffic. Reception screens must load in under 100ms with keyboard-friendly shortcuts.
+3. **Strict Access Boundaries:** A receptionist must be able to issue a receipt without altering historical fee rules; a lab assistant enters test parameters without viewing hospital-wide financial statements.
+
+### 2. Core Modules of Modern Hospital & Clinic Software
+
+A complete **Hospital & Diagnostic Management System (HMS)** unifies clinical care and financial accountability around a single Patient ID:
+
+- **OPD & Appointment Queue Management:** Doctor schedules, token numbering, live waiting-room display hooks, and instant consultation fee receipts.
+- **Electronic Health Records (EHR) & Digital Prescriptions:** Structured medical history, allergies, vitals tracking, and standardized printable prescriptions with medicine dosage templates.
+- **Pathology & Diagnostic Lab Integration:** Sample barcode labeling, structured test parameter templates (CBC, Lipid Profile, Imaging reports), doctor digital verification, and QR-verified online report downloads.
+- **IPD, Ward & Cabin Billing:** Bed occupancy maps, nursing notes, daily medication charts, OT scheduling, and itemized discharge summaries.
+- **Integrated Hospital Pharmacy:** Real-time batch/expiry stock deduction linked directly to inpatient orders and outpatient prescriptions.
+
+### 3. Essential Features of School & Academic Platforms
+
+Educational institutions benefit immensely when academic records and fee administration live inside one structured portal:
+
+- **Student Information & Admissions:** Digital admission forms, student ID card generation with barcodes/QR codes, class/section promotion workflows, and guardian profiles.
+- **Tuition Fee & Fine Automation:** Automated monthly invoice generation, partial payment tracking, sibling scholarships, late-fee rules, and printable fee receipts.
+- **Digital Attendance & Parent Alerts:** Instant class attendance marking paired with automated SMS or WhatsApp alerts notifying guardians when a student is absent.
+- **Exam Scheduling & Gradebook Engine:** Configurable grading scales (GPA/CGPA), subject mark entry portals for faculty, automated tabulation sheets, and printable transcripts.
+
+| Institutional Domain | Core Operational Entities | High-Impact Automation Wins |
+| :--- | :--- | :--- |
+| **Hospitals & Clinics** | Patients, Doctors, Beds, Lab Tests, Pharmacy SKUs | QR-verified lab reports, unified IPD discharge billing, expiry alerts |
+| **Schools & Colleges** | Students, Guardians, Faculty, Classes, Fee Heads | Absentee SMS alerts, one-click monthly fee invoicing, auto-tabulated transcripts |
+| **Corporate HR** | Employees, Shifts, Biometric Logs, Leave Balances | Automated overtime/late deductions, instant payslip PDFs, tax schedules |
+
+### 4. HR, Biometric Attendance & Automated Payroll Engine
+
+For organizations managing dozens or hundreds of employees across shifts and branches, manual attendance spreadsheets create costly payroll disputes every month:
+
+- **Biometric & RFID Hardware Integration:** Pull real-time check-in/check-out punch logs directly from ZKTeco or cloud biometric terminals without manual USB exports.
+- **Flexible Shift & Leave Policies:** Handle morning/evening/night rosters, grace periods, half-day rules, casual/sick/annual leave accruals, and manager approval workflows.
+- **One-Click Monthly Payroll Run:** Combine base salaries, overtime hours, late penalties, festival bonuses, advance loan repayments, and statutory tax deductions into verifiable monthly payslips distributed directly to employee portals or email.
+
+### 5. Data Privacy, Encryption & Audit Compliance
+
+Healthcare, student, and payroll records carry sensitive personal and financial information that demand enterprise security hygiene:
+
+- **Encryption in Transit & at Rest:** Enforce HTTPS/TLS 1.3 across every endpoint paired with AES-256 database encryption and secure hashed passwords (bcrypt/Argon2).
+- **Strict Role-Based Access Control (RBAC):** Enforce permissions at the backend API layer—not merely by hiding buttons in the frontend UI.
+- **Automated Daily Off-Site Backups:** Encrypted automated snapshots stored across redundant availability zones guarantee rapid disaster recovery.
+
+### 6. Pre-Deployment Checklist for Institutions
+
+Before migrating an active school, hospital, or HR department onto custom software:
+- [ ] Standardize chart-of-accounts, fee heads, department codes, or lab test price lists.
+- [ ] Clean existing patient, student, or employee master rosters in CSV format for verified import.
+- [ ] Define clear RBAC permission matrices for every staff role.
+- [ ] Run a 1-week parallel shadow period verifying printed receipts, lab formats, and payroll calculations against legacy totals.
+
+**Looking to build reliable, tailor-made software for your hospital, school, or enterprise team?** Discover our [Custom Software Development & ERP/POS Services](/services/software-development) or reach out via our [Contact Page](/contact) to schedule a functional scoping session.`,
   },
 ];

@@ -22,19 +22,16 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
     { label: 'High-Converting Lead Funnels', to: '/services/lead-generation' },
     { label: 'Search Engine Optimization (SEO)', to: '/services/seo' },
     { label: 'Conversion Web Engineering', to: '/services/web-development' },
+    { label: 'Software Development & ERP/POS', to: '/services/software-development' },
     { label: 'Strategic Social Media Growth', to: '/services/social-media' },
   ];
 
   const companyLinks = [
     { label: 'About & Leadership', to: '/about' },
-    { label: 'Case Studies & Results', to: '/case-studies' },
+    { label: 'Solution Blueprints', to: '/case-studies' },
     { label: 'Industries We Serve', to: '/industries' },
     { label: 'Our 5-Stage Process', to: '/process' },
-    { label: 'Growth & Strategy Blog', to: '/blog' },
-    { label: 'Free SEO Tools Hub', to: '/seo-tools' },
-    { label: 'Website SEO Auditor', to: '/seo-tools/audit' },
-    { label: 'Schema Generator', to: '/seo-tools/schema-generator' },
-    { label: 'PageSpeed & Web Vitals', to: '/seo-tools/page-speed' },
+    { label: 'Resources & Strategy Guides', to: '/blog' },
     { label: 'HTML & XML Sitemap', to: '/sitemap' },
     { label: 'Privacy Policy', to: '/privacy-policy' },
     { label: 'Terms & Conditions', to: '/terms-of-service' },
@@ -176,7 +173,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
               Services
             </Link>
             <Link to="/case-studies" className="hover:text-slate-200 transition-colors">
-              Results
+              Blueprints
             </Link>
             <Link to="/contact" className="hover:text-slate-200 transition-colors">
               Contact

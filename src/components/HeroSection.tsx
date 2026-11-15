@@ -28,7 +28,6 @@ import {
   StaggerCard,
   FloatingGradientOrbs,
 } from './animations';
-import { AnimationShowcaseModal } from './animations/AnimationShowcaseModal';
 import { HeroCinematic3DVisual } from './HeroCinematic3DVisual';
 import { CinematicBackgroundSystem } from './CinematicBackgroundSystem';
 
@@ -44,7 +43,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [activeStage, setActiveStage] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [isMuted, setIsMuted] = useState<boolean>(true);
-  const [isShowcaseOpen, setIsShowcaseOpen] = useState<boolean>(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const { settings } = useMedia();
@@ -207,9 +205,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <span className="w-2 h-2 rounded-full bg-[#48D8FF] shadow-[0_0_8px_#48D8FF] animate-pulse" />
               <span>Digital Marketing</span>
               <span className="text-[#8DA0BC]">·</span>
-              <span>Lead Generation</span>
+              <span>Web Engineering</span>
               <span className="text-[#8DA0BC]">·</span>
-              <span>Web Development</span>
+              <span>Software &amp; ERP</span>
             </motion.div>
 
             {/* Brand Title */}
@@ -294,17 +292,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               >
                 <span>Explore Services</span>
               </button>
-
-              {/* 5 Animations Showcase Trigger */}
-              <button
-                type="button"
-                onClick={() => setIsShowcaseOpen(true)}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-3 rounded-xl font-medium text-xs text-[#38A8FF] bg-transparent hover:bg-white/10 border border-white/20 hover:border-[#38A8FF] transition-all duration-200 cursor-pointer shadow-sm ml-auto sm:ml-0"
-                title="Open Interactive 5 Animations Playground"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-[#48D8FF] animate-pulse" />
-                <span>Animations Demo</span>
-              </button>
             </motion.div>
 
             {/* Key Trust Signals */}
@@ -371,12 +358,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </div>
       )}
-
-      {/* Interactive 5 Animations Showcase Modal */}
-      <AnimationShowcaseModal
-        isOpen={isShowcaseOpen}
-        onClose={() => setIsShowcaseOpen(false)}
-      />
     </section>
   );
 };

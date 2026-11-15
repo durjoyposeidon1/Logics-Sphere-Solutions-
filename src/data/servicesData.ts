@@ -100,8 +100,8 @@ export const DETAILED_SERVICES: Record<string, DetailedService> = {
       },
     ],
     metrics: [
-      { value: '3.4x', label: 'Average ROAS' },
-      { value: '42%', label: 'Lower Cost Per Lead' },
+      { value: 'Full-Funnel', label: 'Search + Social' },
+      { value: 'Server-Side', label: 'GTM & CAPI Sync' },
       { value: '100%', label: 'Account Ownership' },
       { value: '< 7 Days', label: 'Deployment Time' },
     ],
@@ -256,8 +256,8 @@ export const DETAILED_SERVICES: Record<string, DetailedService> = {
       },
     ],
     metrics: [
-      { value: '3.8x', label: 'Average ROAS' },
-      { value: '95%+', label: 'Attribution Match' },
+      { value: 'Server-Side', label: 'Meta CAPI Sync' },
+      { value: 'Hook-First', label: 'Creative Matrix' },
       { value: '10+', label: 'Creatives Tested/Mo' },
       { value: '5 Days', label: 'Turnaround' },
     ],
@@ -485,8 +485,8 @@ export const DETAILED_SERVICES: Record<string, DetailedService> = {
         a: 'No reputable SEO professional guarantees #1 rankings because Google’s algorithms are proprietary. We do guarantee complete adherence to Google Search Central guidelines, pristine technical execution, and verifiable traffic growth.',
       },
       {
-        q: 'Can I test my website right now?',
-        a: 'Yes! Use our free Website SEO Audit Tool to inspect your site against 25+ ranking signals with instant code fixes.',
+        q: 'How do you audit a website’s technical SEO and Core Web Vitals?',
+        a: 'We combine live Google Search Console crawl diagnostics, PageSpeed Insights lab and field metrics, and Schema.org validation through Google’s Rich Results Test to pinpoint indexation, heading, and speed bottlenecks.',
       },
     ],
     metrics: [
@@ -682,8 +682,8 @@ export const DETAILED_SERVICES: Record<string, DetailedService> = {
       { value: 'Unlimited', label: 'User Roles & Branches' },
     ],
     relatedArticles: [
-      { title: 'A Practical SEO Guide for Small Business Websites', slug: 'practical-seo-guide-for-small-business-websites' },
-      { title: 'Common Website Design Mistakes That Reduce Conversions', slug: 'common-website-design-mistakes-that-reduce-conversions' },
+      { title: 'How Custom ERP, POS & Inventory Software Transforms Growing Businesses', slug: 'how-custom-erp-pos-inventory-software-transforms-businesses' },
+      { title: 'A Practical Guide to School, Hospital & HR Management Software Architecture', slug: 'guide-to-school-hospital-hr-management-software' },
     ],
   },
 };

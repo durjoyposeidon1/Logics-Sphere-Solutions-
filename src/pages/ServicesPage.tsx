@@ -221,7 +221,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
       strategyHighlights: [
         '100% Google Search Central compliant white-hat optimization',
         'Zero spam backlinks or artificial manipulation',
-        'Direct integration with our free SEO audit and diagnostic suite',
+        'Transparent bi-weekly technical health reviews and Search Console reporting',
       ],
       techStack: ['Search Console', 'Schema.org', 'Lighthouse', 'Looker Studio', 'GTM'],
       timeline: 'Technical fixes in 7 days; compounding rankings in 60-90 days',
@@ -290,23 +290,23 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onOpenConsultation }
               We don't sell random marketing tasks or vanity metrics. Every service we deliver is an engineered component of a repeatable client acquisition engine designed to drive verified revenue.
             </p>
 
-            {/* Quick Stats Bar */}
+            {/* Operational Standards Bar */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-800">
               <div>
-                <span className="block text-2xl font-black text-[#2EA8FF]">3.4x</span>
-                <span className="text-xs text-slate-400">Average ROAS</span>
+                <span className="block text-2xl font-black text-[#2EA8FF]">100%</span>
+                <span className="text-xs text-slate-400">Ad Account Ownership</span>
               </div>
               <div>
-                <span className="block text-2xl font-black text-white">42%</span>
-                <span className="text-xs text-slate-400">Lower Cost Per Lead</span>
+                <span className="block text-2xl font-black text-white">Server-Side</span>
+                <span className="text-xs text-slate-400">CAPI &amp; GA4 Tracking</span>
               </div>
               <div>
-                <span className="block text-2xl font-black text-[#2EA8FF]">&lt; 7 Days</span>
-                <span className="text-xs text-slate-400">Launch Timeline</span>
+                <span className="block text-2xl font-black text-[#2EA8FF]">5–7 Days</span>
+                <span className="text-xs text-slate-400">Onboarding Sprint</span>
               </div>
               <div>
-                <span className="block text-2xl font-black text-white">100%</span>
-                <span className="text-xs text-slate-400">Full Transparency</span>
+                <span className="block text-2xl font-black text-white">Direct</span>
+                <span className="text-xs text-slate-400">Founder-Led Strategy</span>
               </div>
             </div>
 

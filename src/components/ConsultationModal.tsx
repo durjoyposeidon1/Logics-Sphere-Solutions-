@@ -209,14 +209,14 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700 uppercase tracking-wider">
                   <Check className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>সফলভাবে জমা হয়েছে • Successfully Submitted</span>
+                  <span>Successfully Submitted</span>
                 </div>
 
                 <h3
                   className="text-2xl font-bold text-[#071A2F]"
                   style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
                 >
-                  Inquiry Received & Forwarded!
+                  Inquiry Received &amp; Forwarded!
                 </h3>
 
                 {createdId && (
@@ -226,7 +226,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 )}
 
                 <p className="text-slate-600 text-sm max-w-sm mx-auto leading-relaxed">
-                  ধন্যবাদ! আপনার তথ্য সংরক্ষিত হয়েছে এবং শান্তনু মিত্রের হোয়াটসঅ্যাপে (<strong>+8801618921651</strong>) পাঠানো হয়েছে।
+                  Thank you! Your project details have been saved and routed directly to Shantono Mitra on WhatsApp (<strong>+880 1618-921651</strong>).
                 </p>
 
                 <div className="pt-3 flex flex-col gap-2.5">
@@ -237,14 +237,14 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                     className="inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-xl font-bold text-white bg-[#25D366] hover:bg-[#20ba59] shadow-xl shadow-emerald-500/25 transition-all text-base cursor-pointer"
                   >
                     <MessageCircle className="w-5 h-5 fill-white text-[#25D366]" />
-                    <span>Open WhatsApp Chat (চ্যাট শুরু করুন)</span>
+                    <span>Open WhatsApp Chat</span>
                   </a>
 
                   <button
                     onClick={onClose}
                     className="py-2.5 px-4 rounded-xl font-semibold text-slate-600 hover:bg-slate-100 transition-colors text-sm cursor-pointer"
                   >
-                    Close Window (বন্ধ করুন)
+                    Close Window
                   </button>
                 </div>
               </motion.div>

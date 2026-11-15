@@ -6,6 +6,7 @@ import {
   BLOG_CATEGORIES,
   getCachedBlogs
 } from '../services/blogService';
+import { MarkdownRenderer } from '../components/MarkdownRenderer';
 import {
   BookOpen,
   Search,
@@ -379,26 +380,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
               </p>
 
               {/* Full Article Body */}
-              <div className="prose prose-slate max-w-none text-slate-700 text-sm sm:text-base leading-relaxed space-y-4">
-                {readingPost.content.split('\n\n').map((paragraph, idx) => {
-                  if (paragraph.startsWith('### ')) {
-                    return (
-                      <h3
-                        key={idx}
-                        className="text-lg sm:text-xl font-bold text-[#071A2F] pt-4"
-                        style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
-                      >
-                        {paragraph.replace('### ', '')}
-                      </h3>
-                    );
-                  }
-                  return (
-                    <p key={idx} className="leading-relaxed">
-                      {paragraph}
-                    </p>
-                  );
-                })}
-              </div>
+              <MarkdownRenderer content={readingPost.content} />
 
               {/* Tags */}
               {readingPost.tags && readingPost.tags.length > 0 && (

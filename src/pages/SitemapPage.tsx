@@ -158,8 +158,19 @@ const SITEMAP_DATA: SitemapItem[] = [
     category: 'services',
     priority: '0.85',
     changefreq: 'weekly',
-    lastmod: '2026-10-22',
+    lastmod: '2026-11-15',
     badge: 'Web Assets',
+  },
+  {
+    path: '/services/software-development',
+    url: 'https://www.logicspheresolutions.online/services/software-development',
+    title: 'Custom Software Development & ERP/POS Systems',
+    description: 'Bespoke Business Management, Inventory & Stock, POS & Billing, Accounting, Custom CRM/ERP, HR & Payroll, and School/Hospital software.',
+    category: 'services',
+    priority: '0.85',
+    changefreq: 'weekly',
+    lastmod: '2026-11-15',
+    badge: 'Enterprise Software',
   },
   {
     path: '/services/social-media',
@@ -169,7 +180,7 @@ const SITEMAP_DATA: SitemapItem[] = [
     category: 'services',
     priority: '0.8',
     changefreq: 'weekly',
-    lastmod: '2026-10-22',
+    lastmod: '2026-11-15',
   },
 
   // 3. Industries
@@ -184,17 +195,17 @@ const SITEMAP_DATA: SitemapItem[] = [
     lastmod: '2026-10-22',
   },
 
-  // 4. Case Studies & Resources
+  // 4. Solution Blueprints & Resources
   {
     path: '/case-studies',
     url: 'https://www.logicspheresolutions.online/case-studies',
-    title: 'Proven Case Studies & Performance Benchmarks',
-    description: 'Verifiable client results, 2.8x ROAS improvements, reduced cost-per-lead, and scalable digital infrastructure.',
+    title: 'Solution Blueprints & Architecture Frameworks',
+    description: 'Detailed acquisition funnels, server-side attribution setups, and custom ERP/POS software engineering blueprints across core industries.',
     category: 'insights',
     priority: '0.9',
     changefreq: 'weekly',
-    lastmod: '2026-10-22',
-    badge: 'Social Proof',
+    lastmod: '2026-11-15',
+    badge: 'Blueprints',
   },
   {
     path: '/blog',
@@ -291,64 +302,30 @@ const SITEMAP_DATA: SitemapItem[] = [
     category: 'insights',
     priority: '0.8',
     changefreq: 'monthly',
-    lastmod: '2026-10-22',
+    lastmod: '2026-11-15',
     badge: 'Article',
   },
-
-  // 5. SEO Tools
   {
-    path: '/seo-tools',
-    url: 'https://www.logicspheresolutions.online/seo-tools',
-    title: 'Free SEO Tools & Optimization Suite',
-    description: 'Central hub for website SEO auditing, Schema JSON-LD generation, Core Web Vitals diagnostics, and audit tracking.',
-    category: 'insights',
-    priority: '0.9',
-    changefreq: 'weekly',
-    lastmod: '2026-10-22',
-    badge: 'Free Suite',
-  },
-  {
-    path: '/seo-tools/audit',
-    url: 'https://www.logicspheresolutions.online/seo-tools/audit',
-    title: 'Free Website SEO Audit & Fix Center',
-    description: 'Interactive URL audit scanner checking 25+ ranking signals with multi-page crawling and copy-paste code fixes.',
-    category: 'insights',
-    priority: '0.9',
-    changefreq: 'weekly',
-    lastmod: '2026-10-22',
-    badge: 'Interactive Tool',
-  },
-  {
-    path: '/seo-tools/schema-generator',
-    url: 'https://www.logicspheresolutions.online/seo-tools/schema-generator',
-    title: 'Schema Markup Generator (JSON-LD)',
-    description: 'Generate valid, error-free structured data for Organizations, Local Businesses, Articles, Products, and FAQs.',
+    path: '/blog/how-custom-erp-pos-inventory-software-transforms-businesses',
+    url: 'https://www.logicspheresolutions.online/blog/how-custom-erp-pos-inventory-software-transforms-businesses',
+    title: 'How Custom ERP, POS & Inventory Management Software Transforms Growing Businesses',
+    description: 'Unifying multi-branch POS billing, real-time inventory stock ledgers, automated accounting, and RBAC governance.',
     category: 'insights',
     priority: '0.85',
-    changefreq: 'weekly',
-    lastmod: '2026-10-22',
-    badge: 'Rich Results',
+    changefreq: 'monthly',
+    lastmod: '2026-11-15',
+    badge: 'Article',
   },
   {
-    path: '/seo-tools/page-speed',
-    url: 'https://www.logicspheresolutions.online/seo-tools/page-speed',
-    title: 'PageSpeed & Core Web Vitals Analyzer',
-    description: 'Google Lighthouse Core Web Vitals diagnostic tool measuring LCP, INP, CLS, and page speed opportunities.',
+    path: '/blog/guide-to-school-hospital-hr-management-software',
+    url: 'https://www.logicspheresolutions.online/blog/guide-to-school-hospital-hr-management-software',
+    title: 'A Practical Guide to School, Hospital & HR Management Software Architecture',
+    description: 'Architectural modules for Hospital HMS/EHR, School Academic & Fee Portals, and Biometric HR & Payroll systems.',
     category: 'insights',
     priority: '0.85',
-    changefreq: 'weekly',
-    lastmod: '2026-10-22',
-    badge: 'Google Powered',
-  },
-  {
-    path: '/seo-tools/reports',
-    url: 'https://www.logicspheresolutions.online/seo-tools/reports',
-    title: 'Saved SEO Reports & Historical Tracking',
-    description: 'View past website audit reports, track resolved defects, and export CSV issue logs.',
-    category: 'insights',
-    priority: '0.8',
-    changefreq: 'weekly',
-    lastmod: '2026-10-22',
+    changefreq: 'monthly',
+    lastmod: '2026-11-15',
+    badge: 'Article',
   },
 
   // 6. Essential Trust & Compliance Pages
@@ -423,7 +400,7 @@ const CATEGORIES = [
   { id: 'core', label: 'Core Pages', icon: Compass },
   { id: 'services', label: 'Services & Funnels', icon: Briefcase },
   { id: 'industries', label: 'Industries', icon: Layers },
-  { id: 'insights', label: 'Articles & Tools', icon: BookOpen },
+  { id: 'insights', label: 'Articles & Insights', icon: BookOpen },
   { id: 'legal', label: 'Legal & Compliance', icon: ShieldCheck },
   { id: 'technical', label: 'Robots & Feeds', icon: FileCode },
 ];
@@ -621,7 +598,7 @@ ${SITEMAP_DATA.map(
                 Last Updated
               </span>
               <div className="text-2xl font-black text-white">
-                Oct 2026
+                Nov 2026
               </div>
             </div>
 

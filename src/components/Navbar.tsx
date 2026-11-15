@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { LogicSphereLogo } from './LogicSphereLogo';
 import { ThemeToggleButton } from './ThemeToggleButton';
 import { useTheme } from '../contexts/ThemeContext';
-import { Phone, Menu, X, ArrowRight, MessageCircle, LayoutDashboard, Search, Command } from 'lucide-react';
+import { Phone, Menu, X, MessageCircle, Search, Command } from 'lucide-react';
 
 interface NavbarProps {
   onOpenConsultation: () => void;
@@ -29,14 +29,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenSearch
   const navLinks = [
     { label: 'Home', to: '/' },
     { label: 'Services', to: '/services' },
-    { label: 'Case Studies', to: '/case-studies' },
+    { label: 'Blueprints', to: '/case-studies' },
     { label: 'Industries', to: '/industries' },
     { label: 'Process', to: '/process' },
     { label: 'About', to: '/about' },
-    { label: 'Blog', to: '/blog' },
-    { label: 'Free SEO Tools', to: '/seo-tools' },
+    { label: 'Resources', to: '/blog' },
     { label: 'Contact', to: '/contact' },
-    { label: 'Dashboard', to: '/dashboard' },
   ];
 
   return (
@@ -175,19 +173,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenSearch
             </button>
 
             <ThemeToggleButton />
-
-            <Link
-              to="/dashboard"
-              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 ${
-                isDark
-                  ? 'bg-[#2EA8FF]/15 border border-[#2EA8FF]/40 text-[#2EA8FF]'
-                  : 'bg-[#0070F3]/10 border border-[#0070F3]/30 text-[#0070F3]'
-              }`}
-              aria-label="Admin Dashboard"
-            >
-              <LayoutDashboard className="w-3.5 h-3.5" />
-              <span className="hidden xs:inline">Dashboard</span>
-            </Link>
 
             <button
               id="mobile-menu-toggle-btn"

@@ -43,6 +43,7 @@ export const BLOG_CATEGORIES = [
   'Lead Generation',
   'Search Engine Optimization',
   'Web Development',
+  'Software & ERP',
   'Digital Marketing',
   'Analytics & ROI',
   'Technical Performance',
@@ -68,14 +69,14 @@ export const DEFAULT_BLOGS: BlogPost[] = COMPREHENSIVE_BLOG_ARTICLES.map((art) =
   ...art,
 }));
 
-const LOCAL_STORAGE_BLOGS_KEY = 'logicsphere_blogs_cache';
+const LOCAL_STORAGE_BLOGS_KEY = 'logicsphere_blogs_cache_v2';
 
 export function getCachedBlogs(): BlogPost[] {
   try {
     const raw = localStorage.getItem(LOCAL_STORAGE_BLOGS_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length >= 8) {
+      if (Array.isArray(parsed) && parsed.length >= 10) {
         return parsed;
       }
     }

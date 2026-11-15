@@ -63,10 +63,10 @@ export const DisclaimerPage: React.FC = () => {
 
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-[#071A2F] border-b border-slate-100 pb-2">
-              2. Informational & Educational Purpose Only
+              2. Informational &amp; Educational Purpose Only
             </h2>
             <p>
-              All articles, blog posts, video analyses, guides, and diagnostic tools on this website are provided strictly for <strong>general informational and educational purposes</strong>. Nothing published on this site constitutes professional legal, tax, financial, or accounting advice.
+              All articles, blog posts, implementation blueprints, and guides on this website are provided strictly for <strong>general informational and educational purposes</strong>. Nothing published on this site constitutes professional legal, tax, financial, or accounting advice.
             </p>
             <p>
               Before making substantial commercial or capital commitments, you should consult with qualified legal and financial advisors appropriate to your jurisdiction.
@@ -75,19 +75,7 @@ export const DisclaimerPage: React.FC = () => {
 
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-[#071A2F] border-b border-slate-100 pb-2">
-              3. SEO Diagnostics & Free Tools Disclaimer
-            </h2>
-            <p>
-              Our free tools—including the <strong>Website SEO Audit Tool</strong>, the <strong>Schema Markup Generator</strong>, and the <strong>PageSpeed & Core Web Vitals Analyzer</strong>—perform diagnostic scans against publicly accessible web standards and Google Lighthouse APIs.
-            </p>
-            <p>
-              While engineered for accuracy and utility, these tools provide automated recommendations. Implementing suggested code modifications should always be reviewed by a developer within your staging environment. LogicSphere Solutions makes no representation that automated audits capture 100% of potential search engine indexing variables.
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-xl font-bold text-[#071A2F] border-b border-slate-100 pb-2">
-              4. Advertising Disclosures (Google AdSense)
+              3. Advertising Disclosures (Google AdSense)
             </h2>
             <p>
               This website participates in the <strong>Google AdSense</strong> program and may display contextual or programmatic advertisements. Advertisements served by Google AdSense are marked with standard ad choices disclosures. LogicSphere Solutions does not directly endorse or guarantee the products or services advertised in third-party automated ad units.
@@ -99,7 +87,7 @@ export const DisclaimerPage: React.FC = () => {
 
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-[#071A2F] border-b border-slate-100 pb-2">
-              5. Contact Us
+              4. Contact Us
             </h2>
             <p>
               If you have any questions regarding this disclaimer, please contact Shantono Mitra directly:

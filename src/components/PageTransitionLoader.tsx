@@ -1,34 +1,41 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Cpu, ShieldCheck } from 'lucide-react';
 import { LogicSphereLogo } from './LogicSphereLogo';
 
 const ROUTE_LABELS: Record<string, { title: string; subtitle: string }> = {
-  '/': { title: 'LogicSphere Solutions', subtitle: 'Performance Digital Marketing & Technology' },
-  '/services': { title: 'Growth Services & Solutions', subtitle: 'Google Ads, Meta Ads & Conversion Web Dev' },
-  '/about': { title: 'About Us & Leadership', subtitle: 'Our ROI-First Philosophy & Verified Story' },
-  '/case-studies': { title: 'Verified Client Case Studies', subtitle: '2.8x Average ROAS & Live Benchmarks' },
-  '/industries': { title: 'Industry Growth Playbooks', subtitle: 'Specialized Enterprise Solutions' },
-  '/process': { title: '5-Stage Growth Methodology', subtitle: 'From Strategic Forensic Audit to Scale' },
+  '/': { title: 'LogicSphere Solutions', subtitle: 'Performance Digital Marketing & Software Engineering' },
+  '/services': { title: 'Growth Services & Software', subtitle: 'Google Ads, Meta Ads, Web Dev & ERP/POS Systems' },
+  '/services/software-development': { title: 'Custom Software & ERP/POS', subtitle: 'Business Management, Inventory, POS & Enterprise Systems' },
+  '/about': { title: 'About Us & Leadership', subtitle: 'Our ROI-First Philosophy & Transparent Standards' },
+  '/case-studies': { title: 'Solution Blueprints', subtitle: 'Acquisition Architectures & Implementation Frameworks' },
+  '/industries': { title: 'Industry Growth Playbooks', subtitle: 'Specialized Sector Strategies & Funnels' },
+  '/process': { title: '5-Stage Growth Methodology', subtitle: 'From Strategic Audit to Sustainable Scale' },
   '/contact': { title: 'Strategic Inquiries & Audit', subtitle: 'Direct 1-on-1 Growth Consultation' },
-  '/blog': { title: 'Resources & Insights', subtitle: 'Media Buying & Web Engineering Guides' },
-  '/resources': { title: 'Resources & Insights', subtitle: 'Media Buying & Web Engineering Guides' },
-  '/seo-tools': { title: 'Free SEO Diagnostic Suite', subtitle: 'Multi-Page Site Crawler & Schema Tools' },
-  '/seo-tools/audit': { title: 'Free SEO Diagnostic Crawler', subtitle: 'Full Multi-Page Website Inspection' },
-  '/dashboard': { title: 'Admin & Operations Portal', subtitle: 'Live Client Pipeline & Lead Database' },
-  '/admin': { title: 'Admin & Operations Portal', subtitle: 'Live Client Pipeline & Lead Database' },
-  '/privacy-policy': { title: 'Privacy Policy', subtitle: 'Data Governance & Protection Policies' },
+  '/blog': { title: 'Resources & Insights', subtitle: 'Marketing, Web Engineering & ERP Guides' },
+  '/resources': { title: 'Resources & Insights', subtitle: 'Marketing, Web Engineering & ERP Guides' },
+  '/dashboard': { title: 'Admin & Operations Portal', subtitle: 'Client Pipeline & Content Management' },
+  '/admin': { title: 'Admin & Operations Portal', subtitle: 'Client Pipeline & Content Management' },
+  '/privacy-policy': { title: 'Privacy Policy', subtitle: 'Data Governance & AdSense Disclosures' },
   '/terms': { title: 'Terms of Service', subtitle: 'Client Engagement & Performance Terms' },
+  '/terms-of-service': { title: 'Terms of Service', subtitle: 'Client Engagement & Performance Terms' },
+  '/disclaimer': { title: 'Performance Disclaimer', subtitle: 'Transparency & Informational Disclosures' },
 };
 
 export const PageTransitionLoader: React.FC = () => {
   const location = useLocation();
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const isFirstMount = useRef<boolean>(true);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(0);
 
-  // Trigger loading screen on route changes
+  // Trigger loading screen only on client-side route transitions (never block initial FCP/LCP)
   useEffect(() => {
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      return;
+    }
+
     // Detect search engine bots / crawlers (AdSense, Googlebot, etc.) and skip loader immediately
     if (typeof navigator !== 'undefined' && /bot|crawler|spider|crawling|google|mediapartners|adsbot|bingbot|slurp/i.test(navigator.userAgent)) {
       setIsLoading(false);
@@ -46,19 +53,19 @@ export const PageTransitionLoader: React.FC = () => {
           clearInterval(interval);
           return 100;
         }
-        const jump = Math.floor(Math.random() * 22) + 14;
+        const jump = Math.floor(Math.random() * 25) + 18;
         return Math.min(prev + jump, 98);
       });
-    }, 45);
+    }, 40);
 
-    // Complete loading after ~480ms
+    // Complete loading after ~380ms
     const timer = setTimeout(() => {
       setProgress(100);
       const closeTimer = setTimeout(() => {
         setIsLoading(false);
-      }, 160);
+      }, 140);
       return () => clearTimeout(closeTimer);
-    }, 480);
+    }, 380);
 
     return () => {
       clearInterval(interval);

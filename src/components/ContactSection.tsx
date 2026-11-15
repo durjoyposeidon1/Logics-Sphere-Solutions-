@@ -324,14 +324,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
                   <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-xs font-bold text-emerald-300 uppercase tracking-wider">
                     <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>সফলভাবে জমা হয়েছে • Inquiry Submitted Successfully</span>
+                    <span>Inquiry Submitted Successfully</span>
                   </div>
 
                   <h3
                     className="text-2xl sm:text-3xl font-bold text-white tracking-tight drop-shadow-sm"
                     style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
                   >
-                    Inquiry Received & Directed to WhatsApp!
+                    Inquiry Received &amp; Directed to WhatsApp!
                   </h3>
 
                   {createdRefId && (
@@ -341,7 +341,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   )}
 
                   <p className="text-slate-200 max-w-md mx-auto text-sm sm:text-base leading-relaxed drop-shadow-sm">
-                    ধন্যবাদ, <strong>{formData.name || 'Partner'}</strong>! আপনার তথ্য ডেটাবেসে সংরক্ষিত হয়েছে এবং শান্তনু মিত্রের হোয়াটসঅ্যাপে (<strong>+8801618921651</strong>) পাঠানো হয়েছে।
+                    Thank you, <strong>{formData.name || 'Partner'}</strong>! Your details have been saved and routed directly to Shantono Mitra on WhatsApp (<strong>+880 1618-921651</strong>).
                   </p>
 
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -352,7 +352,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-white bg-[#25D366] hover:bg-[#20ba59] shadow-lg shadow-emerald-500/30 transition-all text-sm cursor-pointer"
                     >
                       <MessageCircle className="w-5 h-5 fill-white text-[#25D366]" />
-                      <span>Open WhatsApp Chat (হোয়াটসঅ্যাপে চ্যাট খুলুন)</span>
+                      <span>Open WhatsApp Chat</span>
                     </a>
 
                     <button
@@ -370,7 +370,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       }}
                       className="w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-slate-200 bg-white/10 hover:bg-white/20 border border-white/20 transition-colors text-sm cursor-pointer"
                     >
-                      Send Another Inquiry (আরেকটি বার্তা পাঠান)
+                      Send Another Inquiry
                     </button>
                   </div>
                 </div>

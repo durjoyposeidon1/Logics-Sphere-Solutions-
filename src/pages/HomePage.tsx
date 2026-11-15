@@ -288,7 +288,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {/* Page 1: Case Studies */}
+              {/* Page 1: Solution Blueprints */}
               <Link
                 to="/case-studies"
                 className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/60 transition-all duration-300 group backdrop-blur-[2px] block"
@@ -298,17 +298,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
                     <BarChart3 className="w-5 h-5" />
                   </div>
                   <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                    2.8x Avg ROAS
+                    Architecture Blueprints
                   </span>
                 </div>
                 <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#38A8FF] transition-colors drop-shadow-sm">
-                  Case Studies & Proof
+                  Solution Blueprints
                 </h3>
                 <p className="text-xs text-slate-200 leading-relaxed mb-4">
-                  Examine verifiable client data, cost-per-lead drops, and revenue scale across competitive enterprise campaigns.
+                  Inspect technical acquisition funnels, server-side attribution setups, and custom ERP/POS software architectures built by our team.
                 </p>
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
-                  <span>Explore Case Studies</span>
+                  <span>Explore Solution Blueprints</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </span>
               </Link>
@@ -363,27 +363,27 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
                 </span>
               </Link>
 
-              {/* Page 4: Free SEO Tools Suite */}
+              {/* Page 4: Custom Software & ERP/POS Engineering */}
               <Link
-                to="/seo-tools"
+                to="/services/software-development"
                 className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/60 transition-all duration-300 group backdrop-blur-[2px] block"
               >
                 <div className="flex items-center justify-between mb-4">
                   <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
-                    <Zap className="w-5 h-5" />
+                    <Cpu className="w-5 h-5" />
                   </div>
                   <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                    Free Web Suite
+                    7 Enterprise Modules
                   </span>
                 </div>
                 <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#38A8FF] transition-colors drop-shadow-sm">
-                  Free SEO Diagnostic Tools
+                  Software &amp; ERP/POS Systems
                 </h3>
                 <p className="text-xs text-slate-200 leading-relaxed mb-4">
-                  Instant multi-page site crawler, JSON-LD Schema Generator, PageSpeed Analyzer, and downloadable client audit reports.
+                  Custom Business Management, Inventory &amp; Stock, POS &amp; Billing, Accounting, CRM/ERP, HR &amp; Payroll, and School/Hospital suites.
                 </p>
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
-                  <span>Launch SEO Tools</span>
+                  <span>Explore Software Modules</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </span>
               </Link>
@@ -423,14 +423,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
                     <FileText className="w-5 h-5" />
                   </div>
                   <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                    8 Guides
+                    10 Deep Guides
                   </span>
                 </div>
                 <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#38A8FF] transition-colors drop-shadow-sm">
-                  Resources & Growth Blog
+                  Resources &amp; Growth Blog
                 </h3>
                 <p className="text-xs text-slate-200 leading-relaxed mb-4">
-                  In-depth articles comparing Google Ads vs Meta Ads, lead generation tactics, small business SEO, and landing page engineering.
+                  In-depth guides comparing Google Ads vs Meta Ads, ERP &amp; POS architecture, small business SEO, and conversion engineering.
                 </p>
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
                   <span>Read Articles</span>
@@ -493,45 +493,90 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
           </div>
         </section>
 
-        {/* 6. Client Testimonial Preview */}
-        <section className="py-14 relative bg-transparent border-t border-white/10">
+        {/* 6. Featured Editorial Guides & Technical Playbooks */}
+        <section className="py-16 relative bg-transparent border-t border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="rounded-3xl p-8 sm:p-10 border border-white/15 bg-transparent backdrop-blur-[2px]">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                <div>
-                  <div className="inline-flex items-center gap-1 text-amber-400 mb-3">
-                    {[...Array(5)].map((_, i) => (
-                      <span key={i} className="text-base">★</span>
-                    ))}
-                    <span className="text-xs font-bold text-slate-200 ml-2">Verified Client Benchmark</span>
-                  </div>
-                  <blockquote className="text-lg sm:text-xl text-white font-medium italic leading-relaxed mb-6 drop-shadow-sm">
-                    "LogicSphere restructured our entire Google Ads account and deployed custom landing pages in under 7 days. Our cost per qualified inquiry dropped by 42% while monthly lead volume doubled."
-                  </blockquote>
-                  <div>
-                    <h4 className="text-base font-bold text-white">Director of Marketing</h4>
-                    <p className="text-xs text-slate-300">Apex Properties & Luxury Developments</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col sm:flex-row lg:flex-col gap-4 justify-center lg:items-end">
-                  <div className="p-4 rounded-xl border border-white/15 bg-transparent text-center sm:text-left lg:text-right">
-                    <span className="text-2xl font-black text-[#48D8FF] block">+140%</span>
-                    <span className="text-xs text-slate-200">Growth in Booked Inquiries</span>
-                  </div>
-                  <div className="p-4 rounded-xl border border-white/15 bg-transparent text-center sm:text-left lg:text-right">
-                    <span className="text-2xl font-black text-emerald-400 block">-42%</span>
-                    <span className="text-xs text-slate-200">Reduction in Cost-Per-Lead</span>
-                  </div>
-                  <Link
-                    to="/case-studies"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-white transition-all"
-                  >
-                    <span>Read All Client Case Studies</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#38A8FF]" />
-                  </Link>
-                </div>
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+              <div>
+                <span className="text-xs font-bold text-[#38A8FF] tracking-wider uppercase mb-2 block">
+                  Original Editorial Library
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight drop-shadow-md">
+                  Featured Strategy &amp; Software Guides
+                </h2>
               </div>
+              <Link
+                to="/blog"
+                className="inline-flex items-center gap-2 text-xs font-bold text-[#48D8FF] hover:text-white transition-colors"
+              >
+                <span>Browse All 10 In-Depth Guides</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <Link
+                to="/blog/google-ads-vs-meta-ads-for-small-businesses"
+                className="p-6 rounded-2xl border border-white/15 bg-transparent backdrop-blur-[2px] hover:border-[#38A8FF]/50 transition-all flex flex-col justify-between group"
+              >
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#38A8FF] block mb-2">
+                    Paid Advertising
+                  </span>
+                  <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#48D8FF] transition-colors">
+                    Google Ads vs. Meta Ads: Which Is Better for Small Businesses?
+                  </h3>
+                  <p className="text-xs text-slate-200 leading-relaxed mb-4">
+                    Practical breakdown of active search intent vs. social discovery, realistic CPC/CPA models, and hybrid retargeting structures.
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
+                  <span>Read Complete Guide</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
+
+              <Link
+                to="/blog/how-custom-erp-pos-inventory-software-transforms-businesses"
+                className="p-6 rounded-2xl border border-white/15 bg-transparent backdrop-blur-[2px] hover:border-[#38A8FF]/50 transition-all flex flex-col justify-between group"
+              >
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 block mb-2">
+                    Software &amp; ERP
+                  </span>
+                  <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#48D8FF] transition-colors">
+                    How Custom ERP, POS &amp; Inventory Software Transforms Operations
+                  </h3>
+                  <p className="text-xs text-slate-200 leading-relaxed mb-4">
+                    Eliminate stockouts and spreadsheet errors by unifying multi-branch inventory, barcode billing, and double-entry accounting.
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
+                  <span>Read Architecture Guide</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
+
+              <Link
+                to="/blog/practical-seo-guide-for-small-business-websites"
+                className="p-6 rounded-2xl border border-white/15 bg-transparent backdrop-blur-[2px] hover:border-[#38A8FF]/50 transition-all flex flex-col justify-between group"
+              >
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400 block mb-2">
+                    Technical SEO
+                  </span>
+                  <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#48D8FF] transition-colors">
+                    A Practical SEO Guide for Small Business Websites
+                  </h3>
+                  <p className="text-xs text-slate-200 leading-relaxed mb-4">
+                    Step-by-step roadmap for semantic HTML, Schema.org JSON-LD entities, Google Business Profile tuning, and Core Web Vitals.
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
+                  <span>Read SEO Playbook</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
             </div>
           </div>
         </section>
