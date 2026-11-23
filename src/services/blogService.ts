@@ -9,7 +9,7 @@ import {
   orderBy,
   Unsubscribe,
 } from 'firebase/firestore';
-import { db } from '../lib/firebase';
+import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 
 import { COMPREHENSIVE_BLOG_ARTICLES, BlogArticle } from '../data/blogArticlesData';
 
@@ -222,7 +222,7 @@ export async function createBlogPost(
     const docRef = doc(db, 'blogs', blogId);
     await setDoc(docRef, newPost);
   } catch (firestoreErr) {
-    console.error('Firestore blog persist error (saved locally in cache):', firestoreErr);
+    handleFirestoreError(firestoreErr, OperationType.CREATE, `blogs/${blogId}`);
   }
 
   return newPost;
@@ -253,7 +253,7 @@ export async function updateBlogPost(
     const docRef = doc(db, 'blogs', id);
     await setDoc(docRef, { ...updates, updatedAt: now }, { merge: true });
   } catch (firestoreErr) {
-    console.error('Firestore blog update error (saved locally in cache):', firestoreErr);
+    handleFirestoreError(firestoreErr, OperationType.UPDATE, `blogs/${id}`);
   }
 
   return updatedPost;
@@ -271,6 +271,6 @@ export async function deleteBlogPost(id: string): Promise<void> {
     const docRef = doc(db, 'blogs', id);
     await deleteDoc(docRef);
   } catch (firestoreErr) {
-    console.error('Firestore blog delete error:', firestoreErr);
+    handleFirestoreError(firestoreErr, OperationType.DELETE, `blogs/${id}`);
   }
 }

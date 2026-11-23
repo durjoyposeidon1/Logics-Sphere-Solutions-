@@ -21,7 +21,8 @@ import {
   Tag,
   CheckCircle2,
   TrendingUp,
-  ChevronRight
+  ChevronRight,
+  PenTool
 } from 'lucide-react';
 
 interface BlogPageProps {
@@ -78,7 +79,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
   const standardPosts = filteredBlogs.length > 0 ? filteredBlogs.slice(1) : [];
 
   const handleShare = (post: BlogPost) => {
-    const postUrl = `${window.location.origin}/blog?post=${encodeURIComponent(post.id)}`;
+    const postUrl = `${window.location.origin}/blog/${encodeURIComponent(post.slug)}`;
     if (navigator.share) {
       navigator.share({
         title: post.title,
@@ -129,6 +130,18 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onOpenConsultation }) => {
               placeholder="Search articles by title, topic, or keyword..."
               className="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-[#38A8FF] shadow-lg"
             />
+          </div>
+
+          {/* Author Studio / Write Blog Quick Link */}
+          <div className="mt-5 flex items-center justify-center gap-3">
+            <Link
+              to="/dashboard?tab=blogs"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#38A8FF]/15 hover:bg-[#38A8FF]/25 border border-[#38A8FF]/40 text-xs font-bold text-[#48D8FF] hover:text-white transition-all shadow-sm"
+            >
+              <PenTool className="w-3.5 h-3.5" />
+              <span>Write or Manage Blogs</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
       </section>

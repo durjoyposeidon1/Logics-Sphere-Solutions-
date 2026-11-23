@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { getBlogBySlug, getAllBlogs, BlogPost } from '../services/blogService';
+import { getBlogBySlug, getAllBlogs, subscribeAllBlogs, BlogPost } from '../services/blogService';
 import { MarkdownRenderer } from '../components/MarkdownRenderer';
 import {
   ChevronRight,
@@ -30,19 +30,44 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onOpenConsultati
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const [copiedShare, setCopiedShare] = useState(false);
-  const [post, setPost] = useState<BlogPost | null>(null);
+  const [post, setPost] = useState<BlogPost | null>(() => (slug ? getBlogBySlug(slug) || null : null));
+  const [allBlogs, setAllBlogs] = useState<BlogPost[]>(getAllBlogs);
 
   useEffect(() => {
-    if (slug) {
-      const found = getBlogBySlug(slug);
-      if (found) {
-        setPost(found);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        // If not found, redirect to blog directory
+    if (!slug) return;
+
+    const cached = getBlogBySlug(slug);
+    if (cached) {
+      setPost(cached);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let snapshotCount = 0;
+    const unsubscribe = subscribeAllBlogs((posts) => {
+      snapshotCount++;
+      setAllBlogs(posts);
+      const match = posts.find((b) => b.slug === slug || b.id === slug);
+      if (match) {
+        setPost(match);
+      } else if (snapshotCount >= 2 && !getBlogBySlug(slug)) {
+        // Only redirect after Firestore snapshot has actually arrived and confirmed slug is absent
         navigate('/blog', { replace: true });
       }
-    }
+    });
+
+    const fallbackTimer = setTimeout(() => {
+      setPost((current) => {
+        if (!current) {
+          navigate('/blog', { replace: true });
+        }
+        return current;
+      });
+    }, 3500);
+
+    return () => {
+      clearTimeout(fallbackTimer);
+      unsubscribe();
+    };
   }, [slug, navigate]);
 
   // Dynamic SEO & Structured Data updates for the specific article
@@ -171,7 +196,6 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onOpenConsultati
     );
   }
 
-  const allBlogs = getAllBlogs();
   const relatedPosts = allBlogs
     .filter((b) => b.id !== post.id && (b.category === post.category || b.published))
     .slice(0, 3);

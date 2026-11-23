@@ -252,6 +252,17 @@ export const STATIC_SEARCH_ITEMS: SearchResultItem[] = [
     badge: 'Index',
     category: 'Navigation',
   },
+  {
+    id: 'page-dashboard',
+    type: 'page',
+    title: 'Executive Dashboard (Leads & Blog Manager)',
+    subtitle: 'View Client Leads, Inquiries & Write Blog Articles',
+    description: 'Access the Firestore leads CRM, publish or edit blog posts, and manage cloud media assets.',
+    path: '/dashboard',
+    tags: ['dashboard', 'admin', 'leads', 'inquiries', 'write blog', 'publish blog', 'crm'],
+    badge: 'Admin Portal',
+    category: 'Dashboard',
+  },
 ];
 
 export const POPULAR_SEARCH_PROMPTS = [

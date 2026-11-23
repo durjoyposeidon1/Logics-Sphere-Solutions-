@@ -2,6 +2,7 @@ import {
   collection,
   doc,
   setDoc,
+  getDocs,
   query,
   where,
   onSnapshot,
@@ -144,6 +145,21 @@ export async function deleteUserAudit(userId: string, auditId: string): Promise<
   }
 }
 
+export async function fetchAllConsultations(): Promise<ConsultationRecord[]> {
+  const collectionPath = 'consultations';
+  try {
+    const snapshot = await getDocs(collection(db, collectionPath));
+    const records: ConsultationRecord[] = [];
+    snapshot.forEach((docSnap) => {
+      records.push(docSnap.data() as ConsultationRecord);
+    });
+    records.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    return records;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, collectionPath);
+  }
+}
+
 export function subscribeAllConsultations(
   onData: (consultations: ConsultationRecord[]) => void,
   onError?: (err: unknown) => void
@@ -162,8 +178,11 @@ export function subscribeAllConsultations(
       onData(records);
     },
     (error) => {
-      if (onError) onError(error);
-      handleFirestoreError(error, OperationType.LIST, collectionPath);
+      if (onError) {
+        onError(error);
+      } else {
+        handleFirestoreError(error, OperationType.LIST, collectionPath);
+      }
     }
   );
 }

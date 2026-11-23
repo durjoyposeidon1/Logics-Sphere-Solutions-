@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { LogicSphereLogo } from './LogicSphereLogo';
 import { ThemeToggleButton } from './ThemeToggleButton';
 import { useTheme } from '../contexts/ThemeContext';
-import { Phone, Menu, X, MessageCircle, Search, Command } from 'lucide-react';
+import { Phone, Menu, X, MessageCircle, Search, Command, LayoutDashboard } from 'lucide-react';
 
 interface NavbarProps {
   onOpenConsultation: () => void;
@@ -35,6 +35,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenSearch
     { label: 'About', to: '/about' },
     { label: 'Resources', to: '/blog' },
     { label: 'Contact', to: '/contact' },
+    { label: 'Dashboard', to: '/dashboard' },
   ];
 
   return (
@@ -63,7 +64,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenSearch
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-3 xl:gap-4 2xl:gap-5 shrink-0">
+          <nav className="hidden lg:flex items-center gap-2.5 xl:gap-3.5 2xl:gap-5 shrink-0">
             {navLinks.map((link) => {
               const isDashboard = link.label === 'Dashboard';
               return (
@@ -143,7 +144,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenSearch
               title="Chat on WhatsApp / Call: +880 1618-921651"
             >
               <Phone className={`w-3.5 h-3.5 ${isDark ? 'text-[#38A8FF]' : 'text-[#0070F3]'}`} />
-              <span>+880 1618-921651</span>
+              <span className="hidden xl:inline">+880 1618-921651</span>
             </a>
 
             {/* WhatsApp Inquiry Direct CTA */}
@@ -173,6 +174,23 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenSearch
             </button>
 
             <ThemeToggleButton />
+
+            <Link
+              to="/dashboard"
+              className={`p-2 rounded-xl border transition-all cursor-pointer ${
+                location.pathname === '/dashboard' || location.pathname === '/admin'
+                  ? isDark
+                    ? 'bg-[#38A8FF]/20 border-[#38A8FF] text-[#38A8FF]'
+                    : 'bg-[#0070F3]/15 border-[#0070F3] text-[#0070F3]'
+                  : isDark
+                    ? 'bg-[#0D2A4A] border-slate-700 text-slate-200 hover:text-[#2EA8FF]'
+                    : 'bg-slate-100 border-slate-200 text-slate-700 hover:text-[#0070F3]'
+              }`}
+              aria-label="Open Dashboard"
+              title="Dashboard (Leads & Blog Manager)"
+            >
+              <LayoutDashboard className="w-4 h-4" />
+            </Link>
 
             <button
               id="mobile-menu-toggle-btn"

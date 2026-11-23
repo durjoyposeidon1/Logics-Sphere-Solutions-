@@ -153,6 +153,25 @@
         "createdAt": { "type": "string", "description": "Creation timestamp" }
       },
       "required": ["name", "company", "projectOutcome", "quote"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Published or draft article stored in Firestore and rendered in Resources/Blog",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "slug": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "content": { "type": "string" },
+        "coverImage": { "type": "string" },
+        "category": { "type": "string" },
+        "readingTime": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "title", "slug", "content"]
     }
   },
   "firestore": {
@@ -171,6 +190,10 @@
     "/testimonials/{testimonialId}": {
       "schema": "Testimonial",
       "description": "Public verified client testimonials and project outcomes"
+    },
+    "/blogs/{blogId}": {
+      "schema": "BlogPost",
+      "description": "Blog articles and technical growth guides"
     }
   }
 }

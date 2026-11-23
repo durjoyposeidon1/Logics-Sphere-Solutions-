@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import {
   subscribeAllConsultations,
+  fetchAllConsultations,
   updateConsultationStatus,
   deleteConsultation,
   ConsultationRecord
@@ -14,6 +15,7 @@ import {
   loadCloudVideoBlobUrl
 } from '../services/mediaSettingsService';
 import { LogicSphereLogo } from '../components/LogicSphereLogo';
+import { MarkdownRenderer } from '../components/MarkdownRenderer';
 import { saveLocalVideoBlob } from '../utils/videoStorage';
 import { compressImage } from '../utils/imageCompressor';
 import {
@@ -24,7 +26,7 @@ import {
   BlogPost,
   BLOG_CATEGORIES,
 } from '../services/blogService';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Database,
   ShieldCheck,
@@ -84,7 +86,28 @@ export const AdminPage: React.FC = () => {
     setAgencyOfficePhoto
   } = useMedia();
 
-  const [activeTab, setActiveTab] = useState<'leads' | 'media' | 'blogs'>('leads');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const resolveTabParam = (tab: string | null): 'leads' | 'media' | 'blogs' => {
+    if (tab === 'blogs' || tab === 'media' || tab === 'leads') return tab;
+    return 'leads';
+  };
+  const [activeTab, setActiveTabState] = useState<'leads' | 'media' | 'blogs'>(() =>
+    resolveTabParam(searchParams.get('tab'))
+  );
+  const [refreshingLeads, setRefreshingLeads] = useState(false);
+
+  const setActiveTab = (tab: 'leads' | 'media' | 'blogs') => {
+    setActiveTabState(tab);
+    setSearchParams({ tab }, { replace: true });
+  };
+
+  useEffect(() => {
+    const paramTab = searchParams.get('tab');
+    if (paramTab === 'blogs' || paramTab === 'media' || paramTab === 'leads') {
+      setActiveTabState(paramTab);
+    }
+  }, [searchParams]);
+
   const [inquiries, setInquiries] = useState<ConsultationRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -247,6 +270,20 @@ export const AdminPage: React.FC = () => {
       await deleteConsultation(id);
     } catch (err) {
       console.error('Failed to delete inquiry:', err);
+    }
+  };
+
+  const handleRefreshLeads = async () => {
+    setRefreshingLeads(true);
+    setError(null);
+    try {
+      const fresh = await fetchAllConsultations();
+      setInquiries(fresh);
+    } catch (err) {
+      console.error('Manual refresh leads failed:', err);
+      setError('Could not fetch leads from Firestore. Please check your connection.');
+    } finally {
+      setRefreshingLeads(false);
     }
   };
 
@@ -645,7 +682,7 @@ export const AdminPage: React.FC = () => {
   };
 
   const handleShare = (post: BlogPost) => {
-    const url = `${window.location.origin}/blog`;
+    const url = `${window.location.origin}/blog/${post.slug}`;
     if (navigator.share) {
       navigator.share({
         title: post.title,
@@ -828,13 +865,24 @@ export const AdminPage: React.FC = () => {
 
             <div className="flex flex-wrap items-center gap-3">
               {activeTab === 'leads' && (
-                <button
-                  onClick={exportToCSV}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs font-bold transition-all cursor-pointer"
-                >
-                  <Download className="w-4 h-4 text-[#2EA8FF]" />
-                  <span>Export CSV</span>
-                </button>
+                <>
+                  <button
+                    type="button"
+                    onClick={handleRefreshLeads}
+                    disabled={refreshingLeads}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs font-bold transition-all cursor-pointer disabled:opacity-60"
+                  >
+                    <RefreshCw className={`w-4 h-4 text-[#2EA8FF] ${refreshingLeads ? 'animate-spin' : ''}`} />
+                    <span>{refreshingLeads ? 'Refreshing...' : 'Refresh Leads'}</span>
+                  </button>
+                  <button
+                    onClick={exportToCSV}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs font-bold transition-all cursor-pointer"
+                  >
+                    <Download className="w-4 h-4 text-[#2EA8FF]" />
+                    <span>Export CSV</span>
+                  </button>
+                </>
               )}
 
               <button
@@ -1524,17 +1572,15 @@ export const AdminPage: React.FC = () => {
                       <span>Preview</span>
                     </button>
 
-                    {/* Direct Public Page Link with ID */}
-                    <a
-                      href={`/blog?post=${encodeURIComponent(post.id)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    {/* Direct Public Article Page Link */}
+                    <Link
+                      to={`/blog/${post.slug}`}
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-xs font-bold text-emerald-700 transition-colors cursor-pointer"
-                      title="View on Public Blog"
+                      title="View Live Article"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>Live</span>
-                    </a>
+                    </Link>
 
                     <button
                       type="button"
@@ -1723,25 +1769,8 @@ export const AdminPage: React.FC = () => {
                 </p>
 
                 {/* Full Article Body */}
-                <div className="text-slate-700 text-sm sm:text-base leading-relaxed space-y-4">
-                  {readingPost.content.split('\n\n').map((paragraph, idx) => {
-                    if (paragraph.startsWith('### ')) {
-                      return (
-                        <h3
-                          key={idx}
-                          className="text-lg sm:text-xl font-bold text-[#071A2F] pt-4"
-                          style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
-                        >
-                          {paragraph.replace('### ', '')}
-                        </h3>
-                      );
-                    }
-                    return (
-                      <p key={idx} className="leading-relaxed">
-                        {paragraph}
-                      </p>
-                    );
-                  })}
+                <div className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                  <MarkdownRenderer content={readingPost.content} />
                 </div>
 
                 {/* Tags */}
@@ -1771,12 +1800,13 @@ export const AdminPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => {
+                      const targetSlug = readingPost.slug;
                       setReadingPost(null);
-                      navigate('/blog');
+                      navigate(`/blog/${targetSlug}`);
                     }}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0070F3] hover:bg-blue-600 text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
                   >
-                    <span>Go to Public /blog Page</span>
+                    <span>Open Live Article</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
