@@ -1,11 +1,24 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+import { prerenderPublicRoutes } from './scripts/prerenderRoutes';
+
+function staticRoutePrerenderPlugin(): Plugin {
+  return {
+    name: 'logicsphere-static-route-prerender',
+    apply: 'build',
+    closeBundle() {
+      const distDir = path.resolve(__dirname, 'dist');
+      const count = prerenderPublicRoutes(distDir);
+      console.log(`[prerender] Generated ${count} static HTML routes in dist/ for instant 200 OK indexing.`);
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), staticRoutePrerenderPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

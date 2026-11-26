@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { COMPREHENSIVE_BLOG_ARTICLES } from './data/blogArticlesData';
 import { ThemeProvider, useTheme } from './contexts/ThemeContext';
 import { AuthProvider } from './contexts/AuthContext';
 import { MediaProvider } from './contexts/MediaContext';
@@ -142,9 +143,11 @@ const ROUTE_METADATA: Record<string, RouteSEO> = {
 };
 
 const DEFAULT_METADATA: RouteSEO = {
-  title: 'Page Not Found (404) | LogicSphere Solutions',
-  description: 'The requested page could not be found. Explore LogicSphere Solutions for full-funnel digital marketing, ad management, and modern web engineering.',
+  title: 'LogicSphere Solutions — Digital Marketing & Technology Agency',
+  description: 'Data-driven digital marketing, Google Ads, Meta Ads, conversion web engineering, and custom ERP/POS software solutions.',
 };
+
+const SITE_ORIGIN = 'https://www.logicspheresolutions.online';
 
 // Component to dynamically update document title and meta tags on every route change
 function RouteSEOManager() {
@@ -155,10 +158,30 @@ function RouteSEOManager() {
       location.pathname.endsWith('/') && location.pathname.length > 1
         ? location.pathname.slice(0, -1)
         : location.pathname;
-    const meta = ROUTE_METADATA[normalizedPath] || DEFAULT_METADATA;
+
+    let meta: RouteSEO | undefined = ROUTE_METADATA[normalizedPath];
+
+    // Match /blog/:slug or /resources/:slug dynamically so articles never flash fallback titles
+    if (!meta && (normalizedPath.startsWith('/blog/') || normalizedPath.startsWith('/resources/'))) {
+      const slug = normalizedPath.split('/')[2];
+      const matchedArticle = COMPREHENSIVE_BLOG_ARTICLES.find((a) => a.slug === slug);
+      if (matchedArticle) {
+        meta = {
+          title: `${matchedArticle.title} | LogicSphere Solutions Resources`,
+          description: matchedArticle.metaDescription || matchedArticle.excerpt,
+        };
+      } else {
+        meta = {
+          title: 'Resource Article | LogicSphere Solutions',
+          description: 'Actionable digital marketing, conversion engineering, and enterprise software guides from LogicSphere Solutions.',
+        };
+      }
+    }
+
+    const resolvedMeta = meta || DEFAULT_METADATA;
 
     // 1. Update Document Title
-    document.title = meta.title;
+    document.title = resolvedMeta.title;
 
     // Helper to safely create or update meta tags
     const updateOrCreateMetaTag = (
@@ -192,22 +215,24 @@ function RouteSEOManager() {
       element.setAttribute('href', href);
     };
 
-    const currentUrl = window.location.origin + location.pathname;
+    const currentUrl = `${SITE_ORIGIN}${normalizedPath === '/' ? '/' : normalizedPath}`;
+    const isPrivateAdminRoute = normalizedPath === '/admin' || normalizedPath === '/dashboard';
 
-    // 2. Standard Search Engine Meta Description
-    updateOrCreateMetaTag('name', 'description', meta.description);
+    // 2. Standard Search Engine Meta Description & Indexing Directive
+    updateOrCreateMetaTag('name', 'description', resolvedMeta.description);
+    updateOrCreateMetaTag('name', 'robots', isPrivateAdminRoute ? 'noindex, nofollow' : 'index, follow');
 
     // 3. OpenGraph Social Share Tags
-    updateOrCreateMetaTag('property', 'og:title', meta.title);
-    updateOrCreateMetaTag('property', 'og:description', meta.description);
+    updateOrCreateMetaTag('property', 'og:title', resolvedMeta.title);
+    updateOrCreateMetaTag('property', 'og:description', resolvedMeta.description);
     updateOrCreateMetaTag('property', 'og:url', currentUrl);
     updateOrCreateMetaTag('property', 'og:type', 'website');
     updateOrCreateMetaTag('property', 'og:site_name', 'LogicSphere Solutions');
 
     // 4. Twitter / X Card Meta Tags
     updateOrCreateMetaTag('name', 'twitter:card', 'summary_large_image');
-    updateOrCreateMetaTag('name', 'twitter:title', meta.title);
-    updateOrCreateMetaTag('name', 'twitter:description', meta.description);
+    updateOrCreateMetaTag('name', 'twitter:title', resolvedMeta.title);
+    updateOrCreateMetaTag('name', 'twitter:description', resolvedMeta.description);
 
     // 5. Canonical Link
     updateOrCreateLinkTag('canonical', currentUrl);
@@ -216,7 +241,7 @@ function RouteSEOManager() {
     if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
       (window as any).gtag('config', 'G-ZGBB4LVD4J', {
         page_path: location.pathname + location.search,
-        page_title: meta.title,
+        page_title: resolvedMeta.title,
       });
     }
   }, [location.pathname, location.search]);
@@ -398,6 +423,8 @@ function AppLayout() {
                   />
                 }
               />
+              <Route path="/seo-tools" element={<Navigate to="/services/seo" replace />} />
+              <Route path="/seo-tools/*" element={<Navigate to="/services/seo" replace />} />
               <Route path="/admin" element={<AdminPage />} />
               <Route path="/dashboard" element={<AdminPage />} />
               <Route path="*" element={<NotFoundPage />} />

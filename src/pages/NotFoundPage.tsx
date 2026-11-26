@@ -1,9 +1,26 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { LogicSphereLogo } from '../components/LogicSphereLogo';
-import { ArrowLeft, Home, Compass, Phone } from 'lucide-react';
+import { Home, Compass, Phone } from 'lucide-react';
 
 export const NotFoundPage: React.FC = () => {
+  useEffect(() => {
+    document.title = 'Page Not Found (404) | LogicSphere Solutions';
+    let robotsMeta = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
+    if (!robotsMeta) {
+      robotsMeta = document.createElement('meta');
+      robotsMeta.setAttribute('name', 'robots');
+      document.head.appendChild(robotsMeta);
+    }
+    robotsMeta.setAttribute('content', 'noindex, nofollow');
+
+    return () => {
+      if (robotsMeta) {
+        robotsMeta.setAttribute('content', 'index, follow');
+      }
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#071A2F] text-white flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#2EA8FF]/10 rounded-full blur-3xl pointer-events-none" />

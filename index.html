@@ -6,30 +6,16 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <script>
-      // Single Page Application (SPA) path restoration:
-      // If user navigated directly to a subpage on a static host (GitHub Pages, etc.),
-      // 404.html redirected here with ?p=/subpage. Immediately restore the URL path
-      // in history before React Router loads.
-      (function() {
-        var search = window.location.search;
-        if (search && search.indexOf('p=') !== -1) {
-          try {
-            var params = new URLSearchParams(search);
-            var p = params.get('p');
-            if (p) {
-              window.history.replaceState(null, '', p + window.location.hash);
-            }
-          } catch (e) {}
-        }
-      })();
-    </script>
     <title>LogicSphere Solutions — Where Strategy Meets Digital Growth</title>
     <meta name="description" content="Data-driven digital marketing and technology solutions designed to help businesses attract the right audience, generate quality leads, and grow with confidence." />
+    <meta name="robots" content="index, follow" />
     <meta property="og:title" content="LogicSphere Solutions — Where Strategy Meets Digital Growth" />
     <meta property="og:description" content="Data-driven digital marketing and technology solutions designed to help businesses attract the right audience, generate quality leads, and grow with confidence." />
+    <meta property="og:url" content="https://www.logicspheresolutions.online/" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LogicSphere Solutions — Where Strategy Meets Digital Growth" />
+    <meta name="twitter:description" content="Data-driven digital marketing and technology solutions designed to help businesses attract the right audience, generate quality leads, and grow with confidence." />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="canonical" href="https://www.logicspheresolutions.online/" />
@@ -300,7 +286,7 @@
           <p style="margin: 0;">&copy; 2026 LogicSphere Solutions. All rights reserved.</p>
           <div style="display: flex; gap: 15px;">
             <a href="/privacy-policy" style="color: #94a3b8; text-decoration: none;">Privacy Policy</a>
-            <a href="/terms" style="color: #94a3b8; text-decoration: none;">Terms of Service</a>
+            <a href="/terms-of-service" style="color: #94a3b8; text-decoration: none;">Terms of Service</a>
             <a href="/disclaimer" style="color: #94a3b8; text-decoration: none;">Disclaimer</a>
             <a href="/sitemap.xml" style="color: #94a3b8; text-decoration: none;">Sitemap</a>
           </div>
