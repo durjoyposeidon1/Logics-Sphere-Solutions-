@@ -1,8 +1,75 @@
 # LogicSphere Solutions - robots.txt
-# Controls web crawling bots (Googlebot, Bingbot, Mediapartners-Google, etc.)
+# Canonical Domain: https://www.logicspheresolutions.online/
+# Guides search engine crawlers (Googlebot, Bingbot, Mediapartners-Google) across all public site pages.
 
 User-agent: *
+# Core Agency & Navigation Pages
 Allow: /
+Allow: /services
+Allow: /about
+Allow: /case-studies
+Allow: /industries
+Allow: /process
+Allow: /contact
+Allow: /sitemap
+Allow: /sitemap.xml
+Allow: /ads.txt
+
+# Dedicated Service Pages
+Allow: /services/digital-marketing
+Allow: /services/google-ads
+Allow: /services/meta-ads
+Allow: /services/lead-generation
+Allow: /services/seo
+Allow: /services/web-development
+Allow: /services/software-development
+Allow: /services/social-media
+
+# Resources, Editorial Blog Hub & Published Guides
+Allow: /blog
+Allow: /blog/
+Allow: /resources
+Allow: /resources/
+Allow: /blog/google-ads-vs-meta-ads-for-small-businesses
+Allow: /blog/how-to-generate-quality-real-estate-leads
+Allow: /blog/practical-seo-guide-for-small-business-websites
+Allow: /blog/common-website-design-mistakes-that-reduce-conversions
+Allow: /blog/how-local-businesses-can-build-strong-online-presence
+Allow: /blog/how-to-measure-digital-marketing-campaign-performance
+Allow: /blog/beginners-guide-to-landing-pages-and-lead-generation
+Allow: /blog/how-to-improve-website-speed-and-mobile-user-experience
+Allow: /blog/how-custom-erp-pos-inventory-software-transforms-businesses
+Allow: /blog/guide-to-school-hospital-hr-management-software
+
+# Legal, Privacy & Compliance Pages
+Allow: /privacy-policy
+Allow: /terms-of-service
+Allow: /terms
+Allow: /disclaimer
+
+# Private Administrative Portals
+Disallow: /admin
+Disallow: /dashboard
+
+# Dedicated Google Search Crawler Directives
+User-agent: Googlebot
+Allow: /
+Allow: /services
+Allow: /services/
+Allow: /blog
+Allow: /blog/
+Allow: /resources
+Allow: /resources/
+Allow: /privacy-policy
+Allow: /terms-of-service
+Allow: /terms
+Allow: /disclaimer
+Allow: /about
+Allow: /case-studies
+Allow: /industries
+Allow: /process
+Allow: /contact
+Allow: /sitemap
 Disallow: /admin
 Disallow: /dashboard
 
@@ -10,6 +77,5 @@ Disallow: /dashboard
 User-agent: Mediapartners-Google
 Allow: /
 
-# Primary XML Sitemap for search indexing
+# Primary Canonical XML Sitemap
 Sitemap: https://www.logicspheresolutions.online/sitemap.xml
-Sitemap: https://logicspheresolutions.online/sitemap.xml
