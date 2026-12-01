@@ -27,7 +27,7 @@ export const DisclaimerPage: React.FC = () => {
           </h1>
 
           <p className="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
-            Effective Date: March 15, 2026. This disclaimer outlines the scope, limitations, and informational nature of content, tools, and marketing benchmarks provided by LogicSphere Solutions.
+            Effective Date: March 15, 2026 • Last Updated: December 1, 2026. This disclaimer outlines the scope, limitations, and informational nature of content, calculators, and marketing benchmarks provided by LogicSphere Solutions.
           </p>
         </div>
       </section>

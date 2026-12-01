@@ -28,6 +28,7 @@ import { IndustriesPage } from './pages/IndustriesPage';
 import { ProcessPage } from './pages/ProcessPage';
 import { ContactPage } from './pages/ContactPage';
 import { BlogPage } from './pages/BlogPage';
+import { ResourcesPage } from './pages/ResourcesPage';
 import { SitemapPage } from './pages/SitemapPage';
 import { AdminPage } from './pages/AdminPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -74,11 +75,11 @@ const ROUTE_METADATA: Record<string, RouteSEO> = {
   },
   '/blog': {
     title: 'Growth Insights, Media Buying & Strategy Blog | LogicSphere Solutions',
-    description: 'Explore actionable guides, Google Ads & Meta Ads benchmarks, conversion web engineering techniques, and scaling frameworks from Shantono Mitra.',
+    description: 'Explore 13 actionable long-form guides, Google Ads & Meta CAPI playbooks, conversion web engineering techniques, and ERP/POS architectures from Shantono Mitra.',
   },
   '/resources': {
-    title: 'Resources, Practical Guides & Growth Insights | LogicSphere Solutions',
-    description: 'Practical guides and articles covering Google Ads, Meta Ads, SEO, website conversion engineering, and lead generation from LogicSphere Solutions.',
+    title: 'Marketing Economics Toolkit, Calculator & Playbooks | LogicSphere Solutions',
+    description: 'Model Break-Even CPA and ROAS with our interactive unit economics calculator, explore structured study tracks, and review core technical definitions.',
   },
   '/services/digital-marketing': {
     title: 'Full-Funnel Digital Marketing Services | LogicSphere Solutions',
@@ -215,7 +216,14 @@ function RouteSEOManager() {
       element.setAttribute('href', href);
     };
 
-    const currentUrl = `${SITE_ORIGIN}${normalizedPath === '/' ? '/' : normalizedPath}`;
+    let canonicalPath = normalizedPath === '/' ? '/' : normalizedPath;
+    if (normalizedPath === '/terms') {
+      canonicalPath = '/terms-of-service';
+    } else if (normalizedPath.startsWith('/resources/')) {
+      canonicalPath = `/blog/${normalizedPath.split('/')[2] || ''}`;
+    }
+
+    const currentUrl = `${SITE_ORIGIN}${canonicalPath}`;
     const isPrivateAdminRoute = normalizedPath === '/admin' || normalizedPath === '/dashboard';
 
     // 2. Standard Search Engine Meta Description & Indexing Directive
@@ -270,7 +278,7 @@ function AppLayout() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col font-sans transition-colors duration-300 relative overflow-x-hidden ${
+      className={`min-h-screen flex flex-col font-sans transition-colors duration-300 relative overflow-x-clip ${
         isDark
           ? 'bg-[#061426] text-slate-100 selection:bg-[#38A8FF]/20 selection:text-white'
           : 'bg-[#F8FAFC] text-slate-900 selection:bg-[#0070F3]/20 selection:text-slate-900'
@@ -301,7 +309,7 @@ function AppLayout() {
       />
 
       {/* Main Multi-Page Routed Content with Framer Motion Page Transition Animations */}
-      <main className="flex-grow relative overflow-hidden flex flex-col">
+      <main className="flex-grow relative overflow-x-clip flex flex-col">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}
@@ -390,7 +398,7 @@ function AppLayout() {
               <Route
                 path="/resources"
                 element={
-                  <BlogPage
+                  <ResourcesPage
                     onOpenConsultation={() => setIsConsultationModalOpen(true)}
                   />
                 }

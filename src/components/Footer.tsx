@@ -32,6 +32,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
     { label: 'Industries We Serve', to: '/industries' },
     { label: 'Our 5-Stage Process', to: '/process' },
     { label: 'Resources & Strategy Guides', to: '/blog' },
+    { label: 'ROAS Calculator & Toolkit', to: '/resources' },
     { label: 'HTML & XML Sitemap', to: '/sitemap' },
     { label: 'Privacy Policy', to: '/privacy-policy' },
     { label: 'Terms & Conditions', to: '/terms-of-service' },
@@ -200,9 +201,9 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
                 <span>Search (⌘K)</span>
               </button>
             )}
-            <Link to="/admin" className="text-slate-500 hover:text-[#2EA8FF] transition-colors flex items-center gap-1 font-medium">
+            <Link to="/dashboard" className="text-slate-500 hover:text-[#2EA8FF] transition-colors flex items-center gap-1 font-medium">
               <Database className="w-3 h-3 text-[#2EA8FF]" />
-              <span>Admin Database</span>
+              <span>Owner Dashboard</span>
             </Link>
             <button
               onClick={scrollToTop}

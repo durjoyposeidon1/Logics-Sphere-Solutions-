@@ -1,17 +1,4 @@
 import { ServiceId } from '../types';
-import {
-  Target,
-  Search,
-  Share2,
-  Code2,
-  MessagesSquare,
-  TrendingUp,
-  BarChart3,
-  Globe,
-  Zap,
-  ShieldCheck,
-  Cpu,
-} from 'lucide-react';
 
 export interface DetailedService {
   id: ServiceId;
@@ -178,9 +165,9 @@ export const DETAILED_SERVICES: Record<string, DetailedService> = {
       },
     ],
     metrics: [
-      { value: '38%', label: 'CPA Reduction' },
-      { value: '9/10', label: 'Average Quality Score' },
-      { value: '0%', label: 'Broad Match Waste' },
+      { value: 'STAG', label: 'Exact-Intent Clusters' },
+      { value: 'Weekly', label: 'Search Term Pruning' },
+      { value: '100%', label: 'Enhanced Conversions' },
       { value: '24/7', label: 'Looker Reporting' },
     ],
     relatedArticles: [
@@ -334,10 +321,10 @@ export const DETAILED_SERVICES: Record<string, DetailedService> = {
       },
     ],
     metrics: [
-      { value: '4x', label: 'Higher Show-Up Rate' },
-      { value: '< 5 Min', label: 'Response Velocity' },
-      { value: '35%', label: 'Lead-to-Call Rate' },
-      { value: '0', label: 'Tire-Kickers' },
+      { value: 'Multi-Step', label: 'Budget Pre-Screening' },
+      { value: '< 5 Min', label: 'Webhook Routing' },
+      { value: '100%', label: 'CRM Integration' },
+      { value: 'Sub-2s', label: 'Landing Page Load' },
     ],
     relatedArticles: [
       { title: 'How to Generate Quality Real Estate Leads Through Digital Marketing', slug: 'how-to-generate-quality-real-estate-leads' },
@@ -412,10 +399,10 @@ export const DETAILED_SERVICES: Record<string, DetailedService> = {
       },
     ],
     metrics: [
-      { value: '3x', label: 'Audience Engagement' },
+      { value: '3–5 / Wk', label: 'Publishing Cadence' },
       { value: '100%', label: 'Brand Consistency' },
       { value: 'Bi-Weekly', label: 'Sprint Reviews' },
-      { value: '5-Star', label: 'Reputation Quality' },
+      { value: 'Cross-Net', label: 'LinkedIn & Meta' },
     ],
     relatedArticles: [
       { title: 'How Local Businesses Can Build a Strong Online Presence in 2026', slug: 'how-local-businesses-can-build-strong-online-presence' },
@@ -493,7 +480,7 @@ export const DETAILED_SERVICES: Record<string, DetailedService> = {
       { value: '25+', label: 'Audit Signals Checked' },
       { value: '0', label: 'Spam Shortcuts' },
       { value: '100%', label: 'Google Compliant' },
-      { value: '90+', label: 'Lighthouse Score' },
+      { value: 'JSON-LD', label: 'Structured Schemas' },
     ],
     relatedArticles: [
       { title: 'A Practical SEO Guide for Small Business Websites', slug: 'practical-seo-guide-for-small-business-websites' },
@@ -568,9 +555,9 @@ export const DETAILED_SERVICES: Record<string, DetailedService> = {
       },
     ],
     metrics: [
-      { value: '< 1.2s', label: 'Average Load Speed' },
-      { value: '98/100', label: 'Mobile PageSpeed' },
-      { value: '0.00', label: 'Layout Shift (CLS)' },
+      { value: 'Core Vitals', label: 'LCP & INP Tuned' },
+      { value: 'React + TS', label: 'Zero Theme Bloat' },
+      { value: 'Stable', label: 'Clean CLS Layout' },
       { value: '100%', label: 'Responsive Design' },
     ],
     relatedArticles: [
@@ -677,9 +664,9 @@ export const DETAILED_SERVICES: Record<string, DetailedService> = {
     ],
     metrics: [
       { value: '100%', label: 'Custom Tailored' },
-      { value: '< 100ms', label: 'Query Response' },
-      { value: '99.9%', label: 'System Uptime' },
-      { value: 'Unlimited', label: 'User Roles & Branches' },
+      { value: 'PostgreSQL', label: 'ACID-Safe Ledger' },
+      { value: 'Offline', label: 'POS Billing Sync' },
+      { value: 'Unlimited', label: 'Roles & Branches' },
     ],
     relatedArticles: [
       { title: 'How Custom ERP, POS & Inventory Software Transforms Growing Businesses', slug: 'how-custom-erp-pos-inventory-software-transforms-businesses' },

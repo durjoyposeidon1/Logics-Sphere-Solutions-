@@ -226,7 +226,7 @@ export const AdminPage: React.FC = () => {
   const [blogCategory, setBlogCategory] = useState<string>('Google Ads');
   const [blogExcerpt, setBlogExcerpt] = useState('');
   const [blogContent, setBlogContent] = useState('');
-  const [blogCoverImage, setBlogCoverImage] = useState('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80');
+  const [blogCoverImage, setBlogCoverImage] = useState('/images/blog/paid-search.jpg');
   const [blogTags, setBlogTags] = useState('ROAS, Performance Marketing, Lead Gen');
   const [blogReadingTime, setBlogReadingTime] = useState('5 min read');
   const [blogAuthorName, setBlogAuthorName] = useState('Shantono Mitra');
@@ -654,7 +654,7 @@ export const AdminPage: React.FC = () => {
 
     const finalCover =
       blogCoverImage.trim() ||
-      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80';
+      '/images/blog/paid-search.jpg';
     const finalExcerpt =
       blogExcerpt.trim() ||
       blogContent.slice(0, 160).replace(/[#*`_]/g, '').trim() + '...';
@@ -719,7 +719,7 @@ export const AdminPage: React.FC = () => {
       setBlogTitle('');
       setBlogExcerpt('');
       setBlogContent('');
-      setBlogCoverImage('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80');
+      setBlogCoverImage('/images/blog/paid-search.jpg');
       setBlogTags('ROAS, Performance Marketing, Lead Gen');
       setBlogReadingTime('5 min read');
       setTimeout(() => {
@@ -1302,7 +1302,7 @@ export const AdminPage: React.FC = () => {
                   setBlogTitle('');
                   setBlogContent('');
                   setBlogExcerpt('');
-                  setBlogCoverImage('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80');
+                  setBlogCoverImage('/images/blog/paid-search.jpg');
                 }}
                 className="px-3.5 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer"
               >
@@ -1406,9 +1406,7 @@ export const AdminPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() =>
-                        setBlogCoverImage(
-                          'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80'
-                        )
+                        setBlogCoverImage('/images/blog/paid-search.jpg')
                       }
                       className="text-[10px] text-slate-500 hover:text-slate-800 font-semibold px-2 py-1 rounded bg-slate-200 hover:bg-slate-300 transition-colors cursor-pointer shrink-0"
                     >

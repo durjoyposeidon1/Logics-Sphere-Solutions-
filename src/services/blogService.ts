@@ -69,27 +69,77 @@ export const DEFAULT_BLOGS: BlogPost[] = COMPREHENSIVE_BLOG_ARTICLES.map((art) =
   ...art,
 }));
 
-const LOCAL_STORAGE_BLOGS_KEY = 'logicsphere_blogs_cache_v2';
+const LOCAL_STORAGE_BLOGS_KEY = 'logicsphere_blogs_cache_v3';
+
+function mergeWithBuiltInArticles(sourcePosts: BlogPost[]): BlogPost[] {
+  const builtInBySlug = new Map<string, BlogPost>();
+  const builtInById = new Map<string, BlogPost>();
+
+  for (const art of DEFAULT_BLOGS) {
+    builtInBySlug.set(art.slug, art);
+    builtInById.set(art.id, art);
+  }
+
+  const seenSlugs = new Set<string>();
+  const merged: BlogPost[] = sourcePosts.map((post) => {
+    const builtIn = builtInBySlug.get(post.slug) || builtInById.get(post.id);
+    if (!builtIn) {
+      return post;
+    }
+
+    seenSlugs.add(builtIn.slug);
+
+    const existingUpdatedMs = Date.parse(post.updatedAt || post.createdAt || '1970-01-01');
+    const builtInUpdatedMs = Date.parse(builtIn.updatedAt || builtIn.createdAt || '1970-01-01');
+    const usesLegacyImage =
+      !post.coverImage || post.coverImage.includes('images.unsplash.com');
+
+    if (builtInUpdatedMs > existingUpdatedMs || usesLegacyImage) {
+      return {
+        ...post,
+        ...builtIn,
+        id: post.id,
+        createdAt: post.createdAt || builtIn.createdAt,
+        updatedAt: builtInUpdatedMs >= existingUpdatedMs ? builtIn.updatedAt : post.updatedAt,
+      };
+    }
+
+    return post;
+  });
+
+  // Ensure any newly added built-in articles are present even on older seeded collections
+  for (const builtIn of DEFAULT_BLOGS) {
+    if (!seenSlugs.has(builtIn.slug)) {
+      merged.push(builtIn);
+    }
+  }
+
+  // Sort newest first by createdAt
+  merged.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  return merged;
+}
 
 export function getCachedBlogs(): BlogPost[] {
   try {
     const raw = localStorage.getItem(LOCAL_STORAGE_BLOGS_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length >= 10) {
-        return parsed;
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return mergeWithBuiltInArticles(parsed);
       }
     }
   } catch (err) {
     console.warn('Error reading local blog cache:', err);
   }
-  return DEFAULT_BLOGS;
+  return mergeWithBuiltInArticles(DEFAULT_BLOGS);
 }
 
 export function getBlogBySlug(slug: string): BlogPost | undefined {
   const blogs = getCachedBlogs();
-  return blogs.find((b) => b.slug === slug || b.id === slug) ||
-    DEFAULT_BLOGS.find((b) => b.slug === slug || b.id === slug);
+  return (
+    blogs.find((b) => b.slug === slug || b.id === slug) ||
+    DEFAULT_BLOGS.find((b) => b.slug === slug || b.id === slug)
+  );
 }
 
 export function getAllBlogs(): BlogPost[] {
@@ -118,7 +168,8 @@ function notifySubscribers(blogs: BlogPost[]) {
 
 /**
  * Subscribes to real-time updates from Firestore 'blogs' collection.
- * If empty on initial load, auto-seeds default blogs so the site is never blank.
+ * Merges newer built-in editorial updates over legacy seeded entries while
+ * preserving custom posts created from the dashboard.
  */
 export function subscribeAllBlogs(
   onData: (blogs: BlogPost[]) => void,
@@ -138,52 +189,30 @@ export function subscribeAllBlogs(
     blogsCol,
     async (snapshot) => {
       if (snapshot.empty) {
-        // Seed initial blogs if truly empty and no cached blogs
         try {
-          const currentCached = getCachedBlogs();
-          if (currentCached.length > 0) {
-            // Already have blogs locally, sync them to Firestore
-            for (const item of currentCached) {
-              await setDoc(doc(db, 'blogs', item.id), item);
-            }
-            onData(currentCached);
-            return;
+          const initialList = mergeWithBuiltInArticles(DEFAULT_BLOGS);
+          for (const item of initialList) {
+            await setDoc(doc(db, 'blogs', item.id), item);
           }
-
-          const seeded: BlogPost[] = [];
-          for (const item of INITIAL_SEED_BLOGS) {
-            const blogId = `post_${Date.now()}_${item.slug.slice(0, 8)}`;
-            const fullPost: BlogPost = {
-              ...item,
-              id: blogId,
-              createdAt: new Date().toISOString(),
-              updatedAt: new Date().toISOString(),
-            };
-            await setDoc(doc(db, 'blogs', blogId), fullPost);
-            seeded.push(fullPost);
-          }
-          cacheBlogs(seeded);
-          notifySubscribers(seeded);
+          cacheBlogs(initialList);
+          notifySubscribers(initialList);
         } catch (seedErr) {
           console.warn('Error auto-seeding blogs:', seedErr);
         }
         return;
       }
 
-      const list: BlogPost[] = [];
+      const rawList: BlogPost[] = [];
       snapshot.forEach((docSnap) => {
-        list.push(docSnap.data() as BlogPost);
+        rawList.push(docSnap.data() as BlogPost);
       });
 
-      // Sort by createdAt descending (newest first)
-      list.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-
-      cacheBlogs(list);
-      notifySubscribers(list);
+      const mergedList = mergeWithBuiltInArticles(rawList);
+      cacheBlogs(mergedList);
+      notifySubscribers(mergedList);
     },
     (err) => {
       console.warn('Error subscribing to blogs in Firestore:', err);
-      // Fallback to cache
       const local = getCachedBlogs();
       if (local.length > 0) {
         onData(local);

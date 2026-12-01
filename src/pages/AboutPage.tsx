@@ -186,6 +186,36 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenConsultation }) => {
         </div>
       </section>
 
+      {/* 4B. Editorial Policy & Content Verification Standards */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+        <div className="rounded-3xl p-7 sm:p-10 border border-white/15 bg-[#061426]/65 backdrop-blur-md">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400 mb-2">
+            <ShieldCheck className="w-4 h-4" />
+            <span>Editorial Policy &amp; Publisher Standards</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">
+            How We Author, Review &amp; Maintain Our Content
+          </h2>
+          <p className="text-sm text-slate-200 leading-relaxed mb-4 max-w-3xl">
+            Every guide, technical checklist, and financial calculation tool published on LogicSphere Solutions is authored by Founder &amp; CEO Shantono Mitra and reviewed against current Google Search Central documentation, Google Ads and Meta Conversions API engineering specs, and production relational database practices.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-200 pt-2">
+            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+              <strong className="text-white block mb-1">Primary Technical Accuracy</strong>
+              Articles undergo periodic updates as ad attribution protocols, Core Web Vitals metrics, and software architectures evolve.
+            </div>
+            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+              <strong className="text-white block mb-1">Zero Fabricated Claims</strong>
+              We never publish invented client reviews, unverifiable dollar guarantees, or automated thin content.
+            </div>
+            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+              <strong className="text-white block mb-1">Ad Independence</strong>
+              Editorial guides and interactive calculators remain strictly independent from automated Google AdSense programmatic ads.
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 5. Direct Connect Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="bg-transparent rounded-3xl p-8 sm:p-12 text-white border border-white/20 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8 backdrop-blur-[3px]">

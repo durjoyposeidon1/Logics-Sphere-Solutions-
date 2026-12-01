@@ -202,7 +202,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               transition={{ duration: 0.5, ease: 'easeOut' }}
               className="flex items-center gap-2 text-xs font-mono tracking-widest uppercase text-[#38A8FF] font-bold mb-4"
             >
-              <span className="w-2 h-2 rounded-full bg-[#48D8FF] shadow-[0_0_8px_#48D8FF] animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#48D8FF]" />
               <span>Digital Marketing</span>
               <span className="text-[#8DA0BC]">·</span>
               <span>Web Engineering</span>
@@ -333,7 +333,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {videoSettings.enabled && videoSettings.videoUrl && (
         <div className="mt-8 pt-4 flex items-center justify-between text-xs text-slate-400 border-t border-white/5">
           <div className="flex items-center gap-2 text-[11px]">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-emerald-400" />
             <span>Background Atmosphere: <strong>{videoSettings.title || 'Cinematic Agency Office'}</strong></span>
           </div>
 

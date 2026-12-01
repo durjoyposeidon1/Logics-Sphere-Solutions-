@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { LogicSphereLogo } from './LogicSphereLogo';
 import { ThemeToggleButton } from './ThemeToggleButton';
 import { useTheme } from '../contexts/ThemeContext';
-import { Phone, Menu, X, MessageCircle, Search, Command, LayoutDashboard } from 'lucide-react';
+import { Phone, Menu, X, MessageCircle, Search, Command } from 'lucide-react';
 
 interface NavbarProps {
   onOpenConsultation: () => void;
@@ -13,7 +13,6 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenSearch }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const location = useLocation();
 
   const themeContext = useTheme();
   const isDark = themeContext?.theme !== 'light';
@@ -33,9 +32,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenSearch
     { label: 'Industries', to: '/industries' },
     { label: 'Process', to: '/process' },
     { label: 'About', to: '/about' },
-    { label: 'Resources', to: '/blog' },
+    { label: 'Blog', to: '/blog' },
+    { label: 'Toolkit', to: '/resources' },
     { label: 'Contact', to: '/contact' },
-    { label: 'Dashboard', to: '/dashboard' },
   ];
 
   return (
@@ -65,39 +64,26 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenSearch
 
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-2.5 xl:gap-3.5 2xl:gap-5 shrink-0">
-            {navLinks.map((link) => {
-              const isDashboard = link.label === 'Dashboard';
-              return (
-                <NavLink
-                  key={link.label}
-                  to={link.to}
-                  end={link.to === '/'}
-                  className={({ isActive }) =>
-                    isDashboard
-                      ? `text-xs 2xl:text-sm py-1.5 px-3 rounded-xl border transition-all whitespace-nowrap ${
-                          isActive
-                            ? isDark
-                              ? 'bg-[#38A8FF]/20 border-[#38A8FF] text-[#38A8FF] font-bold shadow-[0_0_12px_rgba(56,168,255,0.3)]'
-                              : 'bg-[#0070F3]/15 border-[#0070F3] text-[#0070F3] font-bold'
-                            : isDark
-                              ? 'border-[#38A8FF]/20 text-slate-300 hover:text-[#38A8FF] hover:border-[#38A8FF]/50 bg-[#0A1F3D]/60 font-semibold'
-                              : 'border-slate-200 text-slate-700 hover:text-[#0070F3] hover:border-[#0070F3]/40 bg-slate-100 font-semibold'
-                        }`
-                      : `text-xs 2xl:text-sm py-1 whitespace-nowrap relative transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:transition-all after:duration-200 ${
-                          isActive
-                            ? isDark
-                              ? 'text-[#38A8FF] font-bold after:w-full after:bg-[#38A8FF]'
-                              : 'text-[#0070F3] font-bold after:w-full after:bg-[#0070F3]'
-                            : isDark
-                              ? 'text-slate-300 hover:text-[#38A8FF] font-medium after:w-0 after:bg-[#38A8FF] hover:after:w-full'
-                              : 'text-slate-700 hover:text-[#0070F3] font-medium after:w-0 after:bg-[#0070F3] hover:after:w-full'
-                        }`
-                  }
-                >
-                  {link.label}
-                </NavLink>
-              );
-            })}
+            {navLinks.map((link) => (
+              <NavLink
+                key={link.label}
+                to={link.to}
+                end={link.to === '/'}
+                className={({ isActive }) =>
+                  `text-xs 2xl:text-sm py-1 whitespace-nowrap relative transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:transition-all after:duration-200 ${
+                    isActive
+                      ? isDark
+                        ? 'text-[#38A8FF] font-bold after:w-full after:bg-[#38A8FF]'
+                        : 'text-[#0070F3] font-bold after:w-full after:bg-[#0070F3]'
+                      : isDark
+                        ? 'text-slate-300 hover:text-[#38A8FF] font-medium after:w-0 after:bg-[#38A8FF] hover:after:w-full'
+                        : 'text-slate-700 hover:text-[#0070F3] font-medium after:w-0 after:bg-[#0070F3] hover:after:w-full'
+                  }`
+                }
+              >
+                {link.label}
+              </NavLink>
+            ))}
           </nav>
 
           {/* Right Action buttons */}
@@ -174,23 +160,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenSearch
             </button>
 
             <ThemeToggleButton />
-
-            <Link
-              to="/dashboard"
-              className={`p-2 rounded-xl border transition-all cursor-pointer ${
-                location.pathname === '/dashboard' || location.pathname === '/admin'
-                  ? isDark
-                    ? 'bg-[#38A8FF]/20 border-[#38A8FF] text-[#38A8FF]'
-                    : 'bg-[#0070F3]/15 border-[#0070F3] text-[#0070F3]'
-                  : isDark
-                    ? 'bg-[#0D2A4A] border-slate-700 text-slate-200 hover:text-[#2EA8FF]'
-                    : 'bg-slate-100 border-slate-200 text-slate-700 hover:text-[#0070F3]'
-              }`}
-              aria-label="Open Dashboard"
-              title="Dashboard (Leads & Blog Manager)"
-            >
-              <LayoutDashboard className="w-4 h-4" />
-            </Link>
 
             <button
               id="mobile-menu-toggle-btn"

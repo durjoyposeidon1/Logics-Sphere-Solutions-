@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { getBlogBySlug, getAllBlogs, subscribeAllBlogs, BlogPost } from '../services/blogService';
 import { MarkdownRenderer } from '../components/MarkdownRenderer';
+import { FloatingTableOfContents } from '../components/FloatingTableOfContents';
 import {
   ChevronRight,
   Clock,
@@ -32,6 +33,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onOpenConsultati
   const [copiedShare, setCopiedShare] = useState(false);
   const [post, setPost] = useState<BlogPost | null>(() => (slug ? getBlogBySlug(slug) || null : null));
   const [allBlogs, setAllBlogs] = useState<BlogPost[]>(getAllBlogs);
+  const articleContentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!slug) return;
@@ -77,6 +79,9 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onOpenConsultati
     const pageTitle = `${post.title} | LogicSphere Solutions Resources`;
     const pageDescription = post.metaDescription || post.excerpt;
     const currentUrl = `https://www.logicspheresolutions.online/blog/${post.slug}`;
+    const resolvedCoverImage = post.coverImage?.startsWith('http')
+      ? post.coverImage
+      : `https://www.logicspheresolutions.online${post.coverImage || '/images/blog/paid-search.jpg'}`;
 
     document.title = pageTitle;
 
@@ -96,11 +101,11 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onOpenConsultati
     updateOrCreateMeta('property', 'og:description', pageDescription);
     updateOrCreateMeta('property', 'og:url', currentUrl);
     updateOrCreateMeta('property', 'og:type', 'article');
-    updateOrCreateMeta('property', 'og:image', post.coverImage);
+    updateOrCreateMeta('property', 'og:image', resolvedCoverImage);
     updateOrCreateMeta('name', 'twitter:card', 'summary_large_image');
     updateOrCreateMeta('name', 'twitter:title', pageTitle);
     updateOrCreateMeta('name', 'twitter:description', pageDescription);
-    updateOrCreateMeta('name', 'twitter:image', post.coverImage);
+    updateOrCreateMeta('name', 'twitter:image', resolvedCoverImage);
 
     // Canonical link tag
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
@@ -127,7 +132,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onOpenConsultati
           headline: post.title,
           description: pageDescription,
           url: currentUrl,
-          image: post.coverImage,
+          image: resolvedCoverImage,
           datePublished: post.createdAt,
           dateModified: post.updatedAt,
           inLanguage: 'en-US',
@@ -239,7 +244,7 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onOpenConsultati
           <div className="absolute top-1/2 -right-24 w-80 h-80 bg-[#0070F3]/20 rounded-full blur-3xl" />
         </div>
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-400 mb-6 font-medium">
             <Link to="/" className="hover:text-[#2EA8FF] transition-colors">Home</Link>
@@ -275,85 +280,82 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onOpenConsultati
               </div>
             </div>
 
-            <div className="flex items-center gap-4 text-slate-400 ml-auto">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-slate-400 ml-auto">
               <span className="flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5 text-[#2EA8FF]" />
                 <span>{post.readingTime}</span>
               </span>
-              <span>•</span>
+              <span>&middot;</span>
               <span className="flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-[#2EA8FF]" />
-                <span>{new Date(post.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+                <span>Published {new Date(post.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
               </span>
+              {post.updatedAt && (
+                <>
+                  <span>&middot;</span>
+                  <span className="text-slate-300 font-medium">
+                    Updated {new Date(post.updatedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+                  </span>
+                </>
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Main Content Grid */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
-        
-        {/* Cover Image */}
-        {post.coverImage && (
-          <div className="rounded-3xl overflow-hidden aspect-video bg-slate-100 shadow-xl border border-slate-200 mb-8">
-            <img
-              src={post.coverImage}
-              alt={post.title}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        )}
+      {/* 2. Main Content Grid with Floating Table of Contents */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-10 items-start">
+          {/* Primary Reading Column */}
+          <div className="lg:col-span-8 min-w-0">
+            {/* Cover Image */}
+            {post.coverImage && (
+              <div className="rounded-3xl overflow-hidden aspect-video bg-slate-100 shadow-xl border border-slate-200 mb-8">
+                <img
+                  src={post.coverImage}
+                  alt={post.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
 
-        {/* Lead Excerpt */}
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm mb-8 border-l-4 border-l-[#0070F3]">
-          <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium">
-            {post.excerpt}
-          </p>
-        </div>
-
-        {/* Key Takeaways Box (AdSense high-value summary) */}
-        {post.keyTakeaways && post.keyTakeaways.length > 0 && (
-          <div className="bg-gradient-to-br from-blue-50/70 to-slate-50 p-6 sm:p-8 rounded-3xl border border-blue-100 mb-10 shadow-xs">
-            <div className="flex items-center gap-2 mb-4">
-              <Sparkles className="w-5 h-5 text-[#0070F3]" />
-              <h2 className="text-base sm:text-lg font-bold text-[#071A2F]">Key Strategic Takeaways</h2>
+            {/* Lead Excerpt */}
+            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm mb-8">
+              <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium">
+                {post.excerpt}
+              </p>
             </div>
-            <ul className="space-y-2.5">
-              {post.keyTakeaways.map((takeaway, idx) => (
-                <li key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span className="leading-relaxed">{takeaway}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
 
-        {/* Table of Contents */}
-        {post.tableOfContents && post.tableOfContents.length > 0 && (
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs mb-10">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-1.5">
-              <FileText className="w-4 h-4 text-[#0070F3]" />
-              <span>Table of Contents</span>
-            </h2>
-            <nav className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium">
-              {post.tableOfContents.map((toc) => (
-                <a
-                  key={toc.id}
-                  href={`#${toc.id}`}
-                  className="text-slate-600 hover:text-[#0070F3] hover:underline p-1.5 rounded transition-colors"
-                >
-                  {toc.title}
-                </a>
-              ))}
-            </nav>
-          </div>
-        )}
+            {/* Tracked Article Scope: Takeaways + Full Body */}
+            <div ref={articleContentRef}>
+              {/* Key Takeaways Box (AdSense high-value summary) */}
+              {post.keyTakeaways && post.keyTakeaways.length > 0 && (
+                <div className="bg-gradient-to-br from-blue-50/70 to-slate-50 p-6 sm:p-8 rounded-3xl border border-blue-100 mb-10 shadow-xs">
+                  <div className="flex items-center gap-2 mb-4">
+                    <Sparkles className="w-5 h-5 text-[#0070F3]" />
+                    <h2
+                      id="key-strategic-takeaways"
+                      className="scroll-mt-28 text-base sm:text-lg font-bold text-[#071A2F]"
+                    >
+                      Key Strategic Takeaways
+                    </h2>
+                  </div>
+                  <ul className="space-y-2.5">
+                    {post.keyTakeaways.map((takeaway, idx) => (
+                      <li key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-slate-700">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <span className="leading-relaxed">{takeaway}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
-        {/* Full Article Body */}
-        <div className="bg-white p-6 sm:p-12 rounded-3xl border border-slate-200 shadow-sm">
-          <MarkdownRenderer content={post.content} />
-        </div>
+              {/* Full Article Body */}
+              <div className="bg-white p-6 sm:p-10 xl:p-12 rounded-3xl border border-slate-200 shadow-sm">
+                <MarkdownRenderer content={post.content} />
+              </div>
+            </div>
 
         {/* Tags */}
         {post.tags && post.tags.length > 0 && (
@@ -416,8 +418,11 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onOpenConsultati
             </div>
             <h3 className="text-lg font-bold text-[#071A2F]">{post.author.name}</h3>
             <p className="text-xs text-slate-500 mb-2">{post.author.title}</p>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Shantono Mitra is the Founder & CEO of LogicSphere Solutions. He specializes in full-funnel media buying (Google Ads & Meta Ads), high-converting landing page engineering, and ROI-aligned client acquisition systems.
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-2">
+              Shantono Mitra is the Founder &amp; CEO of LogicSphere Solutions. He specializes in full-funnel media buying (Google Ads &amp; Meta Ads), high-converting landing page engineering, and custom ERP/POS software architecture.
+            </p>
+            <p className="text-[11px] text-slate-500 leading-relaxed">
+              <strong>Editorial Independence Note:</strong> Every guide is reviewed against live ad-platform documentation and technical specifications, updated periodically, and kept independent of automated display advertisements.
             </p>
           </div>
         </div>
@@ -492,6 +497,19 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onOpenConsultati
           </div>
         )}
 
+          </div>
+
+          {/* Floating Sticky Table of Contents Sidebar (Desktop) & Floating Drawer (Mobile/Tablet) */}
+          <div className="lg:col-span-4">
+            <FloatingTableOfContents
+              containerRef={articleContentRef}
+              contentKey={post.id}
+              mode="sidebar"
+              surface="light"
+              title="Table of Contents"
+            />
+          </div>
+        </div>
       </div>
     </article>
   );

@@ -40,6 +40,9 @@ Allow: /blog/beginners-guide-to-landing-pages-and-lead-generation
 Allow: /blog/how-to-improve-website-speed-and-mobile-user-experience
 Allow: /blog/how-custom-erp-pos-inventory-software-transforms-businesses
 Allow: /blog/guide-to-school-hospital-hr-management-software
+Allow: /blog/server-side-gtm-and-meta-capi-attribution-guide
+Allow: /blog/ecommerce-checkout-cro-and-unit-economics-guide
+Allow: /blog/b2b-crm-pipeline-and-pos-inventory-audit-checklist
 
 # Legal, Privacy & Compliance Pages
 Allow: /privacy-policy

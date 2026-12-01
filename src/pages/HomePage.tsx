@@ -423,14 +423,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
                     <FileText className="w-5 h-5" />
                   </div>
                   <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                    10 Deep Guides
+                    13 Deep Guides
                   </span>
                 </div>
                 <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#38A8FF] transition-colors drop-shadow-sm">
                   Resources &amp; Growth Blog
                 </h3>
                 <p className="text-xs text-slate-200 leading-relaxed mb-4">
-                  In-depth guides comparing Google Ads vs Meta Ads, ERP &amp; POS architecture, small business SEO, and conversion engineering.
+                  In-depth guides comparing Google Ads vs Meta Ads, Server-Side CAPI, ERP &amp; POS architecture, small business SEO, and conversion engineering.
                 </p>
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
                   <span>Read Articles</span>
@@ -505,13 +505,22 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
                   Featured Strategy &amp; Software Guides
                 </h2>
               </div>
-              <Link
-                to="/blog"
-                className="inline-flex items-center gap-2 text-xs font-bold text-[#48D8FF] hover:text-white transition-colors"
-              >
-                <span>Browse All 10 In-Depth Guides</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link
+                  to="/resources"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 hover:text-white transition-colors"
+                >
+                  <span>Open ROAS Calculator</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/blog"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-[#48D8FF] hover:text-white transition-colors"
+                >
+                  <span>Browse All 13 In-Depth Guides</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

@@ -45,7 +45,7 @@ export const TrustSection: React.FC = () => {
             transition={{ duration: 0.5 }}
             className="flex items-center justify-center gap-2 text-xs font-mono font-bold tracking-widest text-[#38A8FF] uppercase mb-4"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#48D8FF] animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#48D8FF]" />
             <span>Trusted Growth Partner</span>
           </motion.div>
           

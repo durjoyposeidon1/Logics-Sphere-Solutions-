@@ -320,7 +320,7 @@ export const FixedBackgroundVideo: React.FC = () => {
           muted={isMuted}
           playsInline
           preload="auto"
-          poster={videoSettings.posterUrl || 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1920&q=80'}
+          poster={videoSettings.posterUrl || '/images/blog/seo-engineering.jpg'}
           onError={handleVideoError}
           onCanPlay={() => {
             if (videoRef.current && isPlaying) {

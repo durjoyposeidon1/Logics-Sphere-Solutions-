@@ -27,7 +27,7 @@ export const PrivacyPolicyPage: React.FC = () => {
           </h1>
 
           <p className="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
-            Effective Date: March 15, 2026 • Last Updated: October 2026. This policy outlines how LogicSphere Solutions collects, utilizes, and protects your information, including mandatory Google AdSense and cookie disclosures.
+            Effective Date: March 15, 2026 • Last Updated: December 1, 2026. This policy outlines how LogicSphere Solutions collects, utilizes, and protects your information, including mandatory Google AdSense and cookie disclosures.
           </p>
         </div>
       </section>

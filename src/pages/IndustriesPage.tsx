@@ -32,34 +32,34 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({ onOpenConsultati
       painPoint: 'Generic lead forms produce 80% invalid contact numbers and tire-kickers who cannot afford the property.',
       solution: 'Multi-step qualification surveys, localized radius geo-fencing, and immediate WhatsApp CRM routing with verified income checks.',
       keyChannels: ['Meta CAPI Video Reels', 'Google High-Intent Search', 'Retargeting Carousels'],
-      expectedCPL: '$18 - $42 per verified qualified buyer',
+      expectedCPL: 'KPI Focus: Cost Per Qualified Buyer Inquiry',
     },
     {
       title: 'Healthcare Clinics & Specialized Medical',
       icon: Heart,
       summary: 'Fill surgical and clinic schedules with private-pay patients seeking dental implants, aesthetic surgery, and cardiology.',
       painPoint: 'Strict medical advertising policy restrictions, high ad account ban rates, and high cost-per-click on broad keywords.',
-      solution: 'HIPAA/policy-compliant landing funnels, symptom-based educational video hooks, and single-click appointment scheduling.',
+      solution: 'Policy-compliant landing funnels, symptom-based educational video hooks, and single-click appointment scheduling.',
       keyChannels: ['Google Local Service Ads', 'Meta Educational Reels', 'Google Search STAG'],
-      expectedCPL: '$22 - $55 per booked consultation',
+      expectedCPL: 'KPI Focus: Cost Per Booked Patient Consultation',
     },
     {
       title: 'B2B & Professional Consultancies',
       icon: Briefcase,
       summary: 'Attract corporate executives, CTOs, and managing directors for high-ticket service contracts and software demos.',
       painPoint: 'Long sales cycles and difficulty reaching high-level corporate decision-makers online.',
-      solution: 'Gated benchmark reports, high-intent Google Search for service terms, and dynamic retargeting sequences.',
+      solution: 'Gated technical playbooks, high-intent Google Search for service terms, and dynamic retargeting sequences.',
       keyChannels: ['Google B2B Search', 'Executive LinkedIn Funnels', 'Automated Email CRM Sequences'],
-      expectedCPL: '$45 - $95 per enterprise discovery call',
+      expectedCPL: 'KPI Focus: Cost Per Sales-Qualified Discovery Call',
     },
     {
       title: 'E-Commerce & High-Growth D2C Brands',
       icon: ShoppingBag,
-      summary: 'Scale customer acquisition with high blended ROAS across paid social and search shopping channels.',
-      painPoint: 'High customer acquisition cost (CAC) and tracking blindness following privacy updates.',
-      solution: 'Meta CAPI server-side tracking, aggressive weekly UGC hook testing sprints, and high-converting cart-recovery funnels.',
-      keyChannels: ['Meta CAPI Video Ads', 'Google Shopping & PMax', 'Klaviyo Email Retargeting'],
-      expectedCPL: '3.5x - 5.2x Blended ROAS',
+      summary: 'Scale customer acquisition with net-margin Blended MER discipline across paid social and search shopping channels.',
+      painPoint: 'High customer acquisition cost (CAC) and tracking blindness following browser privacy updates.',
+      solution: 'Meta CAPI server-side tracking, structured weekly creative testing sprints, and streamlined checkout funnels.',
+      keyChannels: ['Meta CAPI Video Ads', 'Google Shopping & PMax', 'Email Cart-Recovery Flows'],
+      expectedCPL: 'KPI Focus: Contribution Margin & Blended MER',
     },
   ];
 
@@ -144,8 +144,8 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({ onOpenConsultati
                     </div>
                     <div>
                       <h3 className="text-xl font-bold text-white drop-shadow-sm">{item.title}</h3>
-                      <span className="text-xs text-emerald-400 font-semibold bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
-                        Target: {item.expectedCPL}
+                      <span className="text-xs text-[#48D8FF] font-semibold">
+                        {item.expectedCPL}
                       </span>
                     </div>
                   </div>
@@ -204,7 +204,11 @@ export const IndustriesPage: React.FC<IndustriesPageProps> = ({ onOpenConsultati
             Don't See Your Specific Industry Listed?
           </h3>
           <p className="text-sm sm:text-base text-slate-200 max-w-xl mx-auto mb-8 drop-shadow-sm">
-            Our data-driven customer acquisition methodology applies to any business with high-value transactions. Schedule a free discovery session to review your unit economics.
+            Every sector has unique auction CPCs, closing rates, and gross margins. Estimate your allowable acquisition budget using our{' '}
+            <Link to="/resources" className="text-[#48D8FF] underline font-semibold">
+              Break-Even ROAS Calculator
+            </Link>{' '}
+            or schedule a complimentary discovery session to review your unit economics.
           </p>
           <button
             type="button"

@@ -27,7 +27,7 @@ export const TermsPage: React.FC = () => {
           </h1>
 
           <p className="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
-            Effective Date: March 15, 2026. Please read these terms carefully before accessing the website or engaging services provided by LogicSphere Solutions.
+            Effective Date: March 15, 2026 • Last Updated: December 1, 2026. Please read these terms carefully before accessing the website or engaging services provided by LogicSphere Solutions.
           </p>
         </div>
       </section>
@@ -50,7 +50,7 @@ export const TermsPage: React.FC = () => {
               2. Description of Agency Services
             </h2>
             <p>
-              LogicSphere Solutions, founded and led by <strong>Shantono Mitra</strong>, provides specialized digital marketing, media buying, search engine optimization, and custom web development services, including:
+              LogicSphere Solutions, founded and led by <strong>Shantono Mitra</strong>, provides specialized digital marketing, media buying, search engine optimization, web development, and custom software engineering services, including:
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
               <li>High-converting client acquisition systems and lead qualification funnels.</li>
@@ -58,6 +58,7 @@ export const TermsPage: React.FC = () => {
               <li>Meta Ads (Facebook and Instagram) performance media buying and CAPI server-side tracking.</li>
               <li>Technical Search Engine Optimization (SEO) and Schema.org structured data engineering.</li>
               <li>Custom responsive web engineering and conversion landing page development.</li>
+              <li>Custom software development: Business Management, Inventory &amp; Stock, POS &amp; Billing, Double-Entry Accounting, Custom CRM/ERP, HR &amp; Payroll, and School/Hospital Management software.</li>
               <li>Strategic consultation, ad account audits, and marketing performance analysis.</li>
             </ul>
           </section>

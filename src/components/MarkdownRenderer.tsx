@@ -83,7 +83,10 @@ function renderInline(text: string): React.ReactNode[] {
 }
 
 function toAnchorId(heading: string): string {
-  return heading
+  const plain = heading
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/[*_`]/g, '');
+  return plain
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '');
@@ -92,6 +95,19 @@ function toAnchorId(heading: string): string {
 export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, className = '' }) => {
   const rawBlocks = content.split(/\n\n+/);
   const blocks: string[] = [];
+  const usedHeadingIds = new Set<string>();
+
+  const claimAnchorId = (rawText: string, index: number) => {
+    const base = toAnchorId(rawText) || `section-${index + 1}`;
+    let candidate = base;
+    let suffix = 2;
+    while (usedHeadingIds.has(candidate)) {
+      candidate = `${base}-${suffix}`;
+      suffix++;
+    }
+    usedHeadingIds.add(candidate);
+    return candidate;
+  };
 
   // Re-merge fenced code blocks that may contain blank lines
   let inCodeBlock = false;
@@ -128,11 +144,12 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
         // Heading 2
         if (trimmed.startsWith('## ')) {
           const text = trimmed.replace(/^##\s+/, '');
+          const anchorId = claimAnchorId(text, idx);
           return (
             <h2
               key={idx}
-              id={toAnchorId(text)}
-              className="text-2xl sm:text-3xl font-extrabold text-[#071A2F] pt-6 pb-2 border-b border-slate-200"
+              id={anchorId}
+              className="scroll-mt-28 text-2xl sm:text-3xl font-extrabold text-[#071A2F] pt-6 pb-2 border-b border-slate-200"
               style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
             >
               {renderInline(text)}
@@ -143,11 +160,12 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, cla
         // Heading 3
         if (trimmed.startsWith('### ')) {
           const text = trimmed.replace(/^###\s+/, '');
+          const anchorId = claimAnchorId(text, idx);
           return (
             <h3
               key={idx}
-              id={toAnchorId(text)}
-              className="text-xl sm:text-2xl font-bold text-[#071A2F] pt-5 pb-1 border-b border-slate-100"
+              id={anchorId}
+              className="scroll-mt-28 text-xl sm:text-2xl font-bold text-[#071A2F] pt-5 pb-1 border-b border-slate-100"
               style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
             >
               {renderInline(text)}

@@ -211,11 +211,22 @@ const SITEMAP_DATA: SitemapItem[] = [
     path: '/blog',
     url: 'https://www.logicspheresolutions.online/blog',
     title: 'Growth Insights & Strategy Articles Hub',
-    description: 'Comprehensive guides, ad account benchmarks, and technical web design analysis from Shantono Mitra.',
+    description: '13 original in-depth guides covering media buying, server-side attribution, conversion web design, and ERP/POS software from Shantono Mitra.',
     category: 'insights',
     priority: '0.85',
     changefreq: 'daily',
-    lastmod: '2026-10-22',
+    lastmod: '2026-12-01',
+  },
+  {
+    path: '/resources',
+    url: 'https://www.logicspheresolutions.online/resources',
+    title: 'Marketing Economics Toolkit & ROAS Calculator',
+    description: 'Interactive Break-Even CPA & ROAS calculator, structured implementation tracks, and technical marketing glossary.',
+    category: 'insights',
+    priority: '0.85',
+    changefreq: 'weekly',
+    lastmod: '2026-12-01',
+    badge: 'Interactive Tool',
   },
   {
     path: '/blog/google-ads-vs-meta-ads-for-small-businesses',
@@ -324,7 +335,40 @@ const SITEMAP_DATA: SitemapItem[] = [
     category: 'insights',
     priority: '0.85',
     changefreq: 'monthly',
-    lastmod: '2026-11-15',
+    lastmod: '2026-11-29',
+    badge: 'Article',
+  },
+  {
+    path: '/blog/server-side-gtm-and-meta-capi-attribution-guide',
+    url: 'https://www.logicspheresolutions.online/blog/server-side-gtm-and-meta-capi-attribution-guide',
+    title: 'Server-Side Google Tag Manager & Meta Conversions API (CAPI) Attribution Guide',
+    description: 'Complete blueprint for event deduplication, first-party custom subdomains, Match Quality tuning, and Enhanced Conversions.',
+    category: 'insights',
+    priority: '0.85',
+    changefreq: 'monthly',
+    lastmod: '2026-12-01',
+    badge: 'Article',
+  },
+  {
+    path: '/blog/ecommerce-checkout-cro-and-unit-economics-guide',
+    url: 'https://www.logicspheresolutions.online/blog/ecommerce-checkout-cro-and-unit-economics-guide',
+    title: 'E-Commerce Checkout Optimization & Unit Economics Guide for Profitable Ad Scaling',
+    description: 'Improve checkout completion rates while governing ad spend using Break-Even ROAS, gross margin targets, and Blended MER.',
+    category: 'insights',
+    priority: '0.85',
+    changefreq: 'monthly',
+    lastmod: '2026-12-01',
+    badge: 'Article',
+  },
+  {
+    path: '/blog/b2b-crm-pipeline-and-pos-inventory-audit-checklist',
+    url: 'https://www.logicspheresolutions.online/blog/b2b-crm-pipeline-and-pos-inventory-audit-checklist',
+    title: 'B2B CRM Pipeline & Multi-Branch POS Inventory Audit Checklist',
+    description: 'A 24-point operational diagnostic covering lead SLA latency, multi-branch stock reconciliation, and RBAC permission hygiene.',
+    category: 'insights',
+    priority: '0.85',
+    changefreq: 'monthly',
+    lastmod: '2026-12-01',
     badge: 'Article',
   },
 
@@ -598,7 +642,7 @@ ${SITEMAP_DATA.map(
                 Last Updated
               </span>
               <div className="text-2xl font-black text-white">
-                Nov 2026
+                Dec 2026
               </div>
             </div>
 

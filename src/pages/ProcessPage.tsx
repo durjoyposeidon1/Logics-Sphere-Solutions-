@@ -146,9 +146,6 @@ export const ProcessPage: React.FC<ProcessPageProps> = ({ onOpenConsultation }) 
                       Stage 0{idx + 1}
                     </span>
                   </div>
-                  <div className="absolute top-2.5 right-2.5 z-20">
-                    <span className="text-[10px] font-mono text-slate-400">60 FPS</span>
-                  </div>
                   
                   <LottieProcessAnimation
                     stageIndex={idx}
