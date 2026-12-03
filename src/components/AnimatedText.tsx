@@ -38,13 +38,11 @@ export const AnimatedWordReveal: React.FC<AnimatedWordRevealProps> = ({
   const wordVariants = {
     hidden: {
       opacity: 0,
-      y: 18,
-      filter: 'blur(4px)',
+      y: 12,
     },
     visible: {
       opacity: 1,
       y: 0,
-      filter: 'blur(0px)',
       transition: {
         type: 'spring' as const,
         damping: 24,
@@ -115,9 +113,9 @@ export const TextRotator: React.FC<TextRotatorProps> = ({
       <AnimatePresence mode="wait">
         <motion.span
           key={words[index]}
-          initial={{ y: 28, opacity: 0, filter: 'blur(6px)' }}
-          animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
-          exit={{ y: -28, opacity: 0, filter: 'blur(6px)' }}
+          initial={{ y: 24, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -24, opacity: 0 }}
           transition={{
             type: 'spring' as const,
             damping: 20,

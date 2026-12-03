@@ -18,19 +18,16 @@ export const db = firebaseConfig.firestoreDatabaseId
   ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
   : getFirestore(app);
 
-// Critical constraint: Validate connection on boot
+// Validate Firestore connectivity against a publicly readable configuration document
 export async function validateFirestoreConnection(): Promise<void> {
   try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
+    await getDocFromServer(doc(db, 'settings', 'media_branding'));
   } catch (error) {
     if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.warn('Firebase client is offline. Please check your network or Firebase configuration.');
+      console.warn('Firebase client is offline. Using local cached configuration.');
     }
   }
 }
-
-// Call on startup
-validateFirestoreConnection();
 
 // Standardized error handler for Firestore operations according to Firebase Skill
 export enum OperationType {

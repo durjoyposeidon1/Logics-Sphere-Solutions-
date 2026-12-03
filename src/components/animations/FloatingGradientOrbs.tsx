@@ -114,19 +114,21 @@ export const FloatingGradientOrbs: React.FC<FloatingGradientOrbsProps> = ({
       style={{ opacity }}
       aria-hidden="true"
     >
-      {activeOrbs.map((orb) => (
-        <motion.div
-          key={orb.id}
-          className={`absolute rounded-full bg-gradient-to-tr ${orb.color} ${orb.size}`}
-          style={{
-            ...orb.initialPosition,
-            filter: `blur(${blurAmount}px)`,
-            willChange: 'transform',
-          }}
-          animate={orb.animate}
-          transition={orb.transition}
-        />
-      ))}
+      <div className="hidden md:block absolute inset-0">
+        {activeOrbs.map((orb) => (
+          <motion.div
+            key={orb.id}
+            className={`absolute rounded-full bg-gradient-to-tr ${orb.color} ${orb.size}`}
+            style={{
+              ...orb.initialPosition,
+              filter: `blur(${blurAmount}px)`,
+              willChange: 'transform',
+            }}
+            animate={orb.animate}
+            transition={orb.transition}
+          />
+        ))}
+      </div>
     </div>
   );
 };

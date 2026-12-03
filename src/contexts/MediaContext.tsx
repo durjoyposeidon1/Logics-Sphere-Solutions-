@@ -2,10 +2,8 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import {
   MediaSettings,
   DEFAULT_MEDIA_SETTINGS,
-  subscribeMediaSettings,
-  saveMediaSettings as persistMediaSettings,
   getCachedMediaSettings,
-} from '../services/mediaSettingsService';
+} from '../services/mediaDefaults';
 
 interface MediaContextType {
   settings: MediaSettings;
@@ -22,11 +20,42 @@ export const MediaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [settings, setSettings] = useState<MediaSettings>(getCachedMediaSettings);
 
   useEffect(() => {
-    const unsubscribe = subscribeMediaSettings((newSettings) => {
-      setSettings(newSettings);
-    });
-    return () => unsubscribe();
+    if (typeof window === 'undefined') return;
+    let isCancelled = false;
+    let unsubscribe: (() => void) | undefined;
+
+    const startSubscription = () => {
+      import('../services/mediaSettingsService')
+        .then(({ subscribeMediaSettings }) => {
+          if (isCancelled) return;
+          unsubscribe = subscribeMediaSettings((newSettings) => {
+            if (!isCancelled) setSettings(newSettings);
+          });
+        })
+        .catch(() => {});
+    };
+
+    const isPriorityRoute = /^\/(admin|dashboard|about)/.test(window.location.pathname);
+    if (isPriorityRoute) {
+      startSubscription();
+      return () => {
+        isCancelled = true;
+        if (unsubscribe) unsubscribe();
+      };
+    }
+
+    const timer = window.setTimeout(startSubscription, 2500);
+    return () => {
+      isCancelled = true;
+      window.clearTimeout(timer);
+      if (unsubscribe) unsubscribe();
+    };
   }, []);
+
+  const persistRemote = async (updated: MediaSettings) => {
+    const { saveMediaSettings } = await import('../services/mediaSettingsService');
+    await saveMediaSettings(updated);
+  };
 
   const updateSettings = async (partial: Partial<MediaSettings>) => {
     const updated: MediaSettings = {
@@ -42,7 +71,7 @@ export const MediaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       },
     };
     setSettings(updated);
-    await persistMediaSettings(updated);
+    await persistRemote(updated);
   };
 
   const updateVideoSettings = async (videoPartial: Partial<MediaSettings['videoBackground']>) => {
@@ -54,7 +83,7 @@ export const MediaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       },
     };
     setSettings(updated);
-    await persistMediaSettings(updated);
+    await persistRemote(updated);
   };
 
   const setCustomLogo = async (logo: string | null) => {
@@ -66,7 +95,7 @@ export const MediaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       },
     };
     setSettings(updated);
-    await persistMediaSettings(updated);
+    await persistRemote(updated);
   };
 
   const setFounderPhoto = async (photo: string | null) => {
@@ -78,7 +107,7 @@ export const MediaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       },
     };
     setSettings(updated);
-    await persistMediaSettings(updated);
+    await persistRemote(updated);
   };
 
   const setAgencyOfficePhoto = async (photo: string | null) => {
@@ -90,7 +119,7 @@ export const MediaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       },
     };
     setSettings(updated);
-    await persistMediaSettings(updated);
+    await persistRemote(updated);
   };
 
   return (

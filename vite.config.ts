@@ -27,6 +27,43 @@ export default defineConfig(() => {
     define: {
       'process.env.GEMINI_API_KEY': JSON.stringify(process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY || ''),
     },
+    build: {
+      sourcemap: true,
+      rollupOptions: {
+        output: {
+          manualChunks(id: string) {
+            if (!id.includes('node_modules')) return undefined;
+            if (
+              id.includes('/node_modules/firebase/') ||
+              id.includes('/node_modules/@firebase/') ||
+              id.includes('/node_modules/idb/') ||
+              id.includes('/node_modules/re2js/')
+            ) {
+              return 'vendor-firebase';
+            }
+            if (
+              id.includes('/node_modules/framer-motion/') ||
+              id.includes('/node_modules/motion-dom/') ||
+              id.includes('/node_modules/motion-utils/')
+            ) {
+              return 'vendor-motion';
+            }
+            if (id.includes('/node_modules/lucide-react/')) {
+              return 'vendor-icons';
+            }
+            if (
+              id.includes('/node_modules/react-dom/') ||
+              id.includes('/node_modules/react/') ||
+              id.includes('/node_modules/scheduler/') ||
+              id.includes('/node_modules/react-router')
+            ) {
+              return 'vendor-react';
+            }
+            return undefined;
+          },
+        },
+      },
+    },
     appType: 'spa' as const,
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

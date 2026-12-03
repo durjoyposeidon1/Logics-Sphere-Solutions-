@@ -25,9 +25,9 @@ export const CursorLightEffect: React.FC = () => {
   const smoothRingY = useSpring(mouseY, { damping: 22, stiffness: 320, mass: 0.2 });
 
   useEffect(() => {
-    // Check if user prefers reduced motion
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    if (prefersReducedMotion || isCoarsePointer) {
       setIsTouchDevice(true);
       return;
     }

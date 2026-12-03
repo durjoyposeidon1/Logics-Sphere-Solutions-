@@ -1,42 +1,77 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { COMPREHENSIVE_BLOG_ARTICLES } from './data/blogArticlesData';
 import { ThemeProvider, useTheme } from './contexts/ThemeContext';
 import { AuthProvider } from './contexts/AuthContext';
 import { MediaProvider } from './contexts/MediaContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
-import { ConsultationModal } from './components/ConsultationModal';
-import { GlobalSearchModal } from './components/GlobalSearchModal';
 import { CursorLightEffect } from './components/CursorLightEffect';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { JsonLdSchema } from './components/JsonLdSchema';
-import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { FixedBackgroundVideo } from './components/FixedBackgroundVideo';
 import { PageTransitionLoader } from './components/PageTransitionLoader';
 import { Analytics } from '@vercel/analytics/react';
 
-// Multi-Page Views
+// Eager HomePage for instant initial paint; lazy-load all secondary routes and modals
 import { HomePage } from './pages/HomePage';
-import { ServicesPage } from './pages/ServicesPage';
-import { AboutPage } from './pages/AboutPage';
-import { CaseStudiesPage } from './pages/CaseStudiesPage';
-import { IndustriesPage } from './pages/IndustriesPage';
-import { ProcessPage } from './pages/ProcessPage';
-import { ContactPage } from './pages/ContactPage';
-import { BlogPage } from './pages/BlogPage';
-import { ResourcesPage } from './pages/ResourcesPage';
-import { SitemapPage } from './pages/SitemapPage';
-import { AdminPage } from './pages/AdminPage';
-import { NotFoundPage } from './pages/NotFoundPage';
-import { BlogDetailPage } from './pages/BlogDetailPage';
-import { ServiceDetailPage } from './pages/ServiceDetailPage';
-import { PrivacyPolicyPage } from './pages/legal/PrivacyPolicyPage';
-import { TermsPage } from './pages/legal/TermsPage';
-import { DisclaimerPage } from './pages/legal/DisclaimerPage';
+
+const ConsultationModal = lazy(() =>
+  import('./components/ConsultationModal').then((m) => ({ default: m.ConsultationModal }))
+);
+const GlobalSearchModal = lazy(() =>
+  import('./components/GlobalSearchModal').then((m) => ({ default: m.GlobalSearchModal }))
+);
+const ServicesPage = lazy(() =>
+  import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const CaseStudiesPage = lazy(() =>
+  import('./pages/CaseStudiesPage').then((m) => ({ default: m.CaseStudiesPage }))
+);
+const IndustriesPage = lazy(() =>
+  import('./pages/IndustriesPage').then((m) => ({ default: m.IndustriesPage }))
+);
+const ProcessPage = lazy(() =>
+  import('./pages/ProcessPage').then((m) => ({ default: m.ProcessPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const BlogPage = lazy(() =>
+  import('./pages/BlogPage').then((m) => ({ default: m.BlogPage }))
+);
+const ResourcesPage = lazy(() =>
+  import('./pages/ResourcesPage').then((m) => ({ default: m.ResourcesPage }))
+);
+const SitemapPage = lazy(() =>
+  import('./pages/SitemapPage').then((m) => ({ default: m.SitemapPage }))
+);
+const AdminPage = lazy(() =>
+  import('./pages/AdminPage').then((m) => ({ default: m.AdminPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
+const BlogDetailPage = lazy(() =>
+  import('./pages/BlogDetailPage').then((m) => ({ default: m.BlogDetailPage }))
+);
+const ServiceDetailPage = lazy(() =>
+  import('./pages/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage }))
+);
+const PrivacyPolicyPage = lazy(() =>
+  import('./pages/legal/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage }))
+);
+const TermsPage = lazy(() =>
+  import('./pages/legal/TermsPage').then((m) => ({ default: m.TermsPage }))
+);
+const DisclaimerPage = lazy(() =>
+  import('./pages/legal/DisclaimerPage').then((m) => ({ default: m.DisclaimerPage }))
+);
 
 // Distinct SEO Metadata Definitions for Each Route
 interface RouteSEO {
@@ -155,103 +190,106 @@ function RouteSEOManager() {
   const location = useLocation();
 
   useEffect(() => {
+    let isCancelled = false;
+
     const normalizedPath =
       location.pathname.endsWith('/') && location.pathname.length > 1
         ? location.pathname.slice(0, -1)
         : location.pathname;
 
-    let meta: RouteSEO | undefined = ROUTE_METADATA[normalizedPath];
+    const applyMeta = (resolvedMeta: RouteSEO) => {
+      if (isCancelled) return;
+      document.title = resolvedMeta.title;
 
-    // Match /blog/:slug or /resources/:slug dynamically so articles never flash fallback titles
-    if (!meta && (normalizedPath.startsWith('/blog/') || normalizedPath.startsWith('/resources/'))) {
+      const updateOrCreateMetaTag = (
+        attributeKey: 'name' | 'property',
+        attributeValue: string,
+        content: string
+      ) => {
+        let element = document.querySelector(
+          `meta[${attributeKey}="${attributeValue}"]`
+        ) as HTMLMetaElement | null;
+
+        if (!element) {
+          element = document.createElement('meta');
+          element.setAttribute(attributeKey, attributeValue);
+          document.head.appendChild(element);
+        }
+        element.setAttribute('content', content);
+      };
+
+      const updateOrCreateLinkTag = (rel: string, href: string) => {
+        let element = document.querySelector(
+          `link[rel="${rel}"]`
+        ) as HTMLLinkElement | null;
+
+        if (!element) {
+          element = document.createElement('link');
+          element.setAttribute('rel', rel);
+          document.head.appendChild(element);
+        }
+        element.setAttribute('href', href);
+      };
+
+      let canonicalPath = normalizedPath === '/' ? '/' : normalizedPath;
+      if (normalizedPath === '/terms') {
+        canonicalPath = '/terms-of-service';
+      } else if (normalizedPath.startsWith('/resources/')) {
+        canonicalPath = `/blog/${normalizedPath.split('/')[2] || ''}`;
+      }
+
+      const currentUrl = `${SITE_ORIGIN}${canonicalPath}`;
+      const isPrivateAdminRoute = normalizedPath === '/admin' || normalizedPath === '/dashboard';
+
+      updateOrCreateMetaTag('name', 'description', resolvedMeta.description);
+      updateOrCreateMetaTag('name', 'robots', isPrivateAdminRoute ? 'noindex, nofollow' : 'index, follow');
+      updateOrCreateMetaTag('property', 'og:title', resolvedMeta.title);
+      updateOrCreateMetaTag('property', 'og:description', resolvedMeta.description);
+      updateOrCreateMetaTag('property', 'og:url', currentUrl);
+      updateOrCreateMetaTag('property', 'og:type', 'website');
+      updateOrCreateMetaTag('property', 'og:site_name', 'LogicSphere Solutions');
+      updateOrCreateMetaTag('name', 'twitter:card', 'summary_large_image');
+      updateOrCreateMetaTag('name', 'twitter:title', resolvedMeta.title);
+      updateOrCreateMetaTag('name', 'twitter:description', resolvedMeta.description);
+      updateOrCreateLinkTag('canonical', currentUrl);
+
+      if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
+        (window as any).gtag('config', 'G-ZGBB4LVD4J', {
+          page_path: location.pathname + location.search,
+          page_title: resolvedMeta.title,
+        });
+      }
+    };
+
+    const directMeta = ROUTE_METADATA[normalizedPath];
+    if (directMeta) {
+      applyMeta(directMeta);
+    } else if (normalizedPath.startsWith('/blog/') || normalizedPath.startsWith('/resources/')) {
       const slug = normalizedPath.split('/')[2];
-      const matchedArticle = COMPREHENSIVE_BLOG_ARTICLES.find((a) => a.slug === slug);
-      if (matchedArticle) {
-        meta = {
-          title: `${matchedArticle.title} | LogicSphere Solutions Resources`,
-          description: matchedArticle.metaDescription || matchedArticle.excerpt,
-        };
-      } else {
-        meta = {
-          title: 'Resource Article | LogicSphere Solutions',
-          description: 'Actionable digital marketing, conversion engineering, and enterprise software guides from LogicSphere Solutions.',
-        };
-      }
+      import('./data/blogArticlesData')
+        .then(({ COMPREHENSIVE_BLOG_ARTICLES }) => {
+          const matchedArticle = COMPREHENSIVE_BLOG_ARTICLES.find((a) => a.slug === slug);
+          applyMeta(
+            matchedArticle
+              ? {
+                  title: `${matchedArticle.title} | LogicSphere Solutions Resources`,
+                  description: matchedArticle.metaDescription || matchedArticle.excerpt,
+                }
+              : {
+                  title: 'Resource Article | LogicSphere Solutions',
+                  description:
+                    'Actionable digital marketing, conversion engineering, and enterprise software guides from LogicSphere Solutions.',
+                }
+          );
+        })
+        .catch(() => applyMeta(DEFAULT_METADATA));
+    } else {
+      applyMeta(DEFAULT_METADATA);
     }
 
-    const resolvedMeta = meta || DEFAULT_METADATA;
-
-    // 1. Update Document Title
-    document.title = resolvedMeta.title;
-
-    // Helper to safely create or update meta tags
-    const updateOrCreateMetaTag = (
-      attributeKey: 'name' | 'property',
-      attributeValue: string,
-      content: string
-    ) => {
-      let element = document.querySelector(
-        `meta[${attributeKey}="${attributeValue}"]`
-      ) as HTMLMetaElement | null;
-
-      if (!element) {
-        element = document.createElement('meta');
-        element.setAttribute(attributeKey, attributeValue);
-        document.head.appendChild(element);
-      }
-      element.setAttribute('content', content);
+    return () => {
+      isCancelled = true;
     };
-
-    // Helper to safely create or update link tags (e.g., canonical)
-    const updateOrCreateLinkTag = (rel: string, href: string) => {
-      let element = document.querySelector(
-        `link[rel="${rel}"]`
-      ) as HTMLLinkElement | null;
-
-      if (!element) {
-        element = document.createElement('link');
-        element.setAttribute('rel', rel);
-        document.head.appendChild(element);
-      }
-      element.setAttribute('href', href);
-    };
-
-    let canonicalPath = normalizedPath === '/' ? '/' : normalizedPath;
-    if (normalizedPath === '/terms') {
-      canonicalPath = '/terms-of-service';
-    } else if (normalizedPath.startsWith('/resources/')) {
-      canonicalPath = `/blog/${normalizedPath.split('/')[2] || ''}`;
-    }
-
-    const currentUrl = `${SITE_ORIGIN}${canonicalPath}`;
-    const isPrivateAdminRoute = normalizedPath === '/admin' || normalizedPath === '/dashboard';
-
-    // 2. Standard Search Engine Meta Description & Indexing Directive
-    updateOrCreateMetaTag('name', 'description', resolvedMeta.description);
-    updateOrCreateMetaTag('name', 'robots', isPrivateAdminRoute ? 'noindex, nofollow' : 'index, follow');
-
-    // 3. OpenGraph Social Share Tags
-    updateOrCreateMetaTag('property', 'og:title', resolvedMeta.title);
-    updateOrCreateMetaTag('property', 'og:description', resolvedMeta.description);
-    updateOrCreateMetaTag('property', 'og:url', currentUrl);
-    updateOrCreateMetaTag('property', 'og:type', 'website');
-    updateOrCreateMetaTag('property', 'og:site_name', 'LogicSphere Solutions');
-
-    // 4. Twitter / X Card Meta Tags
-    updateOrCreateMetaTag('name', 'twitter:card', 'summary_large_image');
-    updateOrCreateMetaTag('name', 'twitter:title', resolvedMeta.title);
-    updateOrCreateMetaTag('name', 'twitter:description', resolvedMeta.description);
-
-    // 5. Canonical Link
-    updateOrCreateLinkTag('canonical', currentUrl);
-
-    // 6. Dispatch SPA Pageview to Google Analytics (gtag.js)
-    if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
-      (window as any).gtag('config', 'G-ZGBB4LVD4J', {
-        page_path: location.pathname + location.search,
-        page_title: resolvedMeta.title,
-      });
-    }
   }, [location.pathname, location.search]);
 
   return null;
@@ -308,20 +346,10 @@ function AppLayout() {
         onOpenSearch={() => setIsSearchModalOpen(true)}
       />
 
-      {/* Main Multi-Page Routed Content with Framer Motion Page Transition Animations */}
+      {/* Main Multi-Page Routed Content */}
       <main className="flex-grow relative overflow-x-clip flex flex-col">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -14 }}
-            transition={{
-              duration: 0.28,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="flex-grow flex flex-col w-full"
-          >
+        <div className="flex-grow flex flex-col w-full">
+          <Suspense fallback={<div className="min-h-[70vh]" aria-hidden="true" />}>
             <Routes location={location}>
               <Route
                 path="/"
@@ -437,29 +465,36 @@ function AppLayout() {
               <Route path="/dashboard" element={<AdminPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
-          </motion.div>
-        </AnimatePresence>
+          </Suspense>
+        </div>
       </main>
 
       {/* Professional Footer */}
       <Footer onOpenSearch={() => setIsSearchModalOpen(true)} />
 
-      {/* Global Command Palette / Search Modal */}
-      <GlobalSearchModal
-        isOpen={isSearchModalOpen}
-        onClose={() => setIsSearchModalOpen(false)}
-        onOpenConsultation={() => {
-          setIsSearchModalOpen(false);
-          setIsConsultationModalOpen(true);
-        }}
-      />
+      {/* Lazy-mounted Global Search & Consultation Modals */}
+      {isSearchModalOpen && (
+        <Suspense fallback={null}>
+          <GlobalSearchModal
+            isOpen={isSearchModalOpen}
+            onClose={() => setIsSearchModalOpen(false)}
+            onOpenConsultation={() => {
+              setIsSearchModalOpen(false);
+              setIsConsultationModalOpen(true);
+            }}
+          />
+        </Suspense>
+      )}
 
-      {/* Global Interactive Consultation Modal with Firestore Database Storage */}
-      <ConsultationModal
-        isOpen={isConsultationModalOpen}
-        onClose={() => setIsConsultationModalOpen(false)}
-        onSuccessSubmit={() => {}}
-      />
+      {isConsultationModalOpen && (
+        <Suspense fallback={null}>
+          <ConsultationModal
+            isOpen={isConsultationModalOpen}
+            onClose={() => setIsConsultationModalOpen(false)}
+            onSuccessSubmit={() => {}}
+          />
+        </Suspense>
+      )}
 
       {/* Floating WhatsApp Action Button */}
       <a
@@ -474,8 +509,10 @@ function AppLayout() {
         <span className="hidden sm:inline text-sm font-semibold tracking-wide whitespace-nowrap">WhatsApp Us</span>
       </a>
 
-      {/* Vercel Web Analytics (Automatic Visitor, Pageview & Core Web Vitals Tracking) */}
-      <Analytics />
+      {/* Vercel Web Analytics (Active only on Vercel/production hosts to avoid local preview 404 console errors) */}
+      {typeof window !== 'undefined' &&
+        (window.location.hostname.endsWith('logicspheresolutions.online') ||
+          window.location.hostname.endsWith('.vercel.app')) && <Analytics />}
     </div>
   );
 }

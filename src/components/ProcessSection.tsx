@@ -13,7 +13,7 @@ import {
   Clock,
   Sparkles
 } from 'lucide-react';
-import { LottieProcessAnimation } from './animations';
+import { LottieProcessAnimation } from './animations/LottieProcessAnimation';
 
 export const ProcessSection: React.FC = () => {
   const [activeStep, setActiveStep] = useState<number>(0);

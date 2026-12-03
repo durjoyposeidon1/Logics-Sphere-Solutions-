@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ProcessSection } from '../components/ProcessSection';
-import { ScrollRevealHeading, ScrollRevealCard, LottieProcessAnimation } from '../components/animations';
+import { ScrollRevealHeading, ScrollRevealCard } from '../components/animations';
+import { LottieProcessAnimation } from '../components/animations/LottieProcessAnimation';
 import {
   ChevronRight,
   Zap,

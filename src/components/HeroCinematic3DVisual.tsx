@@ -166,16 +166,9 @@ export const HeroCinematic3DVisual: React.FC<HeroCinematic3DVisualProps> = ({
 
             {/* Center Luminous Crystalline Core */}
             <motion.div
-              className="relative z-10 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-[#38A8FF]/40 via-[#0A1F3D] to-[#48D8FF]/30 border border-[#48D8FF]/60 flex flex-col items-center justify-center shadow-[0_0_35px_rgba(56,168,255,0.45)] cursor-pointer"
-              whileHover={{ scale: 1.08 }}
-              animate={{
-                boxShadow: [
-                  '0 0 25px rgba(56,168,255,0.35)',
-                  '0 0 45px rgba(72,216,255,0.55)',
-                  '0 0 25px rgba(56,168,255,0.35)',
-                ],
-              }}
-              transition={{ duration: 3.5, repeat: Infinity }}
+              className="relative z-10 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-[#38A8FF]/40 via-[#0A1F3D] to-[#48D8FF]/30 border border-[#48D8FF]/60 flex flex-col items-center justify-center shadow-[0_0_32px_rgba(56,168,255,0.45)] cursor-pointer"
+              whileHover={{ scale: 1.06 }}
+              transition={{ duration: 0.2 }}
             >
               <ActiveIcon
                 className="w-8 h-8 sm:w-9 sm:h-9 text-[#F5F8FF] drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]"
@@ -188,9 +181,8 @@ export const HeroCinematic3DVisual: React.FC<HeroCinematic3DVisualProps> = ({
             {/* Floating Live Telemetry Badge (Corner Overlay in 3D Arena) */}
             <motion.div
               key={activeStage.id}
-              initial={{ opacity: 0, scale: 0.9, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.25 }}
               className="absolute bottom-2.5 right-2.5 px-3 py-1.5 rounded-xl bg-[#061426]/90 backdrop-blur-md border border-[#38A8FF]/30 shadow-lg text-right z-20"
             >
               <div className="text-[10px] text-[#8DA0BC] uppercase tracking-wider font-mono">
