@@ -61,11 +61,11 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
             </p>
 
             <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
-              Digital marketing, Google Ads, Meta Ads, SEO, lead generation, and high-performance web development for businesses in the USA, UK, Canada, and Bangladesh.
+              Digital marketing, Google Ads, Meta Ads, SEO, lead generation, and high-performance web development for businesses in the USA, UK, Canada, Bangladesh, and all over the world.
             </p>
 
             <div className="pt-1 text-xs text-slate-300">
-              <span>Serving Clients in the USA, UK, Canada &amp; Bangladesh</span>
+              <span>Serving Clients in the USA, UK, Canada &amp; All Over the World</span>
             </div>
 
             <div className="text-xs text-slate-400 pt-1">

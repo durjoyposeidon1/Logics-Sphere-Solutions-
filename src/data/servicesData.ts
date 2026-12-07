@@ -21,7 +21,7 @@ export interface DetailedService {
 
 export const WEB_DEVELOPMENT_FAQS = [
   {
-    q: 'What makes LogicSphere Solutions a reliable website development company for businesses in the USA, UK, and Canada?',
+    q: 'What makes LogicSphere Solutions a reliable website development company for businesses in the USA, UK, Canada, and worldwide?',
     a: 'We build websites around clear business outcomes rather than bloated themes. Every project combines custom responsive frontend engineering, semantic SEO structure, clean conversion paths, and direct communication with Founder & CEO Shantono Mitra.',
   },
   {
@@ -524,7 +524,7 @@ export const DETAILED_SERVICES: Record<string, DetailedService> = {
   badge: 'Core Asset',
   iconName: 'Code2',
   description:
-    'LogicSphere Solutions is a website development company building custom, mobile-responsive, and SEO-friendly websites for small businesses, startups, and e-commerce brands across the USA, UK, and Canada.',
+    'LogicSphere Solutions is a website development company building custom, mobile-responsive, and SEO-friendly websites for small businesses, startups, and e-commerce brands across the USA, UK, Canada, and all over the world.',
   targetAudience:
     'Small business owners, startups, entrepreneurs, and e-commerce companies looking for custom website development and stronger conversion performance.',
   deliverables: [

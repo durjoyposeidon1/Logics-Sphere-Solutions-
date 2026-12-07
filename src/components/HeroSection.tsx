@@ -43,9 +43,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </h1>
 
             <p className="mb-7 max-w-2xl text-base sm:text-lg text-slate-700 dark:text-slate-200 leading-relaxed">
-              We help businesses across the USA, UK, Canada, and Bangladesh attract customers,
-              generate qualified leads, and grow online through strategic digital marketing and
-              high-performance web development.
+              We help businesses across the USA, UK, Canada, Bangladesh, and all over the world
+              attract customers, generate qualified leads, and grow online through strategic digital
+              marketing and high-performance web development.
             </p>
 
             {/* Primary & Secondary CTAs */}
@@ -112,10 +112,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
               <div>
                 <div className="text-base sm:text-lg font-extrabold text-[#0066CC] dark:text-[#38A8FF]">
-                  USA · UK · CA · BD
+                  USA · UK · CA · Worldwide
                 </div>
                 <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                  Campaigns &amp; websites built for global and local buyers.
+                  Campaigns &amp; websites built for clients all over the world.
                 </p>
               </div>
             </div>

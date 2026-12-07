@@ -409,7 +409,7 @@ function buildWebDevelopmentJsonLd(): string {
       },
       telephone: '+8801618921651',
       email: 'Shantonu.mitra9@gmail.com',
-      areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
+      areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh', 'Worldwide'],
       sameAs: ['https://wa.me/8801618921651'],
     },
     {
@@ -428,9 +428,9 @@ function buildWebDevelopmentJsonLd(): string {
       name: 'Website Development Services',
       serviceType: 'Website Development Company',
       description:
-        'LogicSphere Solutions is a trusted website development company offering custom, small business, and e-commerce website development services for USA, UK & Canada.',
+        'LogicSphere Solutions is a trusted website development company offering custom, small business, and e-commerce web services for USA, UK, Canada & worldwide.',
       provider: { '@id': `${origin}/#organization` },
-      areaServed: ['United States', 'United Kingdom', 'Canada'],
+      areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh', 'Worldwide'],
       audience: {
         '@type': 'BusinessAudience',
         audienceType: 'Small business owners, startups, entrepreneurs, and e-commerce companies',
@@ -508,7 +508,7 @@ function buildWebDevelopmentMainHtml(): string {
   ];
 
   const steps = [
-    { step: '01', title: 'Discovery & Requirements', desc: 'We review your business model, target buyers in the USA, UK, Canada, or local markets, competitors, and site objectives.' },
+    { step: '01', title: 'Discovery & Requirements', desc: 'We review your business model, target buyers in the USA, UK, Canada, and all over the world, competitors, and site objectives.' },
     { step: '02', title: 'Sitemap & UX Planning', desc: 'We organize page structure, navigation paths, heading hierarchy, and clear calls to action before design begins.' },
     { step: '03', title: 'Custom Development', desc: 'We build responsive React, TypeScript, and Tailwind CSS interfaces with clean code, WebP assets, and accessibility.' },
     { step: '04', title: 'QA, SEO & Tracking Setup', desc: 'We verify mobile layouts, contact routing, metadata, Schema.org markup, and GA4 / Google Tag Manager events.' },
@@ -531,7 +531,7 @@ function buildWebDevelopmentMainHtml(): string {
 
     <figure style="margin: 0 0 28px;">
       <img src="/images/services/custom-website-development-agency.webp" alt="Custom website development company engineering responsive React and TypeScript business websites" width="960" height="540" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
-      <figcaption style="font-size: 13px; color: #475569; margin-top: 8px;">Conversion-focused business website design and custom frontend architecture for USA, UK, and Canada clients.</figcaption>
+      <figcaption style="font-size: 13px; color: #475569; margin-top: 8px;">Conversion-focused business website design and custom frontend architecture for USA, UK, Canada, and global clients.</figcaption>
     </figure>
 
     <section style="margin-bottom: 32px;">
@@ -559,7 +559,7 @@ function buildWebDevelopmentMainHtml(): string {
 
     <section style="margin-bottom: 32px;">
       <h2 style="font-size: 26px; color: #071A2F; margin: 0 0 12px;">Small Business Website Development</h2>
-      <p style="color: #334155; margin: 0 0 12px;">When prospective customers in the USA, UK, or Canada evaluate a local business or emerging startup, your website is the first proof of credibility. Our small business website development prioritizes clear service explanations, scannable layouts, and straightforward consultation forms across all <a href="/industries" style="color: #0066CC; font-weight: 600;">industries we serve</a>.</p>
+      <p style="color: #334155; margin: 0 0 12px;">When prospective customers in the USA, UK, Canada, or anywhere around the world evaluate a local business or emerging startup, your website is the first proof of credibility. Our small business website development prioritizes clear service explanations, scannable layouts, and straightforward consultation forms across all <a href="/industries" style="color: #0066CC; font-weight: 600;">industries we serve</a>.</p>
     </section>
 
     <section style="margin-bottom: 32px;">
@@ -610,7 +610,7 @@ function buildWebDevelopmentMainHtml(): string {
 
   return wrapArticlePage(
     'Website Development Company for High-Converting Business Websites',
-    'LogicSphere Solutions builds fast, mobile-responsive, and SEO-ready websites for small businesses, startups, and e-commerce brands across the USA, UK, and Canada.',
+    'LogicSphere Solutions builds fast, mobile-responsive, and SEO-ready websites for small businesses, startups, and e-commerce brands across the USA, UK, Canada, and all over the world.',
     bodyHtml
   );
 }
@@ -1061,7 +1061,7 @@ function getStaticRoutes(): PrerenderRouteEntry[] {
       route: '/services/web-development',
       title: 'Website Development Company | LogicSphere Solutions',
       description:
-        'LogicSphere Solutions is a trusted website development company offering custom, small business, and e-commerce website development services for USA, UK & Canada.',
+        'LogicSphere Solutions is a trusted website development company offering custom, small business, and e-commerce web services for USA, UK, Canada & worldwide.',
       image: `${SITE_ORIGIN}/images/services/custom-website-development-agency.webp`,
       mainHtml: buildWebDevelopmentMainHtml(),
       jsonLdScript: buildWebDevelopmentJsonLd(),

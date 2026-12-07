@@ -40,7 +40,7 @@ export const JsonLdSchema: React.FC = () => {
       },
       telephone: '+8801618921651',
       email: 'Shantonu.mitra9@gmail.com',
-      areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
+      areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh', 'Worldwide'],
       openingHoursSpecification: [
         {
           '@type': 'OpeningHoursSpecification',
@@ -56,7 +56,7 @@ export const JsonLdSchema: React.FC = () => {
           contactType: 'sales',
           email: 'Shantonu.mitra9@gmail.com',
           availableLanguage: ['English'],
-          areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
+          areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh', 'Worldwide'],
         },
         {
           '@type': 'ContactPoint',
@@ -64,7 +64,7 @@ export const JsonLdSchema: React.FC = () => {
           contactType: 'customer support',
           email: 'Shantonu.mitra9@gmail.com',
           availableLanguage: ['English'],
-          areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
+          areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh', 'Worldwide'],
         },
       ],
       sameAs: ['https://wa.me/8801618921651'],
@@ -95,7 +95,7 @@ export const JsonLdSchema: React.FC = () => {
             description:
               'Synchronized customer acquisition campaigns combining paid search, paid social, conversion landing pages, and qualified lead funnels.',
             provider: { '@id': `${origin}/#organization` },
-            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
+            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh', 'Worldwide'],
           },
         },
         {
@@ -109,7 +109,7 @@ export const JsonLdSchema: React.FC = () => {
             description:
               'Targeted Google Search and Performance Max campaigns with negative keyword sculpting and server-side conversion tracking.',
             provider: { '@id': `${origin}/#organization` },
-            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
+            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh', 'Worldwide'],
           },
         },
         {
@@ -123,7 +123,7 @@ export const JsonLdSchema: React.FC = () => {
             description:
               'Facebook and Instagram ad campaigns built with audience segmentation, creative testing, and Meta Conversions API tracking.',
             provider: { '@id': `${origin}/#organization` },
-            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
+            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh', 'Worldwide'],
           },
         },
         {
@@ -137,7 +137,7 @@ export const JsonLdSchema: React.FC = () => {
             description:
               'Technical site audits, structured data, Core Web Vitals performance improvements, and on-page search architecture.',
             provider: { '@id': `${origin}/#organization` },
-            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
+            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh', 'Worldwide'],
           },
         },
         {
@@ -151,7 +151,7 @@ export const JsonLdSchema: React.FC = () => {
             description:
               'Multi-step qualification funnels and landing pages that capture buyer intent and route qualified inquiries to your sales team.',
             provider: { '@id': `${origin}/#organization` },
-            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
+            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh', 'Worldwide'],
           },
         },
         {
@@ -165,7 +165,7 @@ export const JsonLdSchema: React.FC = () => {
             description:
               'Consistent brand communication, strategic content calendars, and audience engagement built to support long-term trust.',
             provider: { '@id': `${origin}/#organization` },
-            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
+            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh', 'Worldwide'],
           },
         },
         {
@@ -179,7 +179,7 @@ export const JsonLdSchema: React.FC = () => {
             description:
               'Fast, mobile-responsive business websites and conversion landing pages built with modern frontend engineering and Core Web Vitals optimization.',
             provider: { '@id': `${origin}/#organization` },
-            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
+            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh', 'Worldwide'],
           },
         },
         {
@@ -193,7 +193,7 @@ export const JsonLdSchema: React.FC = () => {
             description:
               'Custom Business Management, Inventory & Stock, POS & Billing, Accounting, CRM/ERP, HR, and School/Hospital Management software.',
             provider: { '@id': `${origin}/#organization` },
-            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
+            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh', 'Worldwide'],
           },
         },
       ],
@@ -223,10 +223,10 @@ export const JsonLdSchema: React.FC = () => {
         },
         {
           '@type': 'Question',
-          name: 'Do you work with businesses in the USA, UK, Canada, and Bangladesh?',
+          name: 'Do you work with businesses in the USA, UK, Canada, and worldwide?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes. We partner with service businesses, e-commerce brands, clinics, real estate companies, and B2B organizations across the United States, United Kingdom, Canada, and Bangladesh.',
+            text: 'Yes. We partner with service companies, clinics, real estate developers, e-commerce stores, and B2B firms across the United States, United Kingdom, Canada, Bangladesh, and all over the world.',
           },
         },
         {
@@ -278,9 +278,9 @@ export const JsonLdSchema: React.FC = () => {
         name: 'Website Development Services',
         serviceType: 'Website Development Company',
         description:
-          'LogicSphere Solutions is a trusted website development company offering custom, small business, and e-commerce website development services for USA, UK & Canada.',
+          'LogicSphere Solutions is a trusted website development company offering custom, small business, and e-commerce web services for USA, UK, Canada & worldwide.',
         provider: { '@id': `${origin}/#organization` },
-        areaServed: ['United States', 'United Kingdom', 'Canada'],
+        areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh', 'Worldwide'],
         audience: {
           '@type': 'BusinessAudience',
           audienceType: 'Small business owners, startups, entrepreneurs, and e-commerce companies',

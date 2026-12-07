@@ -146,7 +146,7 @@ const ROUTE_METADATA: Record<string, RouteSEO> = {
   },
   '/services/web-development': {
     title: 'Website Development Company | LogicSphere Solutions',
-    description: 'LogicSphere Solutions is a trusted website development company offering custom, small business, and e-commerce website development services for USA, UK & Canada.',
+    description: 'LogicSphere Solutions is a trusted website development company offering custom, small business, and e-commerce web services for USA, UK, Canada & worldwide.',
     image: 'https://www.logicspheresolutions.online/images/services/custom-website-development-agency.webp',
   },
   '/services/software-development': {

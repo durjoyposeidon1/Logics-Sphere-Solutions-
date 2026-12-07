@@ -240,8 +240,8 @@ const HOMEPAGE_FAQS = [
     a: 'LogicSphere Solutions provides digital marketing, Google Ads management, Meta Ads management, technical SEO services, lead generation systems, social media marketing, responsive business website development, and custom ERP/POS business software.',
   },
   {
-    q: 'Do you work with businesses in the USA, UK, Canada, and Bangladesh?',
-    a: 'Yes. We partner with service companies, clinics, real estate developers, e-commerce stores, and B2B firms across the United States, United Kingdom, Canada, and Bangladesh.',
+    q: 'Do you work with businesses in the USA, UK, Canada, and worldwide?',
+    a: 'Yes. We partner with service companies, clinics, real estate developers, e-commerce stores, and B2B firms across the United States, United Kingdom, Canada, Bangladesh, and all over the world.',
   },
   {
     q: 'How quickly can Google Ads, Meta Ads, or a new website go live?',
@@ -544,7 +544,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
                   </h3>
                   <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                     We tailor messaging, compliance, and landing experiences for audiences in the
-                    USA, UK, Canada, and Bangladesh.
+                    USA, UK, Canada, Bangladesh, and all over the world.
                   </p>
                 </div>
               </div>
@@ -925,7 +925,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
               </h2>
               <p className="text-base sm:text-lg text-slate-600 dark:text-slate-200 max-w-2xl mx-auto mb-8 leading-relaxed">
                 Speak directly with Founder &amp; CEO Shantono Mitra about your Google Ads, Meta
-                Ads, SEO, or business website goals in the USA, UK, Canada, or Bangladesh.
+                Ads, SEO, or business website goals in the USA, UK, Canada, or anywhere around the
+                world.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">

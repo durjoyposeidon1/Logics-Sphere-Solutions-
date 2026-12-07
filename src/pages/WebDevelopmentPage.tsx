@@ -79,7 +79,7 @@ const DEVELOPMENT_PROCESS = [
     step: '01',
     title: 'Discovery & Scope Alignment',
     description:
-      'Review your business goals, target buyers in the USA, UK, Canada, or global markets, competitor positioning, and required pages.',
+      'Review your business goals, target buyers in the USA, UK, Canada, and all over the world, competitor positioning, and required pages.',
   },
   {
     step: '02',
@@ -157,7 +157,7 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({ onOpenCo
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7">
               <p className="text-xs sm:text-sm font-semibold text-[#38A8FF] mb-3 tracking-wide">
-                LogicSphere Solutions <span aria-hidden="true">·</span> Serving USA, UK &amp; Canada
+                LogicSphere Solutions <span aria-hidden="true">·</span> Serving USA, UK, Canada &amp; Worldwide
               </p>
 
               <h1
@@ -175,8 +175,9 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({ onOpenCo
               <p className="text-base sm:text-lg text-slate-200 leading-relaxed mb-7 max-w-2xl">
                 LogicSphere Solutions builds fast, mobile-responsive, and SEO-ready websites for
                 small businesses, startups, and e-commerce brands across the United States, United
-                Kingdom, and Canada. From custom website development to focused landing pages, we
-                design web experiences engineered to turn visitors into real business inquiries.
+                Kingdom, Canada, and all over the world. From custom website development to focused
+                landing pages, we design web experiences engineered to turn visitors into real
+                business inquiries.
               </p>
 
               {/* Primary & Secondary Conversion CTAs */}
@@ -392,10 +393,11 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({ onOpenCo
                 Small Business Website Development
               </h2>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                When prospective customers in the USA, UK, or Canada evaluate a local business or
-                emerging startup, your website is often the first proof of credibility. Our small
-                business website development approach prioritizes clear service explanations,
-                scannable layouts, visible contact information, and straightforward consultation forms.
+                When prospective customers in the USA, UK, Canada, or anywhere around the world
+                evaluate a local business or emerging startup, your website is often the first proof
+                of credibility. Our small business website development approach prioritizes clear
+                service explanations, scannable layouts, visible contact information, and
+                straightforward consultation forms.
               </p>
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
                 Whether you run a clinic, real estate brokerage, B2B consultancy, or trade service,
@@ -575,7 +577,7 @@ export const WebDevelopmentPage: React.FC<WebDevelopmentPageProps> = ({ onOpenCo
             <div className="p-6 rounded-2xl bg-white dark:bg-[#0A1F3D]/70 border border-slate-200 dark:border-white/15">
               <Globe className="w-5 h-5 text-[#0066CC] dark:text-[#38A8FF] mb-3" aria-hidden="true" />
               <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
-                Built for USA, UK &amp; Canada Buyers
+                Built for USA, UK, Canada &amp; Global Buyers
               </h3>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 Clear English copywriting, intuitive layouts, and fast global CDN delivery suited

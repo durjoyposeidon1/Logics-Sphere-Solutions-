@@ -40,7 +40,7 @@ const STAGES: StageData[] = [
     title: 'Paid Media',
     channel: 'Google + Meta Ads',
     channelLabel: 'Audience Reach',
-    desc: 'Structured search and social campaigns designed for lead quality across the USA, UK, Canada, and Bangladesh.',
+    desc: 'Structured search and social campaigns designed for lead quality across the USA, UK, Canada, and all over the world.',
     icon: Target,
   },
   {
