@@ -81,8 +81,8 @@ interface RouteSEO {
 
 const ROUTE_METADATA: Record<string, RouteSEO> = {
   '/': {
-    title: 'LogicSphere Solutions — Performance Digital Marketing & Technology Agency',
-    description: 'Scale your business with data-driven performance media buying (Google Ads & Meta Ads), custom web development, and conversion-engineered acquisition systems.',
+    title: 'Digital Marketing & Web Development Agency | LogicSphere Solutions',
+    description: 'LogicSphere Solutions helps businesses grow with digital marketing, Google Ads, Meta Ads, SEO, lead generation, and professional web development services.',
   },
   '/services': {
     title: 'Digital Marketing & Web Development Services | LogicSphere Solutions',

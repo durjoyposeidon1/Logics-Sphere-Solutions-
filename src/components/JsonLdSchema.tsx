@@ -4,28 +4,28 @@ import { useLocation } from 'react-router-dom';
 /**
  * JsonLdSchema Component
  *
- * Implements Schema.org JSON-LD structured data markup to enhance search engine
- * visibility for LogicSphere Solutions' business services, leadership, contact info,
- * and service catalogs.
+ * Implements Schema.org JSON-LD structured data markup using accurate business details:
+ * Organization / ProfessionalService, WebSite, Service Catalog (linking to canonical service pages),
+ * and route-specific FAQPage / AboutPage / ContactPage / HowTo schemas.
  */
 export const JsonLdSchema: React.FC = () => {
   const location = useLocation();
 
   useEffect(() => {
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://www.logicspheresolutions.online';
+    const origin = 'https://www.logicspheresolutions.online';
     const currentUrl = `${origin}${location.pathname}`;
 
-    // Base Organization & Local/Professional Service Schema
     const baseOrganization = {
       '@type': ['ProfessionalService', 'Organization'],
       '@id': `${origin}/#organization`,
       name: 'LogicSphere Solutions',
       alternateName: 'LogicSphere',
+      slogan: 'Where Logic Meets Digital Growth.',
       url: origin,
       logo: `${origin}/logo.svg`,
-      image: `${origin}/logo.svg`,
+      image: `${origin}/images/blog/paid-search.jpg`,
       description:
-        'Data-driven digital marketing and technology solutions designed to help businesses attract high-intent buyers, generate qualified leads, and scale with confidence.',
+        'LogicSphere Solutions helps businesses grow with digital marketing, Google Ads, Meta Ads, SEO, lead generation, and professional web development services.',
       founder: {
         '@type': 'Person',
         name: 'Shantono Mitra',
@@ -35,9 +35,7 @@ export const JsonLdSchema: React.FC = () => {
       },
       telephone: '+8801618921651',
       email: 'Shantonu.mitra9@gmail.com',
-      priceRange: '$$',
-      currenciesAccepted: 'USD, EUR, BDT',
-      paymentAccepted: 'Wire Transfer, Credit Card, Bank Transfer',
+      areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
       openingHoursSpecification: [
         {
           '@type': 'OpeningHoursSpecification',
@@ -53,8 +51,7 @@ export const JsonLdSchema: React.FC = () => {
           contactType: 'sales',
           email: 'Shantonu.mitra9@gmail.com',
           availableLanguage: ['English'],
-          contactOption: 'TollFree',
-          areaServed: 'Worldwide',
+          areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
         },
         {
           '@type': 'ContactPoint',
@@ -62,135 +59,122 @@ export const JsonLdSchema: React.FC = () => {
           contactType: 'customer support',
           email: 'Shantonu.mitra9@gmail.com',
           availableLanguage: ['English'],
-          areaServed: 'Worldwide',
+          areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
         },
       ],
-      sameAs: [
-        'https://wa.me/8801618921651',
-      ],
+      sameAs: ['https://wa.me/8801618921651'],
       knowsAbout: [
         'Digital Marketing',
-        'Lead Generation',
-        'Google Ads Search & Performance Max',
-        'Meta Ads (Facebook & Instagram)',
-        'Conversion Rate Optimization',
-        'Full-Stack Web Development',
-        'Custom Software Development & ERP/POS Systems',
-        'CRM Integration',
+        'Google Ads Management',
+        'Meta Ads Management',
+        'Search Engine Optimization (SEO)',
+        'Lead Generation Services',
+        'Social Media Marketing',
+        'Website Development',
+        'Custom Software Development',
       ],
     };
 
-    // Services Catalog
     const servicesCatalog = {
       '@type': 'OfferCatalog',
-      name: 'Growth & Digital Marketing Services',
+      name: 'Digital Marketing, Web Development & Software Services',
       itemListElement: [
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            '@id': `${origin}/services#lead-generation`,
-            name: 'High-Converting Lead Generation',
-            serviceType: 'Lead Generation & Sales Funnels',
+            '@id': `${origin}/services/digital-marketing`,
+            url: `${origin}/services/digital-marketing`,
+            name: 'Digital Marketing',
+            serviceType: 'Full-Funnel Digital Marketing',
             description:
-              'Turn digital traffic into meaningful business opportunities through strategic campaigns, custom qualification funnels, and automated CRM routing.',
+              'Synchronized customer acquisition campaigns combining paid search, paid social, conversion landing pages, and qualified lead funnels.',
             provider: { '@id': `${origin}/#organization` },
-            offers: {
-              '@type': 'Offer',
-              price: '0',
-              priceCurrency: 'USD',
-              description: 'Free 30-Minute Growth Strategy Audit & Consultation',
-            },
+            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            '@id': `${origin}/services#google-ads`,
-            name: 'Google Ads & Search Acquisition',
+            '@id': `${origin}/services/google-ads`,
+            url: `${origin}/services/google-ads`,
+            name: 'Google Ads Management',
             serviceType: 'Search Engine Advertising (PPC)',
             description:
-              'Reach high-intent customers actively searching for your services with tailored Google Search, Performance Max campaigns, and negative keyword optimization.',
+              'Targeted Google Search and Performance Max campaigns with negative keyword sculpting and server-side conversion tracking.',
             provider: { '@id': `${origin}/#organization` },
-            offers: {
-              '@type': 'Offer',
-              price: '0',
-              priceCurrency: 'USD',
-              description: 'Free Account Audit & Strategic Keyword Plan',
-            },
+            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            '@id': `${origin}/services#meta-ads`,
-            name: 'Meta Ads (Facebook & Instagram)',
+            '@id': `${origin}/services/meta-ads`,
+            url: `${origin}/services/meta-ads`,
+            name: 'Meta Ads Management',
             serviceType: 'Paid Social Advertising',
             description:
-              'Targeted social advertising utilizing custom lookalike audiences, high-impact creative formats, and full-funnel retargeting to maximize return on ad spend.',
+              'Facebook and Instagram ad campaigns built with audience segmentation, creative testing, and Meta Conversions API tracking.',
             provider: { '@id': `${origin}/#organization` },
-            offers: {
-              '@type': 'Offer',
-              price: '0',
-              priceCurrency: 'USD',
-              description: 'Complimentary Campaign Audit & Creative Breakdown',
-            },
+            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            '@id': `${origin}/services#web-development`,
-            name: 'Conversion Web Engineering',
-            serviceType: 'Web Development & Optimization',
+            '@id': `${origin}/services/seo`,
+            url: `${origin}/services/seo`,
+            name: 'SEO Services',
+            serviceType: 'Technical & On-Page Search Engine Optimization',
             description:
-              'Fast, mobile-responsive custom websites engineered to build trust and convert visitors into inquiries with sub-second speeds and direct CRM integrations.',
+              'Technical site audits, structured data, Core Web Vitals performance improvements, and on-page search architecture.',
             provider: { '@id': `${origin}/#organization` },
-            offers: {
-              '@type': 'Offer',
-              price: '0',
-              priceCurrency: 'USD',
-              description: 'Free Website Performance & Conversion Audit',
-            },
+            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            '@id': `${origin}/services#social-media`,
-            name: 'Social Media Marketing & Brand Presence',
+            '@id': `${origin}/services/lead-generation`,
+            url: `${origin}/services/lead-generation`,
+            name: 'Lead Generation',
+            serviceType: 'Lead Generation & Qualification Funnels',
+            description:
+              'Multi-step qualification funnels and landing pages that capture buyer intent and route qualified inquiries to your sales team.',
+            provider: { '@id': `${origin}/#organization` },
+            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            '@id': `${origin}/services/social-media`,
+            url: `${origin}/services/social-media`,
+            name: 'Social Media Marketing',
             serviceType: 'Social Media Strategy & Content',
             description:
-              'Build market authority and genuine client trust with strategic content calendars, brand-aligned visual assets, and high-engagement copywriting.',
+              'Consistent brand communication, strategic content calendars, and audience engagement built to support long-term trust.',
             provider: { '@id': `${origin}/#organization` },
-            offers: {
-              '@type': 'Offer',
-              price: '0',
-              priceCurrency: 'USD',
-              description: 'Free Social Content & Competitor Brand Review',
-            },
+            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            '@id': `${origin}/services#seo`,
-            name: 'Search Engine Optimization (SEO)',
-            serviceType: 'Technical SEO & Structured Data',
+            '@id': `${origin}/services/web-development`,
+            url: `${origin}/services/web-development`,
+            name: 'Website Development',
+            serviceType: 'Business Website Design & Web Engineering',
             description:
-              'Earn sustainable search rankings with technical site audits, Schema.org JSON-LD structured data, Core Web Vitals speed optimization, and local citation tuning.',
+              'Fast, mobile-responsive business websites and conversion landing pages built with modern frontend engineering and Core Web Vitals optimization.',
             provider: { '@id': `${origin}/#organization` },
-            offers: {
-              '@type': 'Offer',
-              price: '0',
-              priceCurrency: 'USD',
-              description: 'Free Technical SEO & Website Review Consultation',
-            },
+            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
           },
         },
         {
@@ -198,55 +182,88 @@ export const JsonLdSchema: React.FC = () => {
           itemOffered: {
             '@type': 'Service',
             '@id': `${origin}/services/software-development`,
-            name: 'Custom Software Development & ERP/POS Systems',
-            serviceType: 'Enterprise Software Engineering',
+            url: `${origin}/services/software-development`,
+            name: 'Custom Software Development',
+            serviceType: 'Enterprise ERP, POS & Business Software Engineering',
             description:
-              'Bespoke Business Management, Inventory & Stock Management, POS & Billing, Accounting Systems, Custom CRM & ERP, HR & Employee Management, and School/Hospital Management Software.',
+              'Custom Business Management, Inventory & Stock, POS & Billing, Accounting, CRM/ERP, HR, and School/Hospital Management software.',
             provider: { '@id': `${origin}/#organization` },
-            offers: {
-              '@type': 'Offer',
-              price: '0',
-              priceCurrency: 'USD',
-              description: 'Free Software Architecture & Requirements Discovery Call',
-            },
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            '@id': `${origin}/services#digital-marketing`,
-            name: 'Full-Funnel Digital Marketing',
-            serviceType: 'Digital Marketing Strategy & Media Buying',
-            description:
-              'Synchronized customer acquisition systems combining paid search, performance social ads, conversion landing pages, and lead qualification funnels.',
-            provider: { '@id': `${origin}/#organization` },
-            offers: {
-              '@type': 'Offer',
-              price: '0',
-              priceCurrency: 'USD',
-              description: 'Free 30-Minute Growth Strategy Session',
-            },
+            areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
           },
         },
       ],
     };
 
-    // WebSite entity
     const websiteEntity = {
       '@type': 'WebSite',
       '@id': `${origin}/#website`,
       name: 'LogicSphere Solutions',
       url: origin,
-      description: 'Where Strategy Meets Digital Growth',
+      description: 'Where Logic Meets Digital Growth.',
       publisher: { '@id': `${origin}/#organization` },
       inLanguage: 'en-US',
     };
 
-    // Route-specific additions
-    const graph: any[] = [baseOrganization, websiteEntity];
+    const homeFaqEntity = {
+      '@type': 'FAQPage',
+      '@id': `${origin}/#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'What services does LogicSphere Solutions provide?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'LogicSphere Solutions provides full-funnel digital marketing, Google Ads management, Meta Ads management, technical SEO services, lead generation systems, social media marketing, business website development, and custom ERP/POS software development.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Do you work with businesses in the USA, UK, Canada, and Bangladesh?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. We partner with service businesses, e-commerce brands, clinics, real estate companies, and B2B organizations across the United States, United Kingdom, Canada, and Bangladesh.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How quickly can Google Ads, Meta Ads, or a business website launch?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Most paid acquisition campaigns and dedicated conversion landing pages launch within 5 to 7 business days after discovery and tracking setup. Full multi-page business websites and custom software projects follow milestone schedules scoped during consultation.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Do I retain ownership of my ad accounts, website, and analytics data?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes, 100%. Clients always keep administrative ownership of their Google Ads, Meta Business Manager, GA4 properties, domain registrations, and contracted website or software assets.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How do you improve lead quality and filter out unqualified inquiries?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Instead of sending paid clicks to generic forms, we combine negative keyword sculpting, intent-aligned landing pages, and multi-step qualification questions (service scope, location, budget readiness, and timeline) routed directly to WhatsApp or your CRM.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How can I request a free consultation or website audit?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Click "Get a Free Consultation" anywhere on the site, email Shantonu.mitra9@gmail.com, or message +880 1618-921651 on WhatsApp to book a direct 1-on-1 review with Founder & CEO Shantono Mitra.',
+          },
+        },
+      ],
+    };
 
-    if (location.pathname === '/' || location.pathname === '/services') {
+    const graph: unknown[] = [baseOrganization, websiteEntity];
+
+    if (location.pathname === '/') {
+      graph.push(servicesCatalog, homeFaqEntity);
+    } else if (location.pathname === '/services') {
       graph.push(servicesCatalog);
     }
 
@@ -257,66 +274,17 @@ export const JsonLdSchema: React.FC = () => {
         url: currentUrl,
         name: 'Contact & Free Strategy Consultation | LogicSphere Solutions',
         description:
-          'Connect directly with Shantono Mitra and the LogicSphere Solutions leadership team. Inquire about lead generation funnels, ad audits, and custom web development.',
+          'Connect directly with Shantono Mitra and the LogicSphere Solutions team. Inquire about digital marketing, Google Ads, Meta Ads, SEO, and web development.',
         mainEntity: { '@id': `${origin}/#organization` },
       };
 
-      const faqEntity = {
+      const contactFaqEntity = {
         '@type': 'FAQPage',
         '@id': `${currentUrl}#faq`,
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'How quickly can our ad campaigns and lead funnels go live?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Typically, campaigns go live within 5 to 7 business days. This gives us adequate time to conduct a thorough competitor intelligence audit, write conversion-engineered ad copy, build dedicated landing pages, and set up server-side conversion tracking telemetry.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Do I need a large or fixed budget to get started?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Not at all. Every growth strategy is customized around your specific goals and capacity. We engineer lean, high-ROI acquisition systems designed to turn initial test campaigns into profitable scaling with zero wasted spend.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Do I own my ad accounts and landing pages, or does the agency?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'You retain 100% full ownership of all ad accounts, custom domains, tracking pixels, and creative assets. We never hold your client data or ad accounts hostage.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'How do you filter tire-kickers and ensure leads are qualified?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'We don’t use generic single-click lead forms. We build multi-step qualification surveys that filter leads by budget, readiness to purchase, location, and decision timeline before routing them directly to your CRM, WhatsApp, or calendar.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'What reporting and transparency do you provide?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'You receive weekly video/performance summaries, 24/7 access to your live Looker Studio reporting dashboard, and direct weekly KPI breakdowns via email and WhatsApp.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Can we schedule a 1-on-1 strategy call with Shantono Mitra before deciding?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes, absolutely. Every prospective engagement begins with a free 30-minute founder growth consultation with Shantono Mitra to review your current bottlenecks and verify if our system is the right fit.',
-            },
-          },
-        ],
+        mainEntity: homeFaqEntity.mainEntity,
       };
 
-      graph.push(contactPageEntity, faqEntity);
+      graph.push(contactPageEntity, contactFaqEntity);
     }
 
     if (location.pathname === '/about') {
@@ -326,7 +294,7 @@ export const JsonLdSchema: React.FC = () => {
         url: currentUrl,
         name: 'About & Executive Leadership | LogicSphere Solutions',
         description:
-          'Learn about LogicSphere Solutions, founded by Shantono Mitra, focused on data-driven revenue growth, transparent performance marketing, and conversion engineering.',
+          'Learn about LogicSphere Solutions, founded by Shantono Mitra, focused on transparent performance marketing and conversion web engineering.',
         mainEntity: {
           '@type': 'Person',
           '@id': `${origin}/about#founder`,
@@ -336,7 +304,7 @@ export const JsonLdSchema: React.FC = () => {
           email: 'Shantonu.mitra9@gmail.com',
           telephone: '+8801618921651',
           description:
-            'Founder and growth engineer behind LogicSphere Solutions, specializing in Google Ads, high-converting lead generation funnels, and enterprise web solutions.',
+            'Founder and growth engineer behind LogicSphere Solutions, specializing in Google Ads, Meta Ads, lead generation funnels, and custom web solutions.',
         },
       };
 
@@ -347,39 +315,39 @@ export const JsonLdSchema: React.FC = () => {
       const processHowTo = {
         '@type': 'HowTo',
         '@id': `${currentUrl}#methodology`,
-        name: 'The 5-Stage Growth Methodology (Think to Grow)',
+        name: 'The 5-Stage Working Process (Discover to Grow)',
         description:
-          'Systematic 5-stage framework—Think, Strategize, Execute, Optimize, and Grow—engineered to transform digital ad spend into predictable revenue.',
+          'Systematic 5-stage framework—Discover, Strategy, Launch, Optimize, and Grow—designed to build measurable digital acquisition pipelines.',
         step: [
           {
             '@type': 'HowToStep',
             position: 1,
-            name: 'Think & Research',
-            text: 'Deep competitor research, audience persona segmentation, and conversion barrier diagnosis.',
+            name: 'Discover',
+            text: 'Understand your business model, buyer personas, competitors, and current conversion bottlenecks.',
           },
           {
             '@type': 'HowToStep',
             position: 2,
-            name: 'Strategize & Architect',
-            text: 'Formulating high-converting offer hooks, multi-step qualification funnels, and media budgets.',
+            name: 'Strategy',
+            text: 'Define target channels, offer messaging, landing page flow, and tracking architecture.',
           },
           {
             '@type': 'HowToStep',
             position: 3,
-            name: 'Execute & Launch',
-            text: 'Live deployment of campaigns on Google and Meta alongside landing pages and tracking telemetry.',
+            name: 'Launch',
+            text: 'Deploy fast web assets, conversion events, and structured Google Ads and Meta Ads campaigns.',
           },
           {
             '@type': 'HowToStep',
             position: 4,
-            name: 'Optimize & Refine',
-            text: 'Daily bid adjustments, negative keyword scrubbing, creative testing, and qualification improvements.',
+            name: 'Optimize',
+            text: 'Refine keywords, creatives, and landing experience based on verified conversion data.',
           },
           {
             '@type': 'HowToStep',
             position: 5,
-            name: 'Scale & Grow',
-            text: 'Budget expansion, lookalike modeling, channel diversification, and long-term client retention.',
+            name: 'Grow',
+            text: 'Scale winning acquisition channels sustainably while maintaining clear cost-per-lead discipline.',
           },
         ],
       };
@@ -387,13 +355,11 @@ export const JsonLdSchema: React.FC = () => {
       graph.push(processHowTo);
     }
 
-    // Assemble final JSON-LD document
     const jsonLdData = {
       '@context': 'https://schema.org',
       '@graph': graph,
     };
 
-    // Locate or create the JSON-LD script tag in the document head
     let scriptTag = document.getElementById('logicsphere-jsonld') as HTMLScriptElement | null;
     if (!scriptTag) {
       scriptTag = document.createElement('script');

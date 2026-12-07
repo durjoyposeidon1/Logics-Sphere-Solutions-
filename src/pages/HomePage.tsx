@@ -1,628 +1,985 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { HeroSection } from '../components/HeroSection';
 import { TrustSection } from '../components/TrustSection';
+import type { BlogPost } from '../services/blogService';
 import {
   ArrowRight,
-  Sparkles,
   Search,
   Share2,
   Code2,
   TrendingUp,
   Target,
-  BarChart3,
-  Layers,
-  CheckCircle2,
-  Zap,
+  MessagesSquare,
+  Globe,
+  Cpu,
   ShieldCheck,
-  Building2,
-  FileText,
+  BarChart3,
   UserCheck,
-  Send,
-  MessageSquare,
-  Cpu
+  Layers,
+  Building2,
+  Stethoscope,
+  ShoppingBag,
+  Store,
+  Briefcase,
+  GraduationCap,
+  ChevronDown,
+  MessageCircle,
+  Mail,
+  Phone,
+  Clock,
 } from 'lucide-react';
 
 interface HomePageProps {
   onOpenConsultation: () => void;
 }
 
+interface HomeServiceItem {
+  num: string;
+  title: string;
+  category: string;
+  slug: string;
+  icon: React.ElementType;
+  description: string;
+  ctaLabel: string;
+}
+
+const HOME_SERVICES: HomeServiceItem[] = [
+  {
+    num: '01',
+    title: 'Digital Marketing',
+    category: 'Full-Funnel Strategy',
+    slug: 'digital-marketing',
+    icon: Globe,
+    description:
+      'Synchronized digital marketing systems uniting paid search, paid social, conversion landing pages, and lead tracking around measurable revenue.',
+    ctaLabel: 'Explore Digital Marketing',
+  },
+  {
+    num: '02',
+    title: 'Google Ads Management',
+    category: 'Paid Search Acquisition',
+    slug: 'google-ads',
+    icon: Search,
+    description:
+      'Capture high-intent buyers actively searching for your products and services with negative keyword filtering, STAG ad groups, and clean GA4 telemetry.',
+    ctaLabel: 'Explore Google Ads',
+  },
+  {
+    num: '03',
+    title: 'Meta Ads Management',
+    category: 'Paid Social Scaling',
+    slug: 'meta-ads',
+    icon: Share2,
+    description:
+      'Generate qualified demand across Facebook and Instagram using audience segmentation, creative testing, and server-side Meta Conversions API.',
+    ctaLabel: 'Explore Meta Ads',
+  },
+  {
+    num: '04',
+    title: 'SEO Services',
+    category: 'Organic Visibility',
+    slug: 'seo',
+    icon: TrendingUp,
+    description:
+      'Improve organic search rankings and technical health through site speed optimization, Schema.org structured data, and on-page keyword architecture.',
+    ctaLabel: 'Explore SEO Services',
+  },
+  {
+    num: '05',
+    title: 'Lead Generation',
+    category: 'Qualification Funnels',
+    slug: 'lead-generation',
+    icon: Target,
+    description:
+      'Convert digital traffic into qualified sales conversations using multi-step inquiry forms and automated WhatsApp or CRM routing.',
+    ctaLabel: 'Explore Lead Generation',
+  },
+  {
+    num: '06',
+    title: 'Social Media Marketing',
+    category: 'Brand Presence',
+    slug: 'social-media',
+    icon: MessagesSquare,
+    description:
+      'Build consistent brand authority across social channels with structured content calendars, clear positioning, and buyer-focused communication.',
+    ctaLabel: 'Explore Social Media',
+  },
+  {
+    num: '07',
+    title: 'Website Development',
+    category: 'Business Website Design',
+    slug: 'web-development',
+    icon: Code2,
+    description:
+      'Fast, mobile-responsive business websites and conversion-focused landing pages engineered with clean code and Core Web Vitals performance.',
+    ctaLabel: 'Explore Web Development',
+  },
+  {
+    num: '08',
+    title: 'Custom Software Development',
+    category: 'Enterprise Systems',
+    slug: 'software-development',
+    icon: Cpu,
+    description:
+      'Tailored Business Management, POS & Billing, Inventory & Stock, Accounting, CRM/ERP, HR, and School or Hospital software built for daily operations.',
+    ctaLabel: 'Explore Software Engineering',
+  },
+];
+
+const WORKING_PROCESS = [
+  {
+    step: '01',
+    title: 'Discover',
+    duration: 'Week 1',
+    description:
+      'Audit your current website, ad accounts, buyer personas, and competitor positioning in your target regions.',
+  },
+  {
+    step: '02',
+    title: 'Strategy',
+    duration: 'Week 1–2',
+    description:
+      'Map target channels, negative keywords, landing page structure, and conversion tracking before launching.',
+  },
+  {
+    step: '03',
+    title: 'Launch',
+    duration: 'Week 2–3',
+    description:
+      'Deploy fast conversion pages, verified GA4/Meta CAPI events, and structured Google Ads or Meta Ads campaigns.',
+  },
+  {
+    step: '04',
+    title: 'Optimize',
+    duration: 'Weekly',
+    description:
+      'Cut wasted ad spend, A/B test headlines and inquiry steps, and refine targeting based on lead quality.',
+  },
+  {
+    step: '05',
+    title: 'Grow',
+    duration: 'Ongoing',
+    description:
+      'Expand profitable channels, compound organic SEO authority, and scale pipeline volume with clear cost controls.',
+  },
+];
+
+const INDUSTRIES_SERVED = [
+  {
+    title: 'Real Estate & Property',
+    icon: Building2,
+    summary:
+      'Budget-qualified property buyer and investor funnels pairing search intent with walkthrough video campaigns.',
+  },
+  {
+    title: 'Healthcare & Clinics',
+    icon: Stethoscope,
+    summary:
+      'Policy-compliant local search advertising, mobile appointment booking flows, and Google Business Profile authority.',
+  },
+  {
+    title: 'E-Commerce Brands',
+    icon: ShoppingBag,
+    summary:
+      'Server-side Meta CAPI attribution, Shopping feed optimization, and mobile checkout speed improvements.',
+  },
+  {
+    title: 'Local Service Businesses',
+    icon: Store,
+    summary:
+      'Geo-targeted Google Search campaigns and direct call or WhatsApp inquiry flows for high-intent local buyers.',
+  },
+  {
+    title: 'B2B & Professional Services',
+    icon: Briefcase,
+    summary:
+      'Credibility-driven business website design and consultation pipelines for legal, consulting, and technical firms.',
+  },
+  {
+    title: 'Retail, Schools & Institutions',
+    icon: GraduationCap,
+    summary:
+      'Multi-branch POS, inventory, accounting, and school or hospital management software unified with digital outreach.',
+  },
+];
+
+const FEATURED_BLUEPRINTS = [
+  {
+    category: 'Real Estate Architecture',
+    title: 'Budget-Gated Property Buyer Qualification Funnel',
+    summary:
+      'Replaces generic one-click ad forms with neighborhood exact-match Google Search, property walkthrough Reels, and a 4-step buyer qualification sequence routed directly to WhatsApp.',
+    specs: '4-Step Qualification · GTM + Meta CAPI · Instant WhatsApp Routing',
+    image: '/images/blog/real-estate.jpg',
+    alt: 'Real estate lead generation funnel and property marketing blueprint by LogicSphere Solutions',
+  },
+  {
+    category: 'Healthcare System',
+    title: 'Policy-Safe Clinic Search & Mobile Booking Flow',
+    summary:
+      'Pairs healthcare-compliant educational creatives with fast mobile appointment landing pages, LocalBusiness Schema.org markup, and Google Business Profile optimization.',
+    specs: 'Policy-Safe Ad Copy · Mobile-First Booking · LocalBusiness Schema',
+    image: '/images/blog/healthcare-school.jpg',
+    alt: 'Healthcare clinic digital marketing and appointment booking architecture',
+  },
+  {
+    category: 'Custom Software & ERP',
+    title: 'Multi-Branch POS, Inventory & Accounting Platform',
+    summary:
+      'Unifies live warehouse stock tracking, barcode POS billing counters, double-entry financial ledgers, and role-based access control into one web-accessible system.',
+    specs: 'Multi-Branch Stock · Thermal POS Ready · Role-Based Security',
+    image: '/images/blog/erp-pos.jpg',
+    alt: 'Custom ERP, POS billing, and multi-branch inventory software system architecture',
+  },
+];
+
+const HOMEPAGE_FAQS = [
+  {
+    q: 'What services does LogicSphere Solutions provide?',
+    a: 'LogicSphere Solutions provides digital marketing, Google Ads management, Meta Ads management, technical SEO services, lead generation systems, social media marketing, responsive business website development, and custom ERP/POS business software.',
+  },
+  {
+    q: 'Do you work with businesses in the USA, UK, Canada, and Bangladesh?',
+    a: 'Yes. We partner with service companies, clinics, real estate developers, e-commerce stores, and B2B firms across the United States, United Kingdom, Canada, and Bangladesh.',
+  },
+  {
+    q: 'How quickly can Google Ads, Meta Ads, or a new website go live?',
+    a: 'Focused Google Ads, Meta Ads, and dedicated conversion landing pages typically launch within 5 to 7 business days after discovery and conversion tracking setup. Full multi-page business websites and custom software are delivered on clear project milestones.',
+  },
+  {
+    q: 'Do I keep ownership of my ad accounts, website code, and analytics?',
+    a: 'Yes, 100%. You always retain administrative ownership of your Google Ads account, Meta Business Manager, Google Analytics 4 property, domain name, and contracted website or software assets.',
+  },
+  {
+    q: 'How do you filter unqualified inquiries and improve lead quality?',
+    a: 'We combine negative keyword sculpting, clear offer positioning on dedicated landing pages, and multi-step qualification questions (service type, location, timeline, and budget range) before routing leads to your sales team.',
+  },
+  {
+    q: 'How can I schedule a free consultation or website audit?',
+    a: 'Click "Get a Free Consultation" anywhere on this page, send an email to Shantonu.mitra9@gmail.com, or message +880 1618-921651 on WhatsApp to book a direct strategy review with Founder & CEO Shantono Mitra.',
+  },
+];
+
+const INITIAL_HOMEPAGE_POSTS: Pick<
+  BlogPost,
+  'slug' | 'title' | 'excerpt' | 'category' | 'readingTime' | 'createdAt' | 'updatedAt' | 'coverImage' | 'published'
+>[] = [
+  {
+    slug: 'google-ads-vs-meta-ads-for-small-businesses',
+    title: 'Google Ads vs. Meta Ads: Which Is Better for Small Businesses?',
+    excerpt:
+      'An in-depth comparison of search intent versus social discovery, realistic budget allocation, and hybrid acquisition funnels.',
+    category: 'Paid Advertising',
+    readingTime: '11 min read',
+    createdAt: '2026-03-15T09:00:00Z',
+    updatedAt: '2026-11-25T10:00:00Z',
+    coverImage: '/images/blog/paid-search.jpg',
+    published: true,
+  },
+  {
+    slug: 'practical-seo-guide-for-small-business-websites',
+    title: 'A Practical SEO Guide for Small Business Websites',
+    excerpt:
+      'Step-by-step technical SEO checklist covering semantic HTML, Schema.org JSON-LD markup, and Core Web Vitals optimization.',
+    category: 'Search Engine Optimization',
+    readingTime: '10 min read',
+    createdAt: '2026-03-18T09:00:00Z',
+    updatedAt: '2026-11-25T10:00:00Z',
+    coverImage: '/images/blog/seo-engineering.jpg',
+    published: true,
+  },
+  {
+    slug: 'how-custom-erp-pos-inventory-software-transforms-businesses',
+    title: 'How Custom ERP, POS & Inventory Management Software Transforms Growing Businesses',
+    excerpt:
+      'Eliminate stock discrepancies and manual spreadsheets by unifying multi-branch inventory, barcode POS billing, and accounting.',
+    category: 'Software & ERP',
+    readingTime: '12 min read',
+    createdAt: '2026-04-02T09:00:00Z',
+    updatedAt: '2026-11-25T10:00:00Z',
+    coverImage: '/images/blog/erp-pos.jpg',
+    published: true,
+  },
+];
+
+function getSafeBlogCardImage(coverImage?: string): string {
+  if (!coverImage || coverImage.includes('images.unsplash.com')) {
+    return '/images/blog/paid-search.jpg';
+  }
+  return coverImage;
+}
+
 export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
   const navigate = useNavigate();
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [latestPosts, setLatestPosts] = useState<
+    Array<
+      Pick<
+        BlogPost,
+        'slug' | 'title' | 'excerpt' | 'category' | 'readingTime' | 'createdAt' | 'updatedAt' | 'coverImage' | 'published'
+      >
+    >
+  >(INITIAL_HOMEPAGE_POSTS);
+
+  useEffect(() => {
+    let isCancelled = false;
+    let unsubscribe: (() => void) | undefined;
+
+    const timer = window.setTimeout(() => {
+      import('../services/blogService')
+        .then(({ subscribeAllBlogs }) => {
+          if (isCancelled) return;
+          unsubscribe = subscribeAllBlogs((posts) => {
+            if (isCancelled) return;
+            const publishedPosts = posts.filter((p) => p.published).slice(0, 3);
+            if (publishedPosts.length > 0) {
+              setLatestPosts(publishedPosts);
+            }
+          });
+        })
+        .catch(() => {});
+    }, 300);
+
+    return () => {
+      isCancelled = true;
+      window.clearTimeout(timer);
+      if (unsubscribe) unsubscribe();
+    };
+  }, []);
 
   return (
-    <div className="relative min-h-screen bg-transparent overflow-x-hidden">
-      {/* 
-        Transparent scrolling content layer (z-10)
-        The fixed Neural Network video sits persistently in the background from App.tsx.
-      */}
+    <div className="relative min-h-screen bg-transparent overflow-x-clip">
       <div className="relative z-10 bg-transparent">
-        {/* 1. Hero Section (Fully Transparent Glass Aesthetic) */}
+        {/* 1. Hero Section */}
         <HeroSection
           onOpenConsultation={onOpenConsultation}
           onExploreServices={() => navigate('/services')}
         />
 
-        {/* 2. Trust Badges & Tech Certifications */}
+        {/* 2. Trusted Business Solutions / Value Proposition */}
         <TrustSection />
 
-        {/* 3. Core Growth Services Preview (Gateway to Dedicated /services Page) */}
-        <section className="py-16 sm:py-20 relative bg-transparent">
+        {/* 3. Our Services (All 8 Core Services With Canonical Internal Links) */}
+        <section
+          id="services"
+          aria-labelledby="services-heading"
+          className="py-16 sm:py-22 relative bg-transparent"
+        >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#38A8FF]/15 text-[#38A8FF] border border-[#38A8FF]/30 text-xs font-bold tracking-wide uppercase mb-4">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Our Core Disciplines</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight drop-shadow-md">
-                Engineered for High-ROAS Client Acquisition
-              </h2>
-              <p className="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed drop-shadow-sm">
-                We combine performance media buying, algorithmic targeting, and custom conversion web development into unified, scalable growth systems.
-              </p>
-            </div>
-
-            {/* 4 Feature Solution Cards (Transparent glass over background video) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {/* Card 1: Google Ads */}
-              <div className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/50 transition-all duration-300 flex flex-col justify-between group backdrop-blur-[2px]">
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#38A8FF]/20 border border-[#38A8FF]/40 flex items-center justify-center text-[#48D8FF] mb-5 group-hover:scale-105 transition-transform">
-                    <Search className="w-6 h-6" />
-                  </div>
-                  <div className="text-xs font-bold text-[#38A8FF] tracking-wider uppercase mb-1">
-                    High-Intent Search
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2 drop-shadow-sm">
-                    Google Ads & PPC
-                  </h3>
-                  <p className="text-sm text-slate-200 leading-relaxed mb-4">
-                    Capture in-market buyers with negative keyword sculpting, Single-Theme Ad Groups, and automated Smart Bidding.
-                  </p>
-                  <ul className="space-y-2 mb-6 text-xs text-slate-200">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                      <span>Zero ad spend waste filtering</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                      <span>Server-side GA4 telemetry</span>
-                    </li>
-                  </ul>
-                </div>
-                <Link
-                  to="/services?service=google-ads"
-                  className="inline-flex items-center justify-between w-full pt-4 border-t border-white/10 text-xs font-bold text-[#38A8FF] group-hover:text-[#48D8FF] transition-colors"
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+              <div className="max-w-2xl">
+                <p className="text-xs sm:text-sm font-semibold text-[#0066CC] dark:text-[#38A8FF] mb-2">
+                  Our Services
+                </p>
+                <h2
+                  id="services-heading"
+                  className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight"
+                  style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif", textWrap: 'balance' }}
                 >
-                  <span>Explore Google Ads</span>
-                  <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-
-              {/* Card 2: Meta Ads */}
-              <div className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/50 transition-all duration-300 flex flex-col justify-between group backdrop-blur-[2px]">
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#38A8FF]/20 border border-[#38A8FF]/40 flex items-center justify-center text-[#48D8FF] mb-5 group-hover:scale-105 transition-transform">
-                    <Share2 className="w-6 h-6" />
-                  </div>
-                  <div className="text-xs font-bold text-[#38A8FF] tracking-wider uppercase mb-1">
-                    Paid Social Scaling
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2 drop-shadow-sm">
-                    Meta Ads (FB & IG)
-                  </h3>
-                  <p className="text-sm text-slate-200 leading-relaxed mb-4">
-                    Generate qualified demand through hook-driven creative testing, custom lookalikes, and Meta Conversions API (CAPI).
-                  </p>
-                  <ul className="space-y-2 mb-6 text-xs text-slate-200">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                      <span>Server-side CAPI tracking</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                      <span>Hook-retain-convert creatives</span>
-                    </li>
-                  </ul>
-                </div>
-                <Link
-                  to="/services?service=meta-ads"
-                  className="inline-flex items-center justify-between w-full pt-4 border-t border-white/10 text-xs font-bold text-[#38A8FF] group-hover:text-[#48D8FF] transition-colors"
-                >
-                  <span>Explore Meta Ads</span>
-                  <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-
-              {/* Card 3: Custom Web Engineering */}
-              <div className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/50 transition-all duration-300 flex flex-col justify-between group backdrop-blur-[2px]">
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#38A8FF]/20 border border-[#38A8FF]/40 flex items-center justify-center text-[#48D8FF] mb-5 group-hover:scale-105 transition-transform">
-                    <Code2 className="w-6 h-6" />
-                  </div>
-                  <div className="text-xs font-bold text-[#38A8FF] tracking-wider uppercase mb-1">
-                    Conversion Architecture
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2 drop-shadow-sm">
-                    Conversion Web Dev
-                  </h3>
-                  <p className="text-sm text-slate-200 leading-relaxed mb-4">
-                    Bespoke, lightning-fast landing funnels built with modern web technologies and engineered to turn traffic into paying clients.
-                  </p>
-                  <ul className="space-y-2 mb-6 text-xs text-slate-200">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                      <span>Sub-second page load times</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                      <span>Direct CRM & WhatsApp funnels</span>
-                    </li>
-                  </ul>
-                </div>
-                <Link
-                  to="/services?service=web-development"
-                  className="inline-flex items-center justify-between w-full pt-4 border-t border-white/10 text-xs font-bold text-[#38A8FF] group-hover:text-[#48D8FF] transition-colors"
-                >
-                  <span>Explore Web Dev</span>
-                  <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-
-              {/* Card 4: Technical SEO */}
-              <div className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/50 transition-all duration-300 flex flex-col justify-between group backdrop-blur-[2px]">
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#38A8FF]/20 border border-[#38A8FF]/40 flex items-center justify-center text-[#48D8FF] mb-5 group-hover:scale-105 transition-transform">
-                    <TrendingUp className="w-6 h-6" />
-                  </div>
-                  <div className="text-xs font-bold text-[#38A8FF] tracking-wider uppercase mb-1">
-                    Organic Authority
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2 drop-shadow-sm">
-                    Search Engine (SEO)
-                  </h3>
-                  <p className="text-sm text-slate-200 leading-relaxed mb-4">
-                    Schema architecture, Core Web Vitals optimization, and keyword clustering to dominate search engine results pages.
-                  </p>
-                  <ul className="space-y-2 mb-6 text-xs text-slate-200">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                      <span>Rich snippet JSON-LD schemas</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                      <span>Core Web Vitals green scores</span>
-                    </li>
-                  </ul>
-                </div>
-                <Link
-                  to="/services?service=seo"
-                  className="inline-flex items-center justify-between w-full pt-4 border-t border-white/10 text-xs font-bold text-[#38A8FF] group-hover:text-[#48D8FF] transition-colors"
-                >
-                  <span>Explore SEO</span>
-                  <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-
-              {/* Card 5: Software Development & ERP/POS */}
-              <div className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/50 transition-all duration-300 flex flex-col justify-between group backdrop-blur-[2px] md:col-span-2 lg:col-span-4">
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
-                  <div className="lg:col-span-2">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-12 h-12 rounded-xl bg-[#38A8FF]/20 border border-[#38A8FF]/40 flex items-center justify-center text-[#48D8FF] group-hover:scale-105 transition-transform">
-                        <Cpu className="w-6 h-6" />
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold text-[#38A8FF] tracking-wider uppercase">
-                          Custom Enterprise Architecture
-                        </div>
-                        <h3 className="text-xl font-bold text-white drop-shadow-sm">
-                          Software Development & ERP/POS Solutions
-                        </h3>
-                      </div>
-                    </div>
-                    <p className="text-sm text-slate-200 leading-relaxed mb-4">
-                      Tailor-made business automation software: Business Management, Inventory & Stock, POS & Billing, Accounting Systems, Custom CRM/ERP, HR & Payroll, and School/Hospital Management.
-                    </p>
-                    <div className="flex flex-wrap gap-2 text-xs text-slate-200">
-                      <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Business Management</span>
-                      <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Inventory & Stock</span>
-                      <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">POS & Billing</span>
-                      <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Accounting & Tax</span>
-                      <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">Custom CRM / ERP</span>
-                      <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">HR & Biometrics</span>
-                      <span className="px-2.5 py-1 rounded-md bg-white/5 border border-white/10">School & Hospital</span>
-                    </div>
-                  </div>
-                  <div className="flex flex-col justify-between h-full pt-4 lg:pt-0 lg:border-l lg:border-white/10 lg:pl-6">
-                    <div className="space-y-2 mb-4 text-xs text-slate-200">
-                      <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                        <span>Tailored multi-branch database architecture</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                        <span>Offline POS & thermal printer hardware ready</span>
-                      </div>
-                    </div>
-                    <Link
-                      to="/services/software-development"
-                      className="inline-flex items-center justify-between w-full pt-4 border-t border-white/10 text-xs font-bold text-[#38A8FF] group-hover:text-[#48D8FF] transition-colors"
-                    >
-                      <span>Explore Software Development & Modules</span>
-                      <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Direct Gateway Link to Dedicated Services Page */}
-            <div className="mt-12 text-center">
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[#0066CC] hover:bg-[#0052A3] text-white font-bold text-sm transition-all shadow-lg hover:shadow-[#38A8FF]/25 cursor-pointer"
-              >
-                <span>View All 8 Services & Full Deliverables</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* 4. Multi-Page Exploration Hub (Dedicated Page Gateways) */}
-        <section className="py-16 relative bg-transparent border-t border-b border-white/10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-              <div>
-                <span className="text-xs font-bold text-[#38A8FF] tracking-wider uppercase mb-2 block">
-                  Dedicated Website Hubs
-                </span>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight drop-shadow-md">
-                  Explore Dedicated Pages & Resources
+                  Digital Marketing, Web Development &amp; Growth Services
                 </h2>
               </div>
-              <p className="text-slate-200 text-sm max-w-md">
-                Each section of LogicSphere Solutions is hosted on its own dedicated, in-depth page with full data, strategy, and tools.
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-md leading-relaxed">
+                Every service integrates campaign execution with fast website engineering and clean
+                conversion tracking.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {/* Page 1: Solution Blueprints */}
-              <Link
-                to="/case-studies"
-                className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/60 transition-all duration-300 group backdrop-blur-[2px] block"
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform">
-                    <BarChart3 className="w-5 h-5" />
-                  </div>
-                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                    Architecture Blueprints
-                  </span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#38A8FF] transition-colors drop-shadow-sm">
-                  Solution Blueprints
-                </h3>
-                <p className="text-xs text-slate-200 leading-relaxed mb-4">
-                  Inspect technical acquisition funnels, server-side attribution setups, and custom ERP/POS software architectures built by our team.
-                </p>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
-                  <span>Explore Solution Blueprints</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Link>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {HOME_SERVICES.map((svc) => {
+                const Icon = svc.icon;
+                return (
+                  <article
+                    key={svc.slug}
+                    className="p-6 rounded-2xl bg-white/95 dark:bg-[#0A1F3D]/70 border border-slate-200 dark:border-white/15 hover:border-[#0066CC]/60 dark:hover:border-[#38A8FF]/55 transition-colors duration-200 flex flex-col justify-between group"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-5">
+                        <div className="w-10 h-10 rounded-xl bg-[#0066CC]/10 dark:bg-[#38A8FF]/15 border border-[#0066CC]/20 dark:border-[#38A8FF]/30 flex items-center justify-center text-[#0066CC] dark:text-[#48D8FF]">
+                          <Icon className="w-5 h-5" aria-hidden="true" />
+                        </div>
+                        <span className="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+                          {svc.num} <span aria-hidden="true">·</span> {svc.category}
+                        </span>
+                      </div>
 
-              {/* Page 2: 5-Stage Process */}
-              <Link
-                to="/process"
-                className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/60 transition-all duration-300 group backdrop-blur-[2px] block"
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform">
-                    <Layers className="w-5 h-5" />
-                  </div>
-                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                    5-Stage Framework
-                  </span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#38A8FF] transition-colors drop-shadow-sm">
-                  Our Growth Methodology
-                </h3>
-                <p className="text-xs text-slate-200 leading-relaxed mb-4">
-                  Learn how our systematic roadmap—Think, Strategize, Execute, Optimize, and Scale—drives predictable client returns.
-                </p>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
-                  <span>Explore Process Page</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Link>
+                      <h3
+                        className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2.5"
+                        style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
+                      >
+                        <Link
+                          to={`/services/${svc.slug}`}
+                          className="hover:text-[#0066CC] dark:hover:text-[#38A8FF] transition-colors"
+                        >
+                          {svc.title}
+                        </Link>
+                      </h3>
 
-              {/* Page 3: Industries We Serve */}
-              <Link
-                to="/industries"
-                className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/60 transition-all duration-300 group backdrop-blur-[2px] block"
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
-                    <Building2 className="w-5 h-5" />
-                  </div>
-                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                    6 Niches
-                  </span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#38A8FF] transition-colors drop-shadow-sm">
-                  Industry Playbooks
-                </h3>
-                <p className="text-xs text-slate-200 leading-relaxed mb-4">
-                  Specialized acquisition playbooks for Real Estate, Healthcare, E-Commerce, B2B SaaS, and Local Professional Services.
-                </p>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
-                  <span>Explore Industries</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Link>
+                      <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                        {svc.description}
+                      </p>
+                    </div>
 
-              {/* Page 4: Custom Software & ERP/POS Engineering */}
-              <Link
-                to="/services/software-development"
-                className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/60 transition-all duration-300 group backdrop-blur-[2px] block"
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
-                    <Cpu className="w-5 h-5" />
-                  </div>
-                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                    7 Enterprise Modules
-                  </span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#38A8FF] transition-colors drop-shadow-sm">
-                  Software &amp; ERP/POS Systems
-                </h3>
-                <p className="text-xs text-slate-200 leading-relaxed mb-4">
-                  Custom Business Management, Inventory &amp; Stock, POS &amp; Billing, Accounting, CRM/ERP, HR &amp; Payroll, and School/Hospital suites.
-                </p>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
-                  <span>Explore Software Modules</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Link>
+                    <Link
+                      to={`/services/${svc.slug}`}
+                      className="inline-flex items-center justify-between w-full pt-4 border-t border-slate-200 dark:border-white/10 text-xs font-bold text-[#0066CC] dark:text-[#38A8FF] group-hover:text-[#0052A3] dark:group-hover:text-[#48D8FF] transition-colors min-h-[40px]"
+                    >
+                      <span>{svc.ctaLabel}</span>
+                      <ArrowRight
+                        className="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </article>
+                );
+              })}
+            </div>
 
-              {/* Page 5: About Us & Leadership */}
+            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
-                to="/about"
-                className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/60 transition-all duration-300 group backdrop-blur-[2px] block"
+                to="/services"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-[#0066CC] hover:bg-[#0052A3] text-white font-bold text-sm transition-colors shadow-md whitespace-nowrap"
               >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform">
-                    <UserCheck className="w-5 h-5" />
-                  </div>
-                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">
-                    Founder Bio
-                  </span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#38A8FF] transition-colors drop-shadow-sm">
-                  About Us & Leadership
-                </h3>
-                <p className="text-xs text-slate-200 leading-relaxed mb-4">
-                  Meet Founder & CEO Shantono Mitra, learn our agency values, client acquisition philosophy, and verified credentials.
-                </p>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
-                  <span>Read About Us</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </span>
+                <span>Compare All 8 Services &amp; Deliverables</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
-
-              {/* Page 6: Articles & Growth Blog */}
-              <Link
-                to="/blog"
-                className="p-6 rounded-2xl bg-transparent border border-white/15 hover:border-[#38A8FF]/60 transition-all duration-300 group backdrop-blur-[2px] block"
+              <button
+                type="button"
+                onClick={onOpenConsultation}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-slate-300 dark:border-white/25 text-slate-800 dark:text-white hover:border-[#0066CC] dark:hover:border-[#38A8FF] font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap bg-white/80 dark:bg-transparent"
               >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
-                    <FileText className="w-5 h-5" />
-                  </div>
-                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                    13 Deep Guides
-                  </span>
-                </div>
-                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#38A8FF] transition-colors drop-shadow-sm">
-                  Resources &amp; Growth Blog
-                </h3>
-                <p className="text-xs text-slate-200 leading-relaxed mb-4">
-                  In-depth guides comparing Google Ads vs Meta Ads, Server-Side CAPI, ERP &amp; POS architecture, small business SEO, and conversion engineering.
-                </p>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
-                  <span>Read Articles</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Link>
+                <span>Request Custom Service Scope</span>
+              </button>
             </div>
           </div>
         </section>
 
-        {/* 5. Why Choose LogicSphere (Clean 3-Pillar Glass Section) */}
-        <section className="py-16 sm:py-20 relative bg-transparent">
+        {/* 4. Why Choose LogicSphere Solutions */}
+        <section
+          id="why-us"
+          aria-labelledby="why-choose-heading"
+          className="py-16 sm:py-20 bg-white/85 dark:bg-[#061426]/65 backdrop-blur-sm border-y border-slate-200 dark:border-white/10"
+        >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs font-bold text-[#38A8FF] tracking-wider uppercase mb-2 block">
-                The LogicSphere Advantage
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight drop-shadow-md">
-                Why Growing Brands Choose Us
-              </h2>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-5">
+                <p className="text-xs sm:text-sm font-semibold text-[#0066CC] dark:text-[#38A8FF] mb-2">
+                  Why Choose LogicSphere Solutions
+                </p>
+                <h2
+                  id="why-choose-heading"
+                  className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight mb-4"
+                  style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif", textWrap: 'balance' }}
+                >
+                  Built on Accountability, Clean Code, and Measurable Lead Quality
+                </h2>
+                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                  Founded by{' '}
+                  <Link
+                    to="/about"
+                    className="font-semibold text-[#0066CC] dark:text-[#38A8FF] hover:underline"
+                  >
+                    Shantono Mitra
+                  </Link>
+                  , LogicSphere Solutions bridges performance media buying with full-stack website
+                  development so every campaign dollar works harder.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    to="/about"
+                    className="inline-flex items-center gap-2 text-sm font-bold text-[#0066CC] dark:text-[#38A8FF] hover:underline min-h-[40px]"
+                  >
+                    <span>Meet Our Leadership</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
+                  <span className="text-slate-400 self-center" aria-hidden="true">·</span>
+                  <Link
+                    to="/resources"
+                    className="inline-flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-[#0066CC] dark:hover:text-[#38A8FF] hover:underline min-h-[40px]"
+                  >
+                    <span>Open ROAS &amp; CPA Calculator</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="p-6 rounded-2xl bg-slate-50/90 dark:bg-[#0A1F3D]/70 border border-slate-200 dark:border-white/15">
+                  <Target className="w-5 h-5 text-[#0066CC] dark:text-[#38A8FF] mb-3" aria-hidden="true" />
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                    Qualified Inquiries Over Vanity Clicks
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Campaigns are structured around active buyer search intent, negative keyword
+                    lists, and qualification questions rather than empty impressions.
+                  </p>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-slate-50/90 dark:bg-[#0A1F3D]/70 border border-slate-200 dark:border-white/15">
+                  <ShieldCheck className="w-5 h-5 text-[#0066CC] dark:text-[#38A8FF] mb-3" aria-hidden="true" />
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                    100% Account &amp; Asset Ownership
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Your Google Ads, Meta Business Manager, GA4 analytics, domain, and custom code
+                    stay permanently in your company&apos;s control.
+                  </p>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-slate-50/90 dark:bg-[#0A1F3D]/70 border border-slate-200 dark:border-white/15">
+                  <BarChart3 className="w-5 h-5 text-[#0066CC] dark:text-[#38A8FF] mb-3" aria-hidden="true" />
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                    Server-Side GA4 &amp; Meta CAPI Setup
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Accurate conversion measurement protects bidding algorithms from browser signal
+                    loss and gives you clear weekly reporting.
+                  </p>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-slate-50/90 dark:bg-[#0A1F3D]/70 border border-slate-200 dark:border-white/15">
+                  <UserCheck className="w-5 h-5 text-[#0066CC] dark:text-[#38A8FF] mb-3" aria-hidden="true" />
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                    Cross-Border Market Experience
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    We tailor messaging, compliance, and landing experiences for audiences in the
+                    USA, UK, Canada, and Bangladesh.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. Our Working Process */}
+        <section
+          id="process"
+          aria-labelledby="process-heading"
+          className="py-16 sm:py-20 bg-transparent"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+              <div>
+                <p className="text-xs sm:text-sm font-semibold text-[#0066CC] dark:text-[#38A8FF] mb-2">
+                  How We Work
+                </p>
+                <h2
+                  id="process-heading"
+                  className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight"
+                  style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif", textWrap: 'balance' }}
+                >
+                  Our 5-Stage Working Process
+                </h2>
+              </div>
+              <Link
+                to="/process"
+                className="inline-flex items-center gap-2 text-sm font-bold text-[#0066CC] dark:text-[#38A8FF] hover:underline shrink-0"
+              >
+                <span>Explore Full 5-Stage Methodology</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              {WORKING_PROCESS.map((stage) => (
+                <div
+                  key={stage.step}
+                  className="p-6 rounded-2xl bg-white/95 dark:bg-[#0A1F3D]/70 border border-slate-200 dark:border-white/15 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-4 tabular-nums">
+                      <span className="text-[#0066CC] dark:text-[#38A8FF] font-bold">
+                        Step {stage.step}
+                      </span>
+                      <span>{stage.duration}</span>
+                    </div>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                      {stage.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      {stage.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Industries We Serve */}
+        <section
+          id="industries"
+          aria-labelledby="industries-heading"
+          className="py-16 sm:py-20 bg-white/85 dark:bg-[#061426]/65 backdrop-blur-sm border-y border-slate-200 dark:border-white/10"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+              <div>
+                <p className="text-xs sm:text-sm font-semibold text-[#0066CC] dark:text-[#38A8FF] mb-2">
+                  Industries We Serve
+                </p>
+                <h2
+                  id="industries-heading"
+                  className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight"
+                  style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif", textWrap: 'balance' }}
+                >
+                  Tailored Growth Systems by Sector
+                </h2>
+              </div>
+              <Link
+                to="/industries"
+                className="inline-flex items-center gap-2 text-sm font-bold text-[#0066CC] dark:text-[#38A8FF] hover:underline shrink-0"
+              >
+                <span>View All Industry Playbooks</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {INDUSTRIES_SERVED.map((ind) => {
+                const Icon = ind.icon;
+                return (
+                  <div
+                    key={ind.title}
+                    className="p-6 rounded-2xl bg-slate-50/90 dark:bg-[#0A1F3D]/70 border border-slate-200 dark:border-white/15 flex items-start gap-4"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-[#0066CC]/10 dark:bg-[#38A8FF]/15 border border-[#0066CC]/20 dark:border-[#38A8FF]/30 flex items-center justify-center text-[#0066CC] dark:text-[#38A8FF] shrink-0">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1.5">
+                        {ind.title}
+                      </h3>
+                      <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {ind.summary}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 7. Featured Solution Blueprints / Portfolio (Genuine Architectures Only) */}
+        <section
+          id="featured-work"
+          aria-labelledby="featured-work-heading"
+          className="py-16 sm:py-20 bg-transparent"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+              <div>
+                <p className="text-xs sm:text-sm font-semibold text-[#0066CC] dark:text-[#38A8FF] mb-2">
+                  Implementation Blueprints
+                </p>
+                <h2
+                  id="featured-work-heading"
+                  className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight"
+                  style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif", textWrap: 'balance' }}
+                >
+                  Featured Solution Architectures
+                </h2>
+              </div>
+              <Link
+                to="/case-studies"
+                className="inline-flex items-center gap-2 text-sm font-bold text-[#0066CC] dark:text-[#38A8FF] hover:underline shrink-0"
+              >
+                <span>Inspect All Solution Blueprints</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="p-8 rounded-2xl bg-transparent border border-white/15 backdrop-blur-[2px]">
-                <div className="w-12 h-12 rounded-xl bg-[#38A8FF]/20 border border-[#38A8FF]/40 flex items-center justify-center text-[#48D8FF] mb-6">
-                  <Target className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-3 drop-shadow-sm">
-                  ROI-First Capital Allocation
-                </h3>
-                <p className="text-sm text-slate-200 leading-relaxed">
-                  We don't optimize for vanity impressions or empty clicks. Every dollar of ad budget is tied to qualified inquiries, booked appointments, and measurable customer acquisition.
-                </p>
-              </div>
-
-              <div className="p-8 rounded-2xl bg-transparent border border-white/15 backdrop-blur-[2px]">
-                <div className="w-12 h-12 rounded-xl bg-[#38A8FF]/20 border border-[#38A8FF]/40 flex items-center justify-center text-[#48D8FF] mb-6">
-                  <ShieldCheck className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-3 drop-shadow-sm">
-                  Server-Side Tracking Accuracy
-                </h3>
-                <p className="text-sm text-slate-200 leading-relaxed">
-                  With iOS 14.5+ privacy updates and ad blockers, client-side pixels lose up to 35% of conversion events. We build server-side Meta CAPI and GA4 architectures for 100% data fidelity.
-                </p>
-              </div>
-
-              <div className="p-8 rounded-2xl bg-transparent border border-white/15 backdrop-blur-[2px]">
-                <div className="w-12 h-12 rounded-xl bg-[#38A8FF]/20 border border-[#38A8FF]/40 flex items-center justify-center text-[#48D8FF] mb-6">
-                  <Sparkles className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-3 drop-shadow-sm">
-                  Transparent Weekly Dashboards
-                </h3>
-                <p className="text-sm text-slate-200 leading-relaxed">
-                  No confusing vanity reports or hidden ad markups. You get direct live access to Looker Studio dashboards tracking cost per lead, ROAS curves, and campaign velocity in real time.
-                </p>
-              </div>
+              {FEATURED_BLUEPRINTS.map((item) => (
+                <article
+                  key={item.title}
+                  className="rounded-2xl overflow-hidden bg-white/95 dark:bg-[#0A1F3D]/75 border border-slate-200 dark:border-white/15 hover:border-[#0066CC]/55 dark:hover:border-[#38A8FF]/55 transition-colors flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="aspect-[16/9] w-full bg-slate-100 dark:bg-[#061426] overflow-hidden">
+                      <img
+                        src={item.image}
+                        alt={item.alt}
+                        width={800}
+                        height={450}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                      />
+                    </div>
+                    <div className="p-6">
+                      <p className="text-xs font-semibold text-[#0066CC] dark:text-[#38A8FF] mb-2">
+                        {item.category}
+                      </p>
+                      <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2.5 leading-snug">
+                        <Link
+                          to="/case-studies"
+                          className="hover:text-[#0066CC] dark:hover:text-[#38A8FF] transition-colors"
+                        >
+                          {item.title}
+                        </Link>
+                      </h3>
+                      <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                        {item.summary}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="px-6 pb-6 pt-3 border-t border-slate-200 dark:border-white/10 flex items-center justify-between gap-2 text-xs">
+                    <span className="text-slate-500 dark:text-slate-400 truncate">
+                      {item.specs}
+                    </span>
+                    <Link
+                      to="/case-studies"
+                      className="font-bold text-[#0066CC] dark:text-[#38A8FF] hover:underline shrink-0 whitespace-nowrap"
+                    >
+                      View Blueprint
+                    </Link>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* 6. Featured Editorial Guides & Technical Playbooks */}
-        <section className="py-16 relative bg-transparent border-t border-white/10">
+        {/* 8. Latest Blog Articles (Dynamic from blogService) */}
+        <section
+          id="latest-articles"
+          aria-labelledby="latest-articles-heading"
+          className="py-16 sm:py-20 bg-white/85 dark:bg-[#061426]/65 backdrop-blur-sm border-y border-slate-200 dark:border-white/10"
+        >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
               <div>
-                <span className="text-xs font-bold text-[#38A8FF] tracking-wider uppercase mb-2 block">
-                  Original Editorial Library
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight drop-shadow-md">
-                  Featured Strategy &amp; Software Guides
+                <p className="text-xs sm:text-sm font-semibold text-[#0066CC] dark:text-[#38A8FF] mb-2">
+                  Editorial Resources
+                </p>
+                <h2
+                  id="latest-articles-heading"
+                  className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight"
+                  style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif", textWrap: 'balance' }}
+                >
+                  Latest Digital Marketing, SEO &amp; Web Guides
                 </h2>
               </div>
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-wrap items-center gap-5">
                 <Link
                   to="/resources"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline whitespace-nowrap"
                 >
-                  <span>Open ROAS Calculator</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>ROAS Calculator</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
                 <Link
                   to="/blog"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-[#48D8FF] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0066CC] dark:text-[#38A8FF] hover:underline whitespace-nowrap"
                 >
-                  <span>Browse All 13 In-Depth Guides</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>Browse All Articles</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Link
-                to="/blog/google-ads-vs-meta-ads-for-small-businesses"
-                className="p-6 rounded-2xl border border-white/15 bg-transparent backdrop-blur-[2px] hover:border-[#38A8FF]/50 transition-all flex flex-col justify-between group"
-              >
-                <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#38A8FF] block mb-2">
-                    Paid Advertising
-                  </span>
-                  <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#48D8FF] transition-colors">
-                    Google Ads vs. Meta Ads: Which Is Better for Small Businesses?
-                  </h3>
-                  <p className="text-xs text-slate-200 leading-relaxed mb-4">
-                    Practical breakdown of active search intent vs. social discovery, realistic CPC/CPA models, and hybrid retargeting structures.
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
-                  <span>Read Complete Guide</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Link>
-
-              <Link
-                to="/blog/how-custom-erp-pos-inventory-software-transforms-businesses"
-                className="p-6 rounded-2xl border border-white/15 bg-transparent backdrop-blur-[2px] hover:border-[#38A8FF]/50 transition-all flex flex-col justify-between group"
-              >
-                <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 block mb-2">
-                    Software &amp; ERP
-                  </span>
-                  <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#48D8FF] transition-colors">
-                    How Custom ERP, POS &amp; Inventory Software Transforms Operations
-                  </h3>
-                  <p className="text-xs text-slate-200 leading-relaxed mb-4">
-                    Eliminate stockouts and spreadsheet errors by unifying multi-branch inventory, barcode billing, and double-entry accounting.
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
-                  <span>Read Architecture Guide</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Link>
-
-              <Link
-                to="/blog/practical-seo-guide-for-small-business-websites"
-                className="p-6 rounded-2xl border border-white/15 bg-transparent backdrop-blur-[2px] hover:border-[#38A8FF]/50 transition-all flex flex-col justify-between group"
-              >
-                <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400 block mb-2">
-                    Technical SEO
-                  </span>
-                  <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#48D8FF] transition-colors">
-                    A Practical SEO Guide for Small Business Websites
-                  </h3>
-                  <p className="text-xs text-slate-200 leading-relaxed mb-4">
-                    Step-by-step roadmap for semantic HTML, Schema.org JSON-LD entities, Google Business Profile tuning, and Core Web Vitals.
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38A8FF]">
-                  <span>Read SEO Playbook</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Link>
+              {latestPosts.map((article) => (
+                <article
+                  key={article.slug}
+                  className="rounded-2xl overflow-hidden bg-slate-50/90 dark:bg-[#0A1F3D]/75 border border-slate-200 dark:border-white/15 hover:border-[#0066CC]/55 dark:hover:border-[#38A8FF]/55 transition-colors flex flex-col justify-between group"
+                >
+                  <div>
+                    <Link
+                      to={`/blog/${article.slug}`}
+                      className="block aspect-[16/9] w-full bg-slate-200 dark:bg-[#061426] overflow-hidden"
+                    >
+                      <img
+                        src={getSafeBlogCardImage(article.coverImage)}
+                        alt={`${article.title} — LogicSphere Solutions`}
+                        width={800}
+                        height={450}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                      />
+                    </Link>
+                    <div className="p-6">
+                      <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mb-2.5">
+                        <span className="font-semibold text-[#0066CC] dark:text-[#38A8FF]">
+                          {article.category}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span>{article.readingTime}</span>
+                        <span aria-hidden="true">·</span>
+                        <time dateTime={article.updatedAt || article.createdAt}>
+                          {(article.updatedAt || article.createdAt).slice(0, 10)}
+                        </time>
+                      </div>
+                      <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2.5 leading-snug">
+                        <Link
+                          to={`/blog/${article.slug}`}
+                          className="hover:text-[#0066CC] dark:hover:text-[#38A8FF] transition-colors"
+                        >
+                          {article.title}
+                        </Link>
+                      </h3>
+                      <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
+                        {article.excerpt}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="px-6 pb-6 pt-3 border-t border-slate-200 dark:border-white/10">
+                    <Link
+                      to={`/blog/${article.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0066CC] dark:text-[#38A8FF] hover:underline"
+                    >
+                      <span>Read Full Guide</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* 7. Action / Contact Gateway Section */}
-        <section className="py-16 sm:py-24 relative bg-transparent">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="rounded-3xl p-8 sm:p-12 border border-white/20 bg-transparent backdrop-blur-[3px] shadow-2xl">
-              <span className="text-xs font-bold text-[#38A8FF] tracking-wider uppercase mb-3 block">
-                Take The Next Step
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight drop-shadow-md mb-4">
-                Ready to Scale Your Acquisition Funnel?
+        {/* 9. Frequently Asked Questions */}
+        <section
+          id="faq"
+          aria-labelledby="faq-heading"
+          className="py-16 sm:py-20 bg-transparent"
+        >
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-10 sm:mb-12">
+              <p className="text-xs sm:text-sm font-semibold text-[#0066CC] dark:text-[#38A8FF] mb-2">
+                Common Questions
+              </p>
+              <h2
+                id="faq-heading"
+                className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight"
+                style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif", textWrap: 'balance' }}
+              >
+                Frequently Asked Questions
               </h2>
-              <p className="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto mb-8 drop-shadow-sm">
-                Request a complimentary 1-on-1 account audit with our digital growth team. We'll identify wasted spend and build a step-by-step roadmap for your business.
+            </div>
+
+            <div className="space-y-3">
+              {HOMEPAGE_FAQS.map((item, idx) => {
+                const isOpen = openFaqIndex === idx;
+                const panelId = `home-faq-panel-${idx}`;
+                return (
+                  <div
+                    key={item.q}
+                    className="rounded-2xl bg-white/95 dark:bg-[#0A1F3D]/70 border border-slate-200 dark:border-white/15 overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                      className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer min-h-[56px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38A8FF]"
+                    >
+                      <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                        {item.q}
+                      </h3>
+                      <ChevronDown
+                        className={`w-5 h-5 text-slate-500 dark:text-slate-300 shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180 text-[#0066CC] dark:text-[#38A8FF]' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    {isOpen && (
+                      <div
+                        id={panelId}
+                        className="px-6 pb-5 pt-1 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-white/10"
+                      >
+                        {item.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 10. Strong Final CTA & Direct Contact Information */}
+        <section
+          id="contact-cta"
+          aria-labelledby="final-cta-heading"
+          className="py-16 sm:py-24 bg-transparent"
+        >
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="rounded-3xl p-8 sm:p-12 bg-white/95 dark:bg-[#0A1F3D]/85 border border-slate-200 dark:border-white/20 shadow-xl text-center">
+              <p className="text-xs sm:text-sm font-semibold text-[#0066CC] dark:text-[#38A8FF] mb-3">
+                LogicSphere Solutions <span aria-hidden="true">·</span> Free Strategy Consultation
+              </p>
+              <h2
+                id="final-cta-heading"
+                className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4"
+                style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif", textWrap: 'balance' }}
+              >
+                Ready to Attract Qualified Leads and Build a Faster Website?
+              </h2>
+              <p className="text-base sm:text-lg text-slate-600 dark:text-slate-200 max-w-2xl mx-auto mb-8 leading-relaxed">
+                Speak directly with Founder &amp; CEO Shantono Mitra about your Google Ads, Meta
+                Ads, SEO, or business website goals in the USA, UK, Canada, or Bangladesh.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Link
-                  to="/contact"
-                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#0066CC] hover:bg-[#0052A3] text-white font-bold text-sm transition-all shadow-xl hover:shadow-[#38A8FF]/25 flex items-center justify-center gap-2 cursor-pointer"
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+                <button
+                  type="button"
+                  onClick={onOpenConsultation}
+                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#0066CC] hover:bg-[#0052A3] text-white font-bold text-sm sm:text-base transition-colors shadow-lg shadow-[#0066CC]/25 inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                 >
-                  <Send className="w-4 h-4" />
-                  <span>Request Free Strategy Audit</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                  <span>Get a Free Consultation</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
 
                 <a
-                  href="https://wa.me/8801618921651?text=Hi%20LogicSphere%20Solutions,%20I%20would%20like%20to%20discuss%20a%20digital%20growth%20strategy."
+                  href="https://wa.me/8801618921651?text=Hi%20LogicSphere%20Solutions,%20I%20would%20like%20to%20discuss%20digital%20marketing%20and%20web%20development."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto px-6 py-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 font-bold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full sm:w-auto px-6 py-4 rounded-xl border border-emerald-600/35 dark:border-emerald-400/40 bg-emerald-50 dark:bg-emerald-500/10 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap"
                 >
-                  <MessageSquare className="w-4 h-4" />
-                  <span>Chat on WhatsApp (+880 1618-921651)</span>
+                  <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>WhatsApp Us (+880 1618-921651)</span>
                 </a>
+              </div>
+
+              {/* Verified Direct Business Contact Details */}
+              <div className="pt-6 border-t border-slate-200 dark:border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                <a
+                  href="mailto:Shantonu.mitra9@gmail.com"
+                  className="flex items-center gap-2.5 hover:text-[#0066CC] dark:hover:text-[#38A8FF] transition-colors min-h-[40px]"
+                >
+                  <Mail className="w-4 h-4 text-[#0066CC] dark:text-[#38A8FF] shrink-0" aria-hidden="true" />
+                  <span className="truncate">Shantonu.mitra9@gmail.com</span>
+                </a>
+                <a
+                  href="tel:+8801618921651"
+                  className="flex items-center gap-2.5 hover:text-[#0066CC] dark:hover:text-[#38A8FF] transition-colors min-h-[40px]"
+                >
+                  <Phone className="w-4 h-4 text-[#0066CC] dark:text-[#38A8FF] shrink-0" aria-hidden="true" />
+                  <span>+880 1618-921651</span>
+                </a>
+                <div className="flex items-center gap-2.5 min-h-[40px]">
+                  <Clock className="w-4 h-4 text-[#0066CC] dark:text-[#38A8FF] shrink-0" aria-hidden="true" />
+                  <span>Mon–Sat · 9:00 AM – 8:00 PM (GMT+6)</span>
+                </div>
+              </div>
+
+              <div className="mt-4 text-xs text-slate-500 dark:text-slate-400">
+                Prefer a full inquiry brief?{' '}
+                <Link
+                  to="/contact"
+                  className="font-semibold text-[#0066CC] dark:text-[#38A8FF] hover:underline"
+                >
+                  Visit our dedicated Contact Page
+                </Link>
+                .
               </div>
             </div>
           </div>

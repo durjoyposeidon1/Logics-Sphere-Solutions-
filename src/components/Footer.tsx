@@ -57,16 +57,15 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
               className="text-sm font-semibold text-[#38A8FF] tracking-wide"
               style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
             >
-              Where Strategy Meets Digital Growth.
+              Where Logic Meets Digital Growth.
             </p>
 
-            <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
-              Data-driven digital marketing and technology solutions engineered to help businesses attract high-intent buyers, generate qualified leads, and scale with confidence.
+            <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
+              Digital marketing, Google Ads, Meta Ads, SEO, lead generation, and high-performance web development for businesses in the USA, UK, Canada, and Bangladesh.
             </p>
 
-            <div className="pt-2 flex items-center gap-3 text-xs text-slate-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span>Accepting New Client Engagements Globally</span>
+            <div className="pt-1 text-xs text-slate-300">
+              <span>Serving Clients in the USA, UK, Canada &amp; Bangladesh</span>
             </div>
 
             <div className="text-xs text-slate-400 pt-1">
@@ -77,12 +76,12 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
 
           {/* Services Column */}
           <div>
-            <h4
+            <h3
               className="text-sm font-bold uppercase tracking-wider text-slate-200 mb-4"
               style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
             >
-              Services & Funnels
-            </h4>
+              Services &amp; Solutions
+            </h3>
             <ul className="space-y-2.5">
               {servicesList.map((service) => (
                 <li key={service.label}>
@@ -99,12 +98,12 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
 
           {/* Company Column */}
           <div>
-            <h4
+            <h3
               className="text-sm font-bold uppercase tracking-wider text-slate-200 mb-4"
               style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
             >
-              Company & Agency
-            </h4>
+              Company &amp; Agency
+            </h3>
             <ul className="space-y-2.5">
               {companyLinks.map((link) => (
                 <li key={link.label}>
@@ -121,12 +120,12 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
 
           {/* Direct Communication Column */}
           <div>
-            <h4
+            <h3
               className="text-sm font-bold uppercase tracking-wider text-slate-200 mb-4"
               style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif" }}
             >
               Direct Connect
-            </h4>
+            </h3>
             <div className="space-y-3">
               <a
                 href="mailto:Shantonu.mitra9@gmail.com"

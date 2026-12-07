@@ -1,24 +1,20 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React from 'react';
 import {
   Users,
   Target,
-  TrendingUp,
+  Code2,
   Activity,
-  Sparkles,
-  ShieldCheck,
-  Zap,
   ArrowUpRight,
+  Layers,
 } from 'lucide-react';
 
 interface StageData {
   id: string;
   step: string;
   title: string;
-  metric: string;
-  metricLabel: string;
+  channel: string;
+  channelLabel: string;
   desc: string;
-  accent: string;
   icon: React.ElementType;
 }
 
@@ -30,43 +26,39 @@ interface HeroCinematic3DVisualProps {
 
 const STAGES: StageData[] = [
   {
-    id: 'audience',
+    id: 'intent',
     step: '01',
-    title: 'Audience Intent',
-    metric: '94% Intent',
-    metricLabel: 'Buyer Precision',
-    desc: 'Targeted demographic & in-market search signals',
-    accent: '#38A8FF',
+    title: 'Search & Intent',
+    channel: 'Google Search + SEO',
+    channelLabel: 'Demand Capture',
+    desc: 'Reach active buyers searching for your exact services with negative keyword filtering and technical SEO.',
     icon: Users,
   },
   {
-    id: 'campaign',
+    id: 'media',
     step: '02',
-    title: 'Precision Ads',
-    metric: 'Google + Meta',
-    metricLabel: 'Cross-Network',
-    desc: 'Algorithmic bid pacing and high-intent copy',
-    accent: '#48D8FF',
+    title: 'Paid Media',
+    channel: 'Google + Meta Ads',
+    channelLabel: 'Audience Reach',
+    desc: 'Structured search and social campaigns designed for lead quality across the USA, UK, Canada, and Bangladesh.',
     icon: Target,
   },
   {
-    id: 'leads',
+    id: 'web',
     step: '03',
-    title: 'Conversion Funnel',
-    metric: 'Multi-Step',
-    metricLabel: 'Lead Qualification',
-    desc: 'Direct WhatsApp inquiry and qualified form capture',
-    accent: '#38A8FF',
-    icon: TrendingUp,
+    title: 'Web & Funnels',
+    channel: 'Fast React Pages',
+    channelLabel: 'Conversion Design',
+    desc: 'Sub-second business websites and multi-step qualification forms routed straight to WhatsApp or CRM.',
+    icon: Code2,
   },
   {
-    id: 'growth',
+    id: 'tracking',
     step: '04',
-    title: 'Compounding ROI',
-    metric: 'Server-Side',
-    metricLabel: 'Verified Attribution',
-    desc: 'Continuous creative iteration & budget compounding',
-    accent: '#10B981',
+    title: 'Tracking & Scale',
+    channel: 'GA4 + Meta CAPI',
+    channelLabel: 'Clean Attribution',
+    desc: 'Server-side event tracking and weekly KPI reviews so budgets stay aligned with real revenue.',
     icon: Activity,
   },
 ];
@@ -76,135 +68,92 @@ export const HeroCinematic3DVisual: React.FC<HeroCinematic3DVisualProps> = ({
   onSelectStage,
   className = '',
 }) => {
-  const [hoveredNode, setHoveredNode] = useState<number | null>(null);
   const activeStage = STAGES[activeStageIndex] || STAGES[0];
   const ActiveIcon = activeStage.icon;
 
   return (
-    <div
-      className={`relative w-full max-w-[540px] mx-auto select-none ${className}`}
-      style={{ perspective: 1200 }}
-    >
-      {/* Ambient Lighting Dome behind the 3D Visual */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] sm:w-[460px] h-[380px] sm:h-[460px] rounded-full bg-gradient-to-tr from-[#38A8FF]/20 via-[#48D8FF]/15 to-transparent blur-[80px] pointer-events-none" />
-
-      {/* Main Transparent Housing (Video visible directly behind) */}
-      <div className="relative rounded-3xl p-5 sm:p-7 bg-transparent border border-white/15 overflow-hidden">
-        
-        {/* Subtle Metallic Corner Sheen */}
-        <div className="absolute -top-24 -right-24 w-48 h-48 bg-[#48D8FF]/05 rounded-full blur-2xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-[#38A8FF]/05 rounded-full blur-2xl pointer-events-none" />
-
-        {/* Top Header Row with Live Status Tag */}
-        <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#38A8FF]/20 border border-[#38A8FF]/40 flex items-center justify-center text-[#38A8FF] shadow-[0_0_12px_rgba(56,168,255,0.3)]">
-              <Zap className="w-4 h-4" />
+    <div className={`relative w-full max-w-[540px] mx-auto ${className}`}>
+      <div className="relative rounded-2xl p-5 sm:p-6 bg-white/95 dark:bg-[#0A1F3D]/80 backdrop-blur-md border border-slate-200 dark:border-white/15 shadow-lg dark:shadow-2xl dark:shadow-black/40">
+        {/* Top Header Row */}
+        <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-200 dark:border-white/10">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-[#0066CC]/10 dark:bg-[#38A8FF]/15 border border-[#0066CC]/25 dark:border-[#38A8FF]/35 flex items-center justify-center text-[#0066CC] dark:text-[#38A8FF]">
+              <Layers className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-xs font-bold text-white tracking-wide uppercase font-mono drop-shadow-sm">
-                Acquisition Engine
+              <div className="text-xs font-bold text-slate-900 dark:text-white tracking-wide">
+                Client Acquisition Architecture
               </div>
-              <div className="text-[11px] text-slate-300">
-                Real-Time Growth Nexus
+              <div className="text-xs text-slate-500 dark:text-slate-400">
+                Marketing · Web · Tracking
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-semibold text-emerald-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Engine Active</span>
-            </span>
-          </div>
+          <span className="text-xs font-medium text-slate-500 dark:text-slate-300 tabular-nums">
+            Step {activeStage.step} / 04
+          </span>
         </div>
 
-        {/* 3D Isometric Orbital Visualizer Arena (Transparent over video) */}
-        <div className="relative h-[220px] sm:h-[250px] w-full flex items-center justify-center my-2 overflow-hidden rounded-2xl bg-transparent border border-white/10">
-          
-          {/* Subtle Grid floor in 3D perspective */}
+        {/* Interactive System Preview Arena */}
+        <div className="relative h-[210px] sm:h-[235px] w-full flex items-center justify-center my-2 overflow-hidden rounded-xl bg-slate-50 dark:bg-[#061426]/85 border border-slate-200 dark:border-white/10">
+          {/* Subtle architectural grid backdrop */}
           <div
-            className="absolute inset-0 opacity-20 pointer-events-none"
+            className="absolute inset-0 opacity-40 dark:opacity-20 pointer-events-none"
             style={{
-              backgroundImage: 'linear-gradient(to right, rgba(56,168,255,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,168,255,0.2) 1px, transparent 1px)',
-              backgroundSize: '24px 24px',
-              transform: 'perspective(300px) rotateX(65deg) scale(1.6)',
-              transformOrigin: '50% 70%',
+              backgroundImage:
+                'linear-gradient(to right, rgba(56,168,255,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,168,255,0.16) 1px, transparent 1px)',
+              backgroundSize: '28px 28px',
             }}
           />
 
-          {/* Central Holographic 3D Spherical Core */}
+          {/* Orbital SVG rings (lightweight CSS transition, respects reduced motion) */}
           <div className="relative flex items-center justify-center">
-            
-            {/* Outer Slow Orbit Ring (Electric Blue) */}
-            <motion.div
-              className="absolute w-44 h-44 sm:w-52 sm:h-52 rounded-full border border-dashed border-[#38A8FF]/40 pointer-events-none"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
-            >
-              {/* Micro-satellite node */}
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#38A8FF] shadow-[0_0_8px_#38A8FF]" />
-            </motion.div>
-
-            {/* Middle Tilted Counter-Orbit Ring (Cyan) */}
-            <motion.div
-              className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full border border-[#48D8FF]/35 pointer-events-none"
-              style={{ transform: 'rotateX(55deg) rotateY(25deg)' }}
-              animate={{ rotateZ: -360 }}
-              transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
-            >
-              <div className="absolute bottom-0 right-1/4 w-2 h-2 rounded-full bg-[#48D8FF] shadow-[0_0_10px_#48D8FF]" />
-            </motion.div>
-
-            {/* Inner Fast Orbit Ring */}
-            <motion.div
-              className="absolute w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-white/20 pointer-events-none"
-              style={{ transform: 'rotateX(70deg)' }}
-              animate={{ rotateZ: 360 }}
-              transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
+            <div
+              className="absolute w-44 h-44 sm:w-48 sm:h-48 rounded-full border border-dashed border-[#0066CC]/30 dark:border-[#38A8FF]/35 pointer-events-none animate-[spin_45s_linear_infinite]"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute w-32 h-32 sm:w-36 sm:h-36 rounded-full border border-[#0066CC]/25 dark:border-[#48D8FF]/30 pointer-events-none"
+              aria-hidden="true"
             />
 
-            {/* Center Luminous Crystalline Core */}
-            <motion.div
-              className="relative z-10 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-[#38A8FF]/40 via-[#0A1F3D] to-[#48D8FF]/30 border border-[#48D8FF]/60 flex flex-col items-center justify-center shadow-[0_0_32px_rgba(56,168,255,0.45)] cursor-pointer"
-              whileHover={{ scale: 1.06 }}
-              transition={{ duration: 0.2 }}
-            >
-              <ActiveIcon
-                className="w-8 h-8 sm:w-9 sm:h-9 text-[#F5F8FF] drop-shadow-[0_0_8px_rgba(255,255,255,0.8)]"
-              />
-              <span className="text-[10px] font-mono font-bold text-[#48D8FF] mt-1 tracking-wider uppercase">
+            {/* Center Focal Emblem */}
+            <div className="relative z-10 w-20 h-20 sm:w-22 sm:h-22 rounded-2xl bg-[#0066CC] dark:bg-gradient-to-br dark:from-[#0066CC] dark:to-[#0A1F3D] border border-[#38A8FF]/50 flex flex-col items-center justify-center shadow-lg">
+              <ActiveIcon className="w-7 h-7 sm:w-8 sm:h-8 text-white" />
+              <span className="text-[11px] font-mono font-bold text-sky-100 mt-1 tabular-nums">
                 {activeStage.step}
               </span>
-            </motion.div>
-
-            {/* Floating Live Telemetry Badge (Corner Overlay in 3D Arena) */}
-            <motion.div
-              key={activeStage.id}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
-              className="absolute bottom-2.5 right-2.5 px-3 py-1.5 rounded-xl bg-[#061426]/90 backdrop-blur-md border border-[#38A8FF]/30 shadow-lg text-right z-20"
-            >
-              <div className="text-[10px] text-[#8DA0BC] uppercase tracking-wider font-mono">
-                {activeStage.metricLabel}
-              </div>
-              <div className="text-xs sm:text-sm font-extrabold text-[#48D8FF] font-heading">
-                {activeStage.metric}
-              </div>
-            </motion.div>
-
-            {/* Top-Left Stage Kicker */}
-            <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-[#061426]/80 border border-white/10 text-left z-20">
-              <span className="text-[10px] font-mono text-[#8DA0BC] block">Phase</span>
-              <span className="text-xs font-bold text-white">{activeStage.title}</span>
             </div>
-
           </div>
 
+          {/* Top-Left Stage Kicker */}
+          <div className="absolute top-3 left-3 px-3 py-1.5 rounded-lg bg-white/95 dark:bg-[#0A1F3D]/90 border border-slate-200 dark:border-white/10 text-left z-20">
+            <span className="text-[11px] text-slate-500 dark:text-slate-400 block leading-tight">
+              Focus Area
+            </span>
+            <span className="text-xs font-bold text-slate-900 dark:text-white">
+              {activeStage.title}
+            </span>
+          </div>
+
+          {/* Bottom-Right Channel Summary */}
+          <div className="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-white/95 dark:bg-[#0A1F3D]/90 border border-slate-200 dark:border-[#38A8FF]/30 text-right z-20">
+            <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">
+              {activeStage.channelLabel}
+            </div>
+            <div className="text-xs font-bold text-[#0066CC] dark:text-[#48D8FF]">
+              {activeStage.channel}
+            </div>
+          </div>
         </div>
 
-        {/* Interactive 4-Phase Stage Selector Tabs */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3.5">
+        {/* Interactive 4-Phase Selector Tabs */}
+        <div
+          className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3.5"
+          role="tablist"
+          aria-label="Growth architecture stages"
+        >
           {STAGES.map((stg, idx) => {
             const Icon = stg.icon;
             const isSelected = activeStageIndex === idx;
@@ -213,28 +162,28 @@ export const HeroCinematic3DVisual: React.FC<HeroCinematic3DVisualProps> = ({
               <button
                 key={stg.id}
                 type="button"
+                role="tab"
+                aria-selected={isSelected}
                 onClick={() => onSelectStage(idx)}
-                onMouseEnter={() => setHoveredNode(idx)}
-                onMouseLeave={() => setHoveredNode(null)}
-                className={`p-2.5 rounded-xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between ${
+                className={`p-2.5 rounded-xl border text-left transition-colors duration-150 cursor-pointer flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38A8FF] ${
                   isSelected
-                    ? 'bg-[#38A8FF]/15 border-[#38A8FF] shadow-[0_0_15px_rgba(56,168,255,0.25)] ring-1 ring-[#38A8FF]/40'
-                    : 'bg-black/20 border-white/10 hover:border-[#38A8FF]/40 hover:bg-white/5'
+                    ? 'bg-[#0066CC]/10 dark:bg-[#38A8FF]/15 border-[#0066CC] dark:border-[#38A8FF]'
+                    : 'bg-slate-50 dark:bg-[#061426]/60 border-slate-200 dark:border-white/10 hover:border-[#0066CC]/50 dark:hover:border-[#38A8FF]/40'
                 }`}
               >
                 <div className="flex items-center justify-between mb-1.5">
                   <div
-                    className={`w-6 h-6 rounded-md flex items-center justify-center transition-colors ${
+                    className={`w-6 h-6 rounded-md flex items-center justify-center ${
                       isSelected
-                        ? 'bg-[#38A8FF] text-[#061426]'
-                        : 'bg-white/10 text-slate-300'
+                        ? 'bg-[#0066CC] dark:bg-[#38A8FF] text-white dark:text-[#061426]'
+                        : 'bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-slate-300'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
                   </div>
                   <span
-                    className={`text-[10px] font-mono font-semibold ${
-                      isSelected ? 'text-[#48D8FF]' : 'text-slate-400'
+                    className={`text-[11px] font-mono font-semibold tabular-nums ${
+                      isSelected ? 'text-[#0066CC] dark:text-[#48D8FF]' : 'text-slate-500 dark:text-slate-400'
                     }`}
                   >
                     {stg.step}
@@ -244,13 +193,13 @@ export const HeroCinematic3DVisual: React.FC<HeroCinematic3DVisualProps> = ({
                 <div>
                   <div
                     className={`text-xs font-bold truncate ${
-                      isSelected ? 'text-white' : 'text-slate-200'
+                      isSelected ? 'text-slate-900 dark:text-white' : 'text-slate-700 dark:text-slate-200'
                     }`}
                   >
                     {stg.title}
                   </div>
-                  <div className="text-[10px] text-slate-300 truncate">
-                    {stg.metric}
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                    {stg.channelLabel}
                   </div>
                 </div>
               </button>
@@ -258,17 +207,13 @@ export const HeroCinematic3DVisual: React.FC<HeroCinematic3DVisualProps> = ({
           })}
         </div>
 
-        {/* Selected Stage Explanation Strip */}
-        <div className="mt-3 p-3 rounded-xl bg-black/20 border border-white/10 flex items-center justify-between text-xs">
-          <p className="text-white text-[11px] sm:text-xs leading-relaxed max-w-sm drop-shadow-sm">
+        {/* Selected Stage Description */}
+        <div className="mt-3 p-3 rounded-xl bg-slate-50 dark:bg-[#061426]/70 border border-slate-200 dark:border-white/10 flex items-center justify-between gap-3 text-xs">
+          <p className="text-slate-700 dark:text-slate-200 leading-relaxed">
             {activeStage.desc}
           </p>
-          <div className="flex items-center gap-1 text-[11px] font-semibold text-[#48D8FF] shrink-0 ml-3">
-            <span>High-Intent</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </div>
+          <ArrowUpRight className="w-4 h-4 text-[#0066CC] dark:text-[#48D8FF] shrink-0" aria-hidden="true" />
         </div>
-
       </div>
     </div>
   );
