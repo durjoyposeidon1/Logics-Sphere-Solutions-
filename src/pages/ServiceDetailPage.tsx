@@ -313,7 +313,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ onOpenCons
               to="/services"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition-all border border-white/15"
             >
-              <span>View All 7 Capabilities</span>
+              <span>View All 8 Capabilities</span>
             </Link>
           </div>
         </div>

@@ -19,6 +19,33 @@ export interface DetailedService {
   relatedArticles: { title: string; slug: string }[];
 }
 
+export const WEB_DEVELOPMENT_FAQS = [
+  {
+    q: 'What makes LogicSphere Solutions a reliable website development company for businesses in the USA, UK, and Canada?',
+    a: 'We build websites around clear business outcomes rather than bloated themes. Every project combines custom responsive frontend engineering, semantic SEO structure, clean conversion paths, and direct communication with Founder & CEO Shantono Mitra.',
+  },
+  {
+    q: 'What is included in your custom website development services?',
+    a: 'Our custom website development services cover discovery and sitemap planning, UX wireframing, clean React and TypeScript implementation, mobile-responsive layout engineering, on-page SEO metadata, analytics setup, and post-launch maintenance guidance.',
+  },
+  {
+    q: 'Do you offer small business website development for startups and local service companies?',
+    a: 'Yes. We work closely with startups, entrepreneurs, and small business owners to design professional websites that explain your services clearly, build visitor trust, and capture qualified leads through contact forms and WhatsApp.',
+  },
+  {
+    q: 'Can you handle e-commerce website development and conversion tracking?',
+    a: 'Yes. We engineer fast product catalogs, intuitive filtering, streamlined checkout flows, and server-side conversion event tracking (GA4 and Meta Conversions API) tailored to online stores.',
+  },
+  {
+    q: 'Will I own my domain, website code, and analytics accounts after launch?',
+    a: 'Yes, 100%. Clients retain full ownership of their domain registrations, hosting accounts, Google Analytics properties, and contracted website source code with zero vendor lock-in.',
+  },
+  {
+    q: 'Do you provide website speed optimization and ongoing website maintenance and support?',
+    a: 'Yes. We optimize image formats (such as WebP), script bundling, lazy loading, and responsive stability during development, and offer ongoing maintenance and technical updates after launch.',
+  },
+];
+
 export const DETAILED_SERVICES: Record<string, DetailedService> = {
   'digital-marketing': {
     id: 'digital-marketing',
@@ -491,78 +518,69 @@ export const DETAILED_SERVICES: Record<string, DetailedService> = {
   'web-development': {
     id: 'web-development',
     slug: 'web-development',
-    title: 'Conversion Web & Landing Page Engineering',
-    category: 'Technical Solutions',
-    tagline: 'Lightning-Fast, Conversion-Engineered Digital Assets',
-    badge: 'Core Asset',
-    iconName: 'Code2',
-    description: 'A great ad campaign fails if the landing page is slow, confusing, or broken. We build bespoke, lightning-fast web applications and conversion landing pages engineered to turn visitors into paying clients.',
-    targetAudience: 'Companies launching new marketing campaigns, suffering from low website conversion rates, or needing high-speed custom web engineering.',
-    deliverables: [
-      {
-        title: 'Modern Custom Component Architecture',
-        desc: 'Built with React, TypeScript, and Tailwind CSS for sub-second page loads and zero theme bloat.',
-      },
-      {
-        title: 'Sub-Second Page Load Times (95+ PageSpeed)',
-        desc: 'Engineered to pass all Google Core Web Vitals (LCP < 2.0s, CLS < 0.05, INP < 150ms).',
-      },
-      {
-        title: 'Integrated Lead Capture & WhatsApp Triggers',
-        desc: 'Friction-free form flows with instant client verification and direct WhatsApp routing.',
-      },
-      {
-        title: 'Full Telemetry & Analytics Instrumentation',
-        desc: 'Complete tracking instrumentation including GTM, GA4, Meta Pixel, and server-side webhook endpoints.',
-      },
-    ],
-    processSteps: [
-      {
-        step: '01',
-        title: 'Conversion Wireframe & UX Architecture',
-        desc: 'We map user flow, attention ratios, and value propositions before writing a single line of code.',
-      },
-      {
-        step: '02',
-        title: 'Custom Component Development',
-        desc: 'We write clean, semantic TypeScript and Tailwind code without bloated third-party plugins.',
-      },
-      {
-        step: '03',
-        title: 'Core Web Vitals & Speed Hardening',
-        desc: 'Asset optimization, WebP compression, lazy loading, and edge CDN configuration.',
-      },
-      {
-        step: '04',
-        title: 'Deployment & Telemetry Verification',
-        desc: 'Live launch on production CDN with end-to-end form and analytics verification.',
-      },
-    ],
-    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Cloudflare', 'GTM', 'Google Analytics 4'],
-    timeline: 'Turnaround in 7–10 business days',
-    faqs: [
-      {
-        q: 'Why choose custom web engineering over WordPress or template builders?',
-        a: 'Template builders come loaded with heavy plugins, slow databases, and code bloat that drags down mobile speed and search rankings. Custom-engineered React/TS sites load in under a second, pass Core Web Vitals effortlessly, and convert at much higher rates.',
-      },
-      {
-        q: 'Is the site easy to update after launch?',
-        a: 'Yes. We build clean, modular components and provide direct database hooks or CMS integration so text and imagery can be updated without coding.',
-      },
-      {
-        q: 'Is hosting and domain configuration included?',
-        a: 'We configure DNS, SSL certificates, edge CDN caching, and production deployment on enterprise cloud infrastructure.',
-      },
-    ],
-    metrics: [
-      { value: 'Core Vitals', label: 'LCP & INP Tuned' },
-      { value: 'React + TS', label: 'Zero Theme Bloat' },
-      { value: 'Stable', label: 'Clean CLS Layout' },
-      { value: '100%', label: 'Responsive Design' },
+  title: 'Website Development Services',
+  category: 'Technical Solutions',
+  tagline: 'Custom, Responsive & SEO-Ready Business Websites',
+  badge: 'Core Asset',
+  iconName: 'Code2',
+  description:
+    'LogicSphere Solutions is a website development company building custom, mobile-responsive, and SEO-friendly websites for small businesses, startups, and e-commerce brands across the USA, UK, and Canada.',
+  targetAudience:
+    'Small business owners, startups, entrepreneurs, and e-commerce companies looking for custom website development and stronger conversion performance.',
+  deliverables: [
+    {
+      title: 'Custom Website Development (React & TypeScript)',
+      desc: 'Modular frontend architecture engineered with React, TypeScript, and Tailwind CSS without bloated page-builder plugins.',
+    },
+    {
+      title: 'Small Business & E-commerce Website Design',
+      desc: 'Responsive layouts, clear service pages, streamlined checkout UX, and conversion-focused inquiry flows tailored to your audience.',
+    },
+    {
+      title: 'Integrated Lead Capture & WhatsApp Triggers',
+      desc: 'Clean inquiry forms, request-a-quote workflows, and direct WhatsApp or CRM routing.',
+    },
+    {
+      title: 'Website Speed Optimization & Analytics Instrumentation',
+      desc: 'WebP imagery, lazy loading, semantic HTML5 structure, Schema.org markup, GA4, and Google Tag Manager configuration.',
+    },
+  ],
+  processSteps: [
+    {
+      step: '01',
+      title: 'Discovery & Scope Alignment',
+      desc: 'We review your business goals, target buyers, competitor positioning, and required pages before writing code.',
+    },
+    {
+      step: '02',
+      title: 'UX Wireframing & SEO Structure',
+      desc: 'We organize intuitive navigation, H1–H3 heading hierarchy, and clear conversion calls to action.',
+    },
+    {
+      step: '03',
+      title: 'Custom Frontend Engineering',
+      desc: 'We build responsive React, TypeScript, and Tailwind CSS components with accessibility and clean asset delivery.',
+    },
+    {
+      step: '04',
+      title: 'Launch, Tracking & Maintenance',
+      desc: 'Production deployment with verified analytics, contact routing, and ongoing website maintenance support.',
+    },
+  ],
+  techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Cloudflare', 'GTM', 'Google Analytics 4'],
+  timeline: 'Scoped per project milestones during discovery',
+  faqs: WEB_DEVELOPMENT_FAQS,
+  metrics: [
+      { value: 'Custom', label: 'React + TypeScript' },
+      { value: '100%', label: 'Client Ownership' },
+      { value: 'SEO-Ready', label: 'Semantic HTML5' },
+      { value: 'Responsive', label: 'Mobile-First UX' },
     ],
     relatedArticles: [
       { title: 'Common Website Design Mistakes That Reduce Conversions', slug: 'common-website-design-mistakes-that-reduce-conversions' },
       { title: 'How to Improve Website Speed and Mobile User Experience', slug: 'how-to-improve-website-speed-and-mobile-user-experience' },
+      { title: "A Beginner's Guide to Landing Pages and Lead Generation", slug: 'beginners-guide-to-landing-pages-and-lead-generation' },
+      { title: 'E-Commerce Checkout Optimization & Unit Economics Guide', slug: 'ecommerce-checkout-cro-and-unit-economics-guide' },
     ],
   },
   'software-development': {

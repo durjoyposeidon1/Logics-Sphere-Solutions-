@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { WEB_DEVELOPMENT_FAQS } from '../data/servicesData';
 
 /**
  * JsonLdSchema Component
@@ -13,7 +14,11 @@ export const JsonLdSchema: React.FC = () => {
 
   useEffect(() => {
     const origin = 'https://www.logicspheresolutions.online';
-    const currentUrl = `${origin}${location.pathname}`;
+    const normalizedPath =
+      location.pathname.endsWith('/') && location.pathname.length > 1
+        ? location.pathname.slice(0, -1)
+        : location.pathname;
+    const currentUrl = `${origin}${normalizedPath}`;
 
     const baseOrganization = {
       '@type': ['ProfessionalService', 'Organization'],
@@ -261,10 +266,100 @@ export const JsonLdSchema: React.FC = () => {
 
     const graph: unknown[] = [baseOrganization, websiteEntity];
 
-    if (location.pathname === '/') {
+    if (normalizedPath === '/') {
       graph.push(servicesCatalog, homeFaqEntity);
-    } else if (location.pathname === '/services') {
+    } else if (normalizedPath === '/services') {
       graph.push(servicesCatalog);
+    } else if (normalizedPath === '/services/web-development') {
+      const webDevServiceEntity = {
+        '@type': 'Service',
+        '@id': `${origin}/services/web-development#service`,
+        url: `${origin}/services/web-development`,
+        name: 'Website Development Services',
+        serviceType: 'Website Development Company',
+        description:
+          'LogicSphere Solutions is a trusted website development company offering custom, small business, and e-commerce website development services for USA, UK & Canada.',
+        provider: { '@id': `${origin}/#organization` },
+        areaServed: ['United States', 'United Kingdom', 'Canada'],
+        audience: {
+          '@type': 'BusinessAudience',
+          audienceType: 'Small business owners, startups, entrepreneurs, and e-commerce companies',
+        },
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Website Development Capabilities',
+          itemListElement: [
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Business Website Development' },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Custom Website Development' },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Responsive Website Design' },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'E-commerce Website Development' },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Landing Page Development' },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Website Speed Optimization' },
+            },
+            {
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: 'Website Maintenance and Support' },
+            },
+          ],
+        },
+      };
+
+      const webDevBreadcrumb = {
+        '@type': 'BreadcrumbList',
+        '@id': `${origin}/services/web-development#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: `${origin}/`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Services',
+            item: `${origin}/services`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: 'Website Development',
+            item: `${origin}/services/web-development`,
+          },
+        ],
+      };
+
+      const webDevFaqEntity = {
+        '@type': 'FAQPage',
+        '@id': `${origin}/services/web-development#faq`,
+        mainEntity: WEB_DEVELOPMENT_FAQS.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a,
+          },
+        })),
+      };
+
+      graph.push(webDevServiceEntity, webDevBreadcrumb, webDevFaqEntity);
     }
 
     if (location.pathname === '/contact') {

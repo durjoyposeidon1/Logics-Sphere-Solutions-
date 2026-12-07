@@ -60,6 +60,9 @@ const NotFoundPage = lazy(() =>
 const BlogDetailPage = lazy(() =>
   import('./pages/BlogDetailPage').then((m) => ({ default: m.BlogDetailPage }))
 );
+const WebDevelopmentPage = lazy(() =>
+  import('./pages/WebDevelopmentPage').then((m) => ({ default: m.WebDevelopmentPage }))
+);
 const ServiceDetailPage = lazy(() =>
   import('./pages/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage }))
 );
@@ -77,6 +80,7 @@ const DisclaimerPage = lazy(() =>
 interface RouteSEO {
   title: string;
   description: string;
+  image?: string;
 }
 
 const ROUTE_METADATA: Record<string, RouteSEO> = {
@@ -141,8 +145,9 @@ const ROUTE_METADATA: Record<string, RouteSEO> = {
     description: 'Technical cleanliness, Schema.org JSON-LD structured data, on-page semantic architecture, and Google Business Profile local dominance.',
   },
   '/services/web-development': {
-    title: 'Conversion Web Engineering & High-Speed Landing Pages | LogicSphere Solutions',
-    description: 'Sub-second custom landing pages and web applications built with React, TypeScript, and Tailwind CSS to maximize conversion rates.',
+    title: 'Website Development Company | LogicSphere Solutions',
+    description: 'LogicSphere Solutions is a trusted website development company offering custom, small business, and e-commerce website development services for USA, UK & Canada.',
+    image: 'https://www.logicspheresolutions.online/images/services/custom-website-development-agency.webp',
   },
   '/services/software-development': {
     title: 'Custom Software Development, POS & ERP Systems | LogicSphere Solutions',
@@ -241,6 +246,8 @@ function RouteSEOManager() {
       const currentUrl = `${SITE_ORIGIN}${canonicalPath}`;
       const isPrivateAdminRoute = normalizedPath === '/admin' || normalizedPath === '/dashboard';
 
+      const ogImage = resolvedMeta.image || `${SITE_ORIGIN}/images/blog/paid-search.jpg`;
+
       updateOrCreateMetaTag('name', 'description', resolvedMeta.description);
       updateOrCreateMetaTag('name', 'robots', isPrivateAdminRoute ? 'noindex, nofollow' : 'index, follow');
       updateOrCreateMetaTag('property', 'og:title', resolvedMeta.title);
@@ -248,9 +255,11 @@ function RouteSEOManager() {
       updateOrCreateMetaTag('property', 'og:url', currentUrl);
       updateOrCreateMetaTag('property', 'og:type', 'website');
       updateOrCreateMetaTag('property', 'og:site_name', 'LogicSphere Solutions');
+      updateOrCreateMetaTag('property', 'og:image', ogImage);
       updateOrCreateMetaTag('name', 'twitter:card', 'summary_large_image');
       updateOrCreateMetaTag('name', 'twitter:title', resolvedMeta.title);
       updateOrCreateMetaTag('name', 'twitter:description', resolvedMeta.description);
+      updateOrCreateMetaTag('name', 'twitter:image', ogImage);
       updateOrCreateLinkTag('canonical', currentUrl);
 
       if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
@@ -440,6 +449,14 @@ function AppLayout() {
                 path="/resources/:slug"
                 element={
                   <BlogDetailPage
+                    onOpenConsultation={() => setIsConsultationModalOpen(true)}
+                  />
+                }
+              />
+              <Route
+                path="/services/web-development"
+                element={
+                  <WebDevelopmentPage
                     onOpenConsultation={() => setIsConsultationModalOpen(true)}
                   />
                 }

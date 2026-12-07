@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { COMPREHENSIVE_BLOG_ARTICLES, type BlogArticle } from '../src/data/blogArticlesData';
-import { DETAILED_SERVICES } from '../src/data/servicesData';
+import { DETAILED_SERVICES, WEB_DEVELOPMENT_FAQS } from '../src/data/servicesData';
 import firebaseConfig from '../firebase-applet-config.json';
 
 const SITE_ORIGIN = 'https://www.logicspheresolutions.online';
@@ -13,6 +13,7 @@ interface PrerenderRouteEntry {
   description: string;
   image?: string;
   mainHtml: string;
+  jsonLdScript?: string;
 }
 
 function escapeHtml(value: string): string {
@@ -383,6 +384,235 @@ function buildServiceDetailMainHtml(service: (typeof DETAILED_SERVICES)[string])
   `;
 
   return wrapArticlePage(service.title, `${service.tagline}. ${service.description}`, bodyHtml);
+}
+
+function buildWebDevelopmentJsonLd(): string {
+  const origin = SITE_ORIGIN;
+  const graph = [
+    {
+      '@type': ['ProfessionalService', 'Organization'],
+      '@id': `${origin}/#organization`,
+      name: 'LogicSphere Solutions',
+      alternateName: 'LogicSphere',
+      slogan: 'Where Logic Meets Digital Growth.',
+      url: origin,
+      logo: `${origin}/logo.svg`,
+      image: `${origin}/images/services/custom-website-development-agency.webp`,
+      description:
+        'LogicSphere Solutions helps businesses grow with digital marketing, Google Ads, Meta Ads, SEO, lead generation, and professional web development services.',
+      founder: {
+        '@type': 'Person',
+        name: 'Shantono Mitra',
+        jobTitle: 'Founder & CEO',
+        email: 'Shantonu.mitra9@gmail.com',
+        url: `${origin}/about`,
+      },
+      telephone: '+8801618921651',
+      email: 'Shantonu.mitra9@gmail.com',
+      areaServed: ['United States', 'United Kingdom', 'Canada', 'Bangladesh'],
+      sameAs: ['https://wa.me/8801618921651'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${origin}/#website`,
+      name: 'LogicSphere Solutions',
+      url: origin,
+      description: 'Where Logic Meets Digital Growth.',
+      publisher: { '@id': `${origin}/#organization` },
+      inLanguage: 'en-US',
+    },
+    {
+      '@type': 'Service',
+      '@id': `${origin}/services/web-development#service`,
+      url: `${origin}/services/web-development`,
+      name: 'Website Development Services',
+      serviceType: 'Website Development Company',
+      description:
+        'LogicSphere Solutions is a trusted website development company offering custom, small business, and e-commerce website development services for USA, UK & Canada.',
+      provider: { '@id': `${origin}/#organization` },
+      areaServed: ['United States', 'United Kingdom', 'Canada'],
+      audience: {
+        '@type': 'BusinessAudience',
+        audienceType: 'Small business owners, startups, entrepreneurs, and e-commerce companies',
+      },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Website Development Capabilities',
+        itemListElement: [
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Business Website Development' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Custom Website Development' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Responsive Website Design' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'E-commerce Website Development' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Landing Page Development' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Website Speed Optimization' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Website Maintenance and Support' } },
+        ],
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${origin}/services/web-development#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: `${origin}/services` },
+        { '@type': 'ListItem', position: 3, name: 'Website Development', item: `${origin}/services/web-development` },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${origin}/services/web-development#faq`,
+      mainEntity: WEB_DEVELOPMENT_FAQS.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    },
+  ];
+
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
+}
+
+function buildWebDevelopmentMainHtml(): string {
+  const capabilities = [
+    {
+      title: 'Business Website Development',
+      desc: 'Structured corporate and service-business websites designed to clearly communicate your value proposition, showcase capabilities, and convert visitors into qualified inquiries.',
+    },
+    {
+      title: 'Custom Website Development',
+      desc: 'Tailor-made web applications and frontends built with React, TypeScript, and Tailwind CSS—free from heavy third-party theme bloat and rigid page-builder constraints.',
+    },
+    {
+      title: 'Responsive Website Design',
+      desc: 'Mobile-first layouts tested across smartphones, tablets, and desktop monitors so prospects enjoy readable typography and effortless navigation on every screen size.',
+    },
+    {
+      title: 'E-commerce Website Development',
+      desc: 'Clean product architecture, intuitive browsing, mobile-friendly checkout UX, and conversion tracking built to help online stores turn shoppers into customers.',
+    },
+    {
+      title: 'Landing Page Development',
+      desc: 'Focused campaign landing pages for Google Ads and Meta Ads designed around clear messaging match, trust signals, and frictionless inquiry forms.',
+    },
+    {
+      title: 'Website Speed Optimization',
+      desc: 'Compressed WebP imagery, code splitting, lazy loading below the fold, and explicit layout dimensions engineered for responsive Core Web Vitals.',
+    },
+    {
+      title: 'Website Maintenance and Support',
+      desc: 'Ongoing content updates, security checks, technical SEO adjustments, and conversion refinements as your business expands.',
+    },
+  ];
+
+  const steps = [
+    { step: '01', title: 'Discovery & Requirements', desc: 'We review your business model, target buyers in the USA, UK, Canada, or local markets, competitors, and site objectives.' },
+    { step: '02', title: 'Sitemap & UX Planning', desc: 'We organize page structure, navigation paths, heading hierarchy, and clear calls to action before design begins.' },
+    { step: '03', title: 'Custom Development', desc: 'We build responsive React, TypeScript, and Tailwind CSS interfaces with clean code, WebP assets, and accessibility.' },
+    { step: '04', title: 'QA, SEO & Tracking Setup', desc: 'We verify mobile layouts, contact routing, metadata, Schema.org markup, and GA4 / Google Tag Manager events.' },
+    { step: '05', title: 'Launch & Ongoing Support', desc: 'We deploy smoothly to production and remain available for maintenance, speed improvements, and growth expansions.' },
+  ];
+
+  const guides = [
+    { title: 'Common Website Design Mistakes That Reduce Conversions', slug: 'common-website-design-mistakes-that-reduce-conversions' },
+    { title: 'How to Improve Website Speed and Mobile User Experience', slug: 'how-to-improve-website-speed-and-mobile-user-experience' },
+    { title: "A Beginner's Guide to Landing Pages and Lead Generation", slug: 'beginners-guide-to-landing-pages-and-lead-generation' },
+    { title: 'E-Commerce Checkout Optimization & Unit Economics Guide', slug: 'ecommerce-checkout-cro-and-unit-economics-guide' },
+  ];
+
+  const bodyHtml = `
+    <nav aria-label="Breadcrumb" style="font-size: 13px; color: #475569; margin-bottom: 16px;">
+      <a href="/" style="color: #0066CC;">Home</a> &rsaquo;
+      <a href="/services" style="color: #0066CC;">Services</a> &rsaquo;
+      <span>Website Development</span>
+    </nav>
+
+    <figure style="margin: 0 0 28px;">
+      <img src="/images/services/custom-website-development-agency.webp" alt="Custom website development company engineering responsive React and TypeScript business websites" width="960" height="540" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+      <figcaption style="font-size: 13px; color: #475569; margin-top: 8px;">Conversion-focused business website design and custom frontend architecture for USA, UK, and Canada clients.</figcaption>
+    </figure>
+
+    <section style="margin-bottom: 32px;">
+      <h2 style="font-size: 26px; color: #071A2F; margin: 0 0 12px;">Website Development Services</h2>
+      <p style="color: #334155; margin: 0 0 18px;">Whether you are launching a new venture or replacing an outdated site that fails to convert visitors, our website development services align technical structure, visual clarity, and lead capture around measurable business objectives.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
+        ${capabilities
+          .map(
+            (cap) => `<div style="padding: 18px; border: 1px solid #e2e8f0; border-radius: 10px; background: #ffffff;">
+              <h3 style="font-size: 18px; color: #071A2F; margin: 0 0 8px;">${escapeHtml(cap.title)}</h3>
+              <p style="font-size: 14px; color: #334155; margin: 0;">${escapeHtml(cap.desc)}</p>
+            </div>`
+          )
+          .join('\n')}
+      </div>
+    </section>
+
+    <section style="margin-bottom: 32px;">
+      <h2 style="font-size: 26px; color: #071A2F; margin: 0 0 12px;">Custom Website Development</h2>
+      <p style="color: #334155; margin: 0 0 12px;">Generic page-builder templates often pack dozens of unused scripts, conflicting plugins, and rigid layouts that slow down mobile browsing. As a dedicated website development company, we write clean, modular code using React, TypeScript, and Tailwind CSS tailored to your exact buyer journey, paired seamlessly with our <a href="/services/seo" style="color: #0066CC; font-weight: 600;">technical SEO services</a> and <a href="/services/digital-marketing" style="color: #0066CC; font-weight: 600;">full-funnel digital marketing services</a>.</p>
+      <figure style="margin: 18px 0 0;">
+        <img src="/images/services/website-speed-technical-seo-optimization.webp" alt="Custom website development architecture focused on technical SEO and Core Web Vitals optimization" width="960" height="540" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+      </figure>
+    </section>
+
+    <section style="margin-bottom: 32px;">
+      <h2 style="font-size: 26px; color: #071A2F; margin: 0 0 12px;">Small Business Website Development</h2>
+      <p style="color: #334155; margin: 0 0 12px;">When prospective customers in the USA, UK, or Canada evaluate a local business or emerging startup, your website is the first proof of credibility. Our small business website development prioritizes clear service explanations, scannable layouts, and straightforward consultation forms across all <a href="/industries" style="color: #0066CC; font-weight: 600;">industries we serve</a>.</p>
+    </section>
+
+    <section style="margin-bottom: 32px;">
+      <h2 style="font-size: 26px; color: #071A2F; margin: 0 0 12px;">E-commerce Website Development</h2>
+      <p style="color: #334155; margin: 0 0 12px;">Online shoppers abandon stores with sluggish product pages and clunky checkout forms. Our e-commerce website development focuses on fast product discovery, mobile checkout UX, purchase tracking, and optional <a href="/services/software-development" style="color: #0066CC; font-weight: 600;">custom inventory, POS, and ERP software</a> integrations.</p>
+      <figure style="margin: 18px 0 0;">
+        <img src="/images/services/ecommerce-small-business-website-design.webp" alt="E-commerce and small business website development built for mobile shopping and inventory integration" width="960" height="540" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+      </figure>
+    </section>
+
+    <section style="margin-bottom: 32px;">
+      <h2 style="font-size: 26px; color: #071A2F; margin: 0 0 12px;">Website Development Process</h2>
+      <ol style="padding-left: 22px; color: #334155;">
+        ${steps
+          .map(
+            (s) => `<li style="margin-bottom: 10px;"><strong>Step ${escapeHtml(s.step)} — ${escapeHtml(s.title)}:</strong> ${escapeHtml(s.desc)}</li>`
+          )
+          .join('\n')}
+      </ol>
+    </section>
+
+    <section style="margin-bottom: 32px;">
+      <h2 style="font-size: 26px; color: #071A2F; margin: 0 0 12px;">Why Choose LogicSphere Solutions?</h2>
+      <p style="color: #334155; margin: 0 0 12px;">Led by Founder &amp; CEO Shantono Mitra, LogicSphere Solutions unites clean frontend engineering with practical digital acquisition experience—giving you 100% ownership of your domain, hosting, analytics properties, and website code. Learn more <a href="/about" style="color: #0066CC; font-weight: 600;">about our agency</a>, return to our <a href="/" style="color: #0066CC; font-weight: 600;">homepage</a>, or <a href="/contact" style="color: #0066CC; font-weight: 600;">contact us for a quote</a>.</p>
+    </section>
+
+    <section style="margin-bottom: 32px;">
+      <h2 style="font-size: 24px; color: #071A2F; margin: 0 0 12px;">Recommended Web Design, Speed &amp; SEO Guides</h2>
+      <ul style="padding-left: 20px;">
+        ${guides
+          .map(
+            (g) => `<li style="margin-bottom: 6px;"><a href="/blog/${escapeHtml(g.slug)}" style="color: #0066CC; font-weight: 600;">${escapeHtml(g.title)}</a></li>`
+          )
+          .join('\n')}
+      </ul>
+    </section>
+
+    <section style="margin-bottom: 24px;">
+      <h2 style="font-size: 24px; color: #071A2F; margin: 0 0 14px;">Frequently Asked Questions</h2>
+      ${WEB_DEVELOPMENT_FAQS.map(
+        (faq) => `<div style="margin-bottom: 14px; padding: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;">
+          <h3 style="font-size: 16px; color: #071A2F; margin: 0 0 6px;">${escapeHtml(faq.q)}</h3>
+          <p style="font-size: 14px; color: #334155; margin: 0;">${escapeHtml(faq.a)}</p>
+        </div>`
+      ).join('\n')}
+    </section>
+  `;
+
+  return wrapArticlePage(
+    'Website Development Company for High-Converting Business Websites',
+    'LogicSphere Solutions builds fast, mobile-responsive, and SEO-ready websites for small businesses, startups, and e-commerce brands across the USA, UK, and Canada.',
+    bodyHtml
+  );
 }
 
 function getStaticRoutes(): PrerenderRouteEntry[] {
@@ -827,12 +1057,23 @@ function getStaticRoutes(): PrerenderRouteEntry[] {
         resourcesBody
       ),
     },
-    ...servicesList.map((svc) => ({
-      route: `/services/${svc.slug}`,
-      title: `${svc.title} | LogicSphere Solutions`,
-      description: svc.description,
-      mainHtml: buildServiceDetailMainHtml(svc),
-    })),
+    {
+      route: '/services/web-development',
+      title: 'Website Development Company | LogicSphere Solutions',
+      description:
+        'LogicSphere Solutions is a trusted website development company offering custom, small business, and e-commerce website development services for USA, UK & Canada.',
+      image: `${SITE_ORIGIN}/images/services/custom-website-development-agency.webp`,
+      mainHtml: buildWebDevelopmentMainHtml(),
+      jsonLdScript: buildWebDevelopmentJsonLd(),
+    },
+    ...servicesList
+      .filter((svc) => svc.slug !== 'web-development')
+      .map((svc) => ({
+        route: `/services/${svc.slug}`,
+        title: `${svc.title} | LogicSphere Solutions`,
+        description: svc.description,
+        mainHtml: buildServiceDetailMainHtml(svc),
+      })),
     {
       route: '/privacy-policy',
       title: 'Privacy Policy & Google AdSense Disclosures | LogicSphere Solutions',
@@ -1111,9 +1352,29 @@ export async function prerenderPublicRoutes(distDir: string): Promise<number> {
 
     if (entry.image) {
       const safeImg = escapeHtml(entry.image);
+      if (/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i.test(html)) {
+        html = html.replace(
+          /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i,
+          `<meta property="og:image" content="${safeImg}" />`
+        );
+      } else {
+        html = html.replace(/<\/head>/i, `  <meta property="og:image" content="${safeImg}" />\n  </head>`);
+      }
+
+      if (/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i.test(html)) {
+        html = html.replace(
+          /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i,
+          `<meta name="twitter:image" content="${safeImg}" />`
+        );
+      } else {
+        html = html.replace(/<\/head>/i, `  <meta name="twitter:image" content="${safeImg}" />\n  </head>`);
+      }
+    }
+
+    if (entry.jsonLdScript) {
       html = html.replace(
-        /<\/head>/i,
-        `  <meta property="og:image" content="${safeImg}" />\n    <meta name="twitter:image" content="${safeImg}" />\n  </head>`
+        /<script\s+type="application\/ld\+json"\s+id="logicsphere-jsonld">[\s\S]*?<\/script>/i,
+        `<script type="application/ld+json" id="logicsphere-jsonld">\n${entry.jsonLdScript}\n    </script>`
       );
     }
 
