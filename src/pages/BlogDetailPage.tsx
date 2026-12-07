@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import { getBlogBySlug, getAllBlogs, subscribeAllBlogs, BlogPost } from '../services/blogService';
+import { useParams, Link } from 'react-router-dom';
+import { getBlogBySlug, getBlogBySlugRemote, getAllBlogs, subscribeAllBlogs, BlogPost } from '../services/blogService';
 import { MarkdownRenderer } from '../components/MarkdownRenderer';
 import { FloatingTableOfContents } from '../components/FloatingTableOfContents';
 import {
@@ -29,59 +29,88 @@ interface BlogDetailPageProps {
 
 export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onOpenConsultation }) => {
   const { slug } = useParams<{ slug: string }>();
-  const navigate = useNavigate();
   const [copiedShare, setCopiedShare] = useState(false);
   const [post, setPost] = useState<BlogPost | null>(() => (slug ? getBlogBySlug(slug) || null : null));
+  const [notFound, setNotFound] = useState<boolean>(false);
   const [allBlogs, setAllBlogs] = useState<BlogPost[]>(getAllBlogs);
   const articleContentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!slug) return;
+    let isCancelled = false;
+    setNotFound(false);
 
     const cached = getBlogBySlug(slug);
     if (cached) {
       setPost(cached);
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      getBlogBySlugRemote(slug).then((remoteMatch) => {
+        if (isCancelled) return;
+        if (remoteMatch) {
+          setPost(remoteMatch);
+          setNotFound(false);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
     }
 
     let snapshotCount = 0;
     const unsubscribe = subscribeAllBlogs((posts) => {
+      if (isCancelled) return;
       snapshotCount++;
       setAllBlogs(posts);
       const match = posts.find((b) => b.slug === slug || b.id === slug);
       if (match) {
         setPost(match);
+        setNotFound(false);
       } else if (snapshotCount >= 2 && !getBlogBySlug(slug)) {
-        // Only redirect after Firestore snapshot has actually arrived and confirmed slug is absent
-        navigate('/blog', { replace: true });
+        setNotFound(true);
       }
     });
 
     const fallbackTimer = setTimeout(() => {
+      if (isCancelled) return;
       setPost((current) => {
         if (!current) {
-          navigate('/blog', { replace: true });
+          setNotFound(true);
         }
         return current;
       });
-    }, 3500);
+    }, 8000);
 
     return () => {
+      isCancelled = true;
       clearTimeout(fallbackTimer);
       unsubscribe();
     };
-  }, [slug, navigate]);
+  }, [slug]);
 
   // Dynamic SEO & Structured Data updates for the specific article
   useEffect(() => {
+    if (notFound) {
+      document.title = 'Article Not Found | LogicSphere Solutions';
+      let robotsMeta = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
+      if (!robotsMeta) {
+        robotsMeta = document.createElement('meta');
+        robotsMeta.setAttribute('name', 'robots');
+        document.head.appendChild(robotsMeta);
+      }
+      robotsMeta.setAttribute('content', 'noindex, nofollow');
+      return;
+    }
+
     if (!post) return;
 
     const pageTitle = `${post.title} | LogicSphere Solutions Resources`;
     const pageDescription = post.metaDescription || post.excerpt;
     const currentUrl = `https://www.logicspheresolutions.online/blog/${post.slug}`;
-    const resolvedCoverImage = post.coverImage?.startsWith('http')
-      ? post.coverImage
-      : `https://www.logicspheresolutions.online${post.coverImage || '/images/blog/paid-search.jpg'}`;
+    const rawCover = post.coverImage || '/images/blog/paid-search.jpg';
+    const resolvedCoverImage = rawCover.startsWith('http')
+      ? rawCover
+      : rawCover.startsWith('data:')
+        ? 'https://www.logicspheresolutions.online/images/blog/paid-search.jpg'
+        : `https://www.logicspheresolutions.online${rawCover}`;
 
     document.title = pageTitle;
 
@@ -191,7 +220,29 @@ export const BlogDetailPage: React.FC<BlogDetailPageProps> = ({ onOpenConsultati
         schemaTag.parentNode.removeChild(schemaTag);
       }
     };
-  }, [post]);
+  }, [post, notFound]);
+
+  if (notFound) {
+    return (
+      <section className="pt-32 pb-24 min-h-screen bg-[#F7FAFC] text-[#0B1726] flex items-center justify-center px-4">
+        <div className="max-w-lg w-full bg-white p-8 rounded-3xl border border-slate-200 shadow-sm text-center">
+          <h1 className="text-2xl font-extrabold text-[#071A2F] mb-3">
+            Article Not Found
+          </h1>
+          <p className="text-sm text-slate-600 mb-6 leading-relaxed">
+            The requested guide could not be found or may have been moved. Browse all published digital marketing and software engineering articles in our editorial library.
+          </p>
+          <Link
+            to="/blog"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0066CC] hover:bg-[#0052A3] text-white font-bold text-sm transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Browse Editorial Library</span>
+          </Link>
+        </div>
+      </section>
+    );
+  }
 
   if (!post) {
     return (

@@ -269,18 +269,23 @@ function RouteSEOManager() {
       import('./data/blogArticlesData')
         .then(({ COMPREHENSIVE_BLOG_ARTICLES }) => {
           const matchedArticle = COMPREHENSIVE_BLOG_ARTICLES.find((a) => a.slug === slug);
-          applyMeta(
-            matchedArticle
-              ? {
-                  title: `${matchedArticle.title} | LogicSphere Solutions Resources`,
-                  description: matchedArticle.metaDescription || matchedArticle.excerpt,
-                }
-              : {
-                  title: 'Resource Article | LogicSphere Solutions',
-                  description:
-                    'Actionable digital marketing, conversion engineering, and enterprise software guides from LogicSphere Solutions.',
-                }
-          );
+          if (matchedArticle) {
+            applyMeta({
+              title: `${matchedArticle.title} | LogicSphere Solutions Resources`,
+              description: matchedArticle.metaDescription || matchedArticle.excerpt,
+            });
+          } else {
+            // Dynamic Firestore article: set canonical/url immediately without clobbering BlogDetailPage's title/description
+            if (isCancelled) return;
+            const canonicalUrl = `${SITE_ORIGIN}/blog/${slug || ''}`;
+            let canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+            if (!canonicalEl) {
+              canonicalEl = document.createElement('link');
+              canonicalEl.setAttribute('rel', 'canonical');
+              document.head.appendChild(canonicalEl);
+            }
+            canonicalEl.setAttribute('href', canonicalUrl);
+          }
         })
         .catch(() => applyMeta(DEFAULT_METADATA));
     } else {

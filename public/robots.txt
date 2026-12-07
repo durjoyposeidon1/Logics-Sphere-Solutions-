@@ -43,6 +43,10 @@ Allow: /blog/guide-to-school-hospital-hr-management-software
 Allow: /blog/server-side-gtm-and-meta-capi-attribution-guide
 Allow: /blog/ecommerce-checkout-cro-and-unit-economics-guide
 Allow: /blog/b2b-crm-pipeline-and-pos-inventory-audit-checklist
+Allow: /blog/google-ads-a-complete-beginners-guide-to-online-advertising
+Allow: /blog/why-every-small-business-needs-a-professional-website-in-2026
+Allow: /blog/how-much-does-it-cost-to-build-a-business-website-in-2026
+Allow: /blog/color-theory-in-design-a-complete-guide-to-color-palettes
 
 # Legal, Privacy & Compliance Pages
 Allow: /privacy-policy

@@ -6,7 +6,8 @@ import {
   onSnapshot,
   getDocs,
   query,
-  orderBy,
+  where,
+  limit,
   Unsubscribe,
 } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
@@ -81,10 +82,22 @@ function mergeWithBuiltInArticles(sourcePosts: BlogPost[]): BlogPost[] {
   }
 
   const seenSlugs = new Set<string>();
-  const merged: BlogPost[] = sourcePosts.map((post) => {
+  const merged: BlogPost[] = [];
+
+  for (const post of sourcePosts) {
     const builtIn = builtInBySlug.get(post.slug) || builtInById.get(post.id);
     if (!builtIn) {
-      return post;
+      // Skip legacy thin auto-seeded Unsplash duplicates so editorial quality stays high
+      const wordCount = (post.content || '').split(/\s+/).filter(Boolean).length;
+      const isLegacyThinSeed =
+        wordCount < 300 &&
+        Boolean(post.coverImage?.includes('images.unsplash.com'));
+      if (isLegacyThinSeed || seenSlugs.has(post.slug)) {
+        continue;
+      }
+      seenSlugs.add(post.slug);
+      merged.push(post);
+      continue;
     }
 
     seenSlugs.add(builtIn.slug);
@@ -95,17 +108,17 @@ function mergeWithBuiltInArticles(sourcePosts: BlogPost[]): BlogPost[] {
       !post.coverImage || post.coverImage.includes('images.unsplash.com');
 
     if (builtInUpdatedMs > existingUpdatedMs || usesLegacyImage) {
-      return {
+      merged.push({
         ...post,
         ...builtIn,
         id: post.id,
         createdAt: post.createdAt || builtIn.createdAt,
         updatedAt: builtInUpdatedMs >= existingUpdatedMs ? builtIn.updatedAt : post.updatedAt,
-      };
+      });
+    } else {
+      merged.push(post);
     }
-
-    return post;
-  });
+  }
 
   // Ensure any newly added built-in articles are present even on older seeded collections
   for (const builtIn of DEFAULT_BLOGS) {
@@ -140,6 +153,26 @@ export function getBlogBySlug(slug: string): BlogPost | undefined {
     blogs.find((b) => b.slug === slug || b.id === slug) ||
     DEFAULT_BLOGS.find((b) => b.slug === slug || b.id === slug)
   );
+}
+
+export async function getBlogBySlugRemote(slug: string): Promise<BlogPost | null> {
+  const local = getBlogBySlug(slug);
+  if (local) return local;
+
+  try {
+    const q = query(collection(db, 'blogs'), where('slug', '==', slug), limit(1));
+    const snap = await getDocs(q);
+    if (!snap.empty) {
+      const match = snap.docs[0].data() as BlogPost;
+      const merged = mergeWithBuiltInArticles([match, ...getCachedBlogs()]);
+      cacheBlogs(merged);
+      notifySubscribers(merged);
+      return match;
+    }
+  } catch (err) {
+    console.warn('Error fetching single blog post by slug:', err);
+  }
+  return null;
 }
 
 export function getAllBlogs(): BlogPost[] {
@@ -183,22 +216,15 @@ export function subscribeAllBlogs(
     onData(cached);
   }
 
-  const blogsCol = collection(db, 'blogs');
+  const blogsQuery = query(collection(db, 'blogs'), limit(100));
 
   const unsubscribeFirestore = onSnapshot(
-    blogsCol,
-    async (snapshot) => {
+    blogsQuery,
+    (snapshot) => {
       if (snapshot.empty) {
-        try {
-          const initialList = mergeWithBuiltInArticles(DEFAULT_BLOGS);
-          for (const item of initialList) {
-            await setDoc(doc(db, 'blogs', item.id), item);
-          }
-          cacheBlogs(initialList);
-          notifySubscribers(initialList);
-        } catch (seedErr) {
-          console.warn('Error auto-seeding blogs:', seedErr);
-        }
+        const fallbackList = mergeWithBuiltInArticles(DEFAULT_BLOGS);
+        cacheBlogs(fallbackList);
+        notifySubscribers(fallbackList);
         return;
       }
 

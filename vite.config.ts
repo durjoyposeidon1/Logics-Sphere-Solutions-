@@ -8,9 +8,9 @@ function staticRoutePrerenderPlugin(): Plugin {
   return {
     name: 'logicsphere-static-route-prerender',
     apply: 'build',
-    closeBundle() {
+    async closeBundle() {
       const distDir = path.resolve(__dirname, 'dist');
-      const count = prerenderPublicRoutes(distDir);
+      const count = await prerenderPublicRoutes(distDir);
       console.log(`[prerender] Generated ${count} static HTML routes in dist/ for instant 200 OK indexing.`);
     },
   };

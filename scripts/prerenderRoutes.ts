@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { COMPREHENSIVE_BLOG_ARTICLES } from '../src/data/blogArticlesData';
+import { COMPREHENSIVE_BLOG_ARTICLES, type BlogArticle } from '../src/data/blogArticlesData';
 import { DETAILED_SERVICES } from '../src/data/servicesData';
+import firebaseConfig from '../firebase-applet-config.json';
 
 const SITE_ORIGIN = 'https://www.logicspheresolutions.online';
 
@@ -236,7 +237,10 @@ function wrapArticlePage(heading: string, lead: string, bodyHtml: string): strin
       </main>`;
 }
 
-function buildBlogDetailMainHtml(article: (typeof COMPREHENSIVE_BLOG_ARTICLES)[number]): string {
+function buildBlogDetailMainHtml(
+  article: BlogArticle,
+  allArticles: BlogArticle[] = COMPREHENSIVE_BLOG_ARTICLES
+): string {
   const takeawaysHtml = article.keyTakeaways?.length
     ? `<section style="padding: 20px 24px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; margin-bottom: 28px;">
         <h2 style="font-size: 20px; color: #071A2F; margin: 0 0 12px;">Key Strategic Takeaways</h2>
@@ -256,13 +260,17 @@ function buildBlogDetailMainHtml(article: (typeof COMPREHENSIVE_BLOG_ARTICLES)[n
       <span><strong>Last Updated:</strong> ${escapeHtml(article.updatedAt.slice(0, 10))}</span>
     </div>`;
 
-  const coverHtml = article.coverImage
-    ? `<figure style="margin: 0 0 24px;">
-        <img src="${escapeHtml(article.coverImage)}" alt="${escapeHtml(article.title)}" style="width: 100%; max-height: 440px; object-fit: cover; border-radius: 12px;" />
-      </figure>`
-    : '';
+  const safeCoverSrc =
+    article.coverImage && !article.coverImage.startsWith('data:')
+      ? article.coverImage
+      : '/images/blog/paid-search.jpg';
 
-  const relatedLinks = COMPREHENSIVE_BLOG_ARTICLES.filter((other) => other.slug !== article.slug)
+  const coverHtml = `<figure style="margin: 0 0 24px;">
+        <img src="${escapeHtml(safeCoverSrc)}" alt="${escapeHtml(article.title)}" style="width: 100%; max-height: 440px; object-fit: cover; border-radius: 12px;" />
+      </figure>`;
+
+  const relatedLinks = allArticles
+    .filter((other) => other.slug !== article.slug)
     .slice(0, 4)
     .map(
       (other) =>
@@ -905,17 +913,165 @@ function getStaticRoutes(): PrerenderRouteEntry[] {
   return [...coreRoutes, ...blogRoutes];
 }
 
-export function prerenderPublicRoutes(distDir: string): number {
+async function fetchPublishedFirestoreArticles(): Promise<BlogArticle[]> {
+  try {
+    const endpoint = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/${firebaseConfig.firestoreDatabaseId}/documents:runQuery?key=${firebaseConfig.apiKey}`;
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: 'blogs' }],
+          limit: 100,
+        },
+      }),
+      signal: AbortSignal.timeout(4500),
+    });
+
+    if (!res.ok) return [];
+    const rows = (await res.json()) as Array<{
+      document?: {
+        name: string;
+        fields?: Record<string, any>;
+      };
+    }>;
+
+    const builtInSlugs = new Set(COMPREHENSIVE_BLOG_ARTICLES.map((a) => a.slug));
+    const seenCustomSlugs = new Set<string>();
+    const result: BlogArticle[] = [];
+
+    for (const row of rows) {
+      if (!row.document?.fields) continue;
+      const docId = row.document.name.split('/').pop() || '';
+      const f = row.document.fields;
+
+      const slug = f.slug?.stringValue?.trim() || '';
+      const title = f.title?.stringValue?.trim() || '';
+      const content = f.content?.stringValue?.trim() || '';
+      const published = f.published?.booleanValue !== false;
+
+      if (!slug || !title || !published || builtInSlugs.has(slug) || seenCustomSlugs.has(slug)) {
+        continue;
+      }
+
+      // Skip legacy thin auto-seeded placeholders (< 400 words) to protect AdSense/Search quality
+      const wordCount = content.split(/\s+/).filter(Boolean).length;
+      if (wordCount < 400) {
+        continue;
+      }
+
+      seenCustomSlugs.add(slug);
+
+      const authorFields = f.author?.mapValue?.fields || {};
+      const tagsValues = f.tags?.arrayValue?.values || [];
+      const takeawayValues = f.keyTakeaways?.arrayValue?.values || [];
+      const rawCover = f.coverImage?.stringValue?.trim() || '/images/blog/paid-search.jpg';
+      const safeCover =
+        rawCover.startsWith('data:') || rawCover.includes('images.unsplash.com')
+          ? '/images/blog/paid-search.jpg'
+          : rawCover;
+
+      result.push({
+        id: docId,
+        slug,
+        title,
+        excerpt: f.excerpt?.stringValue || `${content.slice(0, 160).trim()}...`,
+        metaDescription: f.metaDescription?.stringValue || f.excerpt?.stringValue || title,
+        content,
+        coverImage: safeCover,
+        category: f.category?.stringValue || 'Digital Marketing',
+        tags: tagsValues.map((v: any) => v.stringValue).filter(Boolean),
+        readingTime: f.readingTime?.stringValue || `${Math.max(4, Math.ceil(wordCount / 220))} min read`,
+        published: true,
+        createdAt: f.createdAt?.stringValue || new Date().toISOString(),
+        updatedAt: f.updatedAt?.stringValue || f.createdAt?.stringValue || new Date().toISOString(),
+        author: {
+          name: authorFields.name?.stringValue || 'Shantono Mitra',
+          title: authorFields.title?.stringValue || 'Founder & CEO, LogicSphere Solutions',
+        },
+        keyTakeaways: takeawayValues.map((v: any) => v.stringValue).filter(Boolean),
+        tableOfContents: [],
+      });
+    }
+
+    return result;
+  } catch (err) {
+    console.warn('[prerender] Could not fetch live Firestore blogs (falling back to built-in articles):', err);
+    return [];
+  }
+}
+
+function buildBlogRoutesForArticles(
+  articles: BlogArticle[],
+  allArticles: BlogArticle[]
+): PrerenderRouteEntry[] {
+  return articles.flatMap((article) => {
+    const mainHtml = buildBlogDetailMainHtml(article, allArticles);
+    const safeCover =
+      article.coverImage && !article.coverImage.startsWith('data:')
+        ? article.coverImage
+        : '/images/blog/paid-search.jpg';
+    const fullImageUrl = safeCover.startsWith('http') ? safeCover : `${SITE_ORIGIN}${safeCover}`;
+
+    const entryBase = {
+      title: `${article.title} | LogicSphere Solutions Resources`,
+      description: article.metaDescription || article.excerpt,
+      image: fullImageUrl,
+      mainHtml,
+    };
+
+    return [
+      { route: `/blog/${article.slug}`, ...entryBase },
+      { route: `/resources/${article.slug}`, canonicalRoute: `/blog/${article.slug}`, ...entryBase },
+    ];
+  });
+}
+
+function syncCustomBlogsToDistSitemap(distDir: string, customArticles: BlogArticle[]) {
+  if (!customArticles.length) return;
+  const sitemapPath = path.join(distDir, 'sitemap.xml');
+  if (!fs.existsSync(sitemapPath)) return;
+
+  let xml = fs.readFileSync(sitemapPath, 'utf-8');
+  const additions: string[] = [];
+
+  for (const art of customArticles) {
+    const loc = `${SITE_ORIGIN}/blog/${art.slug}`;
+    if (!xml.includes(`<loc>${loc}</loc>`)) {
+      const lastmod = (art.updatedAt || art.createdAt || new Date().toISOString()).slice(0, 10);
+      additions.push(`  <url>\n    <loc>${escapeHtml(loc)}</loc>\n    <lastmod>${escapeHtml(lastmod)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`);
+    }
+  }
+
+  if (additions.length > 0) {
+    xml = xml.replace('</urlset>', `${additions.join('\n')}\n</urlset>`);
+    fs.writeFileSync(sitemapPath, xml, 'utf-8');
+  }
+}
+
+export async function prerenderPublicRoutes(distDir: string): Promise<number> {
   const indexHtmlPath = path.join(distDir, 'index.html');
   if (!fs.existsSync(indexHtmlPath)) {
     return 0;
   }
 
   const templateHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
-  const routes = getStaticRoutes();
+  const baseRoutes = getStaticRoutes();
+  const customArticles = await fetchPublishedFirestoreArticles();
+  const allArticles = [...COMPREHENSIVE_BLOG_ARTICLES, ...customArticles];
+  const customBlogRoutes = buildBlogRoutesForArticles(customArticles, allArticles);
+
+  // Deduplicate by route so built-in articles take precedence if identical
+  const routeMap = new Map<string, PrerenderRouteEntry>();
+  for (const entry of [...baseRoutes, ...customBlogRoutes]) {
+    if (!routeMap.has(entry.route)) {
+      routeMap.set(entry.route, entry);
+    }
+  }
+
   let generatedCount = 0;
 
-  for (const entry of routes) {
+  for (const entry of routeMap.values()) {
     const cleanRoute = entry.route.replace(/^\/+/, '');
     const canonicalClean = (entry.canonicalRoute || entry.route).replace(/^\/+/, '');
     const canonicalUrl = `${SITE_ORIGIN}/${canonicalClean}`;
@@ -968,6 +1124,8 @@ export function prerenderPublicRoutes(distDir: string): number {
     fs.writeFileSync(outFilePath, html, 'utf-8');
     generatedCount++;
   }
+
+  syncCustomBlogsToDistSitemap(distDir, customArticles);
 
   return generatedCount;
 }
