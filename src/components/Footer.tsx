@@ -192,6 +192,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
             </Link>
             {onOpenSearch && (
               <button
+                type="button"
                 onClick={onOpenSearch}
                 className="hover:text-[#2EA8FF] text-slate-400 hover:text-slate-200 transition-colors flex items-center gap-1 cursor-pointer font-medium"
                 title="Search services, case studies, blogs (Cmd+K)"
@@ -205,6 +206,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectService, onOpenSearch })
               <span>Owner Dashboard</span>
             </Link>
             <button
+              type="button"
               onClick={scrollToTop}
               className="inline-flex items-center gap-1.5 text-slate-400 hover:text-[#2EA8FF] transition-colors cursor-pointer ml-2"
               title="Scroll to Top"

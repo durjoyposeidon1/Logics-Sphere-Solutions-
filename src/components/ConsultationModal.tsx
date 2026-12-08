@@ -16,7 +16,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   onClose,
   onSuccessSubmit,
 }) => {
-  const { currentUser, signInWithGoogle } = useAuth();
+  const { currentUser, signInWithGoogle, ensureAuth } = useAuth();
 
   const [formData, setFormData] = useState({
     name: '',
@@ -43,13 +43,14 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
     }
   }, [currentUser]);
 
-  // Reset submitted state when reopened
+  // Reset submitted state when reopened & initialize auth for optional Google auto-fill
   useEffect(() => {
     if (isOpen) {
+      ensureAuth();
       setSubmitted(false);
       setCreatedId(null);
     }
-  }, [isOpen]);
+  }, [isOpen, ensureAuth]);
 
   const serviceOptions: { id: ServiceId; label: string }[] = [
     { id: 'google-ads', label: 'Google Ads' },

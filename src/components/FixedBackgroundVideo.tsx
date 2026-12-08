@@ -349,7 +349,7 @@ export const FixedBackgroundVideo: React.FC = () => {
         />
 
         <div
-          className="absolute inset-0 transition-all duration-500 pointer-events-none"
+          className="absolute inset-0 pointer-events-none"
           style={{
             backgroundColor: isDark
               ? `rgba(6, 20, 38, ${overlayOpacity})`
@@ -358,7 +358,7 @@ export const FixedBackgroundVideo: React.FC = () => {
         />
 
         <div
-          className="absolute inset-0 pointer-events-none transition-all duration-500"
+          className="absolute inset-0 pointer-events-none"
           style={{
             background: isDark
               ? 'radial-gradient(circle at 50% 40%, transparent 45%, rgba(6, 20, 38, 0.35) 85%, rgba(4, 14, 27, 0.55) 100%)'
@@ -367,7 +367,7 @@ export const FixedBackgroundVideo: React.FC = () => {
         />
 
         <div
-          className={`absolute inset-0 pointer-events-none transition-opacity duration-300 ${
+          className={`absolute inset-0 pointer-events-none ${
             isDark ? 'opacity-[0.06]' : 'opacity-[0.03]'
           }`}
           style={{
@@ -377,12 +377,12 @@ export const FixedBackgroundVideo: React.FC = () => {
         />
 
         <div
-          className={`absolute -top-32 -left-32 w-96 h-96 rounded-full blur-3xl pointer-events-none transition-colors duration-500 ${
+          className={`hidden md:block absolute -top-32 -left-32 w-96 h-96 rounded-full blur-3xl pointer-events-none ${
             isDark ? 'bg-[#38A8FF]/15' : 'bg-[#38A8FF]/10'
           }`}
         />
         <div
-          className={`absolute top-1/2 -right-32 w-[32rem] h-[32rem] rounded-full blur-3xl pointer-events-none transition-colors duration-500 ${
+          className={`hidden md:block absolute top-1/2 -right-32 w-[32rem] h-[32rem] rounded-full blur-3xl pointer-events-none ${
             isDark ? 'bg-[#48D8FF]/15' : 'bg-[#0070F3]/10'
           }`}
         />

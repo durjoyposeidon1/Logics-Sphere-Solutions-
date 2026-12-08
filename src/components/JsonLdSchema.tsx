@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { WEB_DEVELOPMENT_FAQS } from '../data/servicesData';
+import { WEB_DEVELOPMENT_FAQS } from '../data/webDevelopmentFaqs';
 
 /**
  * JsonLdSchema Component

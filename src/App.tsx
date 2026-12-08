@@ -330,7 +330,7 @@ function AppLayout() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col font-sans transition-colors duration-300 relative overflow-x-clip ${
+      className={`min-h-screen flex flex-col font-sans relative overflow-x-clip ${
         isDark
           ? 'bg-[#061426] text-slate-100 selection:bg-[#38A8FF]/20 selection:text-white'
           : 'bg-[#F8FAFC] text-slate-900 selection:bg-[#0070F3]/20 selection:text-slate-900'
@@ -543,13 +543,13 @@ export default function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider>
-        <AuthProvider>
-          <MediaProvider>
-            <BrowserRouter>
+        <BrowserRouter>
+          <AuthProvider>
+            <MediaProvider>
               <AppLayout />
-            </BrowserRouter>
-          </MediaProvider>
-        </AuthProvider>
+            </MediaProvider>
+          </AuthProvider>
+        </BrowserRouter>
       </ThemeProvider>
     </ErrorBoundary>
   );

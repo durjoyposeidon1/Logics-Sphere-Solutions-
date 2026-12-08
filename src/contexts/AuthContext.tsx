@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import type { User } from 'firebase/auth';
 
 export interface UserProfile {
@@ -14,6 +15,7 @@ interface AuthContextType {
   currentUser: User | null;
   userProfile: UserProfile | null;
   loading: boolean;
+  ensureAuth: () => void;
   signInWithGoogle: () => Promise<void>;
   logout: () => Promise<void>;
   error: string | null;
@@ -23,30 +25,44 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const isPriorityAuthRoute =
-    typeof window !== 'undefined' && /^\/(admin|dashboard|contact)/.test(window.location.pathname);
+  const location = useLocation();
+  const isPriorityAuthRoute = /^\/(admin|dashboard|contact)/.test(location.pathname);
 
+  const [authRequested, setAuthRequested] = useState<boolean>(isPriorityAuthRoute);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState<boolean>(isPriorityAuthRoute);
   const [error, setError] = useState<string | null>(null);
+  const initializedRef = useRef<boolean>(false);
 
   const clearError = () => setError(null);
 
+  const ensureAuth = useCallback(() => {
+    setAuthRequested(true);
+  }, []);
+
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (isPriorityAuthRoute && !authRequested) {
+      setAuthRequested(true);
+    }
+  }, [isPriorityAuthRoute, authRequested]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !authRequested || initializedRef.current) return;
+    initializedRef.current = true;
     let isCancelled = false;
     let unsubscribe: (() => void) | undefined;
 
-    const initAuthListener = async () => {
-      try {
-        const [{ onAuthStateChanged }, { doc, getDoc, setDoc }, { auth, db, handleFirestoreError, OperationType }] =
-          await Promise.all([
-            import('firebase/auth'),
-            import('firebase/firestore'),
-            import('../lib/firebase'),
-          ]);
+    if (isPriorityAuthRoute) {
+      setLoading(true);
+    }
 
+    Promise.all([
+      import('firebase/auth'),
+      import('firebase/firestore'),
+      import('../lib/firebase'),
+    ])
+      .then(([{ onAuthStateChanged }, { doc, getDoc, setDoc }, { auth, db, handleFirestoreError, OperationType }]) => {
         if (isCancelled) return;
 
         unsubscribe = onAuthStateChanged(auth, async (user) => {
@@ -81,29 +97,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           }
           setLoading(false);
         });
-      } catch {
+      })
+      .catch(() => {
+        initializedRef.current = false;
         if (!isCancelled) setLoading(false);
-      }
-    };
+      });
 
-    if (isPriorityAuthRoute) {
-      initAuthListener();
-      return () => {
-        isCancelled = true;
-        if (unsubscribe) unsubscribe();
-      };
-    }
-
-    const timer = window.setTimeout(initAuthListener, 3000);
     return () => {
       isCancelled = true;
-      window.clearTimeout(timer);
       if (unsubscribe) unsubscribe();
     };
-  }, [isPriorityAuthRoute]);
+  }, [authRequested, isPriorityAuthRoute]);
 
   const signInWithGoogle = async () => {
     setError(null);
+    setAuthRequested(true);
     try {
       const [{ signInWithPopup }, { auth, googleProvider }] = await Promise.all([
         import('firebase/auth'),
@@ -142,6 +150,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         currentUser,
         userProfile,
         loading,
+        ensureAuth,
         signInWithGoogle,
         logout,
         error,

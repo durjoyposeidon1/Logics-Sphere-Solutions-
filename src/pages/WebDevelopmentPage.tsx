@@ -21,7 +21,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 
-import { WEB_DEVELOPMENT_FAQS } from '../data/servicesData';
+import { WEB_DEVELOPMENT_FAQS } from '../data/webDevelopmentFaqs';
 
 interface WebDevelopmentPageProps {
   onOpenConsultation: () => void;

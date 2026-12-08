@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { HeroSection } from '../components/HeroSection';
 import { TrustSection } from '../components/TrustSection';
-import type { BlogPost } from '../services/blogService';
+import { fetchLatestPublishedBlogsRest, type HomepagePostSummary } from '../services/firestoreRest';
 import {
   ArrowRight,
   Search,
@@ -211,7 +211,7 @@ const FEATURED_BLUEPRINTS = [
     summary:
       'Replaces generic one-click ad forms with neighborhood exact-match Google Search, property walkthrough Reels, and a 4-step buyer qualification sequence routed directly to WhatsApp.',
     specs: '4-Step Qualification · GTM + Meta CAPI · Instant WhatsApp Routing',
-    image: '/images/blog/real-estate.jpg',
+    image: '/images/blog/real-estate.webp',
     alt: 'Real estate lead generation funnel and property marketing blueprint by LogicSphere Solutions',
   },
   {
@@ -220,7 +220,7 @@ const FEATURED_BLUEPRINTS = [
     summary:
       'Pairs healthcare-compliant educational creatives with fast mobile appointment landing pages, LocalBusiness Schema.org markup, and Google Business Profile optimization.',
     specs: 'Policy-Safe Ad Copy · Mobile-First Booking · LocalBusiness Schema',
-    image: '/images/blog/healthcare-school.jpg',
+    image: '/images/blog/healthcare-school.webp',
     alt: 'Healthcare clinic digital marketing and appointment booking architecture',
   },
   {
@@ -229,7 +229,7 @@ const FEATURED_BLUEPRINTS = [
     summary:
       'Unifies live warehouse stock tracking, barcode POS billing counters, double-entry financial ledgers, and role-based access control into one web-accessible system.',
     specs: 'Multi-Branch Stock · Thermal POS Ready · Role-Based Security',
-    image: '/images/blog/erp-pos.jpg',
+    image: '/images/blog/erp-pos.webp',
     alt: 'Custom ERP, POS billing, and multi-branch inventory software system architecture',
   },
 ];
@@ -261,10 +261,7 @@ const HOMEPAGE_FAQS = [
   },
 ];
 
-const INITIAL_HOMEPAGE_POSTS: Pick<
-  BlogPost,
-  'slug' | 'title' | 'excerpt' | 'category' | 'readingTime' | 'createdAt' | 'updatedAt' | 'coverImage' | 'published'
->[] = [
+const INITIAL_HOMEPAGE_POSTS: HomepagePostSummary[] = [
   {
     slug: 'google-ads-vs-meta-ads-for-small-businesses',
     title: 'Google Ads vs. Meta Ads: Which Is Better for Small Businesses?',
@@ -274,7 +271,7 @@ const INITIAL_HOMEPAGE_POSTS: Pick<
     readingTime: '11 min read',
     createdAt: '2026-03-15T09:00:00Z',
     updatedAt: '2026-11-25T10:00:00Z',
-    coverImage: '/images/blog/paid-search.jpg',
+    coverImage: '/images/blog/paid-search.webp',
     published: true,
   },
   {
@@ -286,7 +283,7 @@ const INITIAL_HOMEPAGE_POSTS: Pick<
     readingTime: '10 min read',
     createdAt: '2026-03-18T09:00:00Z',
     updatedAt: '2026-11-25T10:00:00Z',
-    coverImage: '/images/blog/seo-engineering.jpg',
+    coverImage: '/images/blog/seo-engineering.webp',
     published: true,
   },
   {
@@ -298,53 +295,42 @@ const INITIAL_HOMEPAGE_POSTS: Pick<
     readingTime: '12 min read',
     createdAt: '2026-04-02T09:00:00Z',
     updatedAt: '2026-11-25T10:00:00Z',
-    coverImage: '/images/blog/erp-pos.jpg',
+    coverImage: '/images/blog/erp-pos.webp',
     published: true,
   },
 ];
 
+const LOCAL_WEBP_BLOG_REGEX =
+  /^\/images\/blog\/(paid-search|seo-engineering|erp-pos|real-estate|healthcare-school|ux-conversion)\.jpg$/i;
+
 function getSafeBlogCardImage(coverImage?: string): string {
   if (!coverImage || coverImage.includes('images.unsplash.com')) {
-    return '/images/blog/paid-search.jpg';
+    return '/images/blog/paid-search.webp';
   }
-  return coverImage;
+  return coverImage.replace(LOCAL_WEBP_BLOG_REGEX, '/images/blog/$1.webp');
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onOpenConsultation }) => {
   const navigate = useNavigate();
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-  const [latestPosts, setLatestPosts] = useState<
-    Array<
-      Pick<
-        BlogPost,
-        'slug' | 'title' | 'excerpt' | 'category' | 'readingTime' | 'createdAt' | 'updatedAt' | 'coverImage' | 'published'
-      >
-    >
-  >(INITIAL_HOMEPAGE_POSTS);
+  const [latestPosts, setLatestPosts] = useState<HomepagePostSummary[]>(INITIAL_HOMEPAGE_POSTS);
 
   useEffect(() => {
     let isCancelled = false;
-    let unsubscribe: (() => void) | undefined;
 
     const timer = window.setTimeout(() => {
-      import('../services/blogService')
-        .then(({ subscribeAllBlogs }) => {
-          if (isCancelled) return;
-          unsubscribe = subscribeAllBlogs((posts) => {
-            if (isCancelled) return;
-            const publishedPosts = posts.filter((p) => p.published).slice(0, 3);
-            if (publishedPosts.length > 0) {
-              setLatestPosts(publishedPosts);
-            }
-          });
+      fetchLatestPublishedBlogsRest(3)
+        .then((posts) => {
+          if (!isCancelled && posts && posts.length > 0) {
+            setLatestPosts(posts);
+          }
         })
         .catch(() => {});
-    }, 300);
+    }, 4500);
 
     return () => {
       isCancelled = true;
       window.clearTimeout(timer);
-      if (unsubscribe) unsubscribe();
     };
   }, []);
 

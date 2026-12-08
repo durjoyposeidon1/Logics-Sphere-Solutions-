@@ -91,6 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenSearch
             {/* Global Search Button */}
             <button
               id="nav-search-btn"
+              type="button"
               onClick={onOpenSearch}
               className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                 isDark
@@ -136,6 +137,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenSearch
             {/* WhatsApp Inquiry Direct CTA */}
             <button
               id="nav-consultation-btn"
+              type="button"
               onClick={onOpenConsultation}
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white bg-[#25D366] hover:bg-[#20ba59] px-4 2xl:px-5 py-2.5 rounded-xl shadow-md shadow-emerald-600/25 hover:shadow-emerald-600/40 transition-all active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap border border-emerald-400/30"
             >
@@ -147,6 +149,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenSearch
           {/* Mobile Right Controls: Search + Theme Toggle + Dashboard + Hamburger Toggle */}
           <div className="flex items-center gap-1.5 lg:hidden">
             <button
+              type="button"
               onClick={onOpenSearch}
               className={`p-2 rounded-xl border transition-all cursor-pointer ${
                 isDark
@@ -163,6 +166,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenSearch
 
             <button
               id="mobile-menu-toggle-btn"
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className={`p-2 rounded-lg transition-colors focus:outline-none cursor-pointer ${
                 isDark
@@ -188,6 +192,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenSearch
         >
           {/* Mobile Search Bar Trigger */}
           <button
+            type="button"
             onClick={() => {
               setMobileMenuOpen(false);
               onOpenSearch();
@@ -254,6 +259,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation, onOpenSearch
             </a>
 
             <button
+              type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenConsultation();

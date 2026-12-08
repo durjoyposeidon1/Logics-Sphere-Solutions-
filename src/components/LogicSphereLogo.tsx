@@ -27,13 +27,24 @@ export const LogicSphereLogo: React.FC<LogoProps> = ({
       xl: 'h-20 sm:h-24',
       custom: 'h-auto',
     };
+    const dimensionMap: Record<string, { width: number; height: number }> = {
+      sm: { width: 140, height: 36 },
+      md: { width: 176, height: 44 },
+      lg: { width: 240, height: 64 },
+      xl: { width: 280, height: 96 },
+      custom: { width: 200, height: 48 },
+    };
     const hClass = heightMap[size] || 'h-10 sm:h-11';
+    const dims = dimensionMap[size] || dimensionMap.md;
 
     return (
       <div className={`inline-flex items-center gap-2.5 shrink-0 ${className}`}>
         <img
           src={customLogo}
           alt="LogicSphere Solutions Logo"
+          width={dims.width}
+          height={dims.height}
+          decoding="async"
           className={`${hClass} w-auto max-w-[240px] sm:max-w-[280px] object-contain transition-transform duration-200 group-hover:scale-105 select-none`}
         />
       </div>

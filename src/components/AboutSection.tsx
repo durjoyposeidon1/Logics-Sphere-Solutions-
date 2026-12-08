@@ -101,6 +101,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onLearnMoreClick }) 
                       <img
                         src={founderPhoto}
                         alt="Shantono Mitra - Founder & CEO"
+                        width={600}
+                        height={400}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#071A2F]/90 via-transparent to-transparent opacity-70" />

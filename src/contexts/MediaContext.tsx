@@ -1,9 +1,11 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
   MediaSettings,
   DEFAULT_MEDIA_SETTINGS,
   getCachedMediaSettings,
 } from '../services/mediaDefaults';
+import { fetchMediaBrandingRest } from '../services/firestoreRest';
 
 interface MediaContextType {
   settings: MediaSettings;
@@ -17,6 +19,7 @@ interface MediaContextType {
 const MediaContext = createContext<MediaContextType | undefined>(undefined);
 
 export const MediaProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const location = useLocation();
   const [settings, setSettings] = useState<MediaSettings>(getCachedMediaSettings);
 
   useEffect(() => {
@@ -24,7 +27,9 @@ export const MediaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     let isCancelled = false;
     let unsubscribe: (() => void) | undefined;
 
-    const startSubscription = () => {
+    const isPriorityRoute = /^\/(admin|dashboard|about)/.test(location.pathname);
+
+    if (isPriorityRoute) {
       import('../services/mediaSettingsService')
         .then(({ subscribeMediaSettings }) => {
           if (isCancelled) return;
@@ -33,24 +38,29 @@ export const MediaProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           });
         })
         .catch(() => {});
-    };
 
-    const isPriorityRoute = /^\/(admin|dashboard|about)/.test(window.location.pathname);
-    if (isPriorityRoute) {
-      startSubscription();
       return () => {
         isCancelled = true;
         if (unsubscribe) unsubscribe();
       };
     }
 
-    const timer = window.setTimeout(startSubscription, 2500);
+    // On public marketing/blog routes, sync branding settings via tiny REST fetch after initial paint
+    const timer = window.setTimeout(() => {
+      fetchMediaBrandingRest()
+        .then((remote) => {
+          if (!isCancelled && remote) {
+            setSettings(remote);
+          }
+        })
+        .catch(() => {});
+    }, 3500);
+
     return () => {
       isCancelled = true;
       window.clearTimeout(timer);
-      if (unsubscribe) unsubscribe();
     };
-  }, []);
+  }, [location.pathname]);
 
   const persistRemote = async (updated: MediaSettings) => {
     const { saveMediaSettings } = await import('../services/mediaSettingsService');
